@@ -4,11 +4,11 @@
 
 The NY4 Gateway is shared by **spx-0dte**, **ls-algo**, this repo, and
 **etf-0dte** (SPY/QQQ/TSLA/NVDA/AMZN 0DTE; yields to SPX), and **reverse-split**
-(small-cap stock shorts from this repo; yields to everyone). SPX 0DTE
+(small-cap stock shorts, code in a private repo; yields to everyone). SPX 0DTE
 is the protected party. The allocation source of truth is
 `_system/trading/ib_gateway_client_registry.v1.json`, registry version
-`2026-11-30.1`, canonical SHA-256
-`96fdaf93bdd1278b45b3e1c1778e8421eb0e94f5262e7248b7b1e8c59ffceedb`.
+`2026-12-24.1`, canonical SHA-256
+`a6f5c8b93142b135bdc32929b8379c69980a1b83192038e11f620ee2855de815`.
 The same version/hash is mirrored in the other two repos. Prose is explanatory,
 not an allocation authority.
 
@@ -18,7 +18,7 @@ not an allocation authority.
 | ls-algo | 0 disabled-reserved; 83 read-only stale-order interlock; 41 rebalance; 77 flow; 90 screener; 198 contract probe; leased pool 100–123 (124–129 freed 2026-11-30, when ls-algo's process ceiling `MAX_TWS_CLIENTS` went 26 → 16) |
 | single-stock-investments | 71 Drew legacy sleeve; 72 Michael legacy sleeve; 73 legacy read-only sync; 81 disabled/reserved collector; 82 reserved/no-connect observer; **91 event-driven hub bridge and sole hub transmitter** |
 | etf-0dte | 50 SPY 0DTE live executor; 51 QQQ 0DTE live executor; 52 TSLA 0DTE live executor; 53 NVDA 0DTE live executor; 54 AMZN 0DTE live executor; 130 SPY dead-executor watchdog; 131 QQQ dead-executor watchdog; 132 TSLA dead-executor watchdog; 133 NVDA dead-executor watchdog; 134 AMZN dead-executor watchdog; 150 SPY / 151 QQQ / 152 TSLA / 153 NVDA / 154 AMZN morning unwind of delivered shares (off the socket by 09:45 ET; stamps its product's prefix). Order-ref prefixes `SPY0DTE|` / `QQQ0DTE|` / `TSLA0DTE|` / `NVDA0DTE|` / `AMZN0DTE|` |
-| reverse-split | 60 live stock-short executor (`_system/trading/rs_paper_executor`, `--connect-live`; shadow until the owner arm file is valid; at most 8 streaming stock lines); 140 dead-executor watchdog, **reserved, not built**. Order-ref prefix `RSLIVE|`. Yields to every other system: fits only after SPX's reserve in the book margin limit, flattens first on the account cushion ladder, and claims its names in `ib_account_symbol_claims.v1` before the first order |
+| reverse-split | 60 stock shorts and their buy-backs; 140 backup that finishes a due buy-back when client 60 is silent. The code is in a private repo. Order-ref prefix `RSLIVE|`. Yields to every other system: fits only after SPX's reserve in the book margin limit, flattens first on the account cushion ladder, and claims its names in `ib_account_symbol_claims.v1` before the first order |
 
 **Rule 0 — the one that governs the rest. During market hours on a market day
 (09:30–16:00 ET, Mon–Fri, US holidays excluded) no agent initiates anything that
@@ -30,18 +30,52 @@ during RTH, stop and ask the user in chat and say why it cannot wait until after
 after 16:15 ET on a weekday, is the normal window. This is mirrored for Cursor in
 `.cursor/rules/ib-gateway-safety.mdc` (`alwaysApply: true`); the two must agree.
 
-**NY4 reverse-split exception (`ny4_rs_client60_automatic.v1`).** The owner
-may arm the deployed reverse-split executor for automatic entry on the configured
-account using registered client 60. One verified local candidate event may
-start a bounded session for one specific ticket, subject to the existing
-entry window, with 15:30 ET as the latest cutoff. Require the current
-owner arm, a shared client lock, and one durable Gateway attempt per ET
-trading day. Apply the complete pretrade checks, the $10,000 per-name and total
-entry sizing cap, the one-name limit, `RSLIVE|` ownership, and the same-session
-cover rules. Consume the attempt before connecting. Release the session when
-that work ends. Gateway polling, scheduled or standing sessions, automatic
-reconnect and automatic recovery are prohibited. The exception confers no
-authority on any other NY4 process or client.
+**NY4 reverse-split exception (`ny4_rs_client60_portfolio_five.v2`).** It
+covers only the deployed reverse-split programs with policy
+`rs_live_portfolio_five.v2`. While they are installed it replaces every older
+reverse-split exception. It requires a separately reviewed immutable release,
+and this text and the client registry alike in the reverse-split, SSI,
+spx-0dte and ls-algo repositories. Keep SPX protected. No other system or
+client gains authority.
+
+The programs start on timers and read local files. They open a Gateway
+connection only for the work below, count it on disk before it opens, and
+close it when that work ends. One lock allows one reverse-split connection at
+a time. Each stock uses one quote line, released when the connection ends.
+
+New shorts, client 60: only with the owner's signed `rs_live_arm.v5`, bound
+to the account, the policy hash, the sizes and at most 23 sessions. At most
+one order a day, two names at a time, $1,000 a name and $2,000 together, and
+none on a day when another short is due. At most two connections a day, from
+100 seconds before the open until that order has ended. None opens unless SPX
+reported within two minutes and no protected program is in trouble.
+
+Buy-backs, client 60: they need no permission, so a lapsed one never leaves a
+short open. BUY only, and never more than the smaller of our record and
+IBKR's short. A recorded short is bought back in the last 30 minutes of its
+fifth session, the entry day being the first. A short that is overdue,
+recalled, too expensive to borrow or called in by the owner also gets one
+30-minute window earlier in the day. At most three connections a day, a
+minute apart, and one after the close. A connection may also settle an order
+without a result, or confirm that IBKR shows no short.
+
+Backup, client 140: from five minutes before the close, and only when the
+buy-back program has been silent for 90 seconds, at most two connections to
+finish the same buy-back, and one after the close. The first may use client
+60 when that client left an order working, because IBKR lets only the sender
+cancel one.
+
+Practice: with a permission that says rehearsal, the same checks and
+connections at the open and before the close, on pretend trades. Practice
+can't send or cancel an order, and a real trade always goes first.
+
+Orders carry `RSLIVE|`. Whatever the programs can't settle goes to the owner.
+Polling the Gateway, a standing session, connections beyond these counts,
+global cancel, auto-binding orders, and restarting or changing the Gateway
+stay forbidden. No change to any other process or client.
+
+Until those programs are installed, the older exceptions in
+`.cursor/rules/ib-gateway-safety.mdc` apply.
 
 Rules that keep SPX safe (test-enforced where noted):
 
@@ -122,8 +156,8 @@ Rules that keep SPX safe (test-enforced where noted):
 
    The three failures that combined, all of which any future design must avoid:
    * **Churn.** A session opened and closed per poll. One bounded session may
-     follow a human ticket or the Rule 0 reverse-split exception. Timer-driven
-     or repeating connections are prohibited.
+     follow a human ticket. The Rule 0 reverse-split exception counts its own.
+     Any other timer-driven or repeating connection is prohibited.
    * **Crash-to-restart.** A failed connect escaped and killed the process, so
      an upstream outage became a restart loop. Connection failure must be
      caught in-process with real backoff and a daily cap.
@@ -133,16 +167,17 @@ Rules that keep SPX safe (test-enforced where noted):
 
    Applies to any future component, in any language, under any name. If a
    design needs a repeating Gateway connection to work, the design is wrong.
-   Gateway order actions are single-shot and scoped to a human ticket or the
-   verified reverse-split event authorized by Rule 0 (see rule 10).
+   Gateway order actions are single-shot and scoped to a human ticket, or to
+   the counted reverse-split work authorized by Rule 0 (see rule 10).
 
 10. **Order placement, if it exists, is event-driven and never scheduled.**
     No standing Gateway session, no poll loop against IB. A connection may be
-    opened only for a specific human ticket or the verified reverse-split
-    ticket authorized by Rule 0. Release it when that ticket reaches a terminal
-    state and enforce the persistent attempt limit and fail-closed circuit
-    breaker. The Hub reads commands from D1 over HTTPS. Reverse-split reads
-    its verified local feed and evidence receipts.
+    opened only for a specific human ticket. Release it when that ticket
+    reaches a terminal state and enforce the persistent attempt limit and
+    fail-closed circuit breaker. The Hub reads commands from D1 over HTTPS.
+    The one exception is reverse-split under Rule 0: its programs start on
+    timers, read local files, and connect only for the work and within the
+    daily counts stated there.
 
 11. **`ibc.service` is a session service.** It starts, runs a few hours, and exits
    `0/SUCCESS` after the close; weekends it is down entirely. A

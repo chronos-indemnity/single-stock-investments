@@ -16,8 +16,8 @@ from typing import Any, Iterable, Mapping
 
 REGISTRY_PATH = Path(__file__).with_name("ib_gateway_client_registry.v1.json")
 EXPECTED_SCHEMA_VERSION = "ib_gateway_client_registry.v1"
-EXPECTED_REGISTRY_VERSION = "2026-11-30.1"
-EXPECTED_REGISTRY_HASH = "96fdaf93bdd1278b45b3e1c1778e8421eb0e94f5262e7248b7b1e8c59ffceedb"
+EXPECTED_REGISTRY_VERSION = "2026-12-24.1"
+EXPECTED_REGISTRY_HASH = "a6f5c8b93142b135bdc32929b8379c69980a1b83192038e11f620ee2855de815"
 REGISTRY_HASH_ALGORITHM = "sha256-canonical-json-without-registry_hash"
 SSI_SYSTEM = "single-stock-investments"
 
