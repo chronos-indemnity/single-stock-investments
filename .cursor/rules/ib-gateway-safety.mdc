@@ -109,6 +109,50 @@ failed attempts, entries and covers. Disconnect when that ticket ends.
 No polling, timer-triggered Gateway access, standing session, automatic
 reconnect or automatic recovery. No change to any other process or client.
 
+**NY4 reverse-split exception (`ny4_rs_client60_portfolio_five.v2`).** It
+covers only the deployed reverse-split programs with policy
+`rs_live_portfolio_five.v2`. While they are installed it replaces every older
+reverse-split exception. It requires a separately reviewed immutable release,
+and this text and the client registry alike in the reverse-split, SSI,
+spx-0dte and ls-algo repositories. Keep SPX protected. No other system or
+client gains authority.
+
+The programs start on timers and read local files. They open a Gateway
+connection only for the work below, count it on disk before it opens, and
+close it when that work ends. One lock allows one reverse-split connection at
+a time. Each stock uses one quote line, released when the connection ends.
+
+New shorts, client 60: only with the owner's signed `rs_live_arm.v5`, bound
+to the account, the policy hash, the sizes and at most 23 sessions. At most
+one order a day, two names at a time, $1,000 a name and $2,000 together, and
+none on a day when another short is due. At most two connections a day, from
+100 seconds before the open until that order has ended. None opens unless SPX
+reported within two minutes and no protected program is in trouble.
+
+Buy-backs, client 60: they need no permission, so a lapsed one never leaves a
+short open. BUY only, and never more than the smaller of our record and
+IBKR's short. A recorded short is bought back in the last 30 minutes of its
+fifth session, the entry day being the first. A short that is overdue,
+recalled, too expensive to borrow or called in by the owner also gets one
+30-minute window earlier in the day. At most three connections a day, a
+minute apart, and one after the close. A connection may also settle an order
+without a result, or confirm that IBKR shows no short.
+
+Backup, client 140: from five minutes before the close, and only when the
+buy-back program has been silent for 90 seconds, at most two connections to
+finish the same buy-back, and one after the close. The first may use client
+60 when that client left an order working, because IBKR lets only the sender
+cancel one.
+
+Practice: with a permission that says rehearsal, the same checks and
+connections at the open and before the close, on pretend trades. Practice
+can't send or cancel an order, and a real trade always goes first.
+
+Orders carry `RSLIVE|`. Whatever the programs can't settle goes to the owner.
+Polling the Gateway, a standing session, connections beyond these counts,
+global cancel, auto-binding orders, and restarting or changing the Gateway
+stay forbidden. No change to any other process or client.
+
 ## Never, under any circumstances
 
 | Forbidden | Why |
@@ -128,7 +172,7 @@ reconnect or automatic recovery. No change to any other process or client.
 | ls-algo | 0 (disabled-reserved), 41 (rebalance), 77 (flow), 83 (read-only stale-order interlock), 90 (screener), 198 (contract probe), leased pool 100–123 (124–129 freed 2026-11-30; process ceiling 16) |
 | this repo — portfolio hub | 71/72/73 (legacy sleeves / sync), 81 (collector, disabled-reserved), 82 (observer, reserved), **91** (order bridge, sole hub transmitter) |
 | etf-0dte | 50–54 (SPY/QQQ/TSLA/NVDA/AMZN live executors), 130–134 (their dead-executor watchdogs), 150–154 (their morning unwinds of delivered shares) |
-| this repo — reverse-split | **60** (live stock-short executor, prefix `RSLIVE|`, shadow until owner arm, ≤8 streaming stock lines), 140 (watchdog, reserved, not built) |
+| this repo — reverse-split | **60** (stock shorts and their buy-backs, prefix `RSLIVE|`), **140** (backup that finishes a due buy-back when client 60 is silent) |
 | Retired | 92, 197, 207, 551, 241–273, 341–373, 1041–1568 |
 | Operator TWS | manual only |
 

@@ -1,8 +1,8 @@
 """reverse-split in the hub: owner-custody policy, the ledger's lots, the Flex
 snapshot, and the ticket guard. Mirrors test_etf_0dte_policy.py.
 
-reverse-split (RS) shorts small-cap stock in this account (client 60, watchdog
-140 reserved, orderRef RSLIVE|) and names its positions in a symbol-claims
+reverse-split (RS) shorts small-cap stock in this account (clients 60
+and 140, orderRef RSLIVE|) and names its positions in a symbol-claims
 file. Before these rules an RS short was Michael's residual book, his
 authoritative lot, and a hub BUY -- including a reduce-only short_framework
 cover, which passes against any short in the account -- could net against it.

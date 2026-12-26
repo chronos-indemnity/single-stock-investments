@@ -6,8 +6,8 @@ Status: implemented. The machine-readable registry is authoritative.
 
 Source: `_system/trading/ib_gateway_client_registry.v1.json`
 
-- Registry version: `2026-11-30.1`
-- Canonical SHA-256: `96fdaf93bdd1278b45b3e1c1778e8421eb0e94f5262e7248b7b1e8c59ffceedb`
+- Registry version: `2026-12-24.1`
+- Canonical SHA-256: `a6f5c8b93142b135bdc32929b8379c69980a1b83192038e11f620ee2855de815`
 - Local validation:
   `python _system/scripts/check_ib_gateway_registry.py --skip-mirrors`
 - Manual cross-repo mirror validation:
@@ -34,9 +34,8 @@ etf-0dte uses 50/51/52/53/54 (SPY/QQQ/TSLA/NVDA/AMZN executors),
 morning unwinds of delivered shares), with order-ref prefixes `SPY0DTE|` /
 `QQQ0DTE|` / `TSLA0DTE|` / `NVDA0DTE|` / `AMZN0DTE|`;
 reverse-split (small-cap stock shorts, the private executor and its
-live successor) uses 60 (executor) and 140 (reserved dead-executor watchdog), with
-order-ref prefix `RSLIVE|` -- that allocation lands in the canonical JSON through
-its own change, and until it does these two IDs are not allocated;
+live successor) uses 60 (executor) and 140 (emergency buy-back watchdog, active from
+`2026-12-24.1`), with order-ref prefix `RSLIVE|`;
 SSI uses 71/72/73/81/82/91. Retired
 IDs and ranges are recorded in the same JSON and may not be reused.
 
@@ -75,12 +74,11 @@ also refuses to draft any SPY, QQQ, TSLA, NVDA or AMZN ticket
 
 reverse-split's `RSLIVE|` orders (client 60, watchdog 140) are foreign by the
 same rule, also with no special case in the bridge (`tests/test_ib_bridge.py`).
-The Rule 0 exceptions `ny4_rs_client60_automatic.v1` (same session) and
-`ny4_rs_client60_split_open_five.v1` (separate owner arm, post-split entry,
-fifth session cover) apply exclusively to the reverse-split executor.
-The private NY4 operating agreement binds
-the latter to one shared daily attempt and a confirmed carry. Client 91
-continues to require a human ticket.
+The Rule 0 exceptions for `ny4_rs_client60_…` apply exclusively to the
+reverse-split programs. The current one is
+`ny4_rs_client60_portfolio_five.v2`, word for word in `CLAUDE.md` and
+`.cursor/rules/ib-gateway-safety.mdc`. Client 91 continues to require a human
+ticket.
 Its positions carry no ref, so RS names them in a symbol-claims file
 (`<IB_ACCOUNT_SYMBOL_CLAIMS_DIR>/reverse-split.json`, default
 `/var/lib/ib-account-claims`, schema `ib_account_symbol_claims.v1`, reader

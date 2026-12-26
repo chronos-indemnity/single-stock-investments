@@ -65,8 +65,8 @@ ETF_0DTE_DELIVERY = "etf_0dte_delivery"
 ETF_0DTE_DELIVERY_UNATTRIBUTED = "etf_0dte_delivery_unattributed"
 ETF_0DTE_BUCKETS = frozenset({ETF_0DTE, ETF_0DTE_DELIVERY, ETF_0DTE_DELIVERY_UNATTRIBUTED})
 
-# reverse-split ("RS"): small-cap stock shorts in this same account (IB client
-# 60, watchdog 140 reserved). Every order and execution is stamped RSLIVE|.
+# reverse-split ("RS"): small-cap stock shorts in this same account (IB clients
+# 60 and 140). Every order and execution is stamped RSLIVE|.
 # Positions carry no ref, so RS names its positions in a symbol-claims file
 # (symbol_claims.py, schema ib_account_symbol_claims.v1):
 #

@@ -71,8 +71,8 @@ def test_embedded_registry_version_hash_and_host_facts_are_pinned():
     rs_executor, rs_watchdog = allocation_index(raw)[60], allocation_index(raw)[140]
     assert (rs_executor.system, rs_executor.access, rs_executor.status) == (
         "reverse-split", "transmit", "active")
-    assert (rs_watchdog.system, rs_watchdog.status) == ("reverse-split", "reserved")
-    assert not rs_watchdog.connectable
+    assert (rs_watchdog.system, rs_watchdog.status) == ("reverse-split", "active")
+    assert rs_watchdog.connectable
     assert raw["systems"]["reverse-split"]["order_ref_prefixes"] == ["RSLIVE|"]
 
 

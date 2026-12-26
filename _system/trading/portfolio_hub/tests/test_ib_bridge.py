@@ -431,7 +431,7 @@ def test_an_etf_0dte_order_is_never_resolved_or_transmitted_as_the_hubs():
     assert ib.placed == []
 
 
-# reverse-split (small-cap stock shorts, client 60, watchdog 140 reserved)
+# reverse-split (small-cap stock shorts, clients 60 and 140)
 # stamps every order RSLIVE|. Same rule 7, same absence of a special case: its
 # orders are foreign to the bridge, its entries and covers never the hub's.
 RS_ORDERS = [
