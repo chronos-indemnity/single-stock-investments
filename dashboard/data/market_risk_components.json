@@ -8,14 +8,14 @@
       "component": "letf_rebalance_close",
       "description": "Mechanical leveraged/inverse ETF rebalance estimate; separate from vol-target fund selling.",
       "entitlement_mode": "estimated",
-      "gross_dollars": 4396437808.69,
+      "gross_dollars": 4396436347.8,
       "label": "Leveraged ETF close rebalance",
       "method": "L*(L-1)*prior_close_aum*underlying_return",
       "mixed_session_rows_excluded": 0,
       "model_version": "market-risk-components-v1",
-      "net_dollars": 1815052816.59,
-      "peak_abs_pct_auction_volume": 319.51602,
-      "published_at": "2026-12-25T19:56:06.273145Z",
+      "net_dollars": 1815051363.62,
+      "peak_abs_pct_auction_volume": 319.51075,
+      "published_at": "2026-12-26T03:25:38.879169Z",
       "quality_state": "ready",
       "scope": "market",
       "score": 70.43,
@@ -28,8 +28,8 @@
         {
           "n_funds": 1,
           "n_funds_priced": null,
-          "net_moc_dollars": 112484.98,
-          "net_moc_pct_auction_volume": 319.51602344,
+          "net_moc_dollars": 112483.12,
+          "net_moc_pct_auction_volume": 319.51074744,
           "return_d1_so_far": null,
           "tradable_float_quality": "missing",
           "underlying": "CHNL",
@@ -48,8 +48,8 @@
         {
           "n_funds": 1,
           "n_funds_priced": null,
-          "net_moc_dollars": 79016.81,
-          "net_moc_pct_auction_volume": 149.86638385,
+          "net_moc_dollars": 78981.59,
+          "net_moc_pct_auction_volume": 149.79959152,
           "return_d1_so_far": null,
           "tradable_float_quality": "missing",
           "underlying": "TDOG",
@@ -58,8 +58,8 @@
         {
           "n_funds": 1,
           "n_funds_priced": null,
-          "net_moc_dollars": 86638.36,
-          "net_moc_pct_auction_volume": 42.69901847,
+          "net_moc_dollars": 86627.32,
+          "net_moc_pct_auction_volume": 42.69357909,
           "return_d1_so_far": null,
           "tradable_float_quality": "missing",
           "underlying": "STLR",
@@ -78,8 +78,8 @@
         {
           "n_funds": 1,
           "n_funds_priced": null,
-          "net_moc_dollars": 44122.07,
-          "net_moc_pct_auction_volume": 24.58738746,
+          "net_moc_dollars": 44124.32,
+          "net_moc_pct_auction_volume": 24.58864102,
           "return_d1_so_far": null,
           "tradable_float_quality": "missing",
           "underlying": "CRDD",
@@ -88,8 +88,8 @@
         {
           "n_funds": 2,
           "n_funds_priced": null,
-          "net_moc_dollars": 211663.06,
-          "net_moc_pct_auction_volume": 19.72437534,
+          "net_moc_dollars": 211652.0,
+          "net_moc_pct_auction_volume": 19.72334484,
           "return_d1_so_far": null,
           "tradable_float_quality": "missing",
           "underlying": "TSUI",
@@ -98,8 +98,8 @@
         {
           "n_funds": 5,
           "n_funds_priced": null,
-          "net_moc_dollars": 834832928.76,
-          "net_moc_pct_auction_volume": 5.47888637,
+          "net_moc_dollars": 834832926.23,
+          "net_moc_pct_auction_volume": 5.47888636,
           "return_d1_so_far": null,
           "tradable_float_quality": "missing",
           "underlying": "XLK",
@@ -108,8 +108,8 @@
         {
           "n_funds": 1,
           "n_funds_priced": null,
-          "net_moc_dollars": 33685.5,
-          "net_moc_pct_auction_volume": 5.1452471,
+          "net_moc_dollars": 33693.95,
+          "net_moc_pct_auction_volume": 5.1465375,
           "return_d1_so_far": null,
           "tradable_float_quality": "missing",
           "underlying": "VAVX",
@@ -128,8 +128,8 @@
         {
           "n_funds": 5,
           "n_funds_priced": null,
-          "net_moc_dollars": 45349208.62,
-          "net_moc_pct_auction_volume": 1.67508869,
+          "net_moc_dollars": 45349206.85,
+          "net_moc_pct_auction_volume": 1.67508863,
           "return_d1_so_far": null,
           "tradable_float_quality": "missing",
           "underlying": "ETHA",
@@ -149,7 +149,7 @@
       "underlyings": 278,
       "unit": "USD",
       "universe_hash": "fc5cd0ebd4114c1e826b",
-      "value": 1815052816.59
+      "value": 1815051363.62
     },
     {
       "as_of": "2026-12-24T18:00:00+00:00",
@@ -158,12 +158,12 @@
       "description": "Sector-level mechanical close-flow estimate from leveraged and inverse ETF wrappers.",
       "entitlement_mode": "estimated",
       "funds": 1,
-      "gross_dollars": 6068.24,
+      "gross_dollars": 6064.99,
       "label": "XLB leveraged ETF rebalance",
       "model_version": "market-risk-components-v1",
-      "net_dollars": 6068.24,
+      "net_dollars": 6064.99,
       "pct_adv_20d": 1.053e-05,
-      "pct_auction_volume": 0.00013167,
+      "pct_auction_volume": 0.0001316,
       "quality_state": "ready",
       "scope": "sector",
       "score": 0.0,
@@ -172,7 +172,7 @@
       "symbol": "XLB",
       "underlying_return": 0.0085175,
       "unit": "USD",
-      "value": 6068.24
+      "value": 6064.99
     },
     {
       "as_of": "2026-12-24T18:00:00+00:00",
@@ -181,12 +181,12 @@
       "description": "Sector-level mechanical close-flow estimate from leveraged and inverse ETF wrappers.",
       "entitlement_mode": "estimated",
       "funds": 3,
-      "gross_dollars": 5193842.82,
+      "gross_dollars": 5193843.9,
       "label": "XLE leveraged ETF rebalance",
       "model_version": "market-risk-components-v1",
-      "net_dollars": 5193842.82,
+      "net_dollars": 5193843.9,
       "pct_adv_20d": 0.00289369,
-      "pct_auction_volume": 0.03617113,
+      "pct_auction_volume": 0.03617114,
       "quality_state": "ready",
       "scope": "sector",
       "score": 48.33,
@@ -195,7 +195,7 @@
       "symbol": "XLE",
       "underlying_return": 0.0087748,
       "unit": "USD",
-      "value": 5193842.82
+      "value": 5193843.9
     },
     {
       "as_of": "2026-12-24T18:00:00+00:00",
@@ -204,12 +204,12 @@
       "description": "Sector-level mechanical close-flow estimate from leveraged and inverse ETF wrappers.",
       "entitlement_mode": "estimated",
       "funds": 3,
-      "gross_dollars": 12108957.84,
+      "gross_dollars": 12108940.45,
       "label": "XLF leveraged ETF rebalance",
       "model_version": "market-risk-components-v1",
-      "net_dollars": 12108957.84,
-      "pct_adv_20d": 0.00576946,
-      "pct_auction_volume": 0.07211824,
+      "net_dollars": 12108940.45,
+      "pct_adv_20d": 0.00576945,
+      "pct_auction_volume": 0.07211814,
       "quality_state": "ready",
       "scope": "sector",
       "score": 66.67,
@@ -218,7 +218,7 @@
       "symbol": "XLF",
       "underlying_return": 0.01044665,
       "unit": "USD",
-      "value": 12108957.84
+      "value": 12108940.45
     },
     {
       "as_of": "2026-12-24T18:00:00+00:00",
@@ -227,12 +227,12 @@
       "description": "Sector-level mechanical close-flow estimate from leveraged and inverse ETF wrappers.",
       "entitlement_mode": "estimated",
       "funds": 1,
-      "gross_dollars": 4186.15,
+      "gross_dollars": 4183.23,
       "label": "XLI leveraged ETF rebalance",
       "model_version": "market-risk-components-v1",
-      "net_dollars": 4186.15,
+      "net_dollars": 4183.23,
       "pct_adv_20d": 3.08e-06,
-      "pct_auction_volume": 3.855e-05,
+      "pct_auction_volume": 3.852e-05,
       "quality_state": "ready",
       "scope": "sector",
       "score": 0.0,
@@ -241,7 +241,7 @@
       "symbol": "XLI",
       "underlying_return": 0.00646613,
       "unit": "USD",
-      "value": 4186.15
+      "value": 4183.23
     },
     {
       "as_of": "2026-12-24T18:00:00+00:00",
@@ -250,12 +250,12 @@
       "description": "Sector-level mechanical close-flow estimate from leveraged and inverse ETF wrappers.",
       "entitlement_mode": "estimated",
       "funds": 5,
-      "gross_dollars": 834832928.76,
+      "gross_dollars": 834832926.23,
       "label": "XLK leveraged ETF rebalance",
       "model_version": "market-risk-components-v1",
-      "net_dollars": 834832928.76,
+      "net_dollars": 834832926.23,
       "pct_adv_20d": 0.43831091,
-      "pct_auction_volume": 5.47888637,
+      "pct_auction_volume": 5.47888636,
       "quality_state": "ready",
       "scope": "sector",
       "score": 13.33,
@@ -264,7 +264,7 @@
       "symbol": "XLK",
       "underlying_return": 0.00449613,
       "unit": "USD",
-      "value": 834832928.76
+      "value": 834832926.23
     },
     {
       "as_of": "2026-12-24T18:00:00+00:00",
@@ -273,10 +273,10 @@
       "description": "Sector-level mechanical close-flow estimate from leveraged and inverse ETF wrappers.",
       "entitlement_mode": "estimated",
       "funds": 1,
-      "gross_dollars": 6374.24,
+      "gross_dollars": 6374.06,
       "label": "XLP leveraged ETF rebalance",
       "model_version": "market-risk-components-v1",
-      "net_dollars": 6374.24,
+      "net_dollars": 6374.06,
       "pct_adv_20d": 4.64e-06,
       "pct_auction_volume": 5.804e-05,
       "quality_state": "ready",
@@ -287,7 +287,7 @@
       "symbol": "XLP",
       "underlying_return": 0.00724227,
       "unit": "USD",
-      "value": 6374.24
+      "value": 6374.06
     },
     {
       "as_of": "2026-12-24T18:00:00+00:00",
@@ -296,12 +296,12 @@
       "description": "Sector-level mechanical close-flow estimate from leveraged and inverse ETF wrappers.",
       "entitlement_mode": "estimated",
       "funds": 1,
-      "gross_dollars": 8534.7,
+      "gross_dollars": 8525.03,
       "label": "XLRE leveraged ETF rebalance",
       "model_version": "market-risk-components-v1",
-      "net_dollars": 8534.7,
-      "pct_adv_20d": 2.831e-05,
-      "pct_auction_volume": 0.0003539,
+      "net_dollars": 8525.03,
+      "pct_adv_20d": 2.828e-05,
+      "pct_auction_volume": 0.0003535,
       "quality_state": "ready",
       "scope": "sector",
       "score": 0.0,
@@ -310,7 +310,7 @@
       "symbol": "XLRE",
       "underlying_return": 0.01187273,
       "unit": "USD",
-      "value": 8534.7
+      "value": 8525.03
     },
     {
       "as_of": "2026-12-24T18:00:00+00:00",
@@ -319,12 +319,12 @@
       "description": "Sector-level mechanical close-flow estimate from leveraged and inverse ETF wrappers.",
       "entitlement_mode": "estimated",
       "funds": 1,
-      "gross_dollars": 9168.34,
+      "gross_dollars": 9167.34,
       "label": "XLU leveraged ETF rebalance",
       "model_version": "market-risk-components-v1",
-      "net_dollars": 9168.34,
+      "net_dollars": 9167.34,
       "pct_adv_20d": 1.036e-05,
-      "pct_auction_volume": 0.00012947,
+      "pct_auction_volume": 0.00012946,
       "quality_state": "ready",
       "scope": "sector",
       "score": 0.0,
@@ -333,7 +333,7 @@
       "symbol": "XLU",
       "underlying_return": 0.00784314,
       "unit": "USD",
-      "value": 9168.34
+      "value": 9167.34
     },
     {
       "as_of": "2026-12-24T18:00:00+00:00",
@@ -342,10 +342,10 @@
       "description": "Sector-level mechanical close-flow estimate from leveraged and inverse ETF wrappers.",
       "entitlement_mode": "estimated",
       "funds": 1,
-      "gross_dollars": 21142.82,
+      "gross_dollars": 21142.98,
       "label": "XLV leveraged ETF rebalance",
       "model_version": "market-risk-components-v1",
-      "net_dollars": 21142.82,
+      "net_dollars": 21142.98,
       "pct_adv_20d": 1.105e-05,
       "pct_auction_volume": 0.0001381,
       "quality_state": "ready",
@@ -356,7 +356,7 @@
       "symbol": "XLV",
       "underlying_return": 0.00956832,
       "unit": "USD",
-      "value": 21142.82
+      "value": 21142.98
     },
     {
       "as_of": "2026-12-24T18:00:00+00:00",
@@ -365,12 +365,12 @@
       "description": "Sector-level mechanical close-flow estimate from leveraged and inverse ETF wrappers.",
       "entitlement_mode": "estimated",
       "funds": 1,
-      "gross_dollars": 3849.83,
+      "gross_dollars": 3849.23,
       "label": "XLY leveraged ETF rebalance",
       "model_version": "market-risk-components-v1",
-      "net_dollars": 3849.83,
+      "net_dollars": 3849.23,
       "pct_adv_20d": 4.62e-06,
-      "pct_auction_volume": 5.779e-05,
+      "pct_auction_volume": 5.778e-05,
       "quality_state": "ready",
       "scope": "sector",
       "score": 0.0,
@@ -379,7 +379,7 @@
       "symbol": "XLY",
       "underlying_return": 0.00523695,
       "unit": "USD",
-      "value": 3849.83
+      "value": 3849.23
     },
     {
       "as_of": "2026-12-25T20:36:36.501661+00:00",
@@ -1067,7 +1067,7 @@
       "value": 0.241451
     },
     {
-      "as_of": "2026-12-26T01:46:28.549529+00:00",
+      "as_of": "2026-12-26T16:51:12.072001+00:00",
       "cadence": "daily",
       "component": "dealer_gamma",
       "description": "No open-interest gamma proxy in the committed SPX chain snapshot.",
@@ -1077,14 +1077,14 @@
       "quality_state": "unavailable",
       "scope": "market",
       "score": null,
-      "session_date": "2026-12-25",
+      "session_date": "2026-12-26",
       "source": "single-stock-investments:dashboard/data/spx_surface_latest.json",
       "symbol": "SPX",
       "unit": null,
       "value": null
     },
     {
-      "as_of": "2026-12-26T01:46:28.549584+00:00",
+      "as_of": "2026-12-26T16:51:12.072053+00:00",
       "cadence": "daily",
       "component": "observed_vol_target_flows",
       "description": "Observed vol-control and risk-parity holdings are not public; current vol-target output remains a scenario estimate.",
@@ -1094,7 +1094,7 @@
       "quality_state": "unavailable",
       "scope": "market",
       "score": null,
-      "session_date": "2026-12-25",
+      "session_date": "2026-12-26",
       "source": "institutional-flow-provider",
       "symbol": "US_EQUITY",
       "unit": null,
@@ -1109,7 +1109,7 @@
     "unavailable": 13
   },
   "expected_session": "2026-12-24",
-  "generated_at": "2026-12-26T01:46:28.549604+00:00",
+  "generated_at": "2026-12-26T16:51:12.072092+00:00",
   "model_version": "market-risk-components-v1",
   "reconciliation": {
     "basis": "Matching trading session and underlying universe only; both legs are modeled estimates.",
@@ -1121,7 +1121,7 @@
         "close": {
           "as_of": "2026-12-24T18:00:00+00:00",
           "source": "etf-dashboard:data/letf_rebalance_flows_latest.json",
-          "value": 1815052816.59
+          "value": 1815051363.62
         },
         "key": "2026-12-24:fc5cd0ebd4114c1e826b",
         "session_date": "2026-12-24",
@@ -1129,7 +1129,7 @@
       }
     ]
   },
-  "release_stage": "settled",
+  "release_stage": "provisional",
   "research_only": true,
   "schema_version": 1,
   "source": "single-stock-investments:market-risk-component-builder",
