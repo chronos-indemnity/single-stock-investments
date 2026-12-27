@@ -212,9 +212,19 @@ test("the status line answers what is on, what is open and what comes next", () 
   has(show("window").status, "Open shorts 2 of 2 QPLD and JARQ", "QPLD buy-back window closes in 18 min 40 s 4:00 PM");
   // Splits the program can't trade never count as the next event, but the ones due sooner are named.
   const later = {later: 30 * SECOND, change: report => { report.positions = []; report.ticket.orders = []; report.ticket.shares_short = 0; }};
-  has(show("filling", later).status, "Next NELQ can be sold short in 7 days Thu, Feb 18, 9:30 AM. Due by then but blocked: TRZK and PLMQ");
+  has(show("filling", later).status, "Next Decision on NELQ in 7 days Thu, Feb 18, 9:30 AM. Due by then but blocked: TRZK and PLMQ");
   has(show("quiet", {change: report => { report.upcoming.rows = report.upcoming.rows.filter(row => row.ticker === "KOVX"); }}).status,
     "Next The market opens in 22 h 24 min Wed, Feb 10, 9:30 AM");
+  // A split that still lacks data isn't announced as a sale, and in practice nothing is.
+  const waiting = (...tickers) => report => { for (const row of report.upcoming.rows) if (tickers.includes(row.ticker)) row.state = "waiting"; };
+  has(show("quiet", {change: waiting("WRNK")}).status, "Next QPLD can be sold short in 22 h 24 min Wed, Feb 10, 9:30 AM. Still waiting for data: WRNK");
+  const undecided = show("quiet", {change: waiting("QPLD", "WRNK")}).status;
+  has(undecided, "Next Decision on QPLD and WRNK in 22 h 24 min Wed, Feb 10, 9:30 AM");
+  lacks(undecided, "sold short");
+  const practice = {armed: false, arm_reason: "practice only, no order is sent", launch_mode: "rehearsal"};
+  const practiced = show("quiet", {change: report => Object.assign(report, practice)}).status;
+  has(practiced, "Practice No order is sent", "Next Practice sale of QPLD and WRNK in 22 h 24 min Wed, Feb 10, 9:30 AM");
+  lacks(practiced, "sold short");
 });
 
 test("trading says why it is off, paused or limited to exits", () => {
