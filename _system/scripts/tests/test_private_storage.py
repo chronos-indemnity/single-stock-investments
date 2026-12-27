@@ -337,7 +337,7 @@ def test_catalog_measures_pinned_metadata_when_history_exceeds_limit(tmp_path, m
     catalog = store.Catalog({"catalog_repository": "owner/catalog", "catalog_repository_id": 1},
                             tmp_path / "catalog.git")
     commit = "e" * 40
-    metadata = {"id": 1, "private": True, "size": store.MAX_CATALOG_BYTES // 1024 + 1}
+    metadata = {"id": 1, "private": True, "size": store.MAX_FULL_FETCH_BYTES // 1024 + 1}
     ref = {"object": {"type": "commit", "sha": commit}}
     shard = {"path": "index/ab.json", "type": "blob", "mode": "100644", "size": 40}
     control = {**shard, "path": "control/admission-ledger.jsonl", "size": 60}
@@ -357,6 +357,30 @@ def test_catalog_measures_pinned_metadata_when_history_exceeds_limit(tmp_path, m
                     {"truncated": False, "tree": [{**shard, "path": "data/report.pdf"}]}):
         with patch.object(subprocess, "run", side_effect=responses(metadata, ref, invalid)), pytest.raises(store.StorageError):
             catalog.assert_private()
+
+
+@pytest.mark.parametrize("shard_bytes,accepted", [(424_000, True), (819_200, True), (819_201, False)],
+                         ids=["past-the-former-100-MiB-limit", "exactly-at-the-limit", "one-byte-per-shard-over"])
+def test_reader_inventory_uses_the_same_total_limit_as_the_writer(tmp_path, shard_bytes, accepted):
+    catalog = store.Catalog({"catalog_repository": "owner/catalog", "catalog_repository_id": 1},
+                            tmp_path / "catalog.git")
+    commit = "e" * 40
+    tree = [{"path": f"index/{i:02x}.json", "type": "blob", "mode": "100644", "size": shard_bytes} for i in range(256)]
+    replies = [subprocess.CompletedProcess([], 0, json.dumps(value).encode(), b"") for value in (
+        {"id": 1, "private": True, "size": store.MAX_FULL_FETCH_BYTES // 1024 + 1},
+        {"object": {"type": "commit", "sha": commit}}, {"truncated": False, "tree": tree})]
+    with patch.object(subprocess, "run", side_effect=replies):
+        if accepted:
+            assert catalog.assert_private() == commit
+        else:
+            with pytest.raises(store.StorageError, match="budget"):
+                catalog.assert_private()
+
+
+def test_total_limit_is_reached_before_the_largest_shard_is_full():
+    # Measured 2026-12-27 over 242,169 records: the largest shard is 1.135
+    # times the mean. Past this bound, writes would fail on one shard instead.
+    assert store.MAX_CATALOG_BYTES * 1.135 < 256 * store.MAX_METADATA_BYTES
 
 
 def test_pinned_catalog_fetch_and_over_budget_write(tmp_path, monkeypatch):
