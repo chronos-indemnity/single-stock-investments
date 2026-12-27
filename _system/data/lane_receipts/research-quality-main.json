@@ -10,15 +10,24 @@
   "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/51752100880",
   "conclusion": "success",
   "latest": {
-    "run_id": 51988937579,
-    "at": "2026-12-26T18:26:54Z",
+    "run_id": 52021630117,
+    "at": "2026-12-26T23:07:15Z",
     "outcome": "failure",
-    "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/51988937579",
+    "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/52021630117",
     "event": "schedule",
-    "job_id": 160742690125,
+    "job_id": 160847338373,
     "failed_step": "Run the invariant suite (hard invariants fail the job)"
   },
   "failures": [
+    {
+      "run_id": 52021630117,
+      "at": "2026-12-26T23:07:15Z",
+      "outcome": "failure",
+      "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/52021630117",
+      "event": "schedule",
+      "job_id": 160847338373,
+      "failed_step": "Run the invariant suite (hard invariants fail the job)"
+    },
     {
       "run_id": 51988937579,
       "at": "2026-12-26T18:26:54Z",
@@ -56,10 +65,10 @@
       "failed_step": "Run the invariant suite (hard invariants fail the job)"
     }
   ],
-  "scanned_through": 51988937579,
+  "scanned_through": 52021630117,
   "scan_low": null,
   "history_complete": true,
-  "scan_floor_at": "2026-12-25T08:29:31Z",
+  "scan_floor_at": "2026-12-25T12:04:42Z",
   "in_flight": false,
   "workflow_state": "active"
 }
