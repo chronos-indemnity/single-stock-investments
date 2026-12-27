@@ -159,6 +159,19 @@ class OpsWatchdogDeploy(unittest.TestCase):
         for name in ("SLACK_WEBHOOK_URL", "CF_API_TOKEN", "CF_ACCOUNT_ID"):
             self.assertIn(name, secrets_block)
 
+    def test_each_deploy_proves_the_alert_webhook(self):
+        # The Worker posts only on an alert, so a deploy is the one moment a
+        # bad webhook can be caught: the receipt comes after the upload, uses
+        # the same secret, and anything but Slack's "ok" fails the job.
+        self.assertIn('      - ".github/workflows/deploy-ops-watchdog.yml"', self.text)
+        receipt = self.text.split("Prove the alert webhook with a deploy receipt", 1)[1]
+        self.assertLess(self.text.index("cloudflare/wrangler-action@v3"),
+                        self.text.index("Prove the alert webhook with a deploy receipt"))
+        self.assertIn("SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}", receipt)
+        self.assertIn('"$SLACK_WEBHOOK_URL"', receipt)
+        self.assertIn('if [ "$answer" != "ok" ]; then', receipt)
+        self.assertIn("exit 1", receipt)
+
     def test_the_worker_has_no_d1_binding(self):
         config = (ROOT / "ops-watchdog" / "wrangler.toml").read_text(encoding="utf-8")
         self.assertNotRegex(config, r"(?m)^\s*\[\[d1_databases\]\]")
