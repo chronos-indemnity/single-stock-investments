@@ -12,6 +12,7 @@ on:
       - '_system/reference/valuation_method_registry.json'
       - '_system/scripts/valuation_forecast.py'
       - '_system/scripts/automatic_forecast_model.py'
+      - '_system/scripts/business_kind*'
       - '_system/scripts/legacy_forecast_model.py'
       - '_system/scripts/refresh_shared_forecasts.py'
       - '_system/scripts/valuation_market_sync.py'
@@ -114,6 +115,7 @@ jobs:
             dashboard/data/tickers
             dashboard/private-assets.json
             /dashboard/research-data.js
+            /dashboard/valuation-viz.js
             .gitattributes
             .github/actions/checkout-vault
             .github/actions/preserve-private-dashboard
@@ -141,7 +143,7 @@ jobs:
             /valuation-underwriting/packets/
       - name: Verify automatic publication checks
         if: steps.prices.outputs.current != 'true'
-        run: python -m pytest -q _system/scripts/tests/test_autonomous_compounders.py _system/scripts/tests/test_shared_valuation_forecast.py _system/scripts/tests/test_valuation_market_sync.py _system/scripts/tests/test_valuation_input_units.py _system/scripts/tests/test_compounder_research.py
+        run: python -m pytest -q _system/scripts/tests/test_business_kind.py _system/scripts/tests/test_autonomous_compounders.py _system/scripts/tests/test_shared_valuation_forecast.py _system/scripts/tests/test_valuation_market_sync.py _system/scripts/tests/test_valuation_input_units.py _system/scripts/tests/test_compounder_research.py
       - name: Collect, validate and publish every core compounder
         if: github.event_name == 'push' || github.event.schedule == '37 16 * * 1-5' || (github.event_name == 'repository_dispatch' && github.event.client_payload.prices_only != true)
         run: python _system/scripts/autonomous_compounders.py --collect
