@@ -227,7 +227,7 @@ class WorkflowGovernanceTests(unittest.TestCase):
         self.assertIn('echo "max_parallel=1"', queue_wf)
         self.assertIn("cursor_pr_backlog_", dispatch)
         self.assertIn("cursor_pr_slot.py count", dispatch)
-        # PR #1112 counts every open cursor/* PR, including dirty, draft, and
+        # PR #1112 counts every open research PR, including dirty, draft, and
         # unknown merge states. A MERGEABLE-only count let conflicted PRs sit
         # outside the cap. Do not put that filter back.
         self.assertNotIn('.mergeable == "MERGEABLE"', dispatch)
@@ -292,7 +292,16 @@ class WorkflowGovernanceTests(unittest.TestCase):
         )
         self.assertIn('${evidenceManifestJson || "{}"}', runner)
         cloud_env = runner.split("envVars: {", 1)[1].split("},", 1)[0]
-        self.assertNotIn("RESEARCH_EVIDENCE_MANIFEST_JSON", cloud_env)
+        # Cursor masks environment values in commits, and these are committed.
+        for name in ("RESEARCH_EVIDENCE_HASH", "RESEARCH_EVIDENCE_MANIFEST", "RESEARCH_PICK_REASON"):
+            self.assertNotIn(name, cloud_env)
+        runbook = (ROOT / "_system" / "prompts" / "cloud_marvin_runbook.md").read_text(encoding="utf-8")
+        self.assertIn("--date {{date}}{{EVIDENCE_ARGS}}", runbook)
+        self.assertIn('.replaceAll("{{EVIDENCE_ARGS}}", evidenceArgs)', runner)
+        refresh = (ROOT / "_system" / "scripts" / "marvin_cloud_refresh.py").read_text(encoding="utf-8")
+        for flag in ("--evidence-hash", "--evidence-manifest", "--pick-reason"):
+            self.assertIn(f"{flag} ", runner)
+            self.assertIn(f'"{flag}"', refresh)
         self.assertIn("maxStartupAttempts = 3", runner)
         self.assertIn("err.isRetryable", runner)
         self.assertIn("Retrying cloud startup", runner)

@@ -22,6 +22,18 @@ class LlmCallGateTests(unittest.TestCase):
         self.assertFalse(result["approved"])
         self.assertEqual(result["gate_reason"], "evidence_already_processed")
 
+    def test_a_limit_of_zero_allows_no_calls(self):
+        for key in ("daily_repo_limit", "per_subject_daily_limit"):
+            policy = {"default": {**POLICY["default"], key: 0}}
+            result = evaluate(consumer="test", subject="AAA", reason="material", evidence_hash="b" * 64,
+                              policy_doc=policy, ledger=[], at=AT)
+            self.assertEqual((result["approved"], result["gate_reason"]), (False, key))
+
+    def test_an_absent_limit_is_unlimited(self):
+        result = evaluate(consumer="test", subject="AAA", reason="material", evidence_hash="b" * 64,
+                          policy_doc={}, ledger=[], at=AT)
+        self.assertTrue(result["approved"])
+
     def test_changed_evidence_is_admitted(self):
         result = evaluate(
             consumer="test", subject="AAA", reason="material", evidence_hash="b" * 64,

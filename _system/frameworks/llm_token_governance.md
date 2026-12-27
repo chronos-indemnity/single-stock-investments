@@ -15,6 +15,10 @@ Every active Cursor consumer passes through `.github/actions/llm-gate/action.yml
 | Vicki IR | Active IR gap after deterministic adapter failure | 2 repo calls/day; 1 ticker/day; 72h cooldown | reusable site adapter and ordinary downloader |
 | CI Autofix | Repeated narrow code/test/schema failure with a stable signature | 2 repo calls/day; one signature/week | notify-only issue for platform, auth, permissions, transient and unclassified failures |
 
+## Switching research agents off
+
+Set the repository variable `RESEARCH_DISPATCH_ENABLED` to `false` (Settings, Secrets and variables, Actions, Variables). Every research dispatch after that skips with the reason `research_dispatch_disabled`, and the contract backfill stops refilling its queue. An agent that is already running finishes. Delete the variable or set it to `true` to resume. In `_system/config/llm_usage_policy.json` a limit of 0 allows no calls and a missing limit is unlimited.
+
 ## Research workflow
 
 `research-agent-dispatch.yml` is the only workflow allowed to invoke the Marvin action. Onboard, daily sync, manual deep dive, auto-pick, and batch modes all call this dispatcher. It selects one eligible ticker, builds a compact evidence manifest, and suppresses the agent when the same evidence was already processed. A completed agent stores `research/agent_run_state.json`; the next run must have a different evidence hash.

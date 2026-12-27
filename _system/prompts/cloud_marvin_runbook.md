@@ -122,7 +122,7 @@ Rules: timeline covers the **relevant history** (capital-allocation decisions, m
 **One command** (do not re-list substeps unless debugging):
 
 ```bash
-python _system/scripts/marvin_cloud_refresh.py {{TICKER}} --date {{date}}
+python _system/scripts/marvin_cloud_refresh.py {{TICKER}} --date {{date}}{{EVIDENCE_ARGS}}
 ```
 
 Includes: transcripts, filing + management evidence, market inputs, third-party scan, equity price, **total return panel**, legacy compatibility math, optionality refresh, deep-dive sync, lint, Milly, evidence completeness, canonical Power Zone routing, universal contract/workbench generation, decision-grade pricing, gated Investment Committee initialization, authority-aware classification, and dashboard serving.
