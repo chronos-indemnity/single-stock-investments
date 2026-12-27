@@ -125,5 +125,5 @@ def surface_coverage(surface: str, doc: dict) -> dict | None:
         s=doc.get("summary") or {}
         if "companies" not in s or "ready" not in s:return None
         return result(s["companies"],s["ready"],s.get("blocked_requirements") or {},"Companies passing every canonical IRR requirement / assessed companies",
-                      "Reconcile price/source mapping first; then complete issuer-specific models, proof and dated cash flows without weakening publication gates.",kind="decision_readiness")
+                      "Complete dated cash flows, cash allocation and issuer-specific models first; then proof and any listing without a usable price, without weakening publication gates.",kind="decision_readiness")
     return None
