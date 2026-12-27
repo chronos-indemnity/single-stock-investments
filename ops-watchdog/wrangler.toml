@@ -5,10 +5,17 @@
 #       raw.githubusercontent.com; the repository is public),
 #   (b) today's D1 rows read / written pass 60% or 80% of the free daily
 #       limits (GraphQL analytics; an unauthorized token degrades quietly),
-#   (c) the committed dashboard/data/core.json is older than 36h (the Pages
-#       site itself sits behind Cloudflare Access, so the Worker reads the
-#       committed artifact the deploy serves).
+#   (c) the last successful dashboard deploy is older than 36h. The Pages site
+#       sits behind Cloudflare Access and the committed dashboard/data/core.json
+#       has been a metadata-only placeholder since 2026-10-24, so the Worker
+#       reads the "deploy" lane of the supervisor state it already fetches for
+#       (a). While the supervisor is silent, (a) alerts and (c) waits.
 # It binds no D1 database and writes nothing to D1.
+#
+# REPO is read first and REPO_FALLBACK second, so the Worker keeps reading
+# while the repository moves from magis-capital-partners to chronos-indemnity.
+# Delete REPO_FALLBACK (here and in src/checks.js) once the old organization
+# is gone.
 #
 # Secrets, set by .github/workflows/deploy-ops-watchdog.yml on every deploy:
 #   SLACK_WEBHOOK_URL, CF_API_TOKEN, CF_ACCOUNT_ID
@@ -27,12 +34,13 @@ compatibility_date = "2026-09-01"
 crons = ["*/30 * * * *"]
 
 [vars]
-REPO = "magis-capital-partners/single-stock-investments"
+REPO = "chronos-indemnity/single-stock-investments"
+REPO_FALLBACK = "magis-capital-partners/single-stock-investments"
 BRANCH = "main"
 SUPERVISOR_STATE_PATH = "_system/data/repository_health_supervisor.json"
-CORE_PATH = "dashboard/data/core.json"
+DEPLOY_LANE = "deploy"
 SUPERVISOR_MAX_AGE_HOURS = "8"
-CORE_MAX_AGE_HOURS = "36"
+DASHBOARD_MAX_AGE_HOURS = "36"
 
 # [[kv_namespaces]]
 # binding = "DEDUPE"

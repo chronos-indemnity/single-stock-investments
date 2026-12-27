@@ -6,17 +6,27 @@
 // cron instead and checks three things every 30 minutes:
 //   (a) the supervisor's committed state is younger than 8h;
 //   (b) today's D1 row usage is under 60% / 80% of the free daily limits;
-//   (c) the committed dashboard core.json is younger than 36h.
+//   (c) the last successful dashboard deploy is younger than 36h.
 // It binds no D1 database and never writes to D1.
 
 export const DEFAULTS = {
-  REPO: "magis-capital-partners/single-stock-investments",
+  // The repository is moving from magis-capital-partners to chronos-indemnity.
+  // REPO is read first and REPO_FALLBACK second, so the Worker reads the state
+  // before and after the transfer. Delete REPO_FALLBACK once the old
+  // organization is gone.
+  REPO: "chronos-indemnity/single-stock-investments",
+  REPO_FALLBACK: "magis-capital-partners/single-stock-investments",
   BRANCH: "main",
   SUPERVISOR_STATE_PATH: "_system/data/repository_health_supervisor.json",
-  CORE_PATH: "dashboard/data/core.json",
+  DEPLOY_LANE: "deploy",
   SUPERVISOR_MAX_AGE_HOURS: 8,
-  CORE_MAX_AGE_HOURS: 36,
+  DASHBOARD_MAX_AGE_HOURS: 36,
 };
+
+// How much of the supervisor state one run reads. "checked_at" is the second
+// key and "lanes" follows the scalar header: on 2026-12-27 the lanes block
+// ended at byte 13,200 of a 297 kB file, with the deploy lane at byte 5,229.
+const STATE_HEAD_BYTES = 32767;
 
 // Cloudflare Workers Free plan, per account per UTC day.
 export const D1_LIMITS = { rows_read: 5_000_000, rows_written: 100_000 };
@@ -33,31 +43,62 @@ function setting(env, name) {
   return typeof DEFAULTS[name] === "number" ? Number(raw) : String(raw);
 }
 
-export function rawUrl(env, path) {
-  return `https://raw.githubusercontent.com/${setting(env, "REPO")}/${setting(env, "BRANCH")}/${path}`;
+export function rawUrls(env, path) {
+  const branch = setting(env, "BRANCH");
+  return [setting(env, "REPO"), setting(env, "REPO_FALLBACK")]
+    .filter((repo, i, all) => repo && all.indexOf(repo) === i)
+    .map((repo) => `https://raw.githubusercontent.com/${repo}/${branch}/${path}`);
 }
 
-// Read one top-level string field from the first bytes of a large JSON file.
-// core.json is ~6 MB and its generated_at is the first key; a Range read keeps
-// the Worker inside the free plan's CPU budget.
+// Read the first bytes of a file, from the first address that answers. A Range
+// read keeps the Worker inside the free plan's CPU budget (the state is ~300 kB).
+export async function readHead(fetchImpl, urls, bytes) {
+  const errors = [];
+  for (const url of urls) {
+    let response;
+    try {
+      response = await fetchImpl(url, {
+        headers: { Range: `bytes=0-${bytes}`, "User-Agent": "ops-watchdog" },
+      });
+    } catch (err) {
+      errors.push(`fetch failed: ${err && err.message ? err.message : err}`);
+      continue;
+    }
+    if (!response || (response.status !== 200 && response.status !== 206)) {
+      errors.push(`HTTP ${response ? response.status : "no response"}`);
+      continue;
+    }
+    return { ok: true, text: await response.text() };
+  }
+  return { ok: false, error: [...new Set(errors)].join("; ") || "no address configured" };
+}
+
+function stamp(match, what) {
+  if (!match) return { ok: false, error: `no ${what}` };
+  const at = Date.parse(match[1]);
+  if (Number.isNaN(at)) return { ok: false, error: `unparseable ${what} '${match[1]}'` };
+  return { ok: true, value: match[1], at };
+}
+
+// One top-level string field from the head of a JSON file.
+export function headField(text, field, bytes) {
+  return stamp(new RegExp(`"${field}"\\s*:\\s*"([^"]+)"`).exec(text),
+    `${field} in the first ${bytes + 1} bytes`);
+}
+
+// One lane's last_success_at from the supervisor state. Lane objects are flat,
+// so the match cannot run on into the next lane; a lane that never succeeded
+// carries null there and reads as missing.
+export function laneLastSuccess(text, lane, bytes) {
+  const name = lane.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return stamp(
+    new RegExp(`"${name}"\\s*:\\s*\\{[^{}]*?"last_success_at"\\s*:\\s*"([^"]+)"`).exec(text),
+    `last_success_at for the '${lane}' lane in the first ${bytes + 1} bytes`);
+}
+
 export async function readHeadField(fetchImpl, url, field, bytes = 2047) {
-  let response;
-  try {
-    response = await fetchImpl(url, {
-      headers: { Range: `bytes=0-${bytes}`, "User-Agent": "ops-watchdog" },
-    });
-  } catch (err) {
-    return { ok: false, error: `fetch failed: ${err && err.message ? err.message : err}` };
-  }
-  if (!response || (response.status !== 200 && response.status !== 206)) {
-    return { ok: false, error: `HTTP ${response ? response.status : "no response"}` };
-  }
-  const text = await response.text();
-  const match = new RegExp(`"${field}"\\s*:\\s*"([^"]+)"`).exec(text);
-  if (!match) return { ok: false, error: `no ${field} in the first ${bytes + 1} bytes` };
-  const stamp = Date.parse(match[1]);
-  if (Number.isNaN(stamp)) return { ok: false, error: `unparseable ${field} '${match[1]}'` };
-  return { ok: true, value: match[1], at: stamp };
+  const head = await readHead(fetchImpl, [url], bytes);
+  return head.ok ? headField(head.text, field, bytes) : head;
 }
 
 export const D1_QUERY = `query D1Usage($accountTag: string!, $start: Date!, $end: Date!) {
@@ -206,8 +247,9 @@ export async function runChecks(env, now, deps) {
 
   // (a) supervisor heartbeat
   const maxGap = setting(env, "SUPERVISOR_MAX_AGE_HOURS");
-  const state = await readHeadField(fetchImpl, rawUrl(env, setting(env, "SUPERVISOR_STATE_PATH")),
-    "checked_at");
+  const head = await readHead(fetchImpl, rawUrls(env, setting(env, "SUPERVISOR_STATE_PATH")),
+    STATE_HEAD_BYTES);
+  const state = head.ok ? headField(head.text, "checked_at", STATE_HEAD_BYTES) : head;
   report.supervisor = state;
   let supervisorFresh = false;
   if (!state.ok) {
@@ -255,24 +297,33 @@ export async function runChecks(env, now, deps) {
     console.log(`ops-watchdog: D1 usage unavailable: ${usage.error}`);
   }
 
-  // (c) dashboard payload freshness. The Pages site is behind Cloudflare
-  // Access, so this reads the committed core.json the deploy serves.
-  const maxCore = setting(env, "CORE_MAX_AGE_HOURS");
-  const core = await readHeadField(fetchImpl, rawUrl(env, setting(env, "CORE_PATH")), "generated_at", 511);
-  report.core = core;
-  if (core.ok) {
-    const age = hoursSince(now, core.at);
-    report.core.age_hours = Math.round(age * 10) / 10;
-    const tier = tierFor(age, maxCore);
-    if (tier) {
-      await once(`core-stale:${core.value}:${tier}`,
-        `[ops-watchdog] [STALE DASHBOARD] dashboard/data/core.json on main was generated`
-        + ` ${age.toFixed(0)}h ago (${core.value}); the dashboard is serving data older than`
-        + ` ${maxCore}h.`);
-    }
+  // (c) dashboard freshness. The Pages site is behind Cloudflare Access, and
+  // since 2026-10-24 the committed dashboard/data/core.json is a metadata-only
+  // placeholder with no generated_at (the payload is private). So the age is
+  // the supervisor's record of the last successful Pages deploy, in the state
+  // read for (a). A silent or unreadable supervisor is alerted above and its
+  // lane record is then as old as the gap, so (c) waits until it is back.
+  const maxDashboard = setting(env, "DASHBOARD_MAX_AGE_HOURS");
+  if (!state.ok || !supervisorFresh) {
+    report.dashboard = { ok: false, skipped: true, error: "supervisor state unreadable or stale" };
   } else {
-    await once(`core-unreadable:${day}`,
-      `[ops-watchdog] Cannot read dashboard/data/core.json from GitHub (${core.error}).`);
+    const deploy = laneLastSuccess(head.text, setting(env, "DEPLOY_LANE"), STATE_HEAD_BYTES);
+    report.dashboard = deploy;
+    if (deploy.ok) {
+      const age = hoursSince(now, deploy.at);
+      report.dashboard.age_hours = Math.round(age * 10) / 10;
+      const tier = tierFor(age, maxDashboard);
+      if (tier) {
+        await once(`dashboard-stale:${deploy.value}:${tier}`,
+          `[ops-watchdog] [STALE DASHBOARD] The last successful dashboard deploy was`
+          + ` ${age.toFixed(0)}h ago (${deploy.value}); the dashboard is serving data older than`
+          + ` ${maxDashboard}h.`);
+      }
+    } else {
+      await once(`dashboard-unreadable:${day}`,
+        `[ops-watchdog] Cannot read the dashboard deploy time from the supervisor state`
+        + ` (${deploy.error}).`);
+    }
   }
 
   report.alerts = lines;
