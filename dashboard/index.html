@@ -2109,11 +2109,11 @@
 <script src="sleeve-viz.js?v=20261027-realized"></script>
 <script src="ui-format.js?v=20261029"></script>
 <script src="display-system.js?v=20261223"></script>
-<script src="portfolio-viz.js?v=20261223"></script>
+<script src="portfolio-viz.js?v=20261227"></script>
 <script src="oauth.js"></script>
 <script src="compounder-study.js?v=20261221"></script>
 <script src="compounders.js?v=20261223"></script>
-<script src="compounder-desk.js?v=20261224"></script>
+<script src="compounder-desk.js?v=20261227"></script>
 <script src="compounder-desk-view.js?v=20261224"></script>
 <script src="company-models.js?v=20261028"></script>
 <script src="commodity-resolution.js?v=20261113"></script>
@@ -4419,7 +4419,7 @@ function setView(view, opts = {}) {
     }
   }
   if (view === 'drew' || view === 'michael') renderSleeveTab(view);
-  if (view === 'portfolio' && window.PortfolioViz) PortfolioViz.openPortfolio(() => syncRouteHash());
+  if (view === 'portfolio' && window.PortfolioViz) PortfolioViz.openPortfolio(() => syncRouteHash(), () => data);
   if (view === 'spx-0dte' && window.PortfolioViz) PortfolioViz.openStrategy('spx_0dte', () => syncRouteHash());
   if (view === 'letf' && window.PortfolioViz) PortfolioViz.openStrategy('ls_risk', () => syncRouteHash());
   if (opts.syncHash !== false) syncRouteHash();

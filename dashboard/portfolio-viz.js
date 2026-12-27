@@ -487,6 +487,76 @@
     </section>`;
   }
 
+  // The page keeps its data in a top-level `let`, which is not a property of window, and replaces it on
+  // load. It hands over a function that reads it, so this never holds an old copy.
+  let appData = () => null, deskAsked = false, bookShown = false;
+
+  /**
+   * A function that finds the company row of a holding. Built once per drawing, since the page may replace rows between two.
+   * One symbol can be two companies on two exchanges, so a row in another currency never matches: the
+   * holding then gets { ticker, foreign: true }, and no figure at all. Without any row it gets { ticker, missing: true }.
+   */
+  function researchRows() {
+    const data = appData(), Desk = window.CompounderDesk;
+    const tickers = new Map(), quotes = new Map(), spellings = new Map();
+    const currencyOf = (t) => String(t.valuation_decision?.quote_currency || t.units?.currency || '').toUpperCase();
+    for (const t of data?.tickers || []) {
+      tickers.set(t.ticker, t);
+      if (t.quote_ticker && !quotes.has(t.quote_ticker)) quotes.set(t.quote_ticker, t);
+      // The desk already knows how the broker writes a name: BRK B for BRK.B, and PSK in Canadian dollars for PSK.TO.
+      for (const name of Desk?.listings(t.ticker, currencyOf(t)) || []) {
+        if (!spellings.has(name.symbol)) spellings.set(name.symbol, []);
+        spellings.get(name.symbol).push({ t, currency: name.currency });
+      }
+    }
+    // The same order as the company page, so the figure here is the one its link opens.
+    const resolve = (ticker) => {
+      const current = window.ResearchList?.resolve?.(ticker) || ticker;
+      return current === ticker ? data?.ticker_aliases?.[ticker] || ticker : current;
+    };
+    return (sym, held) => {
+      const fits = (t) => t && (!held || !currencyOf(t) || currencyOf(t) === held);
+      const named = [tickers.get(resolve(sym)), quotes.get(sym)].filter(Boolean);
+      const spelled = named.some(fits) ? [] : (spellings.get(Desk?.plain(sym)) || [])
+        .filter((name) => !name.currency || name.currency === held).map(({ t }) => tickers.get(resolve(t.ticker)) || t);
+      const hit = [...named, ...spelled].find(fits);
+      if (!hit) return named.length ? { ticker: sym, foreign: true } : { ticker: resolve(sym), missing: true };
+      // The desk sizes a holding by its names, and the broker may still use the old one.
+      return hit.ticker === sym ? hit : { ...hit, legacy_tickers: [...(hit.legacy_tickers || []), sym] };
+    };
+  }
+
+  /**
+   * What the Compounders page says about a holding that has an owner model, or null to show what the page showed
+   * without one. A model that needs an update gives no return, as on the company page. When the desk only
+   * misses a file that did not load, nothing is known against the forecast, so that shows instead.
+   */
+  function ownerDecision(hit, row, held) {
+    try {
+      const desk = window.CompounderView?.row(hit);
+      if (!desk?.model || desk.currency && held && desk.currency !== held || desk.decision.unloaded) return null;
+      const { state: verdict, label, reason, return_pct, model_as_of: day } = desk.decision, update = verdict === 'update';
+      if (!update && !Number.isFinite(return_pct)) return null;
+      // Buy, Hold and Wait follow from what Drew owns. They say nothing about anyone else's position, or a short one.
+      const verdictFits = update || state.scope === 'drew' && scopeToOwner(row, num(row.quantity_decimal)) > 0;
+      return { update, reason: verdictFits ? reason : '',
+        text: [update ? '' : `${return_pct.toFixed(1)}% a year`, verdictFits ? label : ''].filter(Boolean).join(' · '),
+        note: [desk.model.status === 'draft' ? 'Owner model · draft' : 'Owner model', day && `${desk.model.report?.period ? 'Results to' : 'Made'} ${day}`].filter(Boolean).join(' · ') };
+    } catch (_) { return null; }     // a damaged model file must not take the book down with it
+  }
+
+  /** Draws the table again when research arrives late, and leaves a field being typed in as it was. */
+  function repaintPositions() {
+    if (!bookShown || state.section !== 'positions') return;
+    const fields = () => [...(document.getElementById('portfolio-content')?.querySelectorAll('input') || [])];
+    const at = fields().indexOf(document.activeElement), { value, selectionStart: from, selectionEnd: to } = fields()[at] || {};
+    renderPortfolio();
+    const field = fields()[at];
+    if (!field) return;
+    field.focus();
+    if (from != null) { field.value = value; field.setSelectionRange(from, to); }     // null for a checkbox
+  }
+
   function positionsView(book) {
     const query = state.query.trim().toLowerCase();
     const filterRow = (row) => {
@@ -535,25 +605,37 @@
     const residualNote = book.allocation_status === 'residual_fallback'
       ? ' <span class="ph-dim">Residual of the broker book · LS Algo, SPX 0DTE, and Drew removed · owner projection has not published</span>'
       : '';
+    // Once per visit: the owner models are private, so they come from the desk's own endpoint and may be refused.
+    if (!deskAsked && columnVisible('research_valuation') && window.CompounderView) {
+      deskAsked = true;
+      window.CompounderView.load().then(repaintPositions).catch(() => {});
+    }
+    const researchRow = researchRows();
     const researchValuationCell = (row) => {
       if (String(row.sec_type || '').toUpperCase() !== 'STK' || !window.ResearchData) return '<td class="ph-dim">—</td>';
       window.ResearchData.loadCompletedIndex?.().then(() => {
-        if (!state._valLoaded) { state._valLoaded = true; renderPortfolio(); }
+        if (!state._valLoaded) { state._valLoaded = true; repaintPositions(); }
       });
       const sym = String(row.symbol || row.local_symbol || '').trim().toUpperCase();
-      const hit = (window.data?.tickers || []).find((t) => t.ticker === sym || t.quote_ticker === sym) || { ticker: sym };
+      const held = String(row.native_currency || row.currency || '').toUpperCase();
+      const hit = researchRow(sym, held);
+      const link = `#/research/coverage/${encodeURIComponent(hit.ticker)}`;
+      if (hit.foreign) return `<td><a class="ph-symbol-link ph-dim" href="${link}">Research →</a></td>`;
+      // Without a row there is no price to hold the model against, and the page's data may only have failed to load.
+      const owner = hit.missing ? null : ownerDecision(hit, row, held);
+      if (owner) return `<td><a class="ph-symbol-link${owner.update ? ' ph-dim' : ''}" href="${link}?section=valuation"${owner.reason ? ` title="${esc(owner.reason)}"` : ''}>${esc(owner.text)}</a><br><span class="ph-dim">${esc(owner.note)}</span></td>`;
       const active = window.ResearchData.describe?.(hit);
       const best = window.ResearchData.bestCompleted?.(hit);
       const standing = active?.ready ? { usable: true } : window.ResearchData.standing(best);
-      if (!standing.usable && best) return `<td><a class="ph-symbol-link ph-dim" href="#/research/coverage/${encodeURIComponent(sym)}?section=valuation">${esc(standing.label)}</a>${best.as_of ? `<br><span class="ph-dim">Model ${esc(best.as_of)}</span>` : ''}</td>`;
+      if (!standing.usable && best) return `<td><a class="ph-symbol-link ph-dim" href="${link}?section=valuation">${esc(standing.label)}</a>${best.as_of ? `<br><span class="ph-dim">Model ${esc(best.as_of)}</span>` : ''}</td>`;
       const pv = active?.ready ? active.base : best?.pv?.base;
       const irr = active?.ready ? active.irr : best?.irr_pct?.base;
       const cur = (active?.ready ? active.d?.quote_currency : best?.currency) || row.native_currency || row.currency || 'USD';
       const label = active?.ready ? active.label : best?.label;
-      if (pv == null && irr == null) return `<td><a class="ph-symbol-link ph-dim" href="#/research/coverage/${encodeURIComponent(sym)}">Research →</a></td>`;
+      if (pv == null && irr == null) return `<td><a class="ph-symbol-link ph-dim" href="${link}">Research →</a></td>`;
       const mark = num(row.mark_native_decimal ?? row.mark_decimal);
       const mos = (pv != null && pv > 0 && mark != null && mark > 0 && cur === (row.native_currency || row.currency)) ? ((pv - mark) / pv * 100) : null;
-      return `<td><a class="ph-symbol-link" href="#/research/coverage/${encodeURIComponent(sym)}?section=valuation">${pv != null ? money(pv, false, cur) : '—'}${irr != null ? ` · ${irr.toFixed(1)}%` : ''}</a><br><span class="ph-dim">${esc(label || 'Model')}${mos != null ? ` · MoS ${mos >= 0 ? '+' : ''}${mos.toFixed(0)}%` : ''}</span></td>`;
+      return `<td><a class="ph-symbol-link" href="${link}?section=valuation">${pv != null ? money(pv, false, cur) : '—'}${irr != null ? ` · ${irr.toFixed(1)}%` : ''}</a><br><span class="ph-dim">${esc(label || 'Model')}${mos != null ? ` · MoS ${mos >= 0 ? '+' : ''}${mos.toFixed(0)}%` : ''}</span></td>`;
     };
     return `<div class="ph-toolbar ph-positions-toolbar"><div><strong>${rows.length}</strong> positions${rows.length === (book.positions || []).length ? '' : ` <span class="ph-dim">of ${(book.positions || []).length}</span>`}${residualNote}</div><div class="ph-view-actions"><label class="ph-search-wrap"><span>/</span><input class="ph-search" data-ph-search value="${esc(state.query)}" placeholder="Search the book" aria-label="Filter positions"></label><button type="button" class="ph-density" data-ph-columns>Columns & views</button><button type="button" class="ph-density" data-ph-density title="Toggle row density">${state.density === 'compact' ? 'Comfortable rows' : 'Compact rows'}</button></div></div>${columnPicker()}<div class="ph-filter-row">${Object.entries(filterLabels).map(([key, label]) => `<button type="button" data-ph-filter="${key}" class="${state.positionFilter === key ? 'active' : ''}">${label}</button>`).join('')}${state.savedViews.map((view) => `<button type="button" data-ph-load-view="${esc(view.name)}" class="ph-saved-view">${esc(view.name)}</button>`).join('')}</div>${pnlPanel(book)}<div class="ph-table-wrap"><table class="ph-table ${state.density === 'compact' ? 'compact' : ''}"><thead><tr>${COLUMN_DEFS.filter((column) => columnVisible(column.key)).map((column) => `<th>${column.sort ? sortHead(column.label, column.sort) : column.key === 'instrument' ? sortHead(column.label, 'symbol') : esc(column.label)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => {
       const allocation = (row.allocations || []).map((a) => `${a.owner}/${a.strategy}${a.bucket ? `/${a.bucket}` : ''}`).join(', ') || 'unallocated';
@@ -1636,10 +1718,11 @@
    * stock. Weight is market value over the gross value of the scope, as in the table above, and
    * null when a holding has no value in the base currency. `held` is null, never empty, when the
    * account has not been divided between its owners. An option that cannot be read is kept as `unread`.
-   * Nothing is cached or written.
+   * The Drew scope's own book is used again while it is recent, because each read counts against a daily limit.
    */
   async function drewHoldings() {
-    const book = await overlayDrewSleeve(await getJson('/api/v2/portfolio/book?owner=drew'), 'drew');
+    const book = drewBook && Date.now() - drewBook.at < 300000 ? drewBook.book
+      : await overlayDrewSleeve(await getJson('/api/v2/portfolio/book?owner=drew'), 'drew');
     const rows = book.positions || [], run = book.snapshot || {}, held = new Map();
     const entry = (symbol, row) => {
       const plain = String(symbol).toUpperCase().replace(/[^A-Z0-9]/g, ''), currency = row.native_currency || row.currency || null, key = `${plain}|${currency}`;
@@ -1672,9 +1755,10 @@
       stale: run.stale !== false && missed > 0 };
   }
 
-  let bookRequest = 0;
+  let bookRequest = 0, drewBook = null;
   async function loadBook() {
-    const request = ++bookRequest;
+    const request = ++bookRequest, scope = state.scope;
+    bookShown = false;
     const root = document.getElementById('portfolio-content'); if (root) root.innerHTML = '<div class="ph-empty"><div><b>Reconciling broker book…</b>Loading the latest complete snapshot.</div></div>';
     try {
       const requests = [getJson(`/api/v2/portfolio/book?owner=${encodeURIComponent(state.scope)}`)];
@@ -1682,8 +1766,9 @@
       const performanceIndex = state.accountPerformance ? null : requests.push(getJson('/api/v2/portfolio/performance?owner=all')) - 1;
       const responses = await Promise.all(requests);
       if (request !== bookRequest) return;
-      const nextBook = await overlayDrewSleeve(responses[0]);
+      const nextBook = await overlayDrewSleeve(responses[0], scope);
       if (request !== bookRequest) return;
+      if (scope === 'drew') drewBook = { book: nextBook, at: Date.now() };
       state.book = nextBook;
       state.allBook = allBookIndex == null ? state.book : responses[allBookIndex];
       if (performanceIndex != null) state.accountPerformance = responses[performanceIndex];
@@ -1704,7 +1789,7 @@
     }
     catch (error) { if (request !== bookRequest) return; state.book = { status: 'unknown', reason: error.message, positions: [], account_values: [], reconciliation_breaks: [] }; }
     await loadActiveSectionData();
-    if (request === bookRequest) renderPortfolio();
+    if (request === bookRequest) { bookShown = true; renderPortfolio(); }
   }
 
   function strategyRows(payload) {
@@ -1804,7 +1889,8 @@
     state,
     setRoute(scope, section) { if (['all', 'drew', 'michael'].includes(scope)) state.scope = scope; if (sections.includes(section)) state.section = section; },
     setStrategyRoute(section) { if (strategySections.includes(section)) state.strategySection = section; else if (buckets.includes(section)) { state.strategySection = 'positions'; state.strategyBucket = section; } },
-    openPortfolio(onRoute) { state.onRoute = onRoute; loadBook(); },
+    /** `readData` returns the page's current data: the research rows and the old names of renamed tickers. */
+    openPortfolio(onRoute, readData) { state.onRoute = onRoute; if (readData) appData = readData; deskAsked = false; loadBook(); },
     openStrategy,
     drewHoldings,
   };
