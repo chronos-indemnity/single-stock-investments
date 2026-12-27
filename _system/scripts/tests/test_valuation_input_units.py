@@ -34,12 +34,32 @@ def facts(shares, accession):
     return {"facts": rows, "model_anchor": "2026-11-01"}
 
 
+def save_market(root, ticker, price, status="verified"):
+    quote = {"symbol": ticker, "price_type": "completed_session_close", "calendar": "XNYS",
+             "as_of": "2026-12-18", "currency": "USD", "value": price, "source_url": "https://example.org/close"}
+    actions = {"symbol": ticker, "status": status, "currency": "USD", "source_url": "https://example.org/actions",
+               "coverage_start": "2000-01-01", "first_trade_date": None, "coverage_end": "2026-12-18", "events": []}
+    save(root / index.QUOTES_DIR / (ticker + ".json"), {"quote": quote, "corporate_actions": actions})
+
+
+@pytest.mark.parametrize("status,published", [("verified", True), ("unverified", False)])
+def test_completed_screen_needs_a_price_on_a_verified_share_basis(tmp_path, status, published):
+    # The saved quote is close to the value both times. Unverified share history is what makes
+    # it unusable, so it must not be used to wave the result through.
+    save(tmp_path / index.SVF_PATH, {"as_of": "2026-12-19", "companies": {"TEST": {"status": "sync_gap"}}})
+    save(tmp_path / index.FUNDAMENTALS_DIR / "TEST.json", facts({"2025-12-31": 100_000_000}, "test"))
+    save_market(tmp_path, "TEST", 18, status)
+    assert ("TEST" in index.build_completed_valuations(tmp_path)["companies"]) is published
+
+
 @pytest.mark.parametrize("ticker,accession,reported,actual", [
     ("MCD", "0000063908-26-000035", 716.4, 716_400_000),
     ("LOAR", "0002000178-26-000003", 95_893, 95_893_000),
 ])
 def test_completed_screen_matches_whole_shares(tmp_path, ticker, accession, reported, actual):
     save(tmp_path / index.SVF_PATH, {"as_of": "2026-12-19", "companies": {ticker: {"status": "sync_gap"}}})
+    # $100m of owner cash at the 18 multiple, so the price is near the value.
+    save_market(tmp_path, ticker, 18 * 100_000_000 / actual)
     def replay(count):
         save(tmp_path / index.FUNDAMENTALS_DIR / (ticker + ".json"), facts({"2025-12-31": count}, accession))
         return index.build_completed_valuations(tmp_path)["companies"][ticker]["models"][0]
@@ -96,8 +116,9 @@ def test_loar_excludes_pre_ipo_units_before_checking_split_coverage(tmp_path):
     other = facts({"2025-12-31": 95_893}, "0002000178-26-000004")
     assert reported_share_units(other) == other
 
+    # A price near the synthetic cash flows, so only the share basis decides publication.
     quote = {"symbol": "LOAR", "price_type": "completed_session_close", "calendar": "XNYS",
-             "as_of": "2026-12-18", "currency": "USD", "value": 75, "source_url": "https://example.org/close"}
+             "as_of": "2026-12-18", "currency": "USD", "value": 20, "source_url": "https://example.org/close"}
     actions = {"symbol": "LOAR", "status": "verified", "currency": "USD", "source_url": "https://example.org/actions",
                "coverage_start": "2024-04-25", "first_trade_date": "2024-04-25", "coverage_end": "2026-12-18", "events": []}
     save(tmp_path / index.QUOTES_DIR / "LOAR.json", {"quote": quote, "corporate_actions": actions})

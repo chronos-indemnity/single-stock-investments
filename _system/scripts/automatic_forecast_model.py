@@ -10,6 +10,25 @@ from datetime import date
 from itertools import pairwise
 
 from autonomous_compounders import ASSET_BUYERS, HOLDINGS, economics, observed_rows
+from business_kind import kind_gap
+
+# One year's cash and three generic multiples cannot support a claim this far from the market: a
+# result outside these bounds says the inputs are unusual, not that the stock is. Judgment calls.
+VALUE_TO_PRICE_RANGE = (1/5, 5)
+BASE_RETURN_RANGE_PCT = (-25, 25)
+IMPLAUSIBLE = 'first_pass_result_implausible'
+
+
+def implausible_result(value, price, return_pct):
+    """Gap code when a base value a share or return a year must not be published, else None."""
+    if value is None or not price:
+        # The caller drops a price whose share basis is unverified. Without one nothing checks the value.
+        return IMPLAUSIBLE+':no_verified_price'
+    if not VALUE_TO_PRICE_RANGE[0] <= value/price <= VALUE_TO_PRICE_RANGE[1]:
+        return IMPLAUSIBLE+':value_against_price'
+    if return_pct is not None and not BASE_RETURN_RANGE_PCT[0] <= return_pct <= BASE_RETURN_RANGE_PCT[1]:
+        return IMPLAUSIBLE+':return'
+    return None
 
 
 def implied_growth(forecast):
@@ -53,6 +72,9 @@ def missing_inputs(ticker, data, row, as_of):
     profile = (row.get('valuation_decision') or {}).get('method_profile')
     if ticker in HOLDINGS:
         return ['holding_company_component_forecast_missing']
+    gap = kind_gap(ticker, data)
+    if gap:
+        return [gap]
     if profile not in (None, 'quality_reinvestment', 'infrastructure_compounder'):
         return ['method_specific_forecast_missing:'+str(profile)]
     kind = str((row.get('classification') or {}).get('instrument_type', '')).lower()
@@ -84,6 +106,8 @@ def build(ticker, data, row, as_of, share_basis=None):
     classification = row.get('classification') or {}
     profile = (row.get('valuation_decision') or {}).get('method_profile')
     if ticker in HOLDINGS or profile not in (None, 'quality_reinvestment', 'infrastructure_compounder'):
+        return None
+    if kind_gap(ticker, data):
         return None
     if any(word in str(classification.get('instrument_type', '')).lower() for word in ('fund', 'etf', 'preferred', 'cvr')):
         return None

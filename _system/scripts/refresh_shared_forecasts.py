@@ -150,6 +150,8 @@ def calculate(ticker, root, as_of, evaluated_at=None):
         if not any(g['code'] == 'quote_issuer_mismatch' for g in forecast['gaps']):
             forecast['gaps'].append({'code': 'quote_issuer_mismatch'})
         forecast['next_action'] = 'automatic_source_identity_refresh'
+    from business_kind import business_kind
+    forecast['business_kind'] = business_kind(ticker, facts)
     forecast['model_level'] = 'screening_grade' if generated else (valuation.get('valuation_methodology') or {}).get('model_level')
     forecast['model_basis'] = ('independent_underwriting' if valuation.get('underwriting') else
                                'automatic_operating_first_pass' if generated else
@@ -164,6 +166,18 @@ def calculate(ticker, root, as_of, evaluated_at=None):
     if generated:
         forecast['model_assumptions'] = valuation['component_valuation_results']['additive_components'][0]['calculation_proof']['assumptions']
         forecast['warnings'].append('Automatic operating first-pass model with explicit generic assumptions; not issuer-specific underwriting.')
+        if forecast['status'] == 'available':
+            from automatic_forecast_model import implausible_result
+            gap = implausible_result(forecast['present_value_today_per_share']['base'], forecast['quote']['value'],
+                                     forecast['forward_irr_pct']['base'])
+            if gap:
+                # Clear every copy of the result, and keep no audit_only_ version: the site shows
+                # those, and the undated model value, as a completed estimate.
+                for name in ('forward_irr_pct', 'present_value_today_per_share', 'model_present_value_per_share'):
+                    forecast[name] = dict.fromkeys(('low', 'base', 'high'))
+                forecast.update(status='model_gap', buy_prices=[], forward_cashflow_schedule={}, components=[],
+                                reconciliation={'passed': False}, next_action='automatic_model_refresh')
+                forecast['gaps'].append({'code': gap})
     forecast['source_model_ref'] = (FUNDAMENTALS/(ticker+'.json')).as_posix() if generated else f'{ticker}/research/valuation.json'
     forecast['source_model_hash'] = semantic_json_sha256(valuation)
     forecast['economic_input_hash'] = semantic_json_sha256(economic_inputs(valuation))
@@ -348,6 +362,8 @@ def refresh_missing_model_inputs(ticker, row, root, as_of, registry):
         saved['foreign_financial_discovery'] = data['foreign_financial_discovery']
     if data.get('disclosure_classification'):
         saved['disclosure_classification'] = data['disclosure_classification']
+    if data.get('business_evidence'):
+        saved['business_evidence'] = data['business_evidence']
     if prior.get('underwriting_related_issuers'):
         saved['underwriting_related_issuers'] = prior['underwriting_related_issuers']
     write_json_if_changed(path, saved, volatile_keys={'retrieved_at'})
@@ -384,6 +400,7 @@ def publish(root, companies, as_of, evaluated_at=None):
                'split_adjusted_companies': sum(any(p.get('factor', 1) != 1 for p in
                    (f.get('market_sync') or {}).get('adjustments', [])+(f.get('market_sync') or {}).get('fundamental_adjustments', [])) for f in companies.values()),
                'available_by_model_basis': dict(Counter(f.get('model_basis') for f in companies.values() if f['status'] == 'available')),
+               'business_kinds': dict(Counter((f.get('business_kind') or {}).get('kind') or 'unknown' for f in companies.values())),
                'data_collection': collection_summary(root, companies)}
     # Full dated schedules live once, in the detail shards. The all-universe
     # audit remains compact enough to commit and inspect.
@@ -445,7 +462,7 @@ def audit_snapshot(forecast):
     fields = ('status', 'forecast_hash', 'calculation_id', 'source_model_hash', 'economic_input_hash', 'model_basis', 'gaps',
               'model_present_value_per_share', 'present_value_today_per_share', 'forward_irr_pct',
               'financial_period', 'assumptions_as_of', 'underwriting', 'economic_review_status')
-    return {**{k: forecast.get(k) for k in fields}, 'market_sync': {
+    return {**{k: forecast.get(k) for k in fields}, 'business_kind': (forecast.get('business_kind') or {}).get('kind'), 'market_sync': {
         k: (forecast.get('market_sync') or {}).get(k) for k in
         ('status', 'basis_id', 'price_as_of', 'financial_period', 'model_as_of', 'latest_report', 'valid_until')}}
 

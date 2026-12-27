@@ -18,6 +18,7 @@ import re
 from urllib.parse import quote as encode
 from zoneinfo import ZoneInfo
 
+from business_kind import account_tags, regulated_kind
 from sec_client import SecClient
 from stock_one_pagers import sec_series
 from stock_valuation_models import SCHEMA, build_research_model, number
@@ -33,15 +34,9 @@ def source_profile(profile, raw, ticker, as_of):
         return result
     if profile.get("category") in {"fund", "holding"}:
         return result
-    gaap = raw.get("facts", {}).get("us-gaap", {})
-    def active(tag):
-        return any(number(p.get("val")) and p["val"] != 0 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.get("end", ""))
-                   and 0 <= (datetime.fromisoformat(as_of)-datetime.fromisoformat(p["end"])).days <= 550
-                   and p.get("filed", "9999") <= as_of
-                   for values in gaap.get(tag, {}).get("units", {}).values() for p in values)
-    bank = all(active(tag) for tag in ("Deposits", "InterestIncomeExpenseNet"))
-    broker = active("BrokerDealerRegulatoryNetCapital") or all(active(tag) for tag in ("PayablesToCustomers", "ReceivablesFromCustomers"))
-    if bank or broker:
+    kind = regulated_kind(account_tags(raw, as_of) or [])
+    bank = kind == "bank"
+    if kind:
         result.update(category="bank", type="Bank and lending" if bank else "Brokerage and financial intermediation",
                       focus="Read earnings, common capital, credit losses and funding together. Keep customer balances separate from shareholder distributions.",
                       model_note="Common equity or earnings scenarios. Operating cash flow, customer deposits and client balances are not distributable owner cash.",

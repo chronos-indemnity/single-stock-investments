@@ -102,6 +102,12 @@ purchases are taken out of it. They are growth spending, funded like acquisition
 retained share. If the purchases cannot be separated, the company gets no estimate. Book
 value is not used in its place for these companies or for Brookfield.
 
+## Banks, insurers and other kinds of business
+
+These estimates use the kind-of-business gate on the operating-cash route only. They do not use the
+shared forecast's sanity bounds, which were set for that formula: the book-value route here is a
+different method, and it is the one that can carry an insurer or a holding company.
+
 The estimate does not set a state on the Compounders page.
 [COMPOUNDER_DESK.md](COMPOUNDER_DESK.md) describes what does.
 

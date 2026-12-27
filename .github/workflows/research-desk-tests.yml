@@ -23,6 +23,7 @@ on:
       - '_system/reference/core_compounders.json'
       - '_system/scripts/tests/test_commodity_models.py'
       - '_system/scripts/tests/test_research_desk_ui.cjs'
+      - '_system/scripts/tests/test_refused_first_pass.cjs'
       - 'dashboard/**'
       - '.github/workflows/research-desk-tests.yml'
   push:
@@ -47,6 +48,7 @@ on:
       - '_system/reference/serial_acquirers.json'
       - '_system/data/valuation_universe_tiers.json'
       - 'dashboard/company-models.js'
+      - 'dashboard/research-data.js'
       - 'dashboard/commodity-model-viz.js'
       - '.github/workflows/research-desk-tests.yml'
 permissions:
@@ -77,7 +79,7 @@ jobs:
       - name: Balance identities, source guards and owner roster
         run: python -m pytest -q _system/scripts/tests/test_commodity_models.py _system/scripts/tests/test_commodity_inputs.py _system/scripts/tests/test_commodity_free_sources.py _system/scripts/tests/test_commodity_resolution.py _system/scripts/tests/test_source_backfill.py _system/scripts/tests/test_company_filings.py
       - name: Company scope, valuation expiry and UI contracts
-        run: node --test _system/scripts/tests/test_research_desk_ui.cjs _system/scripts/tests/test_compounder_filters.cjs _system/scripts/tests/test_buyback_radar_ui.cjs _system/scripts/tests/test_commodity_resolution_ui.cjs
+        run: node --test _system/scripts/tests/test_research_desk_ui.cjs _system/scripts/tests/test_refused_first_pass.cjs _system/scripts/tests/test_compounder_filters.cjs _system/scripts/tests/test_buyback_radar_ui.cjs _system/scripts/tests/test_commodity_resolution_ui.cjs
       - name: Compounder coverage and listing identities
         run: python -m pytest -q _system/scripts/tests/test_compounder_universes.py
       - name: Validate published context models

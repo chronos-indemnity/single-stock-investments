@@ -35,6 +35,7 @@ from pathlib import Path
 
 from atomic_io import write_json_if_changed
 from automatic_forecast_model import build as build_auto_forecast
+from automatic_forecast_model import implausible_result
 from calculation_proof import evaluate_calculation_proof
 from legacy_forecast_model import build as build_legacy_forecast
 from valuation_forecast import CASES, _component_rows, _day, _irr, _money, _npv, number
@@ -640,7 +641,9 @@ def build_completed_valuations(root: Path = ROOT) -> dict:
                     auto_model = None
                 if auto_model:
                     eval_res = _evaluate_additive_components(auto_model, quote, actions, fx)
-                    if eval_res and eval_res.get("pv"):
+                    if eval_res and eval_res.get("pv") and not implausible_result(
+                        eval_res["pv"].get("base"), eval_res.get("price_used"), (eval_res.get("irr_pct") or {}).get("base")
+                    ):
                         models.append(
                             {
                                 "tier": "first_pass_screen",

@@ -26,6 +26,7 @@ from itertools import pairwise
 from pathlib import Path
 
 from atomic_io import semantic_json_sha256, write_json_if_changed, write_text_if_changed
+from business_kind import account_tags, industry_code, kind_gap, kind_reason
 from sec_client import SecClient
 from underwriting_foreign_financials import bounded_sources
 from tci_return_bridge import number
@@ -455,6 +456,11 @@ def collect(ticker, entry, as_of, root=ROOT, inputs_dir=INPUTS, *, financials_on
                                              'checked_at': as_of}
     cik = (entry.get('download') or {}).get('cik')
     if cik and ticker != 'FRMO':
+        # What kind of business this is decides which method may price it (business_kind.py). Keep the
+        # last evidence through a failed request, but never across a change of company.
+        evidence = dict(prior.get('business_evidence') or {})
+        if evidence.get('cik') != int(cik):
+            evidence = {'cik': int(cik)}
         url = f'https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json'
         payload = {}
         try:
@@ -465,6 +471,9 @@ def collect(ticker, entry, as_of, root=ROOT, inputs_dir=INPUTS, *, financials_on
                 primary += primary_facts(payload, url, as_of, ASSET_PURCHASE_TAGS)
             result['latest_report'] = latest_primary_report(payload, url, as_of)
             result['primary_observations'] = primary_observations(payload, url, as_of)
+            tags = account_tags(payload, as_of)
+            if tags is not None:
+                evidence['account_tags'] = tags
             # Replace only the same field, period AND currency. Preserve other history.
             keys = {(p['field'], p['period'], p['currency']) for p in primary}
             result['facts'] = [p for p in result['facts'] if (p['field'], p['period'], p['currency']) not in keys] + primary
@@ -474,6 +483,9 @@ def collect(ticker, entry, as_of, root=ROOT, inputs_dir=INPUTS, *, financials_on
         try:
             with _PRIMARY_SEC_LOCK:
                 submissions = _PRIMARY_SEC_CLIENT.get_json(discovery_url, timeout=30)
+            sic = industry_code(submissions)
+            if sic is not None:
+                evidence['sic'] = sic
             reports = submission_reports(submissions, cik, as_of)
             candidates = reports + [r for r in (result.get('latest_report'), prior_report) if r]
             if candidates:
@@ -547,6 +559,8 @@ def collect(ticker, entry, as_of, root=ROOT, inputs_dir=INPUTS, *, financials_on
                 result['latest_disclosure'] = prior['latest_disclosure']
                 result['primary_documents'] = prior.get('primary_documents') or []
             result['errors'].append({'collector': 'sec_submissions', 'error': str(exc), 'retry': 'next_scheduled_run'})
+        if len(evidence) > 1:
+            result['business_evidence'] = evidence
     # A provider may still serve the old financial series under the reused symbol.
     effective = entry.get('issuer_effective')
     if effective and str(as_of) >= effective:
@@ -746,6 +760,11 @@ def estimate(ticker, data, as_of):
     elif ticker == 'DRR.AX':
         history, route = distribution_history(data), 'royalty_distribution'
     result['model_route'] = route
+    # The book-value route can carry a bank or an insurer. The operating-cash route cannot.
+    gap = kind_gap(ticker, data) if route == 'retained_owner_cash' else None
+    if gap:
+        result['blockers'].append(kind_reason(gap))
+        return result
     result['owner_cash_history'] = history
     if not history and ticker in ASSET_BUYERS and route == 'retained_owner_cash':
         result['blockers'].append('Purchases of royalties, streams or land are not reported apart from upkeep')
