@@ -57,7 +57,10 @@ reader that requires them.
 - Restore every original byte, including whitespace, line endings, source text,
   and paid output. Verify both chunk hashes and the final complete-file hash.
 - Keep the catalog private and reject a changed repository identity. A catalog
-  shard is limited to 1 MiB; total catalog metadata is limited to 100 MiB.
+  shard is limited to 1 MiB; total catalog metadata is limited to 200 MiB. The
+  limit keeps file contents out of the index and bounds what every job loads. The
+  largest of the 256 shards reaches 1 MiB at about 225 MiB in total, so a higher
+  total needs a smaller record format or fewer records, not a larger number.
 - Use an isolated catalog Git cache and alternate publication index. Never reset
   a research-vault checkout. Ref updates are non-forced; stale overlapping
   updates fail closed while independently updated paths remain preserved.

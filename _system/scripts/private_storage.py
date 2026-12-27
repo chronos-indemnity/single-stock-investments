@@ -29,7 +29,13 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[2]
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 MAX_METADATA_BYTES = 1024 * 1024
-MAX_CATALOG_BYTES = 100 * 1024 * 1024
+# The index holds pointers, never file contents. Every job reads one whole
+# revision, and a writer refuses a revision its readers could not load. Paths
+# hash into 256 shards of at most MAX_METADATA_BYTES, so the largest shard is
+# full at about 225 MiB in total: keep this limit below that.
+MAX_CATALOG_BYTES = 200 * 1024 * 1024
+# GitHub's repository size counts history. Above this, read one pinned revision.
+MAX_FULL_FETCH_BYTES = 100 * 1024 * 1024
 MAX_CHUNK_BYTES = 64 * 1024 * 1024
 MAX_MEMORY_FILE_BYTES = 256 * 1024 * 1024
 
@@ -453,7 +459,7 @@ class Catalog:
         metadata = api("")
         if metadata.get("private") is not True or metadata.get("id") != self.config["catalog_repository_id"]:
             raise StorageError("Private catalog repository identity or privacy changed")
-        if metadata.get("size", 0) <= MAX_CATALOG_BYTES // 1024:
+        if metadata.get("size", 0) <= MAX_FULL_FETCH_BYTES // 1024:
             return None
 
         # GitHub counts history in repository size. Before downloading an
