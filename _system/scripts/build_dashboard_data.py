@@ -3171,11 +3171,23 @@ def build_ticker_row(
     from research_integrity import classification_audit
     row["classification_audit"] = classification_audit(ticker)
     attach_readiness(row, assess_company(row, _load_json(ticker_dir / "research/valuation.json") or {},
-        _load_json(ticker_dir / "research/valuation_contract.json") or {}, as_of=datetime.now(timezone.utc).date()), detailed=True)
+        _load_json(ticker_dir / "research/valuation_contract.json") or {}, as_of=datetime.now(timezone.utc).date(),
+        daily_price=daily_price_for_ticker(ticker)), detailed=True)
     attach_forecast(row, forecast)
     from stock_one_pagers import build_one_pager
     row["one_pager"] = build_one_pager(ROOT, ticker, row)
     return row
+
+
+_DAILY_PRICES_CACHE: dict | None = None
+
+
+def daily_price_for_ticker(ticker: str) -> dict | None:
+    global _DAILY_PRICES_CACHE
+    if _DAILY_PRICES_CACHE is None:
+        from build_irr_readiness import load_daily_prices
+        _DAILY_PRICES_CACHE = load_daily_prices(DATA_DIR)
+    return _DAILY_PRICES_CACHE.get(ticker)
 
 
 _INDEX_MEMBERSHIP_CACHE: dict | None = None

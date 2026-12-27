@@ -3441,6 +3441,13 @@ def third_party_inventory_count() -> int:
     return count
 
 
+def fundamentals_status(accounts_date: str | None) -> str:
+    """ok only when the SEC accounts carry a recent read date."""
+    from build_fundamental_series import ACCOUNTS_STALE_DAYS, read_age_days
+    age = read_age_days(accounts_date)
+    return "ok" if age is not None and age <= ACCOUNTS_STALE_DAYS else "stale"
+
+
 def build_source_health(
     records: list[dict],
     letters: list[dict],
@@ -3469,6 +3476,9 @@ def build_source_health(
     kpi_trends_doc = load_json(KPI_TRENDS_PATH)
     if not isinstance(kpi_trends_doc, dict):
         kpi_trends_doc = None
+    from build_fundamental_series import accounts_date_behind
+    accounts_date = accounts_date_behind(kpi_trends_doc or {})
+    accounts_status = fundamentals_status(accounts_date)
     insider_tickers = (insider_manifest or {}).get("tickers") if isinstance(insider_manifest, dict) else {}
     insider_errors = [
         meta.get("error")
@@ -3597,12 +3607,13 @@ def build_source_health(
             "notes": "Second-derivative KPI signals (YoY basis) from SEC XBRL fundamentals, equity models and news flow.",
         },
         "fundamental_series": {
-            "status": "ok" if ((kpi_trends_doc or {}).get("coverage") or {}).get("fundamentals_tickers") else "missing",
+            "status": accounts_status if ((kpi_trends_doc or {}).get("coverage") or {}).get("fundamentals_tickers") else "missing",
             "records": 0,
             "items": ((kpi_trends_doc or {}).get("coverage") or {}).get("fundamentals_tickers", 0),
-            "as_of": normalize_date((kpi_trends_doc or {}).get("generated_at")),
+            "as_of": normalize_date(accounts_date),
             "path": "_system/reference/market-data/fundamentals/",
-            "notes": "SEC XBRL companyfacts quarterly series (build_fundamental_series.py).",
+            "notes": "SEC XBRL companyfacts quarterly series (build_fundamental_series.py)."
+            + ("" if accounts_date else " Read date not recorded."),
         },
         "earnings_calendar": {
             "status": (earnings_doc or {}).get("access_status") or ("ok" if earnings_doc else "missing"),

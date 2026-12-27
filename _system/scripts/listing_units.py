@@ -91,6 +91,7 @@ MARKET_UNITS: dict[str, tuple[str, int]] = {
 
 SUFFIX_UNITS: dict[str, tuple[str, int]] = {
     "T": ("JPY", MAJOR), "TO": ("CAD", MAJOR), "V": ("CAD", MAJOR),
+    "CN": ("CAD", MAJOR),               # Canadian Securities Exchange
     "HK": ("HKD", MAJOR), "AX": ("AUD", MAJOR), "NZ": ("NZD", MAJOR),
     "L": ("GBP", MINOR_100), "PA": ("EUR", MAJOR), "DE": ("EUR", MAJOR),
     "AS": ("EUR", MAJOR), "BR": ("EUR", MAJOR), "MI": ("EUR", MAJOR),
