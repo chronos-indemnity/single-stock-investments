@@ -57,7 +57,8 @@ reader that requires them.
 - Restore every original byte, including whitespace, line endings, source text,
   and paid output. Verify both chunk hashes and the final complete-file hash.
 - Keep the catalog private and reject a changed repository identity. A catalog
-  shard is limited to 1 MiB; total catalog metadata is limited to 100 MiB.
+  shard is limited to 1 MiB; total catalog metadata is limited to 200 MiB.
+  Each publication logs the total size and record count, and warns at 80%.
 - Use an isolated catalog Git cache and alternate publication index. Never reset
   a research-vault checkout. Ref updates are non-forced; stale overlapping
   updates fail closed while independently updated paths remain preserved.
@@ -65,6 +66,34 @@ reader that requires them.
   cannot erase existing reservations, completed events, or unknown usage.
 - Keep native model input, source/reference budgets, paid stage-cache identities,
   compiler, financial identity, economic and independent-review gates unchanged.
+
+## Copies that must run current code
+
+Every read checks the catalog limit as well as every write. Code from before the
+200 MiB limit refuses the whole catalog once it passes 100 MiB, with "Private
+catalog exceeds its metadata-only budget". No data is lost, but that copy can
+neither restore nor publish until it updates. Reverting the limit on main has
+the same effect on every job.
+
+The index also has a short entry form that omits a hash or size already stated
+by the path or the single chunk. This code reads both forms but writes the long
+one while `WRITE_SHORT_ENTRIES` in `private_storage.py` is off. Older code
+rejects the whole catalog if it holds one short entry ("Invalid private catalog
+entry"). Turn the constant on only after all of these have this code:
+
+- Actions runs that started before the merge. Let them finish, or run them again
+  as new runs: re-running an old run uses its old commit.
+- The Mac media lane worktree, including its YouTube publisher.
+- The Windows YouTube lane worktree. It pulls main at the start of a run; check
+  its log for "self-update skipped".
+- The local underwriting checkout. Its launcher checks out main at each start;
+  a worker that is already running keeps the old code.
+- Any other checkout or worktree used by hand to publish to the store, such as
+  one for Compounder Desk or compounder studies.
+
+After that, do not revert to code without `full_entry`. To go back, turn the
+constant off and publish once with `compact=True`, which rewrites every shard in
+the long form if the result still fits the limit.
 
 ## Approved V recovery
 

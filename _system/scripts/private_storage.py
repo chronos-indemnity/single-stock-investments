@@ -16,6 +16,7 @@ import re
 import shlex
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -29,7 +30,15 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[2]
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 MAX_METADATA_BYTES = 1024 * 1024
-MAX_CATALOG_BYTES = 100 * 1024 * 1024
+# 256 shards of at most 1 MiB cap the catalog near 256 MiB, and shards fill
+# unevenly. Keep the total lower so that this limit, not one full shard, stops it.
+MAX_CATALOG_BYTES = 200 * 1024 * 1024
+CATALOG_WARNING_PERCENT = 80
+# Code from before full_entry rejects the whole catalog if it holds one short
+# entry. Turn this on only when every long-lived copy that uses the store reads
+# both forms (_system/reference/private_storage.md). Turning it off again does
+# not by itself restore the long form of entries already shortened.
+WRITE_SHORT_ENTRIES = False
 MAX_CHUNK_BYTES = 64 * 1024 * 1024
 MAX_MEMORY_FILE_BYTES = 256 * 1024 * 1024
 
@@ -431,6 +440,39 @@ def run_git(directory, *arguments, data=None, env=None, check=True):
     return result
 
 
+CONTENT_ADDRESS = re.compile(r"(?:^|/)([0-9a-f]{64})(?:\.zip|\.json)?\Z")
+
+
+def index_entry(relative, entry):
+    """Leave out what the entry already states elsewhere; full_entry restores it.
+
+    A one-chunk file repeats its hash and size in the chunk, and a
+    content-addressed path repeats the hash again: over a third of such an entry.
+    """
+    entry = dict(entry)
+    chunks = entry.get("chunks")
+    if isinstance(chunks, list) and len(chunks) == 1 and all(
+            k in chunks[0] and chunks[0][k] == entry.get(k) for k in ("sha256", "bytes")):
+        entry["chunks"] = [{k: v for k, v in chunks[0].items() if k not in ("sha256", "bytes")}]
+    address = CONTENT_ADDRESS.search(relative)
+    if address and entry.get("sha256") == address.group(1):
+        del entry["sha256"]
+    return entry
+
+
+def full_entry(relative, entry):
+    """The complete record for an index entry, in either the short or the original form."""
+    entry = dict(entry)
+    address = CONTENT_ADDRESS.search(relative)
+    if "sha256" not in entry and address:
+        entry["sha256"] = address.group(1)
+    chunks = entry.get("chunks")
+    if (isinstance(chunks, list) and len(chunks) == 1 and isinstance(chunks[0], dict)
+            and not {"sha256", "bytes"} & set(chunks[0]) and {"sha256", "bytes"} <= set(entry)):
+        entry["chunks"] = [{**chunks[0], "sha256": entry["sha256"], "bytes": entry["bytes"]}]
+    return entry
+
+
 class Catalog:
     def __init__(self, config, directory=None):
         self.config = config
@@ -537,7 +579,10 @@ class Catalog:
                 relative_path(relative)
                 if "index/" + sha(relative.encode())[:2] + ".json" != path or relative in records:
                     raise StorageError("Private catalog shard identity changed")
-                if not isinstance(entry, dict) or not HEX.fullmatch(entry.get("sha256", "")):
+                if not isinstance(entry, dict):
+                    raise StorageError("Invalid private catalog entry")
+                entry = full_entry(relative, entry)
+                if not HEX.fullmatch(entry.get("sha256", "")):
                     raise StorageError("Invalid private catalog entry")
                 records[relative] = entry
         if batch.read(1):
@@ -579,7 +624,8 @@ class Catalog:
             for relative, entry in current.items():
                 key = "index/" + sha(relative.encode())[:2] + ".json"
                 if compact or key[6:8] in changed_prefixes:
-                    shards.setdefault(key, {})[relative] = entry
+                    shards.setdefault(key, {})[relative] = (
+                        index_entry(relative, entry) if WRITE_SHORT_ENTRIES else entry)
             index = self.directory / ("publication-" + os.urandom(12).hex() + ".index")
             env = {**git_env(), "GIT_INDEX_FILE": str(index), "GIT_AUTHOR_NAME": "Magis private storage",
                    "GIT_AUTHOR_EMAIL": "storage@users.noreply.github.com", "GIT_COMMITTER_NAME": "Magis private storage",
@@ -615,7 +661,15 @@ class Catalog:
                 # Account for all shards and control files before pushing. The
                 # reader must still be able to restore this exact next revision.
                 files = run_git(self.directory, "ls-tree", "-rlz", tree).stdout.split(b"\0")
-                if sum(int(row.split(None, 4)[3]) for row in files if row) > MAX_CATALOG_BYTES:
+                total = sum(int(row.split(None, 4)[3]) for row in files if row)
+                # Actions logs are public: sizes and a count only. On stderr,
+                # because callers print their JSON result on stdout.
+                size = f"{total} of {MAX_CATALOG_BYTES} bytes, {len(current)} records"
+                print("Private catalog: " + size, file=sys.stderr)
+                if total * 100 >= MAX_CATALOG_BYTES * CATALOG_WARNING_PERCENT:
+                    print(f"::warning::Private catalog is at or over {CATALOG_WARNING_PERCENT}% of its limit: {size}",
+                          file=sys.stderr)
+                if total > MAX_CATALOG_BYTES:
                     raise StorageError("Private catalog exceeds its metadata-only budget")
                 if compact:
                     if self.read(tree) != current:
