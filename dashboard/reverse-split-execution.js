@@ -439,13 +439,19 @@
       const sold = shorts.rows.some(short => short.ticker === row.ticker && nyDay(Date.parse(short.entry_at)) === day);
       if (!hours || sold || now >= hours.open + entry) continue;
       if (row.state === "blocked") blocked.push([hours.open, esc(row.ticker)]);
-      if (["ready", "waiting"].includes(row.state)) openings.set(hours.open, [...(openings.get(hours.open) || []), esc(row.ticker)]);
+      if (!["ready", "waiting"].includes(row.state)) continue;
+      if (!openings.has(hours.open)) openings.set(hours.open, {ready: [], waiting: []});
+      openings.get(hours.open)[row.state].push(esc(row.ticker));
     }
-    for (const [open, tickers] of openings) events.push(now < open
-      ? [open, names(tickers) + " can be sold short"] : [open + entry, names(tickers) + " entry window closes"]);
-    const [at, text] = events.filter(([time]) => time > now).sort((a, b) => a[0] - b[0])[0] || [view.next.open, "The market opens"];
+    // A split that still lacks data may never qualify, so only the ready ones are called sellable.
+    const practice = snapshot.armed !== true && snapshot.launch_mode === "rehearsal";
+    for (const [open, {ready, waiting}] of openings) events.push(now >= open ? [open + entry, names([...ready, ...waiting]) + " entry window closes"]
+      : !ready.length ? [open, "Decision on " + names(waiting)]
+      : [open, practice ? "Practice sale of " + names(ready) : names(ready) + " can be sold short", waiting]);
+    const [at, text, undecided = []] = events.filter(([time]) => time > now).sort((a, b) => a[0] - b[0])[0] || [view.next.open, "The market opens"];
     const missed = blocked.filter(([open]) => open <= at).map(([, ticker]) => ticker);
-    return {text, wait: until(at - now), note: when(at, now) + (missed.length ? ". Due by then but blocked: " + names(missed) : "")};
+    return {text, wait: until(at - now), note: when(at, now) + (undecided.length ? ". Still waiting for data: " + names(undecided) : "") +
+      (missed.length ? ". Due by then but blocked: " + names(missed) : "")};
   }
 
   function staleText(view, link) {
