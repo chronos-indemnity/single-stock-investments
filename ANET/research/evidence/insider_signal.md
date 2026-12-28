@@ -1,4 +1,4 @@
-# ANET — Insider conviction (2026-12-07)
+# ANET — Insider conviction (2026-12-23)
 
 > Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].
 
@@ -16,8 +16,8 @@
 **Routine / planned sales (context):**
 
 - CHEW LEWIS: 2500 @ $196.8851 on 2026-11-13
-- BECHTOLSHEIM ANDREAS: 19323 @ $193.011 on 2026-12-03 (10b5-1)
-- BECHTOLSHEIM ANDREAS: 22482 @ $193.9487 on 2026-12-03 (10b5-1)
+- BECHTOLSHEIM ANDREAS: 7456 @ $188.3187 on 2026-12-15 (10b5-1)
+- BECHTOLSHEIM ANDREAS: 21620 @ $189.2737 on 2026-12-15 (10b5-1)
 
 Source: `_system/reference/market-data/insider/ANET_transactions.csv`.
 Lawrence base IRR unchanged (`in_base_irr: False`).
