@@ -4,35 +4,25 @@
   "workflow_file": "dashboard-pages.yml",
   "job": "build",
   "work_step": "Verify production dashboard snapshot",
-  "last_success_at": "2026-12-27T16:45:39Z",
-  "run_id": 52119463446,
-  "head_sha": "f19507a7867480f270acdbe44127f7a2131fae5a",
-  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52119463446",
+  "last_success_at": "2026-12-27T23:36:40Z",
+  "run_id": 52176540843,
+  "head_sha": "c31a9a5c586be683f29e00f7ce8d737fa347d48a",
+  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52176540843",
   "conclusion": "success",
   "latest": {
-    "run_id": 52157628719,
-    "at": "2026-12-27T19:16:24Z",
-    "outcome": "failure",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52157628719",
+    "run_id": 52176540843,
+    "at": "2026-12-27T23:36:40Z",
+    "outcome": "success",
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52176540843",
     "event": "workflow_run",
-    "job_id": 161283059211,
-    "failed_step": "Rebuild and validate dashboard"
+    "job_id": 161343963980,
+    "failed_step": null
   },
-  "failures": [
-    {
-      "run_id": 52157628719,
-      "at": "2026-12-27T19:16:24Z",
-      "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52157628719",
-      "event": "workflow_run",
-      "job_id": 161283059211,
-      "failed_step": "Rebuild and validate dashboard"
-    }
-  ],
-  "scanned_through": 52157628719,
+  "failures": [],
+  "scanned_through": 52183000258,
   "scan_low": 50274895280,
   "history_complete": true,
-  "scan_floor_at": "2026-12-23T09:47:14Z",
-  "in_flight": false,
+  "scan_floor_at": "2026-12-23T12:16:47Z",
+  "in_flight": true,
   "workflow_state": "active"
 }

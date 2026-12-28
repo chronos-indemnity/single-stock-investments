@@ -4,35 +4,25 @@
   "workflow_file": "repository-health-supervisor.yml",
   "job": "supervise",
   "work_step": null,
-  "last_success_at": "2026-12-27T14:00:32Z",
-  "run_id": 52119211843,
-  "head_sha": "dc0b28ffaf495336cd363a19d9cacdcc318fe3cc",
-  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52119211843",
+  "last_success_at": "2026-12-27T21:48:29Z",
+  "run_id": 52176344014,
+  "head_sha": "1786f891d5318348d9e58505ea32dd579af5e802",
+  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52176344014",
   "conclusion": "success",
   "latest": {
-    "run_id": 52157478036,
-    "at": "2026-12-27T19:10:25Z",
-    "outcome": "failure",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52157478036",
-    "event": "schedule",
-    "job_id": 161282400389,
-    "failed_step": "Validate only the selected publication snapshots"
+    "run_id": 52176344014,
+    "at": "2026-12-27T21:48:29Z",
+    "outcome": "success",
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52176344014",
+    "event": "repository_dispatch",
+    "job_id": 161343157912,
+    "failed_step": null
   },
-  "failures": [
-    {
-      "run_id": 52157478036,
-      "at": "2026-12-27T19:10:25Z",
-      "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52157478036",
-      "event": "schedule",
-      "job_id": 161282400389,
-      "failed_step": "Validate only the selected publication snapshots"
-    }
-  ],
-  "scanned_through": 52176344013,
+  "failures": [],
+  "scanned_through": 52193684746,
   "scan_low": null,
   "history_complete": true,
-  "scan_floor_at": "2026-12-26T21:47:14Z",
+  "scan_floor_at": "2026-12-27T00:16:47Z",
   "in_flight": true,
   "workflow_state": "active"
 }
