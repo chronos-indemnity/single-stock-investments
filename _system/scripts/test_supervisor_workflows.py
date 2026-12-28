@@ -145,10 +145,14 @@ class OpsWatchdogDeploy(unittest.TestCase):
     def setUpClass(cls):
         cls.text = read("deploy-ops-watchdog.yml")
 
-    def test_deploys_only_on_a_push_to_its_own_tree(self):
+    def test_deploys_on_a_push_to_its_own_tree_or_the_bot_merge_event(self):
+        # A bot merge is a push made with GITHUB_TOKEN, which starts no workflow,
+        # so the push trigger alone left bot-merged watchdog changes undeployed.
+        # The event is the second way in; a manual run button is still banned.
         spec = lr.parse_workflow(self.text)
-        self.assertEqual(spec["triggers"], {"push"})
+        self.assertEqual(spec["triggers"], {"push", "repository_dispatch"})
         self.assertIn('      - "ops-watchdog/**"', self.text)
+        self.assertIn("  repository_dispatch:\n    types: [ops-watchdog-release]\n", self.text)
         self.assertNotRegex(self.text, r"(?m)^\s{2}workflow_dispatch:\s*$")
 
     def test_tests_gate_the_deploy_and_secrets_become_worker_secrets(self):
