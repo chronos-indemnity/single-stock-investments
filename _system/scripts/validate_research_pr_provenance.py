@@ -8,15 +8,12 @@ from pathlib import Path
 
 
 def read_json(path: Path) -> dict:
+    # Strict on purpose. Tolerating pasted comments here let files merge that
+    # the call gate and the work queue then read as empty.
     try:
-        from marvin_pipeline_common import load_research_json
-
-        value = load_research_json(path)
-    except (OSError, json.JSONDecodeError, ImportError) as exc:
-        try:
-            value = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as fallback_exc:
-            raise ValueError(f"cannot read {path}: {exc}") from fallback_exc
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"cannot read {path}: {exc}") from exc
     if not isinstance(value, dict):
         raise ValueError(f"{path} must contain a JSON object")
     return value

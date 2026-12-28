@@ -79,7 +79,20 @@ jobs:
           FORCE_INPUT: ${{ inputs.force }}
           CONSUMER_INPUT: ${{ inputs.consumer }}
           GH_TOKEN: ${{ github.token }}
+          DISPATCH_ENABLED: ${{ vars.RESEARCH_DISPATCH_ENABLED }}
         run: |
+          # The owner's off switch for every paid research agent. Only "false"
+          # stops them; an unset variable leaves dispatch on.
+          if [ "${DISPATCH_ENABLED,,}" = "false" ]; then
+            echo "ticker=" >> "$GITHUB_OUTPUT"
+            echo "reason=research_dispatch_disabled" >> "$GITHUB_OUTPUT"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "skip_reason=research_dispatch_disabled" >> "$GITHUB_OUTPUT"
+            echo "### Research dispatch is switched off" >> "$GITHUB_STEP_SUMMARY"
+            echo "The repository variable RESEARCH_DISPATCH_ENABLED is false, so no agent ran for ${TICKER_INPUT:-the daily pick}. Delete it or set it to true to resume." >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice title=Research dispatch is switched off::RESEARCH_DISPATCH_ENABLED is false"
+            exit 0
+          fi
           if [ "$CONSUMER_INPUT" = "epistemic_forecast" ]; then
             # The epistemic controller already performed selection and froze a
             # unique work packet. Ordinary ticker picking intentionally rejects
@@ -113,9 +126,11 @@ jobs:
           HASH=$(python -c "import json; print(json.load(open('manifest.json'))['evidence_hash'])")
           PRIMARY_COUNT=$(python -c "import json; print(json.load(open('manifest.json'))['artifact_count'])")
           MANIFEST=$(python -c "import json; print(json.dumps(json.load(open('manifest.json')), separators=(',', ':')))")
-          # Every open cursor/* PR counts, including dirty and draft ones.
+          # Every open research PR counts, including dirty and draft ones.
           # A second PR for the same ticker is what moved main under the queue.
-          gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number,headRefName,title > open_prs.json
+          # Other cursor/* PRs do not count: code and onboarding PRs filled the
+          # cap and stopped all research from 2026-12-19.
+          gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number,headRefName,title,createdAt > open_prs.json
           OPEN_CURSOR_COUNT=$(python _system/scripts/cursor_pr_slot.py count open_prs.json)
           SLOT=$(python _system/scripts/cursor_pr_slot.py match "$TICKER" open_prs.json || true)
           EXISTING_PR=""
@@ -135,8 +150,9 @@ jobs:
             echo "manifest_json=$MANIFEST" >> "$GITHUB_OUTPUT"
             echo "existing_pr=" >> "$GITHUB_OUTPUT"
             echo "existing_branch=" >> "$GITHUB_OUTPUT"
-            echo "### Research dispatch suppressed" >> "$GITHUB_STEP_SUMMARY"
-            echo "Open cursor/* PRs=${OPEN_CURSOR_COUNT} >= ${MAX_OPEN_CURSOR_PRS}; waiting for automerge drain." >> "$GITHUB_STEP_SUMMARY"
+            # Warns, and fails this job once no slot has been free for days.
+            # The research-queue lane watches this job.
+            python _system/scripts/cursor_pr_slot.py backlog "$TICKER" open_prs.json --cap "$MAX_OPEN_CURSOR_PRS"
             exit 0
           fi
           echo "existing_pr=$EXISTING_PR" >> "$GITHUB_OUTPUT"
@@ -223,4 +239,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - run: echo "No Cursor research call—no unprocessed material evidence is ready."
+      - env:
+          SKIP_REASON: ${{ needs.select.outputs.skip_reason }}
+        run: echo "No Cursor research call. Reason - ${SKIP_REASON:-no unprocessed material evidence is ready}"

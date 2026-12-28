@@ -145,6 +145,9 @@ def main() -> int:
         action="store_true",
         help="Fail when lint_deep_dive_depth.py score < 18/24",
     )
+    parser.add_argument("--evidence-hash", default=os.environ.get("RESEARCH_EVIDENCE_HASH", ""))
+    parser.add_argument("--evidence-manifest", default=os.environ.get("RESEARCH_EVIDENCE_MANIFEST", ""))
+    parser.add_argument("--pick-reason", default=os.environ.get("RESEARCH_PICK_REASON", ""))
     args = parser.parse_args()
 
     ticker = args.ticker.upper()
@@ -466,15 +469,15 @@ def main() -> int:
     if not ok:
         print("DONE with failures — fix lint/errors before merge")
         return 1
-    evidence_hash = os.environ.get("RESEARCH_EVIDENCE_HASH", "").strip()
-    # Cloud Cursor sometimes injects a literal "[REDACTED]" placeholder into this
-    # env var; never overwrite committed manifest/state with non-sha256 values.
+    evidence_hash = args.evidence_hash.strip()
+    # Cloud Cursor sometimes puts a literal "[REDACTED]" placeholder in place of
+    # this value; never overwrite committed manifest/state with non-sha256 values.
     evidence_hash_ok = (
         len(evidence_hash) == 64
         and all(c in "0123456789abcdef" for c in evidence_hash.lower())
     )
     if evidence_hash and evidence_hash_ok:
-        manifest_path_raw = os.environ.get("RESEARCH_EVIDENCE_MANIFEST", "").strip()
+        manifest_path_raw = args.evidence_manifest.strip()
         manifest_json = os.environ.get("RESEARCH_EVIDENCE_MANIFEST_JSON", "").strip()
         if manifest_path_raw and manifest_json:
             manifest_path = ROOT / manifest_path_raw
@@ -494,9 +497,8 @@ def main() -> int:
                     "consumer": "marvin_research",
                     "ticker": ticker,
                     "evidence_hash": evidence_hash,
-                    "reason": os.environ.get("RESEARCH_PICK_REASON")
-                    or "material_evidence_change",
-                    "manifest_path": os.environ.get("RESEARCH_EVIDENCE_MANIFEST"),
+                    "reason": args.pick_reason or "material_evidence_change",
+                    "manifest_path": args.evidence_manifest or None,
                     "completed_at": datetime.now(timezone.utc).isoformat(),
                 }
             ),

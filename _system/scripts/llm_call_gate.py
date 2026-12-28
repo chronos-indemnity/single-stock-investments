@@ -69,6 +69,12 @@ def consumer_policy(policy_doc: dict, consumer: str) -> dict:
     return {**(policy_doc.get("default") or {}), **((policy_doc.get("consumers") or {}).get(consumer) or {})}
 
 
+def daily_limit(config: dict, key: str) -> int:
+    """An absent limit is unlimited. Zero allows no calls."""
+    value = config.get(key)
+    return 999999 if value is None else int(value)
+
+
 def valuation_daily_limits_retired(policy_doc: dict, consumer: str, at: datetime) -> bool:
     """One effective date for the combined, role and issuer call limits.
 
@@ -186,10 +192,10 @@ def evaluate(
     limited = not valuation_daily_limits_retired(policy_doc, consumer, at)
     if not limited:
         base["daily_limits_retired"] = True
-    if limited and len(today) >= int(config.get("daily_repo_limit") or 999999) and not force and not completion:
+    if limited and len(today) >= daily_limit(config, "daily_repo_limit") and not force and not completion:
         return {**base, "decision": "suppressed", "gate_reason": "daily_repo_limit"}
     today_subject = [row for row in today if row.get("subject") == subject]
-    subject_limit = int(config.get("per_subject_daily_limit") or 999999)
+    subject_limit = daily_limit(config, "per_subject_daily_limit")
     dated_limits = config.get("dated_subject_daily_limits", {})
     if not isinstance(dated_limits, dict):
         return {**base, "decision": "suppressed", "gate_reason": "invalid_dated_subject_daily_limit"}
@@ -200,7 +206,7 @@ def evaluate(
     if subject in dated_subjects:
         renewed = dated_subjects[subject]
         if (type(renewed) is not int or renewed < 1
-                or renewed > int(config.get("daily_repo_limit") or 999999)):
+                or renewed > daily_limit(config, "daily_repo_limit")):
             return {**base, "decision": "suppressed", "gate_reason": "invalid_dated_subject_daily_limit"}
         subject_limit = renewed
         base["effective_per_subject_daily_limit"] = subject_limit

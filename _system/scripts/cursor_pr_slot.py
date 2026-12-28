@@ -4,19 +4,28 @@
 A later cloud-agent run for the same ticker continues the open branch. Dirty,
 draft, and unknown merge states still count. Those were the duplicates that
 moved main under the automerge queue.
+
+Only research PRs fill the dispatcher's cap. People also open cursor/* PRs for
+code and onboarding; six of those held all five slots and stopped every
+research run from 2026-12-19 while the workflow stayed green.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
+from datetime import datetime, timedelta, timezone
 from typing import Any
+
+# A cap that has been full this long is stuck, not busy.
+STUCK_DAYS = 3
 
 
 def ticker_from_title(title: str) -> str | None:
-    match = re.match(r"^([A-Z][A-Z0-9.]*)(?:[:\s]|$)", title or "")
+    match = re.match(r"^([A-Z0-9][A-Z0-9.\-]*)(?:[:\s]|$)", title or "")
     return match.group(1) if match else None
 
 
@@ -35,8 +44,50 @@ def open_prs_for_ticker(prs: list[dict[str, Any]], ticker: str) -> list[dict[str
     return [pr for pr in prs if pr_matches_ticker(pr, ticker)]
 
 
-def cursor_pr_count(prs: list[dict[str, Any]]) -> int:
-    return sum(1 for pr in prs if str(pr.get("headRefName") or "").startswith("cursor/"))
+def is_research_pr(pr: dict[str, Any]) -> bool:
+    """True when the title and the branch both open with the same ticker.
+
+    Research agents name both that way (``CRM: ...`` on ``cursor/crm-...``).
+    Either one alone is not enough: FIX is a ticker and so is CI.
+    """
+    head = str(pr.get("headRefName") or "")
+    ticker = ticker_from_title(str(pr.get("title") or ""))
+    if not ticker or not head.startswith("cursor/"):
+        return False
+    branch_ticker = head.split("/", 1)[1].split("-")[0].upper()
+    # 8697.T has used both cursor/8697-... and cursor/8697t-...
+    return branch_ticker in (re.split(r"[.\-]", ticker)[0], re.sub(r"[.\-]", "", ticker))
+
+
+def research_prs(prs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [pr for pr in prs if is_research_pr(pr)]
+
+
+def backlog_is_stuck(prs: list[dict[str, Any]], cap: int, now: datetime) -> bool:
+    """True when the cap has been full without a break for STUCK_DAYS.
+
+    Every PR here is still open, so ``cap`` of them opened before the cutoff
+    means no slot was free at any time since. No run history is needed.
+    """
+    cutoff = now - timedelta(days=STUCK_DAYS)
+    opened = [datetime.fromisoformat(pr["createdAt"].replace("Z", "+00:00")) for pr in research_prs(prs)]
+    return sum(1 for stamp in opened if stamp <= cutoff) >= cap
+
+
+def report_backlog(prs: list[dict[str, Any]], ticker: str, cap: int, now: datetime) -> int:
+    """Annotate a skipped dispatch. Returns 1 once the backlog is stuck."""
+    held = research_prs(prs)
+    stuck = backlog_is_stuck(prs, cap, now)
+    numbers = ", ".join(f"#{pr['number']}" for pr in held)
+    message = f"No research run for {ticker}: {len(held)} open research PRs fill the cap of {cap} ({numbers})."
+    if stuck:
+        message += f" No slot has been free for {STUCK_DAYS} days; merge or close one."
+    print(f"::{'error' if stuck else 'warning'} title=Research dispatch suppressed::{message}")
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as handle:
+            handle.write(f"### Research dispatch suppressed\n{message}\n")
+    return 1 if stuck else 0
 
 
 def duplicates_of(prs: list[dict[str, Any]], ticker: str, keep_number: int) -> list[dict[str, Any]]:
@@ -96,6 +147,11 @@ def main() -> None:
     count = sub.add_parser("count")
     count.add_argument("prs_json")
 
+    backlog = sub.add_parser("backlog")
+    backlog.add_argument("ticker")
+    backlog.add_argument("prs_json")
+    backlog.add_argument("--cap", required=True, type=int)
+
     match = sub.add_parser("match")
     match.add_argument("ticker")
     match.add_argument("prs_json")
@@ -108,8 +164,10 @@ def main() -> None:
 
     args = parser.parse_args()
     if args.command == "count":
-        print(cursor_pr_count(_load_prs(args.prs_json)))
+        print(len(research_prs(_load_prs(args.prs_json))))
         return
+    if args.command == "backlog":
+        raise SystemExit(report_backlog(_load_prs(args.prs_json), args.ticker, args.cap, datetime.now(timezone.utc)))
     if args.command == "match":
         matches = open_prs_for_ticker(_load_prs(args.prs_json), args.ticker)
         if not matches:
