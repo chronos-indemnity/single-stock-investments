@@ -1,6 +1,6 @@
 {
   "schema_version": "magis.core_compounder_monitor.v1",
-  "as_of": "2026-12-28",
+  "as_of": "2026-08-21",
   "config_version": "2026-10-29.1",
   "research_only": true,
   "capital_actionable": false,
@@ -4389,7 +4389,7 @@
     "AXP": {
       "conditions": {
         "model_stale": true,
-        "what_missing": "7714a43052bbd33b6ce09e95da5a70d358234445294a53764e15a4f64cf894bc",
+        "what_missing": "53f1d9cb2ecec153af90e714ad7280b75ab818a9973065aab27bfd79cdc72373",
         "operating:billed_business_m:stale": false,
         "operating:net_card_fees_m:stale": false,
         "operating:net_write_off_rate_pct:stale": false
@@ -4412,22 +4412,22 @@
         },
         "buy_zone:zone_1": {
           "ref": "AXP/research/pricing_analysis.json",
-          "as_of": "2026-12-28",
+          "as_of": "2026-08-21",
           "claim_type": "inference"
         },
         "buy_zone:zone_2": {
           "ref": "AXP/research/pricing_analysis.json",
-          "as_of": "2026-12-28",
+          "as_of": "2026-08-21",
           "claim_type": "inference"
         },
         "buy_zone:zone_3": {
           "ref": "AXP/research/pricing_analysis.json",
-          "as_of": "2026-12-28",
+          "as_of": "2026-08-21",
           "claim_type": "inference"
         },
         "model_stale": {
           "ref": "AXP/research/valuation_workbench.json",
-          "as_of": "2026-12-28",
+          "as_of": "2026-08-21",
           "claim_type": "inference"
         },
         "what_missing": {
@@ -4442,9 +4442,9 @@
         "as_of": "2026-08-31",
         "method": "proof_first_automated",
         "inputs": {
-          "price": 333.2,
-          "price_as_of": "2026-08-28",
-          "price_source": "Yahoo AXP close 2026-08-28",
+          "price": 306.86,
+          "price_as_of": "2026-12-28",
+          "price_source": "Yahoo AXP close 2026-12-28",
           "fcf_per_share": null,
           "fcf_source": null,
           "normalization_note": null
@@ -4469,7 +4469,7 @@
           "scenarios": {}
         }
       },
-      "sequence": 1
+      "sequence": 2
     },
     "B3SA3.SA": {
       "conditions": {
@@ -17772,7 +17772,7 @@
     },
     "AXP": {
       "ticker": "AXP",
-      "as_of": "2026-12-28",
+      "as_of": "2026-08-21",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "screening_grade",
@@ -17786,12 +17786,12 @@
         "horizon_years": 7,
         "persona_horizon_note": "Hohn's 4-year lens scores business fit; the contract uses the existing 7-year cash-flow horizon, with a separate 10-year sensitivity.",
         "model_as_of": "2026-08-31",
-        "price": 333.2,
-        "price_as_of": "2026-08-28",
+        "price": 306.86,
+        "price_as_of": "2026-12-28",
         "sources": [
           {
             "ref": "AXP/research/valuation.json#inputs.price",
-            "locator": "Yahoo AXP close 2026-08-28",
+            "locator": "Yahoo AXP close 2026-12-28",
             "as_of": "2026-08-31",
             "claim_type": "inference",
             "status": "assumption"
@@ -18009,38 +18009,36 @@
         }
       ],
       "freshness": {
-        "status": "stale",
-        "as_of": "2026-12-28",
+        "status": "current",
+        "as_of": "2026-08-21",
         "dates": {
           "model_as_of": "2026-08-31",
           "latest_fact_as_of": "2026-07-14",
           "oldest_fact_as_of": "2025-12-31",
-          "price_as_of": "2026-08-28",
+          "price_as_of": "2026-12-28",
           "forecast_as_of": "2026-08-31",
-          "calculation_as_of": "2026-08-28",
+          "calculation_as_of": "2026-12-28",
           "financial_period": "2026-07-14",
           "assumptions_as_of": "2026-08-31",
           "share_basis_as_of": null
         },
         "age_days": {
-          "model_as_of": 119,
-          "latest_fact_as_of": 167,
-          "price_as_of": 122
+          "model_as_of": -10,
+          "latest_fact_as_of": 38,
+          "price_as_of": -129
         },
         "review_threshold_days": {
           "model_as_of": 365,
           "latest_fact_as_of": 548,
           "price_as_of": 7
         },
-        "warnings": [
-          "price_as_of is 122 days old (review threshold 7)"
-        ],
+        "warnings": [],
         "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
       },
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-b6bbb9a2e326ce801aac",
+      "proposal_id": "tci-75aaadcf79ec70ee432b",
       "proposal_status": "pending_human_review"
     },
     "B3SA3.SA": {
@@ -21023,198 +21021,6 @@
   },
   "pending_events": [
     {
-      "ticker": "CBOE",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "d93f7be30d26c5dea73a0a9429731dee674ab6e4c6266f66c7b9c0c39d5458d6",
-      "after": "02ece3d774d94cac61e71864cf19dd89147dbfab7139c6f59ba9e78c8fc9efb6",
-      "as_of": "2026-12-18",
-      "claim_type": "inference",
-      "source": {
-        "ref": "CBOE/research/valuation_contract.json",
-        "as_of": "2026-06-03",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "81785bbbbef0a3231aa956d9"
-    },
-    {
-      "ticker": "MIAX",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "f219e74c62c0cc3ce57dc4cd27edf87bd4400a149b0e0c4f8f8ca1300a0f9319",
-      "after": "f4e60b442236df12a83654ed80921f65909bcc22f63b33d67d9470d50392736b",
-      "as_of": "2026-12-18",
-      "claim_type": "inference",
-      "source": {
-        "ref": "MIAX/research/valuation_contract.json",
-        "as_of": "2026-06-03",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "b15442576c55117ad0431d5f"
-    },
-    {
-      "ticker": "8697.T",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "807271a60cc1e29979554156b26c4dc3426b6a157cc549be8ffc4ce94d21a595",
-      "after": "1fba67a186dcf78915ea17824acd39379ca402d5af1db4a11d6ce26ab8b02871",
-      "as_of": "2026-12-18",
-      "claim_type": "inference",
-      "source": {
-        "ref": "8697.T/research/valuation_contract.json",
-        "as_of": "2026-08-04",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "f0060f7176d33a644cde6e2d"
-    },
-    {
-      "ticker": "FRMO",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "6bac2bb6ee65c24d8cf2126c35253184923ca8bda6bd068b3844cbe9b2845a4f",
-      "after": "a0ff5a4e286760505d3ff625663a1303b6b6084eb33e2cbe853402b6387140ed",
-      "as_of": "2026-12-18",
-      "claim_type": "inference",
-      "source": {
-        "ref": "FRMO/research/valuation_contract.json",
-        "as_of": "2026-07-21",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "284f2cec22cb9e8bc2e629a2"
-    },
-    {
-      "ticker": "FNV",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "eaddc74c3f0f33a02cb3499f3b61ae99d7a5ddaaf8390e9543d0c8f9718acace",
-      "after": "99efa183469f51a75c831c4392a03c952a76424b4b5dd92016e7ae7bdcb15fc9",
-      "as_of": "2026-12-18",
-      "claim_type": "inference",
-      "source": {
-        "ref": "FNV/research/valuation_contract.json",
-        "as_of": "2026-07-23",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "6b973b851026549885b670e8"
-    },
-    {
-      "ticker": "WPM",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "1cea421c4cace4de7ff198667040f5c4755a088a6499d04ba92e22d9aeb7be66",
-      "after": "f0b1275f06c91a170ef03ab0a17885afa3cc269d70f24d2689edd014a8ecf92a",
-      "as_of": "2026-12-18",
-      "claim_type": "inference",
-      "source": {
-        "ref": "WPM/research/valuation_contract.json",
-        "as_of": "2026-06-08",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "af3f58feefda6c06c07e9894"
-    },
-    {
-      "ticker": "RGLD",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "cd7761551bd917579b8a46dcd79c35a3dc4242ec9024bda2594c38cafacf49d5",
-      "after": "b971c068cb760fd5ac061be4de11677a354f6ce95e81fc2313e1167ca9c45270",
-      "as_of": "2026-12-18",
-      "claim_type": "inference",
-      "source": {
-        "ref": "RGLD/research/valuation_contract.json",
-        "as_of": "2026-07-21",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "fc056cad5d95e4652436b71c"
-    },
-    {
-      "ticker": "TPL",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "63a9a3a9b198bb415d9243c5657c182b24fea9a22ebe761c94d6d8396823c674",
-      "after": "7ce103f63ada06f55fa6e1d0fda5715cfd57143e46958233ff76b3d44b5c627a",
-      "as_of": "2026-12-18",
-      "claim_type": "inference",
-      "source": {
-        "ref": "TPL/research/valuation_contract.json",
-        "as_of": "2026-07-15",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "9884c26fe0cfaaf654e94e8d"
-    },
-    {
-      "ticker": "DRR.AX",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "2c0a489083738bcb6f8657a207b553c6fd1504cfb9ed72e76b4702a1e88d81cb",
-      "after": "eada47edff260dead8dbf6df313fea7357fc60f7088477dd5d60fce12967957c",
-      "as_of": "2026-12-18",
-      "claim_type": "inference",
-      "source": {
-        "ref": "DRR.AX/research/valuation_contract.json",
-        "as_of": "2026-06-02",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "4cde15f20cd3c29a1e43681b"
-    },
-    {
-      "ticker": "AMZN",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "47c81b66c88a89c9ee5fab24c74491fdd037c1d24f4a347d56ef0bf9792dabd8",
-      "after": "b735be6c63915d2e8f9d52522db4630a80681d2cf6d5d6ef4854d03d7662908a",
-      "as_of": "2026-12-18",
-      "claim_type": "inference",
-      "source": {
-        "ref": "AMZN/research/valuation_contract.json",
-        "as_of": "2026-07-28",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "42948d2314afa029946d1384"
-    },
-    {
-      "ticker": "COST",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "222b56babc3424a50f96800a14fff050692130ad5687a76a04277347773904d8",
-      "after": "4a3f65987965d287b67a1c939bfb1e112bff0d6c9f3565ef3ec48e9309e1d875",
-      "as_of": "2026-12-18",
-      "claim_type": "inference",
-      "source": {
-        "ref": "COST/research/valuation_contract.json",
-        "as_of": "2026-07-20",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "38c319e7c6fd0aaff44f6bb0"
-    },
-    {
-      "ticker": "CPRT",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "42377df312e628486932e812bd5feef0438d66b92a171525d4fce365e2b28f57",
-      "after": "56c980c267d22a48766cdf970e0fe51f4bb0c6101ad87829c482ad7a2d7d7fc6",
-      "as_of": "2026-12-18",
-      "claim_type": "inference",
-      "source": {
-        "ref": "CPRT/research/valuation_contract.json",
-        "as_of": "2026-11-16",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "005ab5f27231d1c578cf97ff"
-    },
-    {
       "ticker": "ASML",
       "lane": "model_stale",
       "condition": "model_stale",
@@ -23213,168 +23019,40 @@
       },
       "details": null,
       "event_id": "0860980da7a1076f0e748c64"
+    },
+    {
+      "ticker": "AXP",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "7714a43052bbd33b6ce09e95da5a70d358234445294a53764e15a4f64cf894bc",
+      "after": "53f1d9cb2ecec153af90e714ad7280b75ab818a9973065aab27bfd79cdc72373",
+      "as_of": "2026-08-21",
+      "claim_type": "inference",
+      "source": {
+        "ref": "AXP/research/valuation_contract.json",
+        "as_of": "2026-08-31",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "272eabeeeb4ce72875506242"
     }
   ],
   "events_this_run": [
     {
-      "ticker": "TOI.V",
+      "ticker": "AXP",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "fab168fdabf4c1b970e9e2377b5d91b3f3eeb6246e8bbda17806e0ef18d2b0ef",
-      "after": "7c6075cd317ea8d7ad9afdd38e578303c6f17b5db342fb09a034bd6ee6ab570e",
-      "as_of": "2026-12-28",
+      "before": "7714a43052bbd33b6ce09e95da5a70d358234445294a53764e15a4f64cf894bc",
+      "after": "53f1d9cb2ecec153af90e714ad7280b75ab818a9973065aab27bfd79cdc72373",
+      "as_of": "2026-08-21",
       "claim_type": "inference",
       "source": {
-        "ref": "TOI.V/research/valuation_contract.json",
-        "as_of": "2026-12-28",
+        "ref": "AXP/research/valuation_contract.json",
+        "as_of": "2026-08-31",
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "8d9e56618f709edba3936a65"
-    },
-    {
-      "ticker": "LIFCO.ST",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "7845951130a415549faa5f237675516a783ee53525e2a5c2123d14ef8c97159b",
-      "after": "30438e97b206788ba4494128c5f2dc074181848da1a99e9d9ebdc79ae907cd56",
-      "as_of": "2026-12-28",
-      "claim_type": "inference",
-      "source": {
-        "ref": "LIFCO.ST/research/valuation_contract.json",
-        "as_of": "2026-12-28",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "41a28433c1eab59275ebcd2d"
-    },
-    {
-      "ticker": "HEI",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "4d00702bda331765814131fc6637d5684151ab8ea590de94fd91a68f91ebfe61",
-      "after": "536526531977eb6562f0d76a57afd90b73ffa0831e9ab9114ebba3b9b10037da",
-      "as_of": "2026-12-28",
-      "claim_type": "inference",
-      "source": {
-        "ref": "HEI/research/valuation_contract.json",
-        "as_of": "2026-12-28",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "42620f30abbb307d58f033f2"
-    },
-    {
-      "ticker": "MKL",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "db34e62a5654a29778a96cd6474415550189c970f8cabeea399413c24eb8a535",
-      "after": "6fc3d08312f76009d076aed6fe8e0d7352f219c51f9ff220aa35138a1bb4be56",
-      "as_of": "2026-12-28",
-      "claim_type": "inference",
-      "source": {
-        "ref": "MKL/research/valuation_contract.json",
-        "as_of": "2026-12-28",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "b9554c6ca55a101731e0c664"
-    },
-    {
-      "ticker": "CP",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "769858c6ae85354086fb62dbbb0ee9cce5abfda1700b1909e29f6bfc2d14aead",
-      "after": "bf46faeabd06820413c71e0c92d569157f6fea72deedd47cd707610e0d5eb993",
-      "as_of": "2026-12-28",
-      "claim_type": "inference",
-      "source": {
-        "ref": "CP/research/valuation_contract.json",
-        "as_of": "2026-12-28",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "555c61078d971ae0b8cd817b"
-    },
-    {
-      "ticker": "FER",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "0e3669cc042dee449b94ee2beffa62bea717a708b97f5404b3fef027c991c7bb",
-      "after": "f784668600fbcb7148dbc104970c883b24b0a456fb2ebb76c1a7e7f30e190d98",
-      "as_of": "2026-12-28",
-      "claim_type": "inference",
-      "source": {
-        "ref": "FER/research/valuation_contract.json",
-        "as_of": "2026-12-28",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "4f89678705134dafb201e542"
-    },
-    {
-      "ticker": "AENA.MC",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "b3f164ac6d2a583a872e2c2e4843b171e3506484769e53259bee431dd83c15ed",
-      "after": "36666f896571bad96889c6e6af54d24086362edcf25d699587f6b66ca1164aac",
-      "as_of": "2026-12-28",
-      "claim_type": "inference",
-      "source": {
-        "ref": "AENA.MC/research/valuation_contract.json",
-        "as_of": "2026-12-28",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "b493b6366ad356b0b4fd9163"
-    },
-    {
-      "ticker": "WCN",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "8ad56dd39fdd3a47d9445ac075e5b288d3d93d1057208eaca6b42a6c982a5b4c",
-      "after": "86c22b70af2e8623903f4ccef10524ef3f39f85cb2089b0517b0b4e793e69b8e",
-      "as_of": "2026-12-28",
-      "claim_type": "inference",
-      "source": {
-        "ref": "WCN/research/valuation_contract.json",
-        "as_of": "2026-12-28",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "31d8c1341a63f78fbd4f5064"
-    },
-    {
-      "ticker": "RMS.PA",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "e477765e847f9d11d7768894cd3af2638d71b0ceb80e181e9602d7db6dca0a84",
-      "after": "a58d17f5a764e4b56eb959fb787c9949346afd147ee18724d28bbd40c9e0218e",
-      "as_of": "2026-12-28",
-      "claim_type": "inference",
-      "source": {
-        "ref": "RMS.PA/research/valuation_contract.json",
-        "as_of": "2026-12-28",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "d446cec438a012065331a150"
-    },
-    {
-      "ticker": "RACE",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "d3274e14e11d852c7ea57aded58c873519e69510cd8a43fbc88f6c02b1d4e0b6",
-      "after": "bec6a55afb5a172f8660a02bb6211810892b7322337c1d98d82882c001949fc0",
-      "as_of": "2026-12-28",
-      "claim_type": "inference",
-      "source": {
-        "ref": "RACE/research/valuation_contract.json",
-        "as_of": "2026-12-28",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "0860980da7a1076f0e748c64"
+      "event_id": "272eabeeeb4ce72875506242"
     }
   ],
   "event_history": [
@@ -28449,6 +28127,22 @@
       },
       "details": null,
       "event_id": "0860980da7a1076f0e748c64"
+    },
+    {
+      "ticker": "AXP",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "7714a43052bbd33b6ce09e95da5a70d358234445294a53764e15a4f64cf894bc",
+      "after": "53f1d9cb2ecec153af90e714ad7280b75ab818a9973065aab27bfd79cdc72373",
+      "as_of": "2026-08-21",
+      "claim_type": "inference",
+      "source": {
+        "ref": "AXP/research/valuation_contract.json",
+        "as_of": "2026-08-31",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "272eabeeeb4ce72875506242"
     }
   ],
   "royalty_signals": {
