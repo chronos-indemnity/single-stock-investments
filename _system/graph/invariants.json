@@ -1,7 +1,7 @@
 {
- "run_date": "2026-12-26",
- "git_head": "96bf3b8634b61f37e5150bf6e9916f772a5d59a2",
- "nodes": 9077,
+ "run_date": "2026-12-27",
+ "git_head": "f937d7c974b73f745ac21db4fe95189cb1040d28",
+ "nodes": 9082,
  "edges": 7876,
  "exit_code": 1,
  "ratchet": {
@@ -121,14 +121,15 @@
    "id": "P6",
    "severity": "hard",
    "base_severity": "hard",
-   "count": 1,
-   "delta": "0",
+   "count": 2,
+   "delta": "+1",
    "status": "VIOLATIONS",
-   "note": "13/14 feeds fresh (buyback_radar 42h, capitulation_daily 7h, criticality_summary 7h, desk_briefs 19h, market_risk_components_committed 14h, podcast_catalog 220h, reverse_splits 21h, separations 25h, short_alpha 40h, special_situations 25h, spx_surface 7h, spx_surface.quality_state='unavailable', technical_summary 7h, vol_metrics 7h, warrant_monitor 25h)",
+   "note": "12/14 feeds fresh (buyback_radar 67h, capitulation_daily 31h, criticality_summary 31h, desk_briefs 44h, market_risk_components_committed 24h, podcast_catalog 245h, reverse_splits 45h, separations 50h, short_alpha 64h, special_situations 50h, spx_surface 31h, spx_surface.quality_state='unavailable', technical_summary 31h, vol_metrics 31h, warrant_monitor 50h)",
    "violations": [
+    "podcast_catalog: stale (window 240h)",
     "spx_surface: quality_state holds a disallowed value -- the chain snapshot is now the term-state fallback when VIX3M is dark, so its own health cannot go unwatched -- heal: python _system/scripts/build_spx_surface.py (data-pipeline technicals lane, cron 15 2 * * 1-5)"
    ],
-   "violations_total": 1,
+   "violations_total": 2,
    "waived": []
   },
   {
@@ -147,16 +148,18 @@
    "id": "P8",
    "severity": "report",
    "base_severity": "report",
-   "count": 3,
+   "count": 5,
    "delta": "+2",
    "status": "VIOLATIONS",
-   "note": "43 lanes fresh; stale lanes alert through the repository-health supervisor, never through this gate",
+   "note": "41 lanes fresh; stale lanes alert through the repository-health supervisor, never through this gate",
    "violations": [
-    "dashboard-d1-usage: last work-done receipt 196.5h old (window 7h)",
-    "research-quality-main: last work-done receipt 31.7h old (window 18h)",
-    "supervisor: last work-done receipt 13.2h old (window 12h)"
+    "dashboard-d1-usage: last work-done receipt 221.1h old (window 7h)",
+    "data-pipeline-downloads: last work-done receipt 68.7h old (window 56h)",
+    "ls-algo: last work-done receipt 54.3h old (window 54h)",
+    "research-quality-main: last work-done receipt 56.3h old (window 18h)",
+    "valuation: last work-done receipt 57.3h old (window 56h)"
    ],
-   "violations_total": 3,
+   "violations_total": 5,
    "waived": []
   },
   {

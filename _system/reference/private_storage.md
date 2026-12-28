@@ -57,8 +57,11 @@ reader that requires them.
 - Restore every original byte, including whitespace, line endings, source text,
   and paid output. Verify both chunk hashes and the final complete-file hash.
 - Keep the catalog private and reject a changed repository identity. A catalog
-  shard is limited to 1 MiB; total catalog metadata is limited to 200 MiB.
-  Each publication logs the total size and record count, and warns at 80%.
+  shard is limited to 1 MiB; total catalog metadata is limited to 200 MiB. The
+  limit keeps file contents out of the index and bounds what every job loads. The
+  largest of the 256 shards reaches 1 MiB at about 225 MiB in total, so a higher
+  total needs a smaller record format or fewer records, not a larger number.
+  Each publication logs the total size and record count, and warns from 80%.
 - Use an isolated catalog Git cache and alternate publication index. Never reset
   a research-vault checkout. Ref updates are non-forced; stale overlapping
   updates fail closed while independently updated paths remain preserved.
@@ -69,17 +72,17 @@ reader that requires them.
 
 ## Copies that must run current code
 
-Every read checks the catalog limit as well as every write. Code from before the
-200 MiB limit refuses the whole catalog once it passes 100 MiB, with "Private
-catalog exceeds its metadata-only budget". No data is lost, but that copy can
-neither restore nor publish until it updates. Reverting the limit on main has
-the same effect on every job.
+Readers apply the total limit too. A copy that still has the former 100 MiB limit
+refuses the whole catalog once it is larger than that ("Private catalog exceeds
+its metadata-only budget"). No data is lost, but that copy can neither restore
+nor publish until it updates.
 
-The index also has a short entry form that omits a hash or size already stated
-by the path or the single chunk. This code reads both forms but writes the long
-one while `WRITE_SHORT_ENTRIES` in `private_storage.py` is off. Older code
-rejects the whole catalog if it holds one short entry ("Invalid private catalog
-entry"). Turn the constant on only after all of these have this code:
+The smaller record format is a short entry that omits a hash or size already
+stated by the path or the single chunk. The reader accepts both forms. The
+writer keeps the long one while `WRITE_SHORT_ENTRIES` in `private_storage.py` is
+off, because code without `full_entry` rejects the whole catalog if it holds one
+short entry ("Invalid private catalog entry"). Turn the constant on only after
+all of these run code that has `full_entry`:
 
 - Actions runs that started before the merge. Let them finish, or run them again
   as new runs: re-running an old run uses its old commit.

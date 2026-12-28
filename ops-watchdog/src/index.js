@@ -10,7 +10,7 @@ export default {
         console.log(JSON.stringify({
           store: report.store, alerts: report.alerts.length, sent: report.sent,
           supervisor_age_hours: report.supervisor && report.supervisor.age_hours,
-          core_age_hours: report.core && report.core.age_hours,
+          dashboard_age_hours: report.dashboard && report.dashboard.age_hours,
           d1: report.d1 && report.d1.ok ? "ok" : report.d1 && report.d1.error,
         }));
       }),

@@ -1439,7 +1439,7 @@ def build_trends() -> dict:
         if analysis and analysis["direction"] != "steady":
             add_metric(ticker, "news_flow", "news_flow", analysis, "dashboard/data/portfolio_news.json")
 
-    from build_fundamental_series import resolve_ciks  # noqa: WPS433
+    from build_fundamental_series import cached_accounts_read_at, resolve_ciks  # noqa: WPS433
 
     cik_map = resolve_ciks()
     resolvable_ciks = set(cik_map.keys())
@@ -1519,6 +1519,8 @@ def build_trends() -> dict:
     )
     return {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        # When the SEC accounts were read, not when this file was built.
+        "accounts_read_at": cached_accounts_read_at(),
         "ticker_count": len(by_ticker),
         "inflection_count": inflection_count,
         "coverage": {

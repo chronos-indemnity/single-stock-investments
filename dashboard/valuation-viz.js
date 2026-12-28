@@ -127,6 +127,15 @@
       annual_period_or_currency_reconciliation_missing:'Financial periods or currencies need reconciliation.',
       asset_purchases_not_separated_from_upkeep:'Royalty, stream or land purchases need separating from upkeep.',
       holding_company_component_forecast_missing:'Holding-company assets need a cash-flow forecast.',
+      business_kind_needs_own_method:'No model yet: this kind of business needs its own method.',
+      'business_kind_needs_own_method:bank':'No model yet: a bank needs its own method.',
+      'business_kind_needs_own_method:lender':'No model yet: a lender needs its own method.',
+      'business_kind_needs_own_method:insurer':'No model yet: an insurer needs its own method.',
+      'business_kind_needs_own_method:broker':'No model yet: a broker-dealer needs its own method.',
+      'business_kind_needs_own_method:reit':'No model yet: a property trust needs its own method.',
+      'business_kind_needs_own_method:fund':'No model yet: a fund needs its own method.',
+      first_pass_result_implausible:'The first-pass result is too far from the market price to publish. It needs a company-specific model.',
+      'first_pass_result_implausible:no_verified_price':'The first-pass result has no verified price to be checked against, so it is not published.',
       method_specific_forecast_missing:'This business needs a model suited to its economics.',
       instrument_cashflow_schedule_missing:'The security needs a dated payment schedule.',
       issuer_forecast_missing:'An issuer cash-flow forecast is missing.',
@@ -156,7 +165,7 @@
       overlapping_additive_components:'The valuation counts an asset more than once.',
       proof_cashflow_reconciliation_failed:'Cash flows do not reconcile to the valuation.'
     };
-    return [...new Set(String(reason||'').split(';').map(x=>x.trim()).filter(Boolean).map(x=>labels[x.split(':')[0]]||x.replace(/_/g,' ')))].join(' ');
+    return [...new Set(String(reason||'').split(';').map(x=>x.trim()).filter(Boolean).map(x=>labels[x]||labels[x.split(':')[0]]||x.replace(/_/g,' ')))].join(' ');
   }
 
   function displayReturn(t) {

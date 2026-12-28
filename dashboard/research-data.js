@@ -133,6 +133,15 @@
     const out = {low:finite(obj.low)?obj.low:null, base:finite(obj.base)?obj.base:null, high:finite(obj.high)?obj.high:null};
     return (out.low!==null || out.base!==null || out.high!==null) ? out : null;
   }
+  // The stored index is rebuilt by hand, so it can hold a first-pass result the live row has
+  // since refused. The formula was wrong for that company whenever it ran; other models stand.
+  const refused=/business_kind_needs_own_method|first_pass_result_implausible/;
+  function storedModels(t) {
+    const record = completedStore?.[t.ticker], models = record?.models || [];
+    // A version conflict replaces the row's own reason, so read the set-aside forecast too.
+    const reasons = [t.valuation_decision?.calculation_reason, ...(t.archived_forecast?.gaps || []).map(x => x.code)].join(';');
+    return refused.test(reasons) ? models.filter(m => m.tier !== 'first_pass_screen') : models;
+  }
   function completedModels(t) {
     if (!t || !t.ticker) return [];
     const rawD = t.valuation_decision || {};
@@ -149,8 +158,7 @@
       seen.add(sig);
       out.push({...item, pv, irr_pct:irr});
     };
-    const indexed = completedStore?.[t.ticker];
-    for (const m of indexed?.models || []) push(m);
+    for (const m of storedModels(t)) push(m);
 
     // Recover pre-expiry or audit-preserved shared forecast values from the row/shard itself.
     const sf = t.shared_forecast || {};
@@ -262,7 +270,7 @@
     const reasonStr = String(rawD.calculation_reason || '');
     if (rawD.calculation_status === 'identity_gap' || /quote_issuer_mismatch|identity_conflict/.test(reasonStr)) return null;
     const record = completedStore[t.ticker];
-    const models = (record?.models || []).filter(m => !record.issuer_effective || m.as_of >= record.issuer_effective);
+    const models = storedModels(t).filter(m => !record?.issuer_effective || m.as_of >= record.issuer_effective);
     return models.find(m => !m.reference_only && (finite(m.pv?.base) || finite(m.irr_pct?.base)))
       || models.find(m => finite(m.pv?.base) || finite(m.irr_pct?.base))
       || null;
