@@ -1,4 +1,4 @@
-# CRWD — Insider conviction (2026-11-04)
+# CRWD — Insider conviction (2026-12-23)
 
 > Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].
 
@@ -15,9 +15,9 @@
 
 **Routine / planned sales (context):**
 
-- Podbere Burt W.: 710 @ $250.54 on 2026-11-02
-- Podbere Burt W.: 4410 @ $251.81 on 2026-11-02
-- Podbere Burt W.: 2590 @ $252.93 on 2026-11-02
+- Podbere Burt W.: 13049 @ $255.71 on 2026-12-21
+- Podbere Burt W.: 5114 @ $256.56 on 2026-12-21
+- Podbere Burt W.: 14879 @ $257.45 on 2026-12-21
 
 Source: `_system/reference/market-data/insider/CRWD_transactions.csv`.
 Lawrence base IRR unchanged (`in_base_irr: False`).
