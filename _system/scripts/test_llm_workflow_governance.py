@@ -270,12 +270,21 @@ class WorkflowGovernanceTests(unittest.TestCase):
         # Mechanical lanes stay on the cheap default.
         self.assertEqual(llm_call_gate.resolve_model(policy, "vicki_ir", reason="ir_gap"), cheap)
         self.assertEqual(llm_call_gate.resolve_model(policy, "ci_autofix"), cheap)
-        self.assertEqual(llm_call_gate.resolve_model(policy, "marvin_research", reason="new_documents"), cheap)
+        self.assertEqual(llm_call_gate.resolve_model(policy, "marvin_contract_backfill", reason="contract_backfill"), cheap)
         self.assertEqual(llm_call_gate.resolve_model(policy, "investment_committee", task_id="round1-munger"), cheap)
-        # Judgment-heavy lanes escalate: brand-new deep dives and chair synthesis.
-        self.assertEqual(llm_call_gate.resolve_model(policy, "marvin_research", reason="no_deep_dive"), frontier)
-        self.assertEqual(llm_call_gate.resolve_model(policy, "marvin_research", reason="onboard_pending"), frontier)
+        # The judgment-heavy committee step escalates.
         self.assertEqual(llm_call_gate.resolve_model(policy, "investment_committee", task_id="chair-synthesis"), frontier)
+
+    def test_research_runs_use_the_model_the_owner_chose(self):
+        import llm_call_gate
+
+        policy = json.loads((ROOT / "_system" / "config" / "llm_usage_policy.json").read_text(encoding="utf-8"))
+        ladder = policy["model_ladder"]
+        # Owner's instruction of 2026-12-28: every research run, review or new
+        # deep dive, goes to this one model and never to the frontier model.
+        self.assertEqual(ladder["consumers"]["marvin_research"]["model"], "grok-4.7")
+        for reason in policy["consumers"]["marvin_research"]["allowed_reasons"]:
+            self.assertEqual(llm_call_gate.resolve_model(policy, "marvin_research", reason=reason), "grok-4.7", reason)
 
     def test_agent_runners_and_callers_wire_the_model_ladder(self):
         for name in ("marvin_deep_dive.mjs", "committee_task_runner.mjs", "vicki_ir_harvest.mjs"):

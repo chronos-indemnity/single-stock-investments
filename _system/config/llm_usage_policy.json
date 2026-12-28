@@ -2,11 +2,12 @@
   "schema_version": "1.1",
   "valuation_unlimited_daily_calls_from_utc": "2026-12-14",
   "model_ladder": {
-    "notes": "Cheap fast model by default; frontier reserved for judgment-heavy lanes: brand-new deep dives (which include the Milly adversarial pass) and IC chair synthesis. Escalation keys match llm_call_gate.resolve_model.",
+    "notes": "Cheap fast model by default; frontier reserved for IC chair synthesis. Research runs (marvin_research) are pinned to one model by the owner's instruction of 2026-12-28: a consumer's model wins over the ladder, so its frontier_reasons apply again only if that line is removed. Escalation keys match llm_call_gate.resolve_model.",
     "default_model": "composer-2.5",
     "frontier_model": "claude-sonnet-5",
     "consumers": {
       "marvin_research": {
+        "model": "grok-4.7",
         "frontier_reasons": [
           "no_deep_dive",
           "onboard_pending",
