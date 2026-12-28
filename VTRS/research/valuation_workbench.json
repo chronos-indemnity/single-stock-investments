@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "ticker": "VTRS",
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-28",
   "proof_status": "decision_grade",
   "model_level": "stock_specific",
   "model_level_reason": "Valuation methodology explicitly declares this reviewed maturity level.",
@@ -81,7 +81,7 @@
     "unvalued_component_count": 0,
     "unresolved_evidence_count": 0,
     "proof_complete_pct": 100.0,
-    "model_hash": "370fd273ce17ae5738f94002cb8dbc1ace2a0d4fc079f35f6c45c4ffce8b42aa",
+    "model_hash": "1b23c9044f68ed85717025300aed2017bc8e7bb727be651c3b6a6876986d3651",
     "dates": {
       "model_as_of": "2026-09-01",
       "latest_fact_as_of": "2026-03-31",
@@ -113,7 +113,7 @@
     "primary_power_zone": "Capital cycle and normalized industry economics",
     "owner_decision": null,
     "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/marathon_capital_cycle.json, round_1/marks_credit_cycle.json, round_1/pabrai.json.",
-    "forecast_id": "1f7135f3e96e51088e0c031857ab1dca647b1f956c31d6b8f9699848315f0c02",
+    "forecast_id": "c0330cddfe6852123cb592b64858456749f1d207170d8ceaa8de58104a951904",
     "calculation_status": "sync_gap",
     "economic_review_status": null,
     "research_return_available": false,
@@ -1487,7 +1487,7 @@
       }
     ],
     "change_control": {
-      "model_hash": "370fd273ce17ae5738f94002cb8dbc1ace2a0d4fc079f35f6c45c4ffce8b42aa",
+      "model_hash": "1b23c9044f68ed85717025300aed2017bc8e7bb727be651c3b6a6876986d3651",
       "method_versions": [
         "owner_cash_or_dividend_discount@1.0"
       ],
@@ -1715,7 +1715,7 @@
   },
   "freshness": {
     "status": "stale",
-    "as_of": "2026-12-25",
+    "as_of": "2026-12-28",
     "dates": {
       "model_as_of": "2026-09-01",
       "latest_fact_as_of": "2026-03-31",
@@ -1728,9 +1728,9 @@
       "share_basis_as_of": null
     },
     "age_days": {
-      "model_as_of": 115,
-      "latest_fact_as_of": 269,
-      "price_as_of": 116
+      "model_as_of": 118,
+      "latest_fact_as_of": 272,
+      "price_as_of": 119
     },
     "review_threshold_days": {
       "model_as_of": 365,
@@ -1738,7 +1738,7 @@
       "price_as_of": 7
     },
     "warnings": [
-      "price_as_of is 116 days old (review threshold 7)"
+      "price_as_of is 119 days old (review threshold 7)"
     ],
     "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
   }

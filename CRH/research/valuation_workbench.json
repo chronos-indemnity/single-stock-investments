@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "ticker": "CRH",
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-28",
   "proof_status": "decision_grade",
   "model_level": "screening_grade",
   "model_level_reason": "The source-locked automated owner-earnings template uses generic assumption bounds; it is useful for triage but is not stock-specific underwriting.",
@@ -81,7 +81,7 @@
     "unvalued_component_count": 0,
     "unresolved_evidence_count": 0,
     "proof_complete_pct": 100.0,
-    "model_hash": "266eb7a7d608a04622da6806c728c193945deea290a96e8c93aaa0af9fe0de44",
+    "model_hash": "603eb5faaaf99df8c0cf373bacb69e44e1b60ee1bfb376b1ba6ae114d4e18956",
     "dates": {
       "model_as_of": "2026-07-29",
       "latest_fact_as_of": "2026-04-20",
@@ -113,7 +113,7 @@
     "primary_power_zone": "High-return compounder",
     "owner_decision": null,
     "next_action": "Freeze the evidence packet and select three method-independent raters.",
-    "forecast_id": "8b79f266fb3c92f74b5959fd6ff249c7800041cb2e574d52bca2506c69cd33b6",
+    "forecast_id": "2514982df00fe1d1b6a4d4dfe4a516edcf8248c2fab9523df1601481c2d8f0d1",
     "calculation_status": "sync_gap",
     "economic_review_status": null,
     "research_return_available": false,
@@ -3243,7 +3243,7 @@
       }
     ],
     "change_control": {
-      "model_hash": "266eb7a7d608a04622da6806c728c193945deea290a96e8c93aaa0af9fe0de44",
+      "model_hash": "603eb5faaaf99df8c0cf373bacb69e44e1b60ee1bfb376b1ba6ae114d4e18956",
       "method_versions": [
         "owner_earnings_reinvestment_dcf@1.0"
       ],
@@ -3447,7 +3447,7 @@
   },
   "freshness": {
     "status": "stale",
-    "as_of": "2026-12-25",
+    "as_of": "2026-12-28",
     "dates": {
       "model_as_of": "2026-07-29",
       "latest_fact_as_of": "2026-04-20",
@@ -3460,9 +3460,9 @@
       "share_basis_as_of": null
     },
     "age_days": {
-      "model_as_of": 149,
-      "latest_fact_as_of": 249,
-      "price_as_of": 72
+      "model_as_of": 152,
+      "latest_fact_as_of": 252,
+      "price_as_of": 75
     },
     "review_threshold_days": {
       "model_as_of": 365,
@@ -3470,7 +3470,7 @@
       "price_as_of": 7
     },
     "warnings": [
-      "price_as_of is 72 days old (review threshold 7)"
+      "price_as_of is 75 days old (review threshold 7)"
     ],
     "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
   }
