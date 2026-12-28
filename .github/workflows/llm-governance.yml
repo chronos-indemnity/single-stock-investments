@@ -16,6 +16,7 @@ on:
       - "_system/scripts/*marvin*"
       - "_system/scripts/*vicki*"
       - "_system/scripts/*underwriting*"
+      - "_system/prompts/cloud_marvin_runbook.md"
       - "_system/prompts/valuation_underwriting.md"
       - "_system/config/underwriting_policy.json"
       - "_system/scripts/package*.json"
@@ -34,6 +35,7 @@ on:
       - "_system/scripts/*marvin*"
       - "_system/scripts/*vicki*"
       - "_system/scripts/*underwriting*"
+      - "_system/prompts/cloud_marvin_runbook.md"
       - "_system/prompts/valuation_underwriting.md"
       - "_system/config/underwriting_policy.json"
       - "_system/scripts/package*.json"
@@ -54,6 +56,7 @@ jobs:
             _system/ci_autofix
             _system/config
             _system/frameworks
+            _system/prompts
             _system/scripts
             _system/templates
       - uses: actions/setup-python@v5
