@@ -2,21 +2,21 @@
 
 > Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].
 
-**ICS:** 10.0 (exceptional) · **Bull case support:** moderate
+**ICS:** 8.64 (exceptional) · **Bull case support:** moderate
 
 | Scenario | Prior weight | Tilted weight |
 |----------|--------------|---------------|
 | Bear | 20% | 20% |
-| Base | 55% | 40% |
-| Bull | 25% | 40% |
+| Base | 55% | 43% |
+| Bull | 25% | 37% |
 
 | Insider | Date | Shares | Price | Value | Contrib |
 |---------|------|--------|-------|-------|---------|
-| Cisneros Adriana | 2026-11-20 | 21250 | $23.54 | $500225.0 | 1.962 |
-| Cisneros Adriana | 2026-11-20 | 21250 | $23.54 | $500225.0 | 1.957 |
-| LARSON KEITH R | 2025-12-24 | 625 | $80.0 | $50000.0 | 1.935 |
+| Cisneros Adriana | 2026-11-20 | 21250 | $23.54 | $500225.0 | 1.898 |
+| Cisneros Adriana | 2026-11-20 | 21250 | $23.54 | $500225.0 | 1.893 |
 | Cisneros Adriana | 2026-08-31 | 8768 | $57.0 | $499776.0 | 1.271 |
 | Cisneros Adriana | 2026-08-31 | 1384 | $57.79 | $79981.36 | 1.139 |
+| Cisneros Adriana | 2026-11-20 | 1064 | $23.45 | $24950.8 | 0.988 |
 
 **Routine / planned sales (context):**
 
