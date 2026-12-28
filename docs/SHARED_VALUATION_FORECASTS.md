@@ -48,6 +48,21 @@ Missing SBC uses a disclosed 1% dilution sensitivity. These are model assumption
 not sourced facts about future performance. The model anchor only changes when
 the financial observations change, not when a quote changes.
 
+`business_kind.py` decides what kind of business a company is from an override table, its SEC
+industry code and the accounts it reports. Banks, lenders, insurers, broker-dealers, REITs and
+funds get no first-pass forecast, because their operating cash flow is not owner cash; the gap is
+`business_kind_needs_own_method:<kind>`. An unknown kind blocks nothing and is counted in the
+audit summary under `business_kinds`. After adding companies, run
+`python _system/scripts/business_kind.py --refresh` to extend the committed evidence file.
+
+A first-pass result is also withheld (`first_pass_result_implausible`) when its base value is under
+a fifth or over five times the price, when its base return is outside -25% to +25% a year, or when
+there is no price on a verified share basis to check it against. The bounds are constants in
+`automatic_forecast_model.py`.
+
+`dashboard/data/completed_valuations.json` is rebuilt by hand. Until then the site hides a stored
+first-pass result for any company whose live row carries either gap. Reviewed and other models stay.
+
 Holdings, unsuitable method profiles, funds and material minority structures
 cannot silently become operating DCFs or book-value sensitivities. Missing cash,
 share-count, FX, timing and parent-attribution inputs remain specific gaps.

@@ -13,6 +13,7 @@ from datetime import date
 from pathlib import Path
 
 from atomic_io import write_text_if_changed
+from listing_units import resolve_units
 from research_integrity import gate_return_claims
 from tci_return_bridge import build_bridge, number
 from universal_valuation_contract import normalize_forward_cashflow_schedule
@@ -24,6 +25,9 @@ CORE_MAX_MB = 6.0
 # in when the boot row no longer carries it. A value already on the boot row
 # stays, so a detail shard cannot change the score.
 _ROW_FIELDS_FROM_SHARD = ("company", "units", "valuation_decision")
+# The last close per ticker, written by the technicals lane each session.
+DAILY_PRICES = "technical_signals.json"
+PRICE_MAX_AGE_DAYS = 7
 
 
 def read_json(path: Path) -> dict:
@@ -37,7 +41,43 @@ def age(value, as_of: date) -> int | None:
         return None
 
 
-def assess_company(row: dict, model: dict, contract: dict, *, as_of: date) -> dict:
+def load_daily_prices(data_dir: Path) -> dict[str, dict]:
+    """Ticker to its last close, in the feed's units (pence for London)."""
+    record = _load_served_json(data_dir, DAILY_PRICES, required=False) or {}
+    return {ticker: {"price": number((entry.get("latest") or {}).get("close")),
+                     "as_of": entry.get("as_of"), "source": entry.get("source")}
+            for ticker, entry in (record.get("by_ticker") or {}).items()}
+
+
+def in_major_units(daily: dict, units: dict) -> dict:
+    """The daily close in the listing's major currency unit: pounds, never pence.
+
+    The feed quotes London in pence, and a row's own units change from pence to
+    pounds when its forecast is attached. One fixed unit keeps every job that
+    writes this price in agreement. A feed symbol whose exchange trades in
+    another currency, or in one nobody can name, is a different line or a
+    different company, so its price is marked unusable.
+    """
+    symbol = str(daily.get("source") or "").rpartition(":")[2]
+    feed = resolve_units(symbol, None if "." in symbol else "US", overrides={})
+    return {**daily, "price": round(daily["price"] / feed["minor_unit_factor"], 6), "currency": feed["currency"],
+            "units_conflict": not feed["currency"] or feed["currency"] != units.get("currency")}
+
+
+def purchase_price(model_quote: dict, daily: dict | None, units: dict, as_of: date) -> dict:
+    """The daily close when it is usable, otherwise the price the model recorded."""
+    quotes = [dict(model_quote)]
+    if daily and daily.get("price") is not None:
+        quotes.insert(0, in_major_units(daily, units))
+    for quote in quotes:
+        quote["age_days"] = age(quote["as_of"], as_of)
+        quote["ok"] = bool(quote["price"] is not None and quote["price"] > 0 and quote["source"]
+            and quote["age_days"] is not None and 0 <= quote["age_days"] <= PRICE_MAX_AGE_DAYS
+            and not quote.get("units_conflict"))
+    return next((quote for quote in quotes if quote["ok"]), quotes[0])
+
+
+def assess_company(row: dict, model: dict, contract: dict, *, as_of: date, daily_price: dict | None = None) -> dict:
     ticker = row["ticker"]
     decision = row.get("valuation_decision") or {}
     value = contract.get("valuation") or decision
@@ -48,9 +88,11 @@ def assess_company(row: dict, model: dict, contract: dict, *, as_of: date) -> di
     level = contract.get("model_level") or decision.get("model_level") or "unmodeled"
     price = number(market.get("price_per_share", decision.get("price_per_share", inputs.get("price"))))
     price_date = market.get("price_as_of") or dates.get("price_as_of") or inputs.get("price_as_of")
-    price_age = age(price_date, as_of)
-    price_source = market.get("price_source") or inputs.get("price_source")
-    price_ok = price is not None and price > 0 and price_age is not None and 0 <= price_age <= 7 and bool(price_source)
+    model_quote = {"price": price, "as_of": price_date, "source": market.get("price_source") or inputs.get("price_source")}
+    quote = purchase_price(model_quote, daily_price, row.get("units") or {}, as_of)
+    # A return was calculated at the model's own price. Today's close must not
+    # make an old return look current.
+    return_price_ok = purchase_price(model_quote, None, {}, as_of)["ok"]
     requirements = []
 
     def require(key, label, ready, action, source, detail=None):
@@ -62,9 +104,10 @@ def assess_company(row: dict, model: dict, contract: dict, *, as_of: date) -> di
     substantive = bool(model) and method not in {None, "", "price_stub", "pending", "proof_first_automated"}
     require("model", "Company model", substantive,
         "Build the issuer-specific model; choose its business, asset, or catalyst method before estimating returns.", model_ref, method or "Source model absent")
-    require("price", "Dated purchase price", price_ok,
-        "Record a positive listing-currency quote, provider, and observation date within seven days; reject future dates.", contract_ref + "#market",
-        {"price": price, "as_of": price_date, "age_days": price_age, "source": price_source})
+    price_ref = f"dashboard/data/{DAILY_PRICES}" if "units_conflict" in quote else contract_ref + "#market"
+    require("price", "Dated purchase price", quote["ok"],
+        "Record a positive listing-currency quote, provider, and observation date within seven days; reject future dates.", price_ref,
+        {key: value for key, value in quote.items() if key != "ok"})
     shares = number(market.get("fully_diluted_shares", inputs.get("shares_outstanding")))
     if shares is None and number(inputs.get("shares_millions")) is not None:
         shares = number(inputs["shares_millions"]) * 1_000_000
@@ -113,9 +156,10 @@ def assess_company(row: dict, model: dict, contract: dict, *, as_of: date) -> di
         "Resolve unpriced material components, calculation/source errors, ownership overlaps, and proof blockers; rerun the canonical compiler.", contract_ref + "#evidence",
         {"blockers": evidence.get("blockers") or [], "validation_errors": evidence.get("validation_errors") or [], "proof_complete_pct": proof.get("proof_complete_pct")})
     returns = value.get("forward_return_at_price_pct") or {}
-    publication_ok = decision.get("return_publishable") is True and value.get("forward_return_status") == "available" and all(number(returns.get(k)) is not None for k in ("low", "base", "high"))
+    publication_ok = decision.get("return_publishable") is True and value.get("forward_return_status") == "available" and all(number(returns.get(k)) is not None for k in ("low", "base", "high")) and return_price_ok
     require("publication", "Canonical return eligibility", publication_ok,
-        "Compile and review the dated schedule under the existing contract; keep owner capital authorization separate.", contract_ref + "#valuation.forward_return_status", value.get("forward_return_reason"))
+        "Compile and review the dated schedule under the existing contract; keep owner capital authorization separate.", contract_ref + "#valuation.forward_return_status",
+        value.get("forward_return_reason") or (None if return_price_ok else "No dated price within seven days behind the calculated return."))
     ready = all(r["status"] == "ready" for r in requirements)
     if not model or method in {None, "", "price_stub", "pending"}:
         group = "build_model"
@@ -135,7 +179,7 @@ def assess_company(row: dict, model: dict, contract: dict, *, as_of: date) -> di
         "source_refs": [model_ref, contract_ref]}
 
 
-def build_report(rows: list[dict], root: Path, as_of: date) -> dict:
+def build_report(rows: list[dict], root: Path, as_of: date, daily_prices: dict[str, dict] | None = None) -> dict:
     tickers = [r.get("ticker") for r in rows]
     if not tickers or not all(tickers) or len(set(tickers)) != len(tickers):
         raise ValueError("IRR coverage requires a nonempty universe of unique tickers.")
@@ -148,7 +192,8 @@ def build_report(rows: list[dict], root: Path, as_of: date) -> dict:
             document, _=read_resolved_json(root, relative)
         return document
     companies = [assess_company(row, evidence(f'{row["ticker"]}/research/valuation.json'),
-        evidence(f'{row["ticker"]}/research/valuation_contract.json'), as_of=as_of) for row in rows]
+        evidence(f'{row["ticker"]}/research/valuation_contract.json'), as_of=as_of,
+        daily_price=(daily_prices or {}).get(row["ticker"])) for row in rows]
     return report_for_companies(companies, as_of)
 
 
@@ -252,7 +297,7 @@ def publish(data_dir: Path, root: Path, as_of: date, *, check=False) -> dict:
     public_core_path = data_dir / "core.json"
     public_core = read_json(public_core_path)
     rows = universe_rows(data_dir)
-    report = build_report(rows, root, as_of)
+    report = build_report(rows, root, as_of, load_daily_prices(data_dir))
     serialized = json.dumps(report, ensure_ascii=False, separators=(",", ":")) + "\n"
     path = data_dir / "irr_readiness.json"
     by_ticker = {company["ticker"]: company for company in report["companies"]}

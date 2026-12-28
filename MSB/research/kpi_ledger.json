@@ -1,6 +1,6 @@
 {
   "ticker": "MSB",
-  "as_of": "2026-12-20",
+  "as_of": "2026-12-27",
   "theme_ids": [
     "gold_royalties"
   ],
@@ -23,7 +23,7 @@
       "status": "pass",
       "source": "https://www.sec.gov/Archives/edgar/data/65172/000110465926046864/msb-20260131xex13.htm",
       "evidence_tier": "filing",
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-27",
       "binds_to": {
         "valuation_path": "component_valuation.components[0].valuation.calculation_proof.inputs[0]",
         "on_fail": "human_review",
@@ -38,7 +38,7 @@
         "form": "10-K",
         "end": "2026-01-31",
         "primary_url": "https://www.sec.gov/Archives/edgar/data/65172/000110465926046864/msb-20260131x10k.htm",
-        "text_sha256": "951820d988f5044a8be8b381479bc66d91421416f5bcfe42383193e8af64ecde"
+        "text_sha256": "272f68aa362733824698d9905596fb705b938a9c7750543a7700aea8c0b59355"
       }
     },
     {
@@ -51,13 +51,13 @@
         "horizon": "listing"
       },
       "actual": {
-        "value": 13.6899995803833,
-        "as_of": "2026-12-18"
+        "value": 14.600000381469727,
+        "as_of": "2026-12-24"
       },
       "status": "pass",
       "source": "theme:msb_close_usd",
       "evidence_tier": "market",
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-27",
       "binds_to": {
         "valuation_path": "inputs.price",
         "on_fail": "stance_only"

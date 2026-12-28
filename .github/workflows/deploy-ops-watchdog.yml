@@ -2,14 +2,25 @@ name: Deploy Ops Watchdog (Cloudflare)
 
 # Deploys ops-watchdog/, the Cloudflare Worker that watches the repository
 # health supervisor from outside GitHub (see ops-watchdog/wrangler.toml).
-# Push to ops-watchdog/** on main only: no manual trigger (the governance test
-# bans manual run buttons outside its allowlist) and no schedule -- the Worker
-# carries its own cron. Same wrangler-action pattern as the OAuth proxy.
+# Two ways in, both of which deploy main: a push to ops-watchdog/** or to this
+# file, and the "ops-watchdog-release" event. The event exists for bot merges.
+# The automatic merge squashes with GITHUB_TOKEN, and a push made with that
+# token starts no workflow, so the push trigger never fires for it: three
+# watchdog changes merged that way in October 2026 reached Cloudflare only
+# when a person merged the next one. dashboard_after_merge.py sends the event
+# after such a merge. No manual trigger (the governance test bans manual run
+# buttons outside its allowlist) and no schedule -- the Worker carries its own
+# cron. Same wrangler-action pattern as the OAuth proxy. Every deploy ends by
+# posting one line through the alert webhook, so a webhook that cannot post
+# fails the deploy instead of staying hidden until the day the Worker needs it.
 on:
   push:
     branches: [main]
     paths:
       - "ops-watchdog/**"
+      - ".github/workflows/deploy-ops-watchdog.yml"
+  repository_dispatch:
+    types: [ops-watchdog-release]
 
 permissions:
   contents: read
@@ -76,3 +87,18 @@ jobs:
             SLACK_WEBHOOK_URL
             CF_API_TOKEN
             CF_ACCOUNT_ID
+      - name: Prove the alert webhook with a deploy receipt
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          # The Worker posts only when something is wrong. Send one line
+          # through the secret it was just given, and fail unless Slack
+          # answers "ok".
+          set -euo pipefail
+          text="[ops-watchdog] Deployed ${GITHUB_SHA::7}. Site watchdog alerts reach this channel."
+          answer=$(curl -sS --max-time 20 -X POST -H "Content-Type: application/json" \
+            --data "{\"text\":\"$text\"}" "$SLACK_WEBHOOK_URL")
+          if [ "$answer" != "ok" ]; then
+            echo "::error::Slack did not accept the deploy receipt: $answer"
+            exit 1
+          fi

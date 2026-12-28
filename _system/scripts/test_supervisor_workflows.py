@@ -145,10 +145,14 @@ class OpsWatchdogDeploy(unittest.TestCase):
     def setUpClass(cls):
         cls.text = read("deploy-ops-watchdog.yml")
 
-    def test_deploys_only_on_a_push_to_its_own_tree(self):
+    def test_deploys_on_a_push_to_its_own_tree_or_the_bot_merge_event(self):
+        # A bot merge is a push made with GITHUB_TOKEN, which starts no workflow,
+        # so the push trigger alone left bot-merged watchdog changes undeployed.
+        # The event is the second way in; a manual run button is still banned.
         spec = lr.parse_workflow(self.text)
-        self.assertEqual(spec["triggers"], {"push"})
+        self.assertEqual(spec["triggers"], {"push", "repository_dispatch"})
         self.assertIn('      - "ops-watchdog/**"', self.text)
+        self.assertIn("  repository_dispatch:\n    types: [ops-watchdog-release]\n", self.text)
         self.assertNotRegex(self.text, r"(?m)^\s{2}workflow_dispatch:\s*$")
 
     def test_tests_gate_the_deploy_and_secrets_become_worker_secrets(self):
@@ -158,6 +162,19 @@ class OpsWatchdogDeploy(unittest.TestCase):
         secrets_block = self.text.split("secrets: |", 1)[1]
         for name in ("SLACK_WEBHOOK_URL", "CF_API_TOKEN", "CF_ACCOUNT_ID"):
             self.assertIn(name, secrets_block)
+
+    def test_each_deploy_proves_the_alert_webhook(self):
+        # The Worker posts only on an alert, so a deploy is the one moment a
+        # bad webhook can be caught: the receipt comes after the upload, uses
+        # the same secret, and anything but Slack's "ok" fails the job.
+        self.assertIn('      - ".github/workflows/deploy-ops-watchdog.yml"', self.text)
+        receipt = self.text.split("Prove the alert webhook with a deploy receipt", 1)[1]
+        self.assertLess(self.text.index("cloudflare/wrangler-action@v3"),
+                        self.text.index("Prove the alert webhook with a deploy receipt"))
+        self.assertIn("SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}", receipt)
+        self.assertIn('"$SLACK_WEBHOOK_URL"', receipt)
+        self.assertIn('if [ "$answer" != "ok" ]; then', receipt)
+        self.assertIn("exit 1", receipt)
 
     def test_the_worker_has_no_d1_binding(self):
         config = (ROOT / "ops-watchdog" / "wrangler.toml").read_text(encoding="utf-8")

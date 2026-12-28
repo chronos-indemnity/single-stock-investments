@@ -405,7 +405,11 @@ SURFACES: list[dict] = [
         "lane": "data-pipeline-intake-full",
         "kind": "file",
         "path": "dashboard/data/kpi_trends.json",
-        "stamp_fields": ["generated_at"],
+        # The file is rebuilt nightly from cached SEC accounts, so its build
+        # time says nothing about them. 240 hours is
+        # build_fundamental_series.ACCOUNTS_STALE_DAYS.
+        "stamp_fields": ["accounts_read_at"],
+        "max_age_hours": 240,
         "healer": _INTAKE,
     },
     {
@@ -819,7 +823,14 @@ def build_feed_status(root: Path | None = None, now: datetime | None = None, *, 
                 stamp = ((doc.get("health") or {}).get("prices") or {}).get("session")
             if spec["id"] == "criticality" and isinstance(doc, dict):
                 stamp = us_close(doc)
+            if spec["id"] == "inflections" and isinstance(doc, dict):
+                from build_fundamental_series import accounts_date_behind
+                stamp = accounts_date_behind(doc, root)
             status = classify_feed(exists, stamp, max_age, moment, empty=empty and exists)
+            if spec["id"] == "inflections" and status == "unreadable":
+                # The file is fine. Accounts of unknown age are treated as old.
+                stamp, status = None, "stale"
+                review["detail"] = "Read date not recorded"
             if session_field and exists:
                 status = session_status(stamp, moment)
             if spec["id"] in {"compounders", "serial-acquirers"} and exists and stamp:

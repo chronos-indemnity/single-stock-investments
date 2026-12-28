@@ -1,6 +1,6 @@
 {
   "ticker": "APLD",
-  "as_of": "2026-12-20",
+  "as_of": "2026-12-27",
   "theme_ids": [
     "ai_power_land",
     "macro_regime"
@@ -18,12 +18,12 @@
       },
       "actual": {
         "value": 467.3,
-        "as_of": "2026-12-20"
+        "as_of": "2026-12-27"
       },
       "status": "pass",
       "source": "theme:hyperscaler_capex_ttm_usd_bn",
       "evidence_tier": "derived_filing",
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-27",
       "binds_to": {
         "valuation_path": "context_overlay.themes[0].indicators[0]",
         "on_fail": "human_review",
@@ -124,13 +124,13 @@
         "horizon": "power_cost_ceiling"
       },
       "actual": {
-        "value": 3.571000099182129,
-        "as_of": "2026-12-18"
+        "value": 3.125999927520752,
+        "as_of": "2026-12-24"
       },
       "status": "pass",
       "source": "theme:henry_hub_gas",
       "evidence_tier": "market",
-      "last_checked": "2026-12-20",
+      "last_checked": "2026-12-27",
       "binds_to": {
         "valuation_path": "context_overlay.themes[0]",
         "on_fail": "human_review",

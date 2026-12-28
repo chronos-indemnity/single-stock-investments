@@ -257,14 +257,15 @@
       : spun && spun > allowed && days(spun, since) < 365 ? `Shareholders were handed another business on ${nice(spun)}, and the ${name} does not say it leaves that out`
       : model && number(filed) && beyond(filed / model.shares_m, SHARE_GAP) ? `The model counts ${Math.round(model.shares_m)}m shares and the latest report ${Math.round(filed)}m` : null);
     // `wrong` also hides the returns on the company page: they would be figures a share that no longer fit the price.
-    const update = reason => ({ state: 'update', label: LABELS.update, reason, wrong: !!wrong, model_as_of: stops || made || last || pass || null });
+    // `unloaded` marks a file that did not arrive, which says nothing about the model.
+    const update = (reason, more = {}) => ({ state: 'update', label: LABELS.update, reason, wrong: !!wrong, model_as_of: stops || made || last || pass || null, ...more });
     if (review) return update(`Under review since ${nice(review.since)}: ${review.reason}`);
     if (!model && !other) return update(pass ? `Only an automatic first pass, from ${nice(pass)}. No one has reviewed it` : last ? `Last model is from ${nice(last)}` : 'No model yet');
     if (!number(price) || price <= 0 || !priced) return update('No price');
     if (old(priced, policy?.models.max_price_age_days ?? 7)) return update(`Last price is from ${nice(priced)}`);
-    if (model && !policy) return update('Limits are not loaded');
+    if (model && !policy) return update('Limits are not loaded', { unloaded: true });
     if (wrong) return update(wrong);
-    if (!reports.loaded) return update('Report dates have not loaded');
+    if (!reports.loaded) return update('Report dates have not loaded', { unloaded: true });
     const { model: used, carried, refused } = model ? current(model, found, policy, price) : {}, reaches = carried?.to || stops;
     if (refused) return update(refused);
     if (newest && (reaches ? newest.period > reaches : (newest.filed || newest.period) > made)) return update(`New results to ${nice(newest.period)}. The ${name} ${reaches ? `stops at ${nice(reaches)}` : `is from ${nice(made)}`}`);
@@ -421,7 +422,7 @@
 
   global.CompounderDesk = Object.freeze({
     engine: { fair_pct: BUYER_RETURN, yearly, project, irr, outcome, priceFor, growthNeeded, lowExit, parts, summary, egregious, confidence, returnFor, targets, bringForward },
-    LABELS, ORDER, decide, callPlan, sizeFor, load, holding, treasury, nice,
+    LABELS, ORDER, decide, callPlan, sizeFor, load, holding, treasury, nice, plain, listings,
     get desk() { return desk; }, get positions() { return positions; }, get reason() { return reason; },
     /** Tests and the local preview put a file in place of the two requests. */
     use(file, held) { desk = file; positions = held; next = Date.now() + 300000; reason = file ? null : 'none'; global.dispatchEvent?.(new Event('compounder-desk')); },
