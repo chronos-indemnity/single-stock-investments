@@ -17,7 +17,7 @@ The market may be pricing American Express as a mature compounder whose premium 
 - Base return: pending
 
 ## Key assumptions (stable)
-- Price today: **$306.86** (source: Yahoo AXP close 2026-12-28)
+- Price today: **$333.2** (source: Yahoo AXP close 2026-08-28)
 - Normalized owner earnings: **$16,003M** (source: us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0000004962-26-000080; form 10-K)
 - Cash: **$45,243M** (source: us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0000004962-26-000322; form 10-Q)
 - Debt: **$57,017M** (source: us-gaap:LongTermDebt; accession 0000004962-26-000322; form 10-Q)
@@ -25,15 +25,6 @@ The market may be pricing American Express as a mature compounder whose premium 
 - Reinvestment rate: **35.0%** (source: Versioned initial bounds; refresh from the issuer reinvestment ledger.)
 - Incremental after-tax ROIC: **18.0%** (source: Conservative bounded starting cases pending a longer primary-source capital bridge.)
 - Discount rate: **10.0%** (source: Approved risk bounds for the automated first pass.)
-
-## Core compounder research monitoring
-- Diagnostic 7-year cash-flow IRR: None% per year; status gap. Research only.
-- Buy bands: withheld; model screening_grade.
-- Milly adversarial pass pending (`adversarial_2026-08-21.md`) (source: AXP/research/thesis_card.json)
-- Reinvestment rate and incremental return on capital are versioned bounds, not filing-derived (source: AXP/research/thesis_card.json)
-- Promote any third-party American Express research before base annual return use (source: AXP/research/thesis_card.json)
-- Confirm stance versus **~15%** hurdle at current price (source: AXP/research/thesis_card.json)
-- Typed moat-impairment falsifiers are missing. (source: AXP/research/valuation_contract.json)
 
 ## Open questions (stable)
 - Milly adversarial pass pending (`adversarial_2026-08-21.md`)
@@ -58,11 +49,11 @@ The market may be pricing American Express as a mature compounder whose premium 
 ## Filing digest excerpt (semi-stable)
 # Filing digest — AXP
 
-**Generated:** 2026-12-28  
+**Generated:** 2026-09-03  
 **Agent:** Marvin (`build_filing_evidence.py`)  
 **Inventory:** `AXP/research/evidence/document_inventory.json`  
 
-Documents in folder: **264** (all listed below; Tier 1–3 extracted or keyword-scanned).
+Documents in folder: **67** (all listed below; Tier 1–3 extracted or keyword-scanned).
 
 ## Document inventory
 
@@ -70,9 +61,9 @@ Documents in folder: **264** (all listed below; Tier 1–3 extracted or keyword-
 |------|------|-----------|------|-------|
 | partial | 10-K | 2022-02-11 | `investor-documents/sec-edgar/10-K_20220211_rpt20211231_acc0000004962_22_000008.htm` | 30057 |
 | partial | 10-K | 2023-02-10 | `investor-documents/sec-edgar/10-K_20230210_rpt20221231_acc0000004962_23_000006.htm` | 30057 |
-| full | 10-K | 2024-02-09 | `investor-documents/sec-edgar/10-K_20240209_rpt20231231_acc0000004962_24_000013.htm` | 788284 |
-| full | 10-K | 2025-02-07 | `investor-documents/sec-edgar/10-K_20250207_rpt20241231_acc0000004962_25_000016.htm` | 807473 |
-| full | 10-K | 2026-02-06 | `investor-documents/sec-edgar/10-K_20260206_rpt20251231_acc0000004962_26_000080.htm` | 806642 |
+| full | 10-K | 2024-02-09 | `investor-documents/sec-edgar/10-K_20240209_rpt20231231_acc0000004962_24_000013.htm` | 730824 |
+| full | 10-K | 2025-02-07 | `investor-documents/sec-edgar/10-K_20250207_rpt20241231_acc0000004962_25_000016.htm` | 750489 |
+| full | 10-K | 2026-02-06 | `investor-documents/sec-edgar/10-K_20260206_rpt20251231_acc0000004962_26_000080.htm` | 747725 |
 | scan | 10-Q | 2021-10-22 | `investor-documents/sec-edgar/10-Q_20211022_rpt20210930_acc0000004962_21_000060.htm` | 8056 |
 | scan | 10-Q | 2022-04-22 | `investor-documents/sec-edgar/10-Q_20220422_rpt20220331_acc0000004962_22_000028.htm` | 8056 |
 | scan | 10-Q | 2022-07-22 | `investor-documents/sec-edgar/10-Q_20220722_rpt20220630_acc0000004962_22_000041.htm` | 8056 |
@@ -81,46 +72,46 @@ Documents in folder: **264** (all listed below; Tier 1–3 extracted or keyword-
 | scan | 10-Q | 2023-07-25 | `investor-documents/sec-edgar/10-Q_20230725_rpt20230630_acc0000004962_23_000028.htm` | 8056 |
 | scan | 10-Q | 2023-10-20 | `investor-documents/sec-edgar/10-Q_20231020_rpt20230930_acc0000004962_23_000038.htm` | 8056 |
 | scan | 10-Q | 2024-04-19 | `investor-documents/sec-edgar/10-Q_20240419_rpt20240331_acc0000004962_24_000031.htm` | 8056 |
-| full | 10-Q | 2024-07-19 | `investor-documents/sec-edgar/10-Q_20240719_rpt20240630_acc0000004962_24_000052.htm` | 375992 |
+| full | 10-Q | 2024-07-19 | `investor-documents/sec-edgar/10-Q_20240719_rpt20240630_acc0000004962_24_000052.htm` | 325088 |
 | partial | 10-Q | 2024-10-18 | `investor-documents/sec-edgar/10-Q_20241018_rpt20240930_acc0000004962_24_000068.htm` | 30057 |
-| partial | 10-Q | 2025-04-18 | `investor-documents/sec-edgar/10-Q_20250418_rpt20250331_acc0000004962_25_000045.htm` | 30056 |
-| full | 10-Q | 2025-07-18 | `investor-documents/sec-edgar/10-Q_20250718_rpt20250630_acc0000004962_25_000083.htm` | 409790 |
+| partial | 10-Q | 2025-04-18 | `investor-documents/sec-edgar/10-Q_20250418_rpt20250331_acc0000004962_25_000045.htm` | 30058 |
+| full | 10-Q | 2025-07-18 | `investor-documents/sec-edgar/10-Q_20250718_rpt20250630_acc0000004962_25_000083.htm` | 340048 |
 | partial | 10-Q | 2025-10-17 | `investor-documents/sec-edgar/10-Q_20251017_rpt20250930_acc0000004962_25_000222.htm` | 30057 |
-| partial | 10-Q | 2026-04-23 | `investor-documents/sec-edgar/10-Q_20260423_rpt20260331_acc0000004962_26_000192.htm` | 30057 |
-| full | 10-Q | 2026-07-24 | `investor-documents/sec-edgar/10-Q_20260724_rpt20260630_acc0000004962_26_000322.htm` | 390226 |
+| partial | 10-Q | 2026-04-23 | `investor-documents/sec-edgar/10-Q_20260423_rpt20260331_acc0000004962_26_000192.htm` | 30058 |
+| full | 10-Q | 2026-07-24 | `investor-documents/sec-edgar/10-Q_20260724_rpt20260630_acc0000004962_26_000322.htm` | 327287 |
 | scan | proxy | 2023-03-17 | `investor-documents/sec-edgar/DEF 14A_20230317_rpt_acc0001193125_23_073923.htm` | 8056 |
 | scan | proxy | 2024-03-15 | `investor-documents/sec-edgar/DEF 14A_20240315_rpt20240506_acc0001193125_24_068837.htm` | 8056 |
-| scan | proxy | 2025-03-14 | `investor-documents/sec-edgar/DEF 14A_20250314_rpt20250429_acc0001193125_25_054588.htm` | 8055 |
-| full | proxy | 2026-03-25 | `investor-documents/sec-edgar/DEF 14A_20260325_rpt20260505_acc0001104659_26_034163.htm` | 376259 |
-| scan | 8-K | 2025-07-25 | `investor-documents/sec-edgar/8-K_20250725_rpt20250725_acc0000004962_25_000128.htm` | 4316 |
-| scan | 8-K | 2025-08-15 | `investor-documents/sec-edgar/8-K_20250815_rpt20250815_acc0000004962_25_000157.htm` | 6098 |
-| scan | 8-K | 2025-09-15 | `investor-documents/sec-edgar/8-K_20250915_rpt20250915_acc0000004962_25_000172.htm` | 6119 |
-| scan | 8-K | 2025-09-29 | `investor-documents/sec-edgar/8-K_20250929_rpt20250929_acc0000004962_25_000177.htm` | 3521 |
-| scan | 8-K | 2025-10-15 | `investor-documents/sec-edgar/8-K_20251015_rpt20251015_acc0000004962_25_000210.htm` | 6357 |
+| scan | proxy | 2025-03-14 | `investor-documents/sec-edgar/DEF 14A_20250314_rpt20250429_acc0001193125_25_054588.htm` | 8056 |
+| full | proxy | 2026-03-25 | `investor-documents/sec-edgar/DEF 14A_20260325_rpt20260505_acc0001104659_26_034163.htm` | 373208 |
+| scan | 8-K | 2025-07-25 | `investor-documents/sec-edgar/8-K_20250725_rpt20250725_acc0000004962_25_000128.htm` | 4291 |
+| scan | 8-K | 2025-08-15 | `investor-documents/sec-edgar/8-K_20250815_rpt20250815_acc0000004962_25_000157.htm` | 6073 |
+| scan | 8-K | 2025-09-15 | `investor-documents/sec-edgar/8-K_20250915_rpt20250915_acc0000004962_25_000172.htm` | 6094 |
+| scan | 8-K | 2025-09-29 | `investor-documents/sec-edgar/8-K_20250929_rpt20250929_acc0000004962_25_000177.htm` | 3496 |
+| scan | 8-K | 2025-10-15 | `investor-documents/sec-edgar/8-K_20251015_rpt20251015_acc0000004962_25_000210.htm` | 6332 |
 | scan | 8-K | 2025-10-17 | `investor-documents/sec-edgar/8-K_20251017_rpt20251017_acc0000004962_25_000218.htm` | 8056 |
-| scan | 8-K | 2025-10-24 | `investor-documents/sec-edgar/8-K_20251024_rpt20251024_acc0000004962_25_000231.htm` | 3935 |
-| scan | 8-K | 2025-11-17 | `investor-documents/sec-edgar/8-K_20251117_rpt20251117_acc0000004962_25_000259.htm` | 6157 |
-| scan | 8-K | 2025-12-15 | `investor-documents/sec-edgar/8-K_20251215_rpt20251215_acc0000004962_25_000265.htm` | 6167 |
-| scan | 8-K | 2026-01-15 | `investor-documents/sec-edgar/8-K_20260115_rpt20260115_acc0000004962_26_000028.htm` | 6414 |
+| scan | 8-K | 2025-10-24 | `investor-documents/sec-edgar/8-K_20251024_rpt20251024_acc0000004962_25_000231.htm` | 3910 |
+| scan | 8-K | 2025-11-17 | `investor-documents/sec-edgar/8-K_20251117_rpt20251117_acc0000004962_25_000259.htm` | 6132 |
+| scan | 8-K | 2025-12-15 | `investor-documents/sec-edgar/8-K_20251215_rpt20251215_acc0000004962_25_000265.htm` | 6142 |
+| scan | 8-K | 2026-01-15 | `investor-documents/sec-edgar/8-K_20260115_rpt20260115_acc0000004962_26_000028.htm` | 6389 |
 | scan | 8-K | 2026-01-30 | `investor-documents/sec-edgar/8-K_20260130_rpt20260130_acc0000004962_26_000037.htm` | 8056 |
-| scan | 8-K | 2026-02-10 | `investor-documents/sec-edgar/8-K_20260210_rpt20260210_acc0000004962_26_000094.htm` | 4971 |
-| scan | 8-K | 2026-02-17 | `investor-documents/sec-edgar/8-K_20260217_rpt20260217_acc0000004962_26_000102.htm` | 6181 |
-| scan | 8-K | 2026-02-25 | `investor-documents/sec-edgar/8-K_20260225_rpt20260225_acc0000004962_26_000107.htm` | 5044 |
-| scan | 8-K | 2026-03-02 | `investor-documents/sec-edgar/8-K_20260302_rpt20260302_acc0000004962_26_000112.htm` | 3306 |
-| scan | 8-K | 2026-03-16 | `investor-documents/sec-edgar/8-K_20260316_rpt20260316_acc0000004962_26_000121.htm` | 6175 |
-| scan | 8-K | 2026-04-15 | `investor-documents/sec-edgar/8-K_20260415_rpt20260415_acc0000004962_26_000148.htm` | 6346 |
-| scan | 8-K | 2026-04-23 | `investor-documents/sec-edgar/8-K_20260423_rpt20260423_acc0000004962_26_000188.htm` | 8056 |
-| scan | 8-K | 2026-05-04 | `investor-documents/sec-edgar/8-K_20260504_rpt20260504_acc0000004962_26_000203.htm` | 4853 |
-| scan | 8-K | 2026-05-04 | `investor-documents/sec-edgar/8-K_20260504_rpt20260504_acc0000004962_26_000207.htm` | 3916 |
-| scan | 8-K | 2026-05-07 | `investor-documents/sec-edgar/8-K_20260507_rpt20260505_acc0000004962_26_000231.htm` | 5363 |
-| scan | 8-K | 2026-05-15 | `investor-documents/sec-edgar/8-K_20260515_rpt20260515_acc0000004962_
+| scan | 8-K | 2026-02-10 | `investor-documents/sec-edgar/8-K_20260210_rpt20260210_acc0000004962_26_000094.htm` | 4946 |
+| scan | 8-K | 2026-02-17 | `investor-documents/sec-edgar/8-K_20260217_rpt20260217_acc0000004962_26_000102.htm` | 6156 |
+| scan | 8-K | 2026-02-25 | `investor-documents/sec-edgar/8-K_20260225_rpt20260225_acc0000004962_26_000107.htm` | 5019 |
+| scan | 8-K | 2026-03-02 | `investor-documents/sec-edgar/8-K_20260302_rpt20260302_acc0000004962_26_000112.htm` | 3281 |
+| scan | 8-K | 2026-03-16 | `investor-documents/sec-edgar/8-K_20260316_rpt20260316_acc0000004962_26_000121.htm` | 6150 |
+| scan | 8-K | 2026-04-15 | `investor-documents/sec-edgar/8-K_20260415_rpt20260415_acc0000004962_26_000148.htm` | 6321 |
+| scan | 8-K | 2026-04-23 | `investor-documents/sec-edgar/8-K_20260423_rpt20260423_acc0000004962_26_000188.htm` | 8055 |
+| scan | 8-K | 2026-05-04 | `investor-documents/sec-edgar/8-K_20260504_rpt20260504_acc0000004962_26_000203.htm` | 4828 |
+| scan | 8-K | 2026-05-04 | `investor-documents/sec-edgar/8-K_20260504_rpt20260504_acc0000004962_26_000207.htm` | 3891 |
+| scan | 8-K | 2026-05-07 | `investor-documents/sec-edgar/8-K_20260507_rpt20260505_acc0000004962_26_000231.htm` | 5338 |
+| scan | 8-K | 2026-05-15 | `investor-documents/sec-edgar/8-K_20260515_rpt20260515_acc0000004962_2
 
 ## Canonical pointers (open only when needed)
-- deep_dive: AXP/research/deep_dive_2026-08-21.md (sha256 sha256:dd1f0efecc3cab01...)
-- filing_digest: AXP/research/evidence/filing_digest.md (sha256 sha256:f13746f83a10f387...)
-- adversarial: AXP/research/adversarial_2026-08-21.md (sha256 sha256:425132466318eec3...)
-- valuation: AXP/research/valuation.json (sha256 sha256:319393829247bd61...)
-- thesis_card: AXP/research/thesis_card.json (sha256 sha256:298084f2618c0777...)
+- deep_dive: AXP/research/deep_dive_2026-08-21.md (sha256 sha256:97dd5775d1707f3c...)
+- filing_digest: AXP/research/evidence/filing_digest.md (sha256 sha256:597ee7aa155bfa4d...)
+- adversarial: AXP/research/adversarial_2026-08-21.md (sha256 sha256:69d79b13faac4009...)
+- valuation: AXP/research/valuation.json (sha256 sha256:bf9d3f30a98bcb0b...)
+- thesis_card: AXP/research/thesis_card.json (sha256 sha256:49d9ef0a3d446afe...)
 - cross_check: AXP/research/cross_check_third_party_2026-08-21.md (sha256 sha256:626fa90eb6ee23d1...)
 
 ## Excluded from this pack

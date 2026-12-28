@@ -1,8 +1,8 @@
 {
- "run_date": "2026-12-27",
- "git_head": "f937d7c974b73f745ac21db4fe95189cb1040d28",
- "nodes": 9082,
- "edges": 7876,
+ "run_date": "2026-12-28",
+ "git_head": "4b7117a198c89f5cfa95355f62ce66bca4786bc3",
+ "nodes": 9081,
+ "edges": 7878,
  "exit_code": 1,
  "ratchet": {
   "armed": [
@@ -67,7 +67,7 @@
    "count": 0,
    "delta": "0",
    "status": "OK",
-   "note": "46 job-anchored lanes wired",
+   "note": "47 job-anchored lanes wired",
    "violations": [],
    "violations_total": 0,
    "waived": []
@@ -122,9 +122,9 @@
    "severity": "hard",
    "base_severity": "hard",
    "count": 2,
-   "delta": "+1",
+   "delta": "0",
    "status": "VIOLATIONS",
-   "note": "12/14 feeds fresh (buyback_radar 67h, capitulation_daily 31h, criticality_summary 31h, desk_briefs 44h, market_risk_components_committed 24h, podcast_catalog 245h, reverse_splits 45h, separations 50h, short_alpha 64h, special_situations 50h, spx_surface 31h, spx_surface.quality_state='unavailable', technical_summary 31h, vol_metrics 31h, warrant_monitor 50h)",
+   "note": "12/14 feeds fresh (buyback_radar 95h, capitulation_daily 59h, criticality_summary 59h, desk_briefs 3h, market_risk_components_committed 51h, podcast_catalog 273h, reverse_splits 3h, separations 3h, short_alpha 20h, special_situations 3h, spx_surface 59h, spx_surface.quality_state='unavailable', technical_summary 59h, vol_metrics 59h, warrant_monitor 3h)",
    "violations": [
     "podcast_catalog: stale (window 240h)",
     "spx_surface: quality_state holds a disallowed value -- the chain snapshot is now the term-state fallback when VIX3M is dark, so its own health cannot go unwatched -- heal: python _system/scripts/build_spx_surface.py (data-pipeline technicals lane, cron 15 2 * * 1-5)"
@@ -148,18 +148,19 @@
    "id": "P8",
    "severity": "report",
    "base_severity": "report",
-   "count": 5,
-   "delta": "+2",
+   "count": 6,
+   "delta": "+1",
    "status": "VIOLATIONS",
    "note": "41 lanes fresh; stale lanes alert through the repository-health supervisor, never through this gate",
    "violations": [
-    "dashboard-d1-usage: last work-done receipt 221.1h old (window 7h)",
-    "data-pipeline-downloads: last work-done receipt 68.7h old (window 56h)",
-    "ls-algo: last work-done receipt 54.3h old (window 54h)",
-    "research-quality-main: last work-done receipt 56.3h old (window 18h)",
-    "valuation: last work-done receipt 57.3h old (window 56h)"
+    "dashboard-d1-usage: last work-done receipt 249.0h old (window 7h)",
+    "data-pipeline-downloads: last work-done receipt 96.6h old (window 56h)",
+    "data-pipeline-technicals: last work-done receipt 107.0h old (window 102h)",
+    "research-quality-main: last work-done receipt 84.1h old (window 18h)",
+    "research-queue: no work-done receipt",
+    "supervisor: last work-done receipt 12.9h old (window 12h)"
    ],
-   "violations_total": 5,
+   "violations_total": 6,
    "waived": []
   },
   {
