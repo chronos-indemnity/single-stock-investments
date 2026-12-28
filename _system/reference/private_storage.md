@@ -61,6 +61,7 @@ reader that requires them.
   limit keeps file contents out of the index and bounds what every job loads. The
   largest of the 256 shards reaches 1 MiB at about 225 MiB in total, so a higher
   total needs a smaller record format or fewer records, not a larger number.
+  Each publication logs the total size and record count, and warns from 80%.
 - Use an isolated catalog Git cache and alternate publication index. Never reset
   a research-vault checkout. Ref updates are non-forced; stale overlapping
   updates fail closed while independently updated paths remain preserved.
@@ -68,6 +69,34 @@ reader that requires them.
   cannot erase existing reservations, completed events, or unknown usage.
 - Keep native model input, source/reference budgets, paid stage-cache identities,
   compiler, financial identity, economic and independent-review gates unchanged.
+
+## Copies that must run current code
+
+Readers apply the total limit too. A copy that still has the former 100 MiB limit
+refuses the whole catalog once it is larger than that ("Private catalog exceeds
+its metadata-only budget"). No data is lost, but that copy can neither restore
+nor publish until it updates.
+
+The smaller record format is a short entry that omits a hash or size already
+stated by the path or the single chunk. The reader accepts both forms. The
+writer keeps the long one while `WRITE_SHORT_ENTRIES` in `private_storage.py` is
+off, because code without `full_entry` rejects the whole catalog if it holds one
+short entry ("Invalid private catalog entry"). Turn the constant on only after
+all of these run code that has `full_entry`:
+
+- Actions runs that started before the merge. Let them finish, or run them again
+  as new runs: re-running an old run uses its old commit.
+- The Mac media lane worktree, including its YouTube publisher.
+- The Windows YouTube lane worktree. It pulls main at the start of a run; check
+  its log for "self-update skipped".
+- The local underwriting checkout. Its launcher checks out main at each start;
+  a worker that is already running keeps the old code.
+- Any other checkout or worktree used by hand to publish to the store, such as
+  one for Compounder Desk or compounder studies.
+
+After that, do not revert to code without `full_entry`. To go back, turn the
+constant off and publish once with `compact=True`, which rewrites every shard in
+the long form if the result still fits the limit.
 
 ## Approved V recovery
 

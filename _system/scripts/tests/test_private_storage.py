@@ -1,8 +1,10 @@
 import copy
 import gzip
+import io
 import json
 import subprocess
 import sys
+import tarfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -309,6 +311,147 @@ def test_real_git_catalog_preserves_nonoverlapping_changes_and_rejects_conflicts
     assert second.read(second.fetch()) == {"one.json": a, "two.json": b}
     with pytest.raises(store.ConcurrentUpdate):
         second.publish({"one.json": b}, original)
+
+
+@pytest.fixture
+def git_catalog(tmp_path, monkeypatch):
+    remote, work = tmp_path / "remote.git", tmp_path / "work"
+    for args in (("init", "--bare", str(remote)), ("clone", str(remote), str(work)),
+                 ("-C", str(work), "checkout", "-b", "main"),
+                 ("-C", str(work), "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                  "commit", "--allow-empty", "-m", "initial"),
+                 ("-C", str(work), "push", "origin", "main"),
+                 ("-C", str(remote), "symbolic-ref", "HEAD", "refs/heads/main")):
+        subprocess.run(["git", *args], check=True, capture_output=True)
+    catalog = store.Catalog({"catalog_repository": "magis-capital-partners/research-catalog",
+                             "catalog_repository_id": 1}, tmp_path / "catalog.git")
+    catalog.url = str(remote)
+    monkeypatch.setattr(catalog, "assert_private", lambda: None)
+    return catalog
+
+
+def shard_of(relative):
+    return "index/" + store.sha(relative.encode())[:2] + ".json"
+
+
+def written(catalog, commit):
+    """The exact shard bytes of one catalog revision."""
+    # Git archive would otherwise apply this machine's line-ending setting.
+    raw = store.run_git(catalog.directory, "-c", "core.autocrlf=false", "archive", "--format=tar", commit,
+                        "index/").stdout
+    with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
+        return {item.name: archive.extractfile(item).read() for item in archive if item.isfile()}
+
+
+def stored_entry(identity):
+    return {"sha256": identity, "bytes": 3, "chunks": [{"sha256": identity, "bytes": 3, "stored_sha256": "d" * 64,
+                                                        "stored_bytes": 3, "encoding": "raw"}]}
+
+
+def long_form(records):
+    """Every shard exactly as code from before the short form writes it."""
+    shards = {}
+    for relative, entry in records.items():
+        shards.setdefault(shard_of(relative), {})[relative] = entry
+    return {name: (json.dumps(values, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+            for name, values in shards.items()}
+
+
+def test_short_entries_are_off_until_every_copy_reads_them(git_catalog):
+    assert store.WRITE_SHORT_ENTRIES is False
+    identities = [store.sha(str(i).encode()) for i in range(4)]
+    records = {"dashboard-private/objects/" + i: stored_entry(i) for i in identities}
+    records["state/current.json"] = stored_entry(identities[0])
+    commit = git_catalog.publish(records, {})
+    assert written(git_catalog, commit) == long_form(records)
+    assert git_catalog.read(commit) == records
+
+
+def test_short_and_long_shards_read_back_identically(git_catalog, monkeypatch):
+    identities = [store.sha(str(i).encode()) for i in range(12)]
+    records = {"dashboard-private/objects/" + i: stored_entry(i) for i in identities}
+    records["state/current.json"] = stored_entry(identities[0])
+    before = written(git_catalog, git_catalog.publish(records, {}))
+    # The new file shares a shard with an existing record, which must survive its rewrite.
+    neighbour = next(iter(records))
+    identity = next(i for i in (store.sha(str(n).encode()) for n in range(100, 100000))
+                    if shard_of("dashboard-private/objects/" + i) == shard_of(neighbour))
+    path = "dashboard-private/objects/" + identity
+    monkeypatch.setattr(store, "WRITE_SHORT_ENTRIES", True)
+    commit = git_catalog.publish({path: stored_entry(identity)}, records)
+    after = written(git_catalog, commit)
+    assert {name for name in after if after[name] != before.get(name)} == {shard_of(path)}
+    rewritten = json.loads(after[shard_of(path)])
+    assert {path, neighbour} <= set(rewritten)
+    assert all("sha256" not in rewritten[name] and "sha256" not in rewritten[name]["chunks"][0]
+               for name in (path, neighbour))
+    everything = {**records, path: stored_entry(identity)}
+    assert git_catalog.read(commit) == everything
+    # With writing off the reader still accepts both forms, and a write to the
+    # short shard puts its entries back in the long form.
+    monkeypatch.setattr(store, "WRITE_SHORT_ENTRIES", False)
+    assert git_catalog.read(commit) == everything
+    changed = {**stored_entry(identity), "git_mode": "100644"}
+    commit = git_catalog.publish({path: changed}, everything)
+    everything[path] = changed
+    assert git_catalog.read(commit) == everything
+    assert written(git_catalog, commit) == long_form(everything)
+
+
+def test_publication_warns_at_eighty_percent_of_the_budget(git_catalog, monkeypatch, capsys):
+    record = {"secret-name.json": stored_entry("a" * 64)}
+    size = sum(map(len, long_form(record).values()))
+    limit = -(-size * 5 // 4)  # The smallest limit that this size is within 80% of.
+    monkeypatch.setattr(store, "MAX_CATALOG_BYTES", limit + 1)
+    git_catalog.publish(record, {})
+    quiet = capsys.readouterr()
+    assert quiet.err.splitlines() == [f"Private catalog: {size} of {limit + 1} bytes, 1 records"]
+    monkeypatch.setattr(store, "MAX_CATALOG_BYTES", size * 5 // 4)
+    git_catalog.publish({"secret-name.json": stored_entry("b" * 64)}, record)
+    loud = capsys.readouterr()
+    text = f"{size} of {size * 5 // 4} bytes, 1 records"
+    assert loud.err.splitlines() == ["Private catalog: " + text,
+                                     "::warning::Private catalog is at or over 80% of its limit: " + text]
+    assert loud.out == ""
+
+
+def test_catalog_past_the_former_limit_publishes_and_reads(git_catalog):
+    # One padded record in each shard, together larger than the former 100 MiB limit.
+    records, shards = {}, set()
+    for i in range(100000):
+        relative = f"filler/{i}.json"
+        if shard_of(relative) not in shards:
+            shards.add(shard_of(relative))
+            records[relative] = {"sha256": "a" * 64, "bytes": 0, "chunks": [], "padding": "x" * 430_000}
+        if len(shards) == 256:
+            break
+    commit = git_catalog.publish(records, {})
+    assert 100 * 1024 * 1024 < sum(map(len, long_form(records).values())) < store.MAX_CATALOG_BYTES
+    assert git_catalog.read(commit) == records
+
+
+def test_index_entries_drop_only_what_can_be_restored():
+    one, other, stored = "a" * 64, "b" * 64, "c" * 64
+    chunk = {"sha256": one, "bytes": 5, "stored_sha256": stored, "stored_bytes": 4, "encoding": "packed-gzip",
+             "packed_offset": 7, "packed_bytes": 2}
+    short = {k: v for k, v in chunk.items() if k not in ("sha256", "bytes")}
+    entry = {"sha256": one, "bytes": 5, "chunks": [chunk]}
+    before = copy.deepcopy(entry)
+    addressed = "dashboard-private/objects/" + one
+    assert store.index_entry(addressed, entry) == {"bytes": 5, "chunks": [short]}
+    assert store.index_entry("source/" + one + ".zip", entry) == {"bytes": 5, "chunks": [short]}
+    assert store.index_entry("state/current.json", entry) == {"sha256": one, "bytes": 5, "chunks": [short]}
+    # A path that names another hash, several chunks and an empty file keep their own fields.
+    cases = [(addressed, entry), ("source/" + one + ".zip", entry), ("state/current.json", entry),
+             ("dashboard-private/objects/" + other, entry),
+             (addressed, {**entry, "chunks": [chunk, chunk]}),
+             (addressed, {**entry, "chunks": [{**chunk, "sha256": other}]}),
+             (addressed, {**entry, "chunks": [{**chunk, "bytes": 6}]}),
+             (addressed, {"sha256": one, "bytes": 0, "chunks": [], "git_blob": "d" * 40})]
+    for path, value in cases:
+        assert store.full_entry(path, store.index_entry(path, value)) == value
+        assert store.full_entry(path, value) == value  # Shards written before this form.
+    assert entry == before
 
 
 def test_real_ledger_control_is_append_only(tmp_path, monkeypatch):
