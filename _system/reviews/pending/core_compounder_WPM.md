@@ -1,7 +1,7 @@
 # Core compounder review: WPM
 
 Research only; pending human review.
-Proposal: `tci-37f32ac3a6660e02c785`
+Proposal: `tci-ab288e5f8a393eaa07e3`
 
 ## Evidence and underwriting gaps
 

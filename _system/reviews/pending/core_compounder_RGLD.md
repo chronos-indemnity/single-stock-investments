@@ -1,7 +1,7 @@
 # Core compounder review: RGLD
 
 Research only; pending human review.
-Proposal: `tci-ebff9865500452a2597e`
+Proposal: `tci-108786aaf9b0d3240385`
 
 ## Evidence and underwriting gaps
 
