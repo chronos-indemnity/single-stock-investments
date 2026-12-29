@@ -255,7 +255,7 @@
     "feed_id": "agent-shard-mo",
     "generated_at": "2026-10-16T20:26:21Z",
     "as_of": "2026-07-10",
-    "content_sha256": "sha256:77b56f0a01d4e1a9118b6f07da38d342be768ea3c6bc6c78b0b28f9a0c2d07c1",
+    "content_sha256": "sha256:4fdd0e33a26234a4945c4f9fb0fc199d693a3740d426293c1a06fc8d253b73b5",
     "row_count": 13,
     "upstream_inputs": [],
     "health": {
@@ -280,9 +280,9 @@
     "confidence": "high",
     "rank_eligible": true,
     "share_age_days": 69,
-    "price_as_of": "2026-12-26",
-    "price_age_business_days": 2,
-    "price_age_trading_sessions": 2,
+    "price_as_of": "2026-12-29",
+    "price_age_business_days": 0,
+    "price_age_trading_sessions": 0,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -291,10 +291,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 128783285959,
+    "market_value_usd": 129016167127,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 77.42,
+    "price": 77.56,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 1663436915.0,
@@ -422,7 +422,7 @@
         "formula_version": "buyback.v2"
       },
       "gross_cash_ratio": {
-        "value": 0.7944,
+        "value": 0.7929,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -473,8 +473,8 @@
             "url": "https://finance.yahoo.com/quote/MO",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "MO",
-            "end": "2026-12-26",
-            "value": 77.42,
+            "end": "2026-12-29",
+            "value": 77.56,
             "unit": "USD_per_share"
           }
         ],
@@ -534,7 +534,7 @@
     "retired_since_peak_pct": 21.0772,
     "change_1y_pct": -0.9075,
     "change_5y_pct": -9.4476,
-    "buyback_yield_pct": 0.7944,
+    "buyback_yield_pct": 0.7929,
     "yield_period": "TTM",
     "repurchase_fy_usd": 1023000000,
     "repurchase_end": "2026-09-30",
@@ -619,14 +619,14 @@
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
-    "refresh_status": "fetched",
+    "refresh_status": "unchanged",
     "source_cutoff": "2026-10-29",
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
       "as_of": "2026-12-29"
     },
-    "detail_ref": "buyback_snapshots/b32e3ed4b9acd313b353/details/cik_764180.json",
-    "snapshot_id": "b32e3ed4b9acd313b353"
+    "detail_ref": "buyback_snapshots/a274a2b7edd307d4ddf9/details/cik_764180.json",
+    "snapshot_id": "a274a2b7edd307d4ddf9"
   }
 }

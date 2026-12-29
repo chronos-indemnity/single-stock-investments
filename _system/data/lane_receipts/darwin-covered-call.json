@@ -4,62 +4,25 @@
   "workflow_file": "darwin-covered-call.yml",
   "job": "signal",
   "work_step": "Build the covered-call signal from dated option chains",
-  "last_success_at": "2026-12-26T01:46:26Z",
-  "run_id": 51879430592,
-  "head_sha": "970733c8568c7d3b2717420491482c5b2ab832c9",
-  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/51879430592",
+  "last_success_at": "2026-12-29T18:59:57Z",
+  "run_id": 52589588487,
+  "head_sha": "3c9958912537af2879bce656cf566d397a220dea",
+  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52589588487",
   "conclusion": "success",
   "latest": {
-    "run_id": 52445193840,
-    "at": "2026-12-29T03:59:57Z",
-    "outcome": "failure",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52445193840",
-    "event": "schedule",
-    "job_id": 162237664085,
-    "failed_step": "Build the covered-call signal from dated option chains"
+    "run_id": 52589588487,
+    "at": "2026-12-29T18:59:57Z",
+    "outcome": "success",
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52589588487",
+    "event": "workflow_run",
+    "job_id": 162727303520,
+    "failed_step": null
   },
-  "failures": [
-    {
-      "run_id": 52445193840,
-      "at": "2026-12-29T03:59:57Z",
-      "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52445193840",
-      "event": "schedule",
-      "job_id": 162237664085,
-      "failed_step": "Build the covered-call signal from dated option chains"
-    },
-    {
-      "run_id": 52434450621,
-      "at": "2026-12-29T02:37:33Z",
-      "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52434450621",
-      "event": "schedule",
-      "job_id": 162201875759,
-      "failed_step": "Build the covered-call signal from dated option chains"
-    },
-    {
-      "run_id": 52421635522,
-      "at": "2026-12-29T01:01:49Z",
-      "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52421635522",
-      "event": "schedule",
-      "job_id": 162158794495,
-      "failed_step": "Build the covered-call signal from dated option chains"
-    },
-    {
-      "run_id": 52412825375,
-      "at": "2026-12-28T23:58:52Z",
-      "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52412825375",
-      "event": "schedule",
-      "job_id": 162128853531,
-      "failed_step": "Build the covered-call signal from dated option chains"
-    }
-  ],
-  "scanned_through": 52527107088,
+  "failures": [],
+  "scanned_through": 52589588843,
   "scan_low": null,
   "history_complete": true,
-  "scan_floor_at": "2026-12-23T02:45:59Z",
+  "scan_floor_at": "2026-12-23T05:34:15Z",
   "in_flight": false,
   "workflow_state": "active"
 }

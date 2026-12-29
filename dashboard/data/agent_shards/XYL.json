@@ -255,7 +255,7 @@
     "feed_id": "agent-shard-xyl",
     "generated_at": "2026-10-16T20:26:21Z",
     "as_of": "2026-07-11",
-    "content_sha256": "sha256:4242ca4a5644509bbd6496c136ff2062c1ab8f89b2fca39661efc39953b06deb",
+    "content_sha256": "sha256:bbbf8485e1c731c5d34aaed50911297bdb6b799ef21302c6fd4dfc5e21f226aa",
     "row_count": 13,
     "upstream_inputs": [],
     "health": {
@@ -280,9 +280,9 @@
     "confidence": "high",
     "rank_eligible": true,
     "share_age_days": 67,
-    "price_as_of": "2026-12-26",
-    "price_age_business_days": 2,
-    "price_age_trading_sessions": 2,
+    "price_as_of": "2026-12-29",
+    "price_age_business_days": 0,
+    "price_age_trading_sessions": 0,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -291,10 +291,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 22591750658,
+    "market_value_usd": 22557350469,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 98.51,
+    "price": 98.36,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 229334592.0,
@@ -422,7 +422,7 @@
         "formula_version": "buyback.v2"
       },
       "gross_cash_ratio": {
-        "value": 6.9981,
+        "value": 7.0088,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -473,8 +473,8 @@
             "url": "https://finance.yahoo.com/quote/XYL",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "XYL",
-            "end": "2026-12-26",
-            "value": 98.51,
+            "end": "2026-12-29",
+            "value": 98.36,
             "unit": "USD_per_share"
           }
         ],
@@ -534,7 +534,7 @@
     "retired_since_peak_pct": 5.8499,
     "change_1y_pct": -5.8054,
     "change_5y_pct": 27.1783,
-    "buyback_yield_pct": 6.9981,
+    "buyback_yield_pct": 7.0088,
     "yield_period": "TTM",
     "repurchase_fy_usd": 1581000000,
     "repurchase_end": "2026-09-30",
@@ -617,14 +617,14 @@
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
-    "refresh_status": "fetched",
+    "refresh_status": "unchanged",
     "source_cutoff": "2026-10-27",
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
       "as_of": "2026-12-29"
     },
-    "detail_ref": "buyback_snapshots/b32e3ed4b9acd313b353/details/cik_1524472.json",
-    "snapshot_id": "b32e3ed4b9acd313b353"
+    "detail_ref": "buyback_snapshots/a274a2b7edd307d4ddf9/details/cik_1524472.json",
+    "snapshot_id": "a274a2b7edd307d4ddf9"
   }
 }

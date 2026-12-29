@@ -200,7 +200,7 @@
     "feed_id": "agent-shard-exr",
     "generated_at": "2026-10-16T20:26:21Z",
     "as_of": "2026-07-29",
-    "content_sha256": "sha256:081d38bf40344cf1c2d91e5a2b73121b27d61cc7b07ee20b828f290dc396aaff",
+    "content_sha256": "sha256:58ce714e0e00b28084e21e82238f0fdd077dc0334310e17602825343c15ec148",
     "row_count": 12,
     "upstream_inputs": [],
     "health": {
@@ -225,9 +225,9 @@
     "confidence": "high",
     "rank_eligible": true,
     "share_age_days": 67,
-    "price_as_of": "2026-12-26",
-    "price_age_business_days": 2,
-    "price_age_trading_sessions": 2,
+    "price_as_of": "2026-12-29",
+    "price_age_business_days": 0,
+    "price_age_trading_sessions": 0,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -236,10 +236,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 33213586707,
+    "market_value_usd": 33186453129,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 159.13,
+    "price": 159.0,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 208719831.0,
@@ -327,7 +327,7 @@
         "formula_version": "buyback.v2"
       },
       "gross_cash_ratio": {
-        "value": 1.4137,
+        "value": 1.4149,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -378,8 +378,8 @@
             "url": "https://finance.yahoo.com/quote/EXR",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "EXR",
-            "end": "2026-12-26",
-            "value": 159.13,
+            "end": "2026-12-29",
+            "value": 159.0,
             "unit": "USD_per_share"
           }
         ],
@@ -410,7 +410,7 @@
     "retired_since_peak_pct": null,
     "change_1y_pct": -1.6621,
     "change_5y_pct": null,
-    "buyback_yield_pct": 1.4137,
+    "buyback_yield_pct": 1.4149,
     "yield_period": "TTM",
     "repurchase_fy_usd": 469555000,
     "repurchase_end": "2026-09-30",
@@ -493,14 +493,14 @@
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
-    "refresh_status": "fetched",
+    "refresh_status": "unchanged",
     "source_cutoff": "2026-10-30",
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
       "as_of": "2026-12-29"
     },
-    "detail_ref": "buyback_snapshots/b32e3ed4b9acd313b353/details/cik_1289490.json",
-    "snapshot_id": "b32e3ed4b9acd313b353"
+    "detail_ref": "buyback_snapshots/a274a2b7edd307d4ddf9/details/cik_1289490.json",
+    "snapshot_id": "a274a2b7edd307d4ddf9"
   }
 }

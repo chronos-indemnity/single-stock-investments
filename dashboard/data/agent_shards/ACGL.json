@@ -246,7 +246,7 @@
     "feed_id": "agent-shard-acgl",
     "generated_at": "2026-10-16T20:26:21Z",
     "as_of": "2026-07-21",
-    "content_sha256": "sha256:8802ed78ce234bfa0f46dfbb89850835e118ea7771d768a9185164d4549aff2e",
+    "content_sha256": "sha256:625bdcfa9131c039a5c7d4a762cdb6f5083e03c94ffe27a762dfc29b161d8344",
     "row_count": 12,
     "upstream_inputs": [],
     "health": {
@@ -271,9 +271,9 @@
     "confidence": "high",
     "rank_eligible": true,
     "share_age_days": 61,
-    "price_as_of": "2026-12-26",
-    "price_age_business_days": 2,
-    "price_age_trading_sessions": 2,
+    "price_as_of": "2026-12-29",
+    "price_age_business_days": 0,
+    "price_age_trading_sessions": 0,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -282,10 +282,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 33633277716,
+    "market_value_usd": 33760232597,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 103.32,
+    "price": 103.71,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 325525336.0,
@@ -394,7 +394,7 @@
         "formula_version": "buyback.v2"
       },
       "gross_cash_ratio": {
-        "value": 12.4282,
+        "value": 12.3814,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -445,8 +445,8 @@
             "url": "https://finance.yahoo.com/quote/ACGL",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "ACGL",
-            "end": "2026-12-26",
-            "value": 103.32,
+            "end": "2026-12-29",
+            "value": 103.71,
             "unit": "USD_per_share"
           }
         ],
@@ -477,7 +477,7 @@
     "retired_since_peak_pct": null,
     "change_1y_pct": -10.2311,
     "change_5y_pct": -15.6962,
-    "buyback_yield_pct": 12.4282,
+    "buyback_yield_pct": 12.3814,
     "yield_period": "TTM",
     "repurchase_fy_usd": 4180000000,
     "repurchase_end": "2026-09-30",
@@ -560,14 +560,14 @@
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
-    "refresh_status": "fetched",
+    "refresh_status": "unchanged",
     "source_cutoff": "2026-11-04",
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
       "as_of": "2026-12-29"
     },
-    "detail_ref": "buyback_snapshots/b32e3ed4b9acd313b353/details/cik_947484.json",
-    "snapshot_id": "b32e3ed4b9acd313b353"
+    "detail_ref": "buyback_snapshots/a274a2b7edd307d4ddf9/details/cik_947484.json",
+    "snapshot_id": "a274a2b7edd307d4ddf9"
   }
 }
