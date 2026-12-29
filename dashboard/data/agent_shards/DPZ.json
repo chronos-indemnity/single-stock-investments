@@ -191,7 +191,7 @@
     "feed_id": "agent-shard-dpz",
     "generated_at": "2026-10-16T20:26:21Z",
     "as_of": "2026-07-29",
-    "content_sha256": "sha256:9ba67fe3b6331a2bc25afad25275b0a4afad7a4ddee5045d825a416eaaaa203d",
+    "content_sha256": "sha256:803d19dbf123d552bfd3345b47a4f9e0277656571cc7cc5cbea207d868d64a03",
     "row_count": 11,
     "upstream_inputs": [],
     "health": {
@@ -209,16 +209,16 @@
     "aliases": [
       "DPZ"
     ],
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-29",
     "shares_end": "2026-10-06",
     "data_status": "verified",
     "data_reason": null,
     "confidence": "high",
     "rank_eligible": true,
-    "share_age_days": 79,
-    "price_as_of": "2026-12-24",
-    "price_age_business_days": 0,
-    "price_age_trading_sessions": 0,
+    "share_age_days": 84,
+    "price_as_of": "2026-12-26",
+    "price_age_business_days": 2,
+    "price_age_trading_sessions": 2,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -227,10 +227,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 12242267240,
+    "market_value_usd": 12454775762,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 372.15,
+    "price": 378.61,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 32896056.0,
@@ -358,7 +358,7 @@
         "formula_version": "buyback.v2"
       },
       "gross_cash_ratio": {
-        "value": 3.1713,
+        "value": 3.1172,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -409,8 +409,8 @@
             "url": "https://finance.yahoo.com/quote/DPZ",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "DPZ",
-            "end": "2026-12-24",
-            "value": 372.15,
+            "end": "2026-12-26",
+            "value": 378.61,
             "unit": "USD_per_share"
           }
         ],
@@ -441,7 +441,7 @@
     "retired_since_peak_pct": 46.715,
     "change_1y_pct": -2.6347,
     "change_5y_pct": -9.5934,
-    "buyback_yield_pct": 3.1713,
+    "buyback_yield_pct": 3.1172,
     "yield_period": "TTM",
     "repurchase_fy_usd": 388238000,
     "repurchase_end": "2026-09-06",
@@ -524,14 +524,14 @@
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
-    "refresh_status": "unchanged",
+    "refresh_status": "fetched",
     "source_cutoff": "2026-10-13",
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
-    "detail_ref": "buyback_snapshots/fd8a77871ddfc9c2d05e/details/cik_1286681.json",
-    "snapshot_id": "fd8a77871ddfc9c2d05e"
+    "detail_ref": "buyback_snapshots/b32e3ed4b9acd313b353/details/cik_1286681.json",
+    "snapshot_id": "b32e3ed4b9acd313b353"
   }
 }

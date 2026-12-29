@@ -208,7 +208,7 @@
     "feed_id": "agent-shard-ftv",
     "generated_at": "2026-10-16T20:26:21Z",
     "as_of": "2026-07-29",
-    "content_sha256": "sha256:77ba076f560c4a089f7b1914260ea23be677c025904d91c46de26cdaed51fc89",
+    "content_sha256": "sha256:9cb78f18fc82d3426f206e703611d1cb42816970dfea835364152ed9f72c0584",
     "row_count": 13,
     "upstream_inputs": [],
     "health": {
@@ -226,16 +226,16 @@
     "aliases": [
       "FTV"
     ],
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-29",
     "shares_end": "2026-10-23",
     "data_status": "verified",
     "data_reason": null,
     "confidence": "high",
     "rank_eligible": true,
-    "share_age_days": 62,
-    "price_as_of": "2026-12-24",
-    "price_age_business_days": 0,
-    "price_age_trading_sessions": 0,
+    "share_age_days": 67,
+    "price_as_of": "2026-12-26",
+    "price_age_business_days": 2,
+    "price_age_trading_sessions": 2,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -244,10 +244,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 19251643414,
+    "market_value_usd": 19361771863,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 64.68,
+    "price": 65.05,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 297644456.0,
@@ -356,7 +356,7 @@
         "formula_version": "buyback.v2"
       },
       "gross_cash_ratio": {
-        "value": 6.6088,
+        "value": 6.5712,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -407,8 +407,8 @@
             "url": "https://finance.yahoo.com/quote/FTV",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "FTV",
-            "end": "2026-12-24",
-            "value": 64.68,
+            "end": "2026-12-26",
+            "value": 65.05,
             "unit": "USD_per_share"
           }
         ],
@@ -488,7 +488,7 @@
     "retired_since_peak_pct": null,
     "change_1y_pct": -6.2867,
     "change_5y_pct": -16.993,
-    "buyback_yield_pct": 6.6088,
+    "buyback_yield_pct": 6.5712,
     "yield_period": "TTM",
     "repurchase_fy_usd": 1272300000,
     "repurchase_end": "2026-10-02",
@@ -572,14 +572,14 @@
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
-    "refresh_status": "unchanged",
+    "refresh_status": "fetched",
     "source_cutoff": "2026-10-28",
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
-    "detail_ref": "buyback_snapshots/fd8a77871ddfc9c2d05e/details/cik_1659166.json",
-    "snapshot_id": "fd8a77871ddfc9c2d05e"
+    "detail_ref": "buyback_snapshots/b32e3ed4b9acd313b353/details/cik_1659166.json",
+    "snapshot_id": "b32e3ed4b9acd313b353"
   }
 }
