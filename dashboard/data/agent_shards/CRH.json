@@ -4,7 +4,6 @@
   "company": "CRH plc",
   "book": "holdings",
   "shard_status": "built",
-  "compounder_monitor": null,
   "as_of": "2026-07-29",
   "registry": {
     "market": "US",
@@ -32,8 +31,8 @@
     "key_assumptions": [
       {
         "input": "Price today",
-        "source": "Yahoo CRH close 2026-12-28",
-        "value": "**$88.75**"
+        "source": "Yahoo CRH close 2026-10-14",
+        "value": "**$78.905**"
       },
       {
         "input": "Normalized owner earnings",
@@ -88,7 +87,7 @@
     },
     "kpi_series": {
       "shown": 12,
-      "total": 14
+      "total": 12
     },
     "documents": {
       "shown": 0,
@@ -101,144 +100,135 @@
       "label": "Cash",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 5108000000.0,
-      "growth_latest": 0.2168,
-      "strength": null,
-      "period": "2026-09-30",
-      "human_summary": "Cash growth is steady around +22% YoY (recent periods)"
+      "latest": 3025000000.0,
+      "growth_latest": 0.0518,
+      "strength": 0.568,
+      "period": "2026-06-30",
+      "human_summary": "Cash growth is steady around +5.2% YoY (recent periods)"
     },
     {
       "metric": "cfo",
       "label": "Operating cash flow",
-      "direction": "decelerating",
-      "signal_tier": "emerging",
-      "latest": 1758000000.0,
-      "growth_latest": -0.117,
-      "strength": 3.646,
-      "period": "2026-09-30",
-      "human_summary": "Cash from operations growth slowed: -18% → -12% YoY (one quarter so far — not confirmed)"
+      "direction": "steady",
+      "signal_tier": "steady",
+      "latest": 1129000000.0,
+      "growth_latest": -0.1807,
+      "strength": 0.05,
+      "period": "2026-06-30",
+      "human_summary": "Cash from operations flipped from loss to profit, so the YoY path (+6.5% → -18% YoY) is hard to read. Treat as noisy (recent periods)."
     },
     {
       "metric": "cfo_margin",
       "label": "Cash conversion (CFO/revenue)",
       "direction": "decelerating",
-      "signal_tier": "confirmed",
-      "latest": 0.15426465426465427,
-      "growth_latest": -0.1424,
-      "strength": 2.371,
-      "period": "2026-09-30",
-      "human_summary": "Cash conversion growth slowed: -22% → -14% YoY (two quarters)"
+      "signal_tier": "emerging",
+      "latest": 0.104760137329498,
+      "growth_latest": -0.2241,
+      "strength": 4.212,
+      "period": "2026-06-30",
+      "human_summary": "Cash conversion flipped from loss to profit, so the YoY path (+14% → -22% YoY) is hard to read. Treat as noisy (one quarter so far — not confirmed)."
     },
     {
       "metric": "eps_basic",
       "label": "EPS (basic)",
-      "direction": "decelerating",
+      "direction": "accelerating",
       "signal_tier": "emerging",
-      "latest": 1.86,
-      "growth_latest": -0.1659,
-      "strength": 5.73,
-      "period": "2026-09-30",
-      "human_summary": "EPS growth slowed: +14% → -17% YoY (one quarter so far — not confirmed)"
+      "latest": 2.22,
+      "growth_latest": 0.1385,
+      "strength": 1.778,
+      "period": "2026-06-30",
+      "human_summary": "EPS flipped from loss to profit, so the YoY path (-80% → +14% YoY) is hard to read. Treat as noisy (one quarter so far — not confirmed)."
     },
     {
       "metric": "long_term_debt",
       "label": "Long-term debt",
-      "direction": "steady",
-      "signal_tier": "steady",
-      "latest": 14804000000.0,
-      "growth_latest": 0.0048,
-      "strength": 1.214,
-      "period": "2026-09-30",
-      "human_summary": "Long-term debt growth is steady around +0.5% YoY (recent periods)"
+      "direction": "decelerating",
+      "signal_tier": "confirmed",
+      "latest": 15410000000.0,
+      "growth_latest": 0.0525,
+      "strength": 8.33,
+      "period": "2026-06-30",
+      "human_summary": "Long-term debt growth slowed: +13% → +5.2% YoY (two quarters)"
     },
     {
       "metric": "net_income",
       "label": "Net income",
-      "direction": "decelerating",
-      "signal_tier": "emerging",
-      "latest": 1245000000.0,
-      "growth_latest": -0.1717,
-      "strength": 5.966,
-      "period": "2026-09-30",
-      "human_summary": "Net income growth slowed: +13% → -17% YoY (one quarter so far — not confirmed)"
+      "direction": "steady",
+      "signal_tier": "steady",
+      "latest": 1486000000.0,
+      "growth_latest": 0.1266,
+      "strength": 0.686,
+      "period": "2026-06-30",
+      "human_summary": "Net income flipped from loss to profit, so the YoY path (-87% → +13% YoY) is hard to read. Treat as noisy (recent periods)."
     },
     {
       "metric": "op_margin",
       "label": "Operating margin",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 0.16637416637416638,
-      "growth_latest": -0.115,
-      "strength": null,
-      "period": "2026-09-30",
-      "human_summary": "Operating margin growth is steady around -12% YoY (recent periods)"
+      "latest": 0.1929108286164981,
+      "growth_latest": 0.0175,
+      "strength": 0.24,
+      "period": "2026-06-30",
+      "human_summary": "Operating margin growth is steady around +1.8% YoY (recent periods)"
     },
     {
       "metric": "operating_income",
       "label": "Operating income",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 1896000000.0,
-      "growth_latest": -0.0889,
-      "strength": null,
-      "period": "2026-09-30",
-      "human_summary": "Operating income growth is steady around -8.9% YoY (recent periods)"
+      "latest": 2079000000.0,
+      "growth_latest": 0.0744,
+      "strength": 0.296,
+      "period": "2026-06-30",
+      "human_summary": "Operating income growth is steady around +7.4% YoY (recent periods)"
     },
     {
       "metric": "revenues",
       "label": "Revenue",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 11396000000.0,
-      "growth_latest": 0.0295,
-      "strength": 0.187,
-      "period": "2026-09-30",
-      "human_summary": "Revenue growth is steady around +2.9% YoY (recent periods)"
+      "latest": 10777000000.0,
+      "growth_latest": 0.0559,
+      "strength": null,
+      "period": "2026-06-30",
+      "human_summary": "Revenue growth is steady around +5.6% YoY (recent periods)"
     },
     {
       "metric": "stockholders_equity",
       "label": "Stockholders' equity",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 26018000000.0,
-      "growth_latest": 0.0747,
-      "strength": 0.587,
-      "period": "2026-09-30",
-      "human_summary": "Stockholders' equity growth is steady around +7.5% YoY (recent periods)"
+      "latest": 25100000000.0,
+      "growth_latest": 0.08,
+      "strength": null,
+      "period": "2026-06-30",
+      "human_summary": "Stockholders' equity growth is steady around +8.0% YoY (recent periods)"
     },
     {
       "metric": "total_assets",
       "label": "Total assets",
-      "direction": "decelerating",
-      "signal_tier": "emerging",
-      "latest": 61347000000.0,
-      "growth_latest": 0.0482,
-      "strength": 1.19,
-      "period": "2026-09-30",
-      "human_summary": "Total assets growth slowed: +8.5% → +4.8% YoY (one quarter so far — not confirmed)"
+      "direction": "steady",
+      "signal_tier": "steady",
+      "latest": 58552000000.0,
+      "growth_latest": 0.0846,
+      "strength": 0.743,
+      "period": "2026-06-30",
+      "human_summary": "Total assets growth is steady around +8.5% YoY (recent periods)"
     },
     {
       "metric": "growth_regime.cfo",
-      "label": "Growth regime downshift",
+      "label": "Growth regime softening",
       "direction": "downshift",
-      "signal_tier": "confirmed",
-      "latest": 1758000000.0,
-      "growth_latest": -0.117,
-      "strength": 1.382,
-      "period": "2026-09-30",
-      "human_summary": "Cash from operations growth has stayed below this company's normal ~+6.5% YoY (latest -12%). Two quarters."
+      "signal_tier": "emerging",
+      "latest": 1129000000.0,
+      "growth_latest": -0.1807,
+      "strength": 1.318,
+      "period": "2026-06-30",
+      "human_summary": "Cash from operations flipped from loss to profit. Versus this company's normal ~+0.3% YoY, the latest print (-18%) looks extreme because the base flipped sign. Treat as noisy (one quarter so far — not confirmed)."
     }
   ],
-  "recent_news": [
-    {
-      "title": "CRH plc Completes Settlement of Exchange Offers and Enters Registration Rights Agreement - Nasdaq",
-      "published_utc": "2026-12-08T08:00:00+00:00",
-      "category": "legal",
-      "confidence": 0.88,
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZUYwRzhrRGNPYl95SVRaU0p5c3k5NnV4MmpkY1owNVVxUmNTYnBFZVRCYVN2a3dobDhQNGloNjJuNGVxRXJ3enNYcV9CWjhuaERCNTNZVFVfS3VBZkpFNnhnLXFUUUYzUGI3VGdPRXN2MzBWQy05QjB4cGRoNHZRbmcwRzFhMEdSWTRSWUt5LURVN2xWaEVOX1Y5M3dLQ2haM3QwSENzeWp3UDdDZkNTUmx4MTBzaDM3?oc=5",
-      "linked_filing": null
-    }
-  ],
+  "recent_news": [],
   "documents": [],
   "l2_pointers": {
     "valuation_json": "CRH/research/valuation.json",
@@ -250,6 +240,20 @@
     "full_ui_shard_json": "dashboard/data/tickers/CRH.json",
     "latest_json": "CRH/research/latest.json",
     "context_pack_md": "dashboard/data/context_packs/CRH.md"
+  },
+  "generated_at": "2026-10-16T20:26:21Z",
+  "_envelope": {
+    "schema_version": "magis.feed.v2",
+    "feed_id": "agent-shard-crh",
+    "generated_at": "2026-10-16T20:26:21Z",
+    "as_of": "2026-07-29",
+    "content_sha256": "sha256:ef0469a74f6a38b5261ce288f206f83f7f0ac5a738c2dedc9f82d0f5dbf59090",
+    "row_count": 12,
+    "upstream_inputs": [],
+    "health": {
+      "status": "healthy",
+      "structural_errors": 0
+    }
   },
   "buyback": {
     "schema_version": "buyback.v2",
@@ -614,19 +618,5 @@
     },
     "detail_ref": "buyback_snapshots/b32e3ed4b9acd313b353/details/cik_849395.json",
     "snapshot_id": "b32e3ed4b9acd313b353"
-  },
-  "generated_at": "2026-12-29T03:28:06Z",
-  "_envelope": {
-    "schema_version": "magis.feed.v2",
-    "feed_id": "agent-shard-crh",
-    "generated_at": "2026-12-29T03:28:06Z",
-    "as_of": "2026-07-29",
-    "content_sha256": "sha256:4df1dbc476e5523ef56636aaa47e4aa00dd7e10b0b6186bc6a33698137eac8f6",
-    "row_count": 13,
-    "upstream_inputs": [],
-    "health": {
-      "status": "healthy",
-      "structural_errors": 0
-    }
   }
 }
