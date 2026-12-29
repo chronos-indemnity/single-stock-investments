@@ -45,8 +45,9 @@
     }
   },
   "review_receipt": {
-    "reviewed_at": "2026-12-28T21:55:00Z",
+    "reviewed_at": "2026-12-29T19:10:00Z",
     "reviewer": "cursor-cloud-agent",
+    "reviewer_run_id": "bc-141986d5-0fd5-4a04-ac3f-0c8beb3994fb",
     "author_independent": true,
     "decision": "approved",
     "checks": {
@@ -61,7 +62,8 @@
     },
     "challenges": {
       "period_mix": "Threshold 16,003 USD millions is FY2025 full-year normalized owner earnings locked in the low-case proof trace; the test metric is TTM at 2026-09-30. Accepted as a deliberate stress bridge (owner cash run-rate falling below the low-case annual anchor).",
-      "contract_hash_drift": "Spec freezes contract_hash c32a7f12e83e12adcc24f9c9b5fb56ee85a5efc21772748ca243102fb37bb79f at author time; current contract hash differs. Low-case owner_earnings node remains 16,003 USD millions in the live valuation_contract.json calculation_proof trace.",
+      "contract_hash_drift": "Spec freezes contract_hash c32a7f12e83e12adcc24f9c9b5fb56ee85a5efc21772748ca243102fb37bb79f at author time; live hash 3d139b4b05cd014bf6abab13e19c7272a2650d8c3d192be5f0241fd74106be5a at review. Low-case owner_earnings node remains 16,003 USD millions in valuation_contract.json calculation_proof (verified this run).",
+      "adapter_replay_rerun": "Independent resolve_spec replay on measurement 2025-09-30 (fiscal Q3 FY2025) reproduced 18,941 USD millions via sec_companyfacts_ttm (OCF TTM minus absolute capex TTM).",
       "supersedes_cleared": "Author supersedes_spec_id axp-operating-owner-earnings-2026q3 cleared at review because that spec was never published to falsifier_specs.json (sibling draft 23363cd57 still awaiting_review).",
       "probability_fires": "0.24 ex-ante probability is judgment given Q3 FY2025 TTM replay 18,941M vs 16,003M threshold; not re-derived at review."
     },
@@ -72,19 +74,21 @@
       "replay_q3_fy2025_ttm_m": 18941.0,
       "forecast_probability_fires": 0.24,
       "source_ref": "AXP/research/evidence/sec_companyfacts.json",
-      "manifest_cadence_ref": "AXP/investor-documents/DOWNLOAD_MANIFEST.json (Q3 2025 filed 2025-10-17)"
+      "manifest_cadence_ref": "AXP/investor-documents/DOWNLOAD_MANIFEST.json (Q3 2025 filed 2025-10-17)",
+      "admitted_evidence_hash": "ff7680a46d3daac601e17f9a5c52bc528861a523a1e54db1b316ca1603748af1",
+      "manifest_sha256": "ca4e433e065220390d67902196d271976ba69cfcbf88ccda72d39ffafe7204d7"
     },
     "review_work_id": "1ddbb77e825eb6df02328296",
     "calibration_release_hash": null,
     "route": "quality_reinvestment",
     "named_challenge": null,
     "calibration_response": "not_applicable",
-    "calibration_note": "Global calibration_status=insufficient_outcomes (release_hash null); eligible_scored_outcomes below minimum. Calibration cannot change this review.",
+    "calibration_note": "quality_reinvestment|owner_earnings_reinvestment_dcf has 4 eligible scored outcomes (<20 minimum); calibration_status=insufficient_outcomes; release_hash null. Calibration cannot change this review.",
     "epistemic_work_receipt": {
       "work_id": "1ddbb77e825eb6df02328296",
       "task_type": "review_forecast",
       "disposition": "success",
-      "published_input_sha": "4b7117a198c89f5cfa95355f62ce66bca4786bc3"
+      "published_input_sha": "02c3e838e28a3c35cbee527bb8ce9180e398e50c"
     }
   },
   "rejection_reasons": [],
@@ -152,7 +156,7 @@
     "review": {
       "status": "approved",
       "reviewer": "cursor-cloud-agent",
-      "reviewed_at": "2026-12-28T21:55:00Z",
+      "reviewed_at": "2026-12-29T19:10:00Z",
       "reason_codes": []
     },
     "probability_fires": 0.24,
