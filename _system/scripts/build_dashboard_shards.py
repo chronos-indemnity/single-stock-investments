@@ -31,6 +31,10 @@ from reconcile_insights_event_summary import (
 
 CORE_VERSION = 1
 TICKER_SHARD_MAX_BYTES = 2_000_000
+# Proof traces smaller than this stay inline; larger ones gzip into trace_archive.
+# 16 KiB (was 128 KiB) so validate_dashboard_data's compact_ticker_shard check
+# can pass legacy vault shards with many medium traces without a re-export.
+TRACE_ARCHIVE_MIN_BYTES = 16 * 1024
 
 # Row fields only needed once a ticker is opened in the detail pane.
 DETAIL_ONLY_FIELDS = (
@@ -123,7 +127,7 @@ def ticker_for_storage(row: dict) -> dict:
             if not isinstance(proof, dict) or not proof.get("traces"):
                 continue
             raw = _dump(proof["traces"]).encode("utf-8")
-            if len(raw) < 128 * 1024:
+            if len(raw) < TRACE_ARCHIVE_MIN_BYTES:
                 continue
             if raw not in indexes:
                 indexes[raw] = len(archive)
