@@ -109,37 +109,56 @@ def _dump(obj) -> str:
     return json.dumps(obj, separators=(",", ":"), ensure_ascii=False)
 
 
+def _slim_total_return_panel_for_shard(panel: dict) -> dict:
+    """Daily history belongs in research/total_return_panel.json, not the shard."""
+    if not isinstance(panel, dict) or "history" not in panel:
+        return panel
+    slim = {k: v for k, v in panel.items() if k != "history"}
+    slim["history"] = {
+        "storage": "external",
+        "panel_json": panel.get("panel_json"),
+        "panel_github_url": panel.get("panel_github_url"),
+        "price_points": panel.get("price_points"),
+    }
+    return slim
+
+
 def ticker_for_storage(row: dict) -> dict:
     """Store large proof traces once per ticker, after all model checks."""
     workbench = row.get("valuation_workbench")
-    if not isinstance(workbench, dict) or "trace_archive" in workbench:
-        return row
-    result = dict(workbench)
-    indexes = {}
-    archive = []
-    for section in ("business", "valuation"):
-        group = workbench.get(section) or {}
-        if not isinstance(group.get("components"), list):
-            continue
-        components = list(group["components"])
-        for i, component in enumerate(components):
-            proof = component.get("calculation_proof") if isinstance(component, dict) else None
-            if not isinstance(proof, dict) or not proof.get("traces"):
+    out = row
+    if isinstance(workbench, dict) and "trace_archive" not in workbench:
+        result = dict(workbench)
+        indexes = {}
+        archive = []
+        for section in ("business", "valuation"):
+            group = workbench.get(section) or {}
+            if not isinstance(group.get("components"), list):
                 continue
-            raw = _dump(proof["traces"]).encode("utf-8")
-            if len(raw) < TRACE_ARCHIVE_MIN_BYTES:
-                continue
-            if raw not in indexes:
-                indexes[raw] = len(archive)
-                archive.append(base64.b64encode(gzip.compress(raw, compresslevel=6, mtime=0)).decode("ascii"))
-            compact = dict(proof)
-            del compact["traces"]
-            compact["trace_index"] = indexes[raw]
-            components[i] = {**component, "calculation_proof": compact}
-        result[section] = {**group, "components": components}
-    if not archive:
-        return row
-    return {**row, "valuation_workbench": {**result, "trace_archive": archive}}
+            components = list(group["components"])
+            for i, component in enumerate(components):
+                proof = component.get("calculation_proof") if isinstance(component, dict) else None
+                if not isinstance(proof, dict) or not proof.get("traces"):
+                    continue
+                raw = _dump(proof["traces"]).encode("utf-8")
+                if len(raw) < TRACE_ARCHIVE_MIN_BYTES:
+                    continue
+                if raw not in indexes:
+                    indexes[raw] = len(archive)
+                    archive.append(
+                        base64.b64encode(gzip.compress(raw, compresslevel=6, mtime=0)).decode("ascii")
+                    )
+                compact = dict(proof)
+                del compact["traces"]
+                compact["trace_index"] = indexes[raw]
+                components[i] = {**component, "calculation_proof": compact}
+            result[section] = {**group, "components": components}
+        if archive:
+            out = {**row, "valuation_workbench": {**result, "trace_archive": archive}}
+    panel = out.get("total_return_panel")
+    if isinstance(panel, dict):
+        out = {**out, "total_return_panel": _slim_total_return_panel_for_shard(panel)}
+    return out
 
 
 def compact_ticker_shard(path: Path) -> bytes:

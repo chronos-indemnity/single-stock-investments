@@ -72,6 +72,20 @@ class PublicationGuardTests(unittest.TestCase):
                 self.assertEqual(before, after)
 
 
+class TotalReturnPanelShardTests(unittest.TestCase):
+    def test_daily_history_is_externalized_for_storage(self):
+        panel = {
+            "ticker": "AXP",
+            "price_points": 13757,
+            "panel_json": "AXP/research/total_return_panel.json",
+            "history": {"total_return": [1.0, 1.01] * 50000},
+        }
+        row = bds.ticker_for_storage({"ticker": "AXP", "total_return_panel": panel})
+        slim = row["total_return_panel"]
+        self.assertEqual(slim["history"]["storage"], "external")
+        self.assertNotIn("total_return", slim["history"])
+
+
 class SlimComponentValuationTests(unittest.TestCase):
     def test_detail_only_schedule_is_dropped(self):
         slim = bds._slim_component_valuation(_cv())
