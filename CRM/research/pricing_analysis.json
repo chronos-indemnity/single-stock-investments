@@ -1,16 +1,16 @@
 {
   "schema_version": "3.1",
   "ticker": "CRM",
-  "as_of": "2026-12-28",
+  "as_of": "2026-09-12",
   "model_as_of": "2026-07-29",
   "authority": "valuation_contract",
   "contract_source": "valuation_contract.json",
   "contract_status": "decision_grade",
-  "contract_model_hash": "cb2a7a66499dcbe3d541f437f8b1d7b797004f03680be8e85d3dada62543c563",
+  "contract_model_hash": "fb98e42df58b759d292f31ef7c7c25465dbbf2c0e31b76c24177be86a4ba2a86",
   "proof_status": "decision_grade",
   "model_level": "screening_grade",
-  "price": 157.85,
-  "price_source": "Yahoo CRM close 2026-12-18",
+  "price": 156.67,
+  "price_source": "Yahoo CRM close 2026-12-24",
   "component_value_per_share": {
     "low": 145.5617,
     "base": 282.0017,
@@ -41,9 +41,9 @@
   },
   "required_return_pct": 10.0,
   "margin_of_safety_pct": {
-    "low": -8.44,
-    "base": 44.03,
-    "high": 71.79
+    "low": -7.63,
+    "base": 44.44,
+    "high": 72.0
   },
   "entry_prices_by_hurdle_and_case": {
     "low": {
@@ -79,9 +79,9 @@
     "actionable": false,
     "status": "audit_only",
     "annualized_return_at_price_pct": {
-      "low": -1.15,
-      "base": 8.64,
-      "high": 19.81
+      "low": -1.05,
+      "base": 8.76,
+      "high": 19.94
     },
     "formula": "((present_value_or_output + undated_distributions) / price) ** (1 / horizon_years) - 1",
     "reason_non_actionable": "This legacy calculation treated a present value as a future payoff and cannot be used as a forward return, hurdle entry price, ranking signal, or capital decision."
