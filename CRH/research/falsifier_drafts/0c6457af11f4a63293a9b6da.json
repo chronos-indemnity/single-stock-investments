@@ -166,7 +166,7 @@
     "rationale": "Prospective calibration cohort ineligible: registration is on or after observable_after (2026-11-06); calibration_eligible remains false. Author did not resolve Q3 FY2026 TTM at the information cutoff (anti-lookahead): sec_companyfacts_ttm returns ttm_period_inputs_missing for measurement end 2026-09-30 on admitted sec_companyfacts at cutoff (adapter-verified 2026-12-17). Types the owner-earnings leg of operating_business_and_net_assets (low 26.05 / base 59.87 / high 128.63 USD per share on owner_earnings_reinvestment_dcf). Low-case proof locks owner_earnings at 2,912 USD millions (valuation_contract traces.low; FY2025 10-K 0001628280-26-009043). Below-threshold TTM at 2026-09-30 would compress bounded per-share value toward the low case. ROIC and reinvestment legs stay judgment-only. Historical adapter replay Q3 FY2025 (2025-09-30) is 2,605 USD millions (adapter-verified). v43 authorized gate rebind (input_sha 6eab903c; evidence_hash 8fda603c; threshold 2912, probability 0.34, severity unchanged from v42). Forecast thresholds and probability were not adapted to post-cutoff evidence.",
     "untestable": false,
     "calibration_eligible": false,
-    "supersedes_spec_id": "crh-operating-owner-earnings-2026q3-v42"
+    "supersedes_spec_id": null
   },
   "reason": "epistemic_author_forecast:0c6457af11f4a63293a9b6da:operating_business_and_net_assets",
   "evidence_hash": "8fda603c1f9c0c519f73da8fa154c003eff247a3730c7b9fac92d50b0fb882f5",

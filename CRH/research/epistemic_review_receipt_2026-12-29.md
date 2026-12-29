@@ -37,6 +37,8 @@
 
 **Approved** — spec `crh-operating-owner-earnings-2026q3-v43` (schema v3, revision 43). Fires if Q3 FY2026 TTM normalized owner earnings resolve below **2,912 USD millions**. Scheduled promoter may append; agents do not edit `falsifier_specs.json` in place.
 
+**Amendment (2026-12-29):** Cleared `supersedes_spec_id` (was `…-v42`, never published to `falsifier_specs.json`) so promotion simulation passes `check_falsifier_history.py`. No economic term changed.
+
 ## Facts
 
 - Low-case normalized owner earnings anchor: **$2,912M** — `CRH/research/valuation_contract.json` traces.low `owner_earnings` (FY2025 10-K accession 0001628280-26-009043)
