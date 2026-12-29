@@ -80,7 +80,7 @@ class TotalReturnPanelShardTests(unittest.TestCase):
             "panel_json": "AXP/research/total_return_panel.json",
             "history": {"total_return": [1.0, 1.01] * 50000},
         }
-        row = bds.ticker_for_storage({"ticker": "AXP", "total_return_panel": panel})
+        row = bds.ticker_row_for_storage({"ticker": "AXP", "total_return_panel": panel})
         slim = row["total_return_panel"]
         self.assertEqual(slim["history"]["storage"], "external")
         self.assertNotIn("total_return", slim["history"])
@@ -553,6 +553,24 @@ reader.restoreTraces(data).then(() => process.stdout.write(JSON.stringify(data))
         row = {"valuation_workbench": {"valuation": {"components": [
             {"calculation_proof": {"traces": {"base": [{"value": 4}]}}}]}}}
         self.assertEqual(bds.ticker_for_storage(copy.deepcopy(row)), row)
+
+    def test_total_return_history_is_omitted_from_stored_shard(self):
+        row = {
+            "ticker": "TEST",
+            "total_return_panel": {
+                "ticker": "TEST",
+                "status": "partial",
+                "history": {"points": [["2020-01-01", 1, 1]] * 500},
+                "panel_json": "TEST/research/total_return_panel.json",
+            },
+            "kpi_trends": {"summary": {"confirmed": 1}},
+        }
+        encoded = bds._encode_ticker_shard_row(row)
+        stored = json.loads(encoded)
+        self.assertNotIn("kpi_trends", stored)
+        self.assertEqual(stored["total_return_panel"]["history"]["storage"], "external")
+        self.assertNotIn("points", stored["total_return_panel"]["history"])
+        self.assertLess(len(encoded), bds.TICKER_SHARD_MAX_BYTES)
 
 
 class StockBriefBudgetTests(unittest.TestCase):

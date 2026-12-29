@@ -113,6 +113,7 @@ def _slim_total_return_panel_for_shard(panel: dict) -> dict:
     """Daily history belongs in research/total_return_panel.json, not the shard."""
     if not isinstance(panel, dict) or "history" not in panel:
         return panel
+    history = panel.get("history")
     slim = {k: v for k, v in panel.items() if k != "history"}
     slim["history"] = {
         "storage": "external",
@@ -120,7 +121,76 @@ def _slim_total_return_panel_for_shard(panel: dict) -> dict:
         "panel_github_url": panel.get("panel_github_url"),
         "price_points": panel.get("price_points"),
     }
+    if isinstance(history, dict) and history.get("source_url"):
+        slim["history"]["source_url"] = history["source_url"]
     return slim
+
+
+# Duplicated in the global KPI / index files or loaded on detail open. They
+# still belong in build_dashboard_data.json; omit them from per-ticker shards.
+_TICKER_SHARD_STRIP_KEYS = (
+    "kpi_trends",
+    "index_membership",
+    "document_catalog",
+    "activist_feed",
+    "research_memory",
+    "insights",
+    "insight_events",
+    "letter_discussants",
+)
+
+
+def _slim_one_pager_financials(row: dict, *, keep_periods: int) -> dict:
+    """Keep only recent statement points when a shard still exceeds the budget."""
+    op = row.get("one_pager")
+    if not isinstance(op, dict):
+        return row
+    fin = op.get("financials")
+    if not isinstance(fin, dict) or not isinstance(fin.get("series"), list):
+        return row
+    out = dict(row)
+    op = dict(op)
+    fin = dict(fin)
+    trimmed = []
+    for series in fin["series"]:
+        if not isinstance(series, dict):
+            trimmed.append(series)
+            continue
+        slim_series = dict(series)
+        for key in ("annual", "quarterly"):
+            points = slim_series.get(key)
+            if isinstance(points, list) and len(points) > keep_periods:
+                slim_series[key] = points[-keep_periods:]
+        trimmed.append(slim_series)
+    fin["series"] = trimmed
+    fin["series_period_cap"] = keep_periods
+    op["financials"] = fin
+    out["one_pager"] = op
+    return out
+
+
+def ticker_row_for_storage(row: dict) -> dict:
+    """Trim duplicate or lazy-loaded payloads before trace archiving."""
+    stored = dict(row)
+    for key in _TICKER_SHARD_STRIP_KEYS:
+        stored.pop(key, None)
+    panel = stored.get("total_return_panel")
+    if isinstance(panel, dict):
+        stored["total_return_panel"] = _slim_total_return_panel_for_shard(panel)
+    return stored
+
+
+def _encode_ticker_shard_row(row: dict) -> bytes:
+    payload = ticker_for_storage(ticker_row_for_storage(row))
+    encoded = _dump(payload).encode("utf-8")
+    if len(encoded) <= TICKER_SHARD_MAX_BYTES:
+        return encoded
+    for keep in (20, 12, 8):
+        trimmed = _slim_one_pager_financials(row, keep_periods=keep)
+        encoded = _dump(ticker_for_storage(ticker_row_for_storage(trimmed))).encode("utf-8")
+        if len(encoded) <= TICKER_SHARD_MAX_BYTES:
+            return encoded
+    return encoded
 
 
 def ticker_for_storage(row: dict) -> dict:
@@ -155,15 +225,12 @@ def ticker_for_storage(row: dict) -> dict:
             result[section] = {**group, "components": components}
         if archive:
             out = {**row, "valuation_workbench": {**result, "trace_archive": archive}}
-    panel = out.get("total_return_panel")
-    if isinstance(panel, dict):
-        out = {**out, "total_return_panel": _slim_total_return_panel_for_shard(panel)}
     return out
 
 
 def compact_ticker_shard(path: Path) -> bytes:
     """Encode a verified ticker snapshot in the normal shard format."""
-    return _dump(ticker_for_storage(json.loads(path.read_bytes()))).encode("utf-8")
+    return _encode_ticker_shard_row(json.loads(path.read_bytes()))
 
 
 def _compact_insight_item(item) -> dict | None:
@@ -513,7 +580,10 @@ def write_ticker_shards(payload: dict, data_dir: Path) -> int:
     written: set[str] = set()
     for row in payload.get("tickers") or []:
         name = shard_filename(row.get("ticker", ""))
-        (tickers_dir / name).write_text(_dump(ticker_for_storage(row)), encoding="utf-8")
+        (tickers_dir / name).write_text(
+            _encode_ticker_shard_row(row).decode("utf-8"),
+            encoding="utf-8",
+        )
         written.add(name)
     # Prune shards for tickers no longer in the universe.
     removed = 0
