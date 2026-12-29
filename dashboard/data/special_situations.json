@@ -1,6 +1,6 @@
 {
   "schema_version": "special_situations.v1",
-  "generated_at": "2026-12-28T17:36:05Z",
+  "generated_at": "2026-12-29T13:00:33Z",
   "definition": "A usual holder is forced to sell, or the security is too odd for the usual buyer, and the situation has a date when it ends. Spinoffs, merger securities, warrants, and restructurings follow Greenblatt. Forced sellers follow the Manual of Ideas. Buyback events are issuer tenders, accelerated share repurchases, and new programs of at least about 10 percent of market value. A plain authorization is a one-line mention.",
   "caption": "Forced selling is a research trigger and a timing input. It does not change intrinsic value, and the average post-spin excess return has compressed as the trade became known. A spread without a filed formula is a headline.",
   "lanes": [
@@ -47,13 +47,13 @@
       "mergers": 63,
       "warrants": 4,
       "restructurings": 7,
-      "forced_sellers": 15,
+      "forced_sellers": 16,
       "buyback_events": 0
     },
     "discovery": {
-      "spinoffs": 26,
+      "spinoffs": 27,
       "split_offs": 8,
-      "mergers": 329,
+      "mergers": 343,
       "warrants": 40,
       "restructurings": 0,
       "forced_sellers": 0,
@@ -145,92 +145,6 @@
       "missing_terms": []
     },
     {
-      "id": "sit:kbr-trinzic-2027",
-      "lane": "spinoffs",
-      "lanes": [
-        "spinoffs"
-      ],
-      "book": "ranked",
-      "ticker": "KBR",
-      "company": "KBR, Inc.",
-      "what": "The earnings release in the October 29, 2026 8-K targets completion of the Trinzic spin-off on January 4, 2027, subject to board approval and customary conditions, including effectiveness of the Form 10 filed September 30, 2026.",
-      "ends": "2027-01-04",
-      "ends_label": "2027-01-04",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1357615/000135761526000194/kbr-20261029.htm",
-      "evidence_label": "8-K 0001357615-26-000194",
-      "evidence_kind": "filing",
-      "source_feed": "situation_register",
-      "as_of": "2026-10-29",
-      "desk": "special_situations",
-      "status": "open",
-      "situation_status": "open",
-      "next": "Pass until the Form 10 states a ratio, a record date, and who must sell. January 4 is a target with conditions, not a completed distribution.",
-      "one_number": "targeted completion January 4, 2027",
-      "inbox": true,
-      "situation_id": "sit:kbr-trinzic-2027",
-      "situation_type": "spinoff_orphan",
-      "field_tags": {
-        "catalyst": "fact",
-        "forced_seller_or_ignored_buyer": "fact",
-        "one_number": "fact",
-        "pass_if": "inference",
-        "primary_filing": "fact",
-        "situation_type": "fact"
-      },
-      "drew_verdict": null,
-      "outcome": null,
-      "cross_desk_tags": [
-        "fundamental"
-      ],
-      "research_only": true,
-      "in_base_irr": false,
-      "authority": "none"
-    },
-    {
-      "id": "sit:abt-nutrition-2026",
-      "lane": "spinoffs",
-      "lanes": [
-        "spinoffs"
-      ],
-      "book": "ranked",
-      "ticker": "ABT",
-      "company": "Abbott Laboratories",
-      "what": "Abbott says it expects to complete a tax-free distribution of the Nutrition business by the end of 2027. No record date or distribution date is in the 8-K.",
-      "ends": null,
-      "ends_label": "End date not stated",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1800/000110465926117587/tm2627971d1_8k.htm",
-      "evidence_label": "8-K 0001104659-26-117587",
-      "evidence_kind": "filing",
-      "source_feed": "situation_register",
-      "as_of": "2026-10-29",
-      "desk": "special_situations",
-      "status": "open",
-      "situation_status": "open",
-      "next": "Pass until a Form 10 states a ratio, a record date, or who must sell. The end-of-2027 line is the company's expectation, not a trading window.",
-      "one_number": "about $8.5 billion annual Nutrition sales",
-      "inbox": true,
-      "situation_id": "sit:abt-nutrition-2026",
-      "situation_type": "spinoff_orphan",
-      "field_tags": {
-        "catalyst": "fact",
-        "forced_seller_or_ignored_buyer": "fact",
-        "one_number": "fact",
-        "pass_if": "inference",
-        "primary_filing": "fact",
-        "situation_type": "fact"
-      },
-      "drew_verdict": null,
-      "outcome": null,
-      "cross_desk_tags": [
-        "nol_tax_assets"
-      ],
-      "research_only": true,
-      "in_base_irr": false,
-      "authority": "none"
-    },
-    {
       "id": "ss:4ea50351e5e2",
       "lane": "split_offs",
       "lanes": [
@@ -259,19 +173,19 @@
       "spread": {
         "basis": "final_filed",
         "as_of": "2026-11-23",
-        "parent_price": 94.26,
+        "parent_price": 93.56,
         "spinco_price": 16.68000030517578,
         "implied_ratio": 4.5939,
-        "uncapped_ratio": 6.046655,
+        "uncapped_ratio": 6.00175,
         "upper_limit_ratio": 4.5939,
         "upper_limit_binding": true,
         "discount_pct": 7.0,
-        "realized_discount_pct": -18.7076,
+        "realized_discount_pct": -18.0993,
         "days_to_settlement": -45,
         "annualized_spread_pct": null,
         "odd_lot_payoff_per_99": {
-          "gain_usd": -1753.33,
-          "gain_pct": -18.7889
+          "gain_usd": -1684.03,
+          "gain_pct": -18.1812
         },
         "proration": {
           "low": 0.15,
@@ -280,9 +194,9 @@
           "basis": "reference_set"
         },
         "holder_expected_gain_pct": {
-          "low": -2.8061,
-          "base": -4.6769,
-          "high": -7.483
+          "low": -2.7149,
+          "base": -4.5248,
+          "high": -7.2397
         },
         "quote_sources": {
           "parent": "market_inputs",
@@ -353,7 +267,7 @@
       "evidence_label": "CVR universe",
       "evidence_kind": "screen",
       "source_feed": "cvr_universe",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Extract the milestone, the cap, and the expiry before sizing.",
@@ -377,7 +291,7 @@
       "evidence_label": "CVR universe",
       "evidence_kind": "screen",
       "source_feed": "cvr_universe",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Read the milestone, the cap, and whether the right trades.",
@@ -401,7 +315,7 @@
       "evidence_label": "CVR universe",
       "evidence_kind": "screen",
       "source_feed": "cvr_universe",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Read the milestone, the cap, and whether the right trades.",
@@ -425,7 +339,7 @@
       "evidence_label": "CVR universe",
       "evidence_kind": "screen",
       "source_feed": "cvr_universe",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Read the milestone, the cap, and whether the right trades.",
@@ -913,49 +827,6 @@
       "inbox": false
     },
     {
-      "id": "sit:dash-cart-2026",
-      "lane": "mergers",
-      "lanes": [
-        "mergers"
-      ],
-      "book": "ranked",
-      "ticker": "DASH",
-      "company": "DoorDash, Inc. / Maplebear Inc.",
-      "what": "The Rule 425 states a definitive agreement and the $65.00 price. It does not state a closing date or what ends the deal.",
-      "ends": null,
-      "ends_label": "End date not stated",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000065/dashform425combined.htm",
-      "evidence_label": "425 0001792789-26-000065",
-      "evidence_kind": "filing",
-      "source_feed": "situation_register",
-      "as_of": "2026-10-29",
-      "desk": "special_situations",
-      "status": "open",
-      "situation_status": "open",
-      "next": "Pass as a no-vote deal. This filing does not say whether holders vote, and it states no closing date and no CVR.",
-      "one_number": "$65.00 per Maplebear (Instacart) share",
-      "inbox": true,
-      "situation_id": "sit:dash-cart-2026",
-      "situation_type": "merger",
-      "field_tags": {
-        "catalyst": "fact",
-        "forced_seller_or_ignored_buyer": "inference",
-        "one_number": "fact",
-        "pass_if": "inference",
-        "primary_filing": "fact",
-        "situation_type": "fact"
-      },
-      "drew_verdict": null,
-      "outcome": null,
-      "cross_desk_tags": [
-        "fundamental"
-      ],
-      "research_only": true,
-      "in_base_irr": false,
-      "authority": "none"
-    },
-    {
       "id": "ss:eaf6da2275a7",
       "lane": "mergers",
       "lanes": [
@@ -1064,11 +935,11 @@
       "ends": null,
       "ends_label": "Close date not stated",
       "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/818033/000114036126048915/",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/818033/000114036126049556/",
       "evidence_label": "SEC filing",
       "evidence_kind": "filing",
       "source_feed": "cvr_universe",
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Extract the milestone, the cap, and the expiry before sizing.",
@@ -1352,11 +1223,11 @@
       "ends": null,
       "ends_label": "Close date not stated",
       "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2067592/000121390026106819/",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2067592/000121390026132693/",
       "evidence_label": "SEC filing",
       "evidence_kind": "filing",
       "source_feed": "cvr_universe",
-      "as_of": "2026-10-05",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Extract the milestone, the cap, and the expiry before sizing.",
@@ -1868,92 +1739,6 @@
       "inbox": false
     },
     {
-      "id": "sit:skya-tender-2026",
-      "lane": "warrants",
-      "lanes": [
-        "warrants"
-      ],
-      "book": "ranked",
-      "ticker": "SKYA",
-      "company": "SkyAI, Inc.",
-      "what": "Amendment No. 2's October 27 release, filed October 28, extends expiration to one minute after 11:59 p.m. New York City time on November 12, 2026, unless the offer is extended again or ended sooner.",
-      "ends": "2026-11-12",
-      "ends_label": "2026-11-12",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1737995/000093041326003076/c117899_sctoi.htm",
-      "evidence_label": "SC TO-I 0000930413-26-003076",
-      "evidence_kind": "filing",
-      "source_feed": "situation_register",
-      "as_of": "2026-10-29",
-      "desk": "special_situations",
-      "status": "open",
-      "situation_status": "open",
-      "next": "Pass for a small holder if the common-stock class misses its 50 percent minimum, or if proration on the 95 percent cap leaves little stock accepted. Not a price target.",
-      "one_number": "$3.00 cash for up to 95% of common (48,311,489 shares)",
-      "inbox": true,
-      "situation_id": "sit:skya-tender-2026",
-      "situation_type": "tender_odd_lot",
-      "field_tags": {
-        "catalyst": "fact",
-        "forced_seller_or_ignored_buyer": "inference",
-        "one_number": "fact",
-        "pass_if": "inference",
-        "primary_filing": "fact",
-        "situation_type": "fact"
-      },
-      "drew_verdict": null,
-      "outcome": null,
-      "cross_desk_tags": [
-        "activism"
-      ],
-      "research_only": true,
-      "in_base_irr": false,
-      "authority": "none"
-    },
-    {
-      "id": "sit:ari-delisting-2026",
-      "lane": "restructurings",
-      "lanes": [
-        "restructurings"
-      ],
-      "book": "ranked",
-      "ticker": "ARI",
-      "company": "Apollo Commercial Real Estate Finance, Inc.",
-      "what": "The October 16, 2026 8-K says the company expects November 6, 2026 to be the last NYSE trading day. Form 25 filed October 27, 2026 is the delisting notice and does not restate that date. Deregistration is expected November 9, 2026, then dissolution into a liquidating trust.",
-      "ends": "2026-11-06",
-      "ends_label": "2026-11-06",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1467760/000119312526424253/d170535d8k.htm",
-      "evidence_label": "8-K 0001193125-26-424253",
-      "evidence_kind": "filing",
-      "source_feed": "situation_register",
-      "as_of": "2026-10-29",
-      "desk": "special_situations",
-      "status": "open",
-      "situation_status": "open",
-      "next": "The last trading day is the company's expectation in the October 16 release. Pass if a later filing moves that day. Not a price target.",
-      "one_number": "expected last NYSE day November 6, 2026",
-      "inbox": true,
-      "situation_id": "sit:ari-delisting-2026",
-      "situation_type": "post_reorg",
-      "field_tags": {
-        "catalyst": "fact",
-        "forced_seller_or_ignored_buyer": "inference",
-        "one_number": "fact",
-        "pass_if": "inference",
-        "primary_filing": "fact",
-        "situation_type": "fact"
-      },
-      "drew_verdict": null,
-      "outcome": null,
-      "cross_desk_tags": [
-        "tape_index"
-      ],
-      "research_only": true,
-      "in_base_irr": false,
-      "authority": "none"
-    },
-    {
       "id": "ss:3fbe85c15e4c",
       "lane": "restructurings",
       "lanes": [
@@ -2077,7 +1862,7 @@
       "inbox": true
     },
     {
-      "id": "ss:7d2bc980b7e4",
+      "id": "ss:f9a92843d716",
       "lane": "restructurings",
       "lanes": [
         "restructurings"
@@ -2085,15 +1870,15 @@
       "book": "ranked",
       "ticker": "INV",
       "company": "Innventure, Inc.",
-      "what": "Innventure (INV) Plans Nasdaq Delisting Amid Chapter 11 - TradingView",
+      "what": "Innventure, Inc. Commences Voluntary Chapter 11 Cases to Conduct Court-Supervised Sale Process",
       "ends": null,
       "ends_label": "Case clock not stated in the headline",
       "annualized_spread": null,
-      "evidence_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVkF1NHNpRkcwbDFJYmRDNmhuT1J2ck9abVZxdFdlbUk1SmxGd2lBYXM2TGZDVEN6SW1VYWg0ODZhNXpER2QxdzhuRlM5SE5YeEpCTC1xQ0ZRaDJNc1JJVEd0S3V5TDQwai13WHp4Z19JTC01OHRPVVF1Tzd1cEdkQTRvQmYyVkdJS3hKb3NyUU51Q3NoRGFMbzVnNzRQWHM4VHFfU1d4RnRxWUE0eEtoVUtadXJ3UQ?oc=5",
-      "evidence_label": "TradingView",
+      "evidence_url": "https://www.globenewswire.com/news-release/2026/12/02/3414292/0/en/innventure-inc-commences-voluntary-chapter-11-cases-to-conduct-court-supervised-sale-process.html",
+      "evidence_label": "GlobeNewswire Inc.",
       "evidence_kind": "news",
       "source_feed": "portfolio_news",
-      "as_of": "2026-12-17",
+      "as_of": "2026-12-02",
       "desk": "special_situations",
       "status": "open",
       "next": "Confirm the filing. A segment reshuffle is not a restructuring workout.",
@@ -2245,7 +2030,7 @@
       "evidence_label": "Separation filing",
       "evidence_kind": "filing",
       "source_feed": "separations",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "A modelled flow is a timing input, not a value. Confirm float and volume before leaning on the window.",
@@ -2259,50 +2044,6 @@
         "window_end": "2026-12-14",
         "confidence": "estimate"
       }
-    },
-    {
-      "id": "sit:fdx-freight-2026",
-      "lane": "forced_sellers",
-      "lanes": [
-        "forced_sellers"
-      ],
-      "book": "ranked",
-      "ticker": "FDX",
-      "company": "FedEx Corporation",
-      "what": "The September 30, 2026 10-Q says FedEx expects to fully monetize its remaining FedEx Freight stake within 12 months of that balance sheet date, subject to market conditions.",
-      "ends": "2027-09-30",
-      "ends_label": "2027-09-30",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000131/fdx-20260930.htm",
-      "evidence_label": "10-Q 0001048911-26-000131",
-      "evidence_kind": "filing",
-      "source_feed": "situation_register",
-      "as_of": "2026-10-29",
-      "desk": "special_situations",
-      "status": "open",
-      "situation_status": "open",
-      "next": "Pass as a must-sell trade. The filing gives an expectation and a market-conditions qualifier, not a contractual sale deadline.",
-      "one_number": "19.9% stake; monetize within 12 months of 2026-09-30",
-      "inbox": true,
-      "situation_id": "sit:fdx-freight-2026",
-      "situation_type": "spinoff_orphan",
-      "field_tags": {
-        "catalyst": "fact",
-        "forced_seller_or_ignored_buyer": "inference",
-        "one_number": "fact",
-        "pass_if": "inference",
-        "primary_filing": "fact",
-        "situation_type": "fact"
-      },
-      "drew_verdict": null,
-      "outcome": null,
-      "cross_desk_tags": [
-        "tape_index",
-        "fundamental"
-      ],
-      "research_only": true,
-      "in_base_irr": false,
-      "authority": "none"
     },
     {
       "id": "ss:21aaafe765c8",
@@ -2321,7 +2062,7 @@
       "evidence_label": "Separation filing",
       "evidence_kind": "filing",
       "source_feed": "separations",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "A modelled flow is a timing input, not a value. Confirm float and volume before leaning on the window.",
@@ -2473,6 +2214,30 @@
       "inbox": true
     },
     {
+      "id": "ss:300b3a3fa0bf",
+      "lane": "forced_sellers",
+      "lanes": [
+        "forced_sellers"
+      ],
+      "book": "ranked",
+      "ticker": "LYB",
+      "company": "LyondellBasell",
+      "what": "LyondellBasell (LYB) valuation at a cycle trough with a dividend cut looming - Yahoo Finance",
+      "ends": null,
+      "ends_label": "Income-mandate selling after the cut",
+      "annualized_spread": null,
+      "evidence_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQMkM2SXlUQ3hrOU9xQ0lXUTg3aFRHQ2RydlZlaTE2eHNOcFV4bXQzV0VEY3czSXVCeXV6V29nWHdQNzZERjVTSlNwVGY2U25ySzliTXdRT3oxaFpuWDRpRHh0emV2Q1JzRElmN0d2R1dxSzdTbHhOSUJ1ZjBSaEpKMGJleHA2ZnBtSWE5dFNONDlJZk03Sy1oOWtOZFVlN2wwMDdBTjNsUS1PQQ?oc=5",
+      "evidence_label": "Yahoo Finance",
+      "evidence_kind": "news",
+      "source_feed": "portfolio_news",
+      "as_of": "2026-12-15",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Confirm the company announcement. A yield article is not a cut.",
+      "headline_count": 1,
+      "inbox": true
+    },
+    {
       "id": "ss:9492b5e260bc",
       "lane": "forced_sellers",
       "lanes": [
@@ -2551,6 +2316,265 @@
       "next": "Confirm the provider notice before treating the selling as mechanical.",
       "headline_count": 1,
       "inbox": true
+    },
+    {
+      "id": "sit:abt-nutrition-2026",
+      "lane": "spinoffs",
+      "lanes": [
+        "spinoffs"
+      ],
+      "book": "ranked",
+      "ticker": "ABT",
+      "company": "Abbott Laboratories",
+      "what": "Abbott says it expects to complete a tax-free distribution of the Nutrition business by the end of 2027. No record date or distribution date is in the 8-K.",
+      "ends": null,
+      "ends_label": "End date not stated",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1800/000110465926117587/tm2627971d1_8k.htm",
+      "evidence_label": "8-K 0001104659-26-117587",
+      "evidence_kind": "filing",
+      "source_feed": "situation_register",
+      "as_of": "2026-10-29",
+      "desk": "special_situations",
+      "status": "open",
+      "situation_status": "open",
+      "next": "Pass until a Form 10 states a ratio, a record date, or who must sell. The end-of-2027 line is the company's expectation, not a trading window.",
+      "one_number": "about $8.5 billion annual Nutrition sales",
+      "inbox": true,
+      "situation_id": "sit:abt-nutrition-2026",
+      "situation_type": "spinoff_orphan",
+      "field_tags": {
+        "catalyst": "fact",
+        "forced_seller_or_ignored_buyer": "fact",
+        "one_number": "fact",
+        "pass_if": "inference",
+        "primary_filing": "fact",
+        "situation_type": "fact"
+      },
+      "drew_verdict": null,
+      "outcome": null,
+      "cross_desk_tags": [
+        "nol_tax_assets"
+      ],
+      "research_only": true,
+      "in_base_irr": false,
+      "authority": "none"
+    },
+    {
+      "id": "sit:ari-delisting-2026",
+      "lane": "restructurings",
+      "lanes": [
+        "restructurings"
+      ],
+      "book": "ranked",
+      "ticker": "ARI",
+      "company": "Apollo Commercial Real Estate Finance, Inc.",
+      "what": "The October 16, 2026 8-K says the company expects November 6, 2026 to be the last NYSE trading day. Form 25 filed October 27, 2026 is the delisting notice and does not restate that date. Deregistration is expected November 9, 2026, then dissolution into a liquidating trust.",
+      "ends": "2026-11-06",
+      "ends_label": "2026-11-06",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1467760/000119312526424253/d170535d8k.htm",
+      "evidence_label": "8-K 0001193125-26-424253",
+      "evidence_kind": "filing",
+      "source_feed": "situation_register",
+      "as_of": "2026-10-29",
+      "desk": "special_situations",
+      "status": "open",
+      "situation_status": "open",
+      "next": "The last trading day is the company's expectation in the October 16 release. Pass if a later filing moves that day. Not a price target.",
+      "one_number": "expected last NYSE day November 6, 2026",
+      "inbox": true,
+      "situation_id": "sit:ari-delisting-2026",
+      "situation_type": "post_reorg",
+      "field_tags": {
+        "catalyst": "fact",
+        "forced_seller_or_ignored_buyer": "inference",
+        "one_number": "fact",
+        "pass_if": "inference",
+        "primary_filing": "fact",
+        "situation_type": "fact"
+      },
+      "drew_verdict": null,
+      "outcome": null,
+      "cross_desk_tags": [
+        "tape_index"
+      ],
+      "research_only": true,
+      "in_base_irr": false,
+      "authority": "none"
+    },
+    {
+      "id": "sit:dash-cart-2026",
+      "lane": "mergers",
+      "lanes": [
+        "mergers"
+      ],
+      "book": "ranked",
+      "ticker": "DASH",
+      "company": "DoorDash, Inc. / Maplebear Inc.",
+      "what": "The Rule 425 states a definitive agreement and the $65.00 price. It does not state a closing date or what ends the deal.",
+      "ends": null,
+      "ends_label": "End date not stated",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000065/dashform425combined.htm",
+      "evidence_label": "425 0001792789-26-000065",
+      "evidence_kind": "filing",
+      "source_feed": "situation_register",
+      "as_of": "2026-10-29",
+      "desk": "special_situations",
+      "status": "open",
+      "situation_status": "open",
+      "next": "Pass as a no-vote deal. This filing does not say whether holders vote, and it states no closing date and no CVR.",
+      "one_number": "$65.00 per Maplebear (Instacart) share",
+      "inbox": true,
+      "situation_id": "sit:dash-cart-2026",
+      "situation_type": "merger",
+      "field_tags": {
+        "catalyst": "fact",
+        "forced_seller_or_ignored_buyer": "inference",
+        "one_number": "fact",
+        "pass_if": "inference",
+        "primary_filing": "fact",
+        "situation_type": "fact"
+      },
+      "drew_verdict": null,
+      "outcome": null,
+      "cross_desk_tags": [
+        "fundamental"
+      ],
+      "research_only": true,
+      "in_base_irr": false,
+      "authority": "none"
+    },
+    {
+      "id": "sit:fdx-freight-2026",
+      "lane": "forced_sellers",
+      "lanes": [
+        "forced_sellers"
+      ],
+      "book": "ranked",
+      "ticker": "FDX",
+      "company": "FedEx Corporation",
+      "what": "The September 30, 2026 10-Q says FedEx expects to fully monetize its remaining FedEx Freight stake within 12 months of that balance sheet date, subject to market conditions.",
+      "ends": "2027-09-30",
+      "ends_label": "2027-09-30",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000131/fdx-20260930.htm",
+      "evidence_label": "10-Q 0001048911-26-000131",
+      "evidence_kind": "filing",
+      "source_feed": "situation_register",
+      "as_of": "2026-10-29",
+      "desk": "special_situations",
+      "status": "open",
+      "situation_status": "open",
+      "next": "Pass as a must-sell trade. The filing gives an expectation and a market-conditions qualifier, not a contractual sale deadline.",
+      "one_number": "19.9% stake; monetize within 12 months of 2026-09-30",
+      "inbox": true,
+      "situation_id": "sit:fdx-freight-2026",
+      "situation_type": "spinoff_orphan",
+      "field_tags": {
+        "catalyst": "fact",
+        "forced_seller_or_ignored_buyer": "inference",
+        "one_number": "fact",
+        "pass_if": "inference",
+        "primary_filing": "fact",
+        "situation_type": "fact"
+      },
+      "drew_verdict": null,
+      "outcome": null,
+      "cross_desk_tags": [
+        "tape_index",
+        "fundamental"
+      ],
+      "research_only": true,
+      "in_base_irr": false,
+      "authority": "none"
+    },
+    {
+      "id": "sit:kbr-trinzic-2027",
+      "lane": "spinoffs",
+      "lanes": [
+        "spinoffs"
+      ],
+      "book": "ranked",
+      "ticker": "KBR",
+      "company": "KBR, Inc.",
+      "what": "The earnings release in the October 29, 2026 8-K targets completion of the Trinzic spin-off on January 4, 2027, subject to board approval and customary conditions, including effectiveness of the Form 10 filed September 30, 2026.",
+      "ends": "2027-01-04",
+      "ends_label": "2027-01-04",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1357615/000135761526000194/kbr-20261029.htm",
+      "evidence_label": "8-K 0001357615-26-000194",
+      "evidence_kind": "filing",
+      "source_feed": "situation_register",
+      "as_of": "2026-10-29",
+      "desk": "special_situations",
+      "status": "open",
+      "situation_status": "open",
+      "next": "Pass until the Form 10 states a ratio, a record date, and who must sell. January 4 is a target with conditions, not a completed distribution.",
+      "one_number": "targeted completion January 4, 2027",
+      "inbox": true,
+      "situation_id": "sit:kbr-trinzic-2027",
+      "situation_type": "spinoff_orphan",
+      "field_tags": {
+        "catalyst": "fact",
+        "forced_seller_or_ignored_buyer": "fact",
+        "one_number": "fact",
+        "pass_if": "inference",
+        "primary_filing": "fact",
+        "situation_type": "fact"
+      },
+      "drew_verdict": null,
+      "outcome": null,
+      "cross_desk_tags": [
+        "fundamental"
+      ],
+      "research_only": true,
+      "in_base_irr": false,
+      "authority": "none"
+    },
+    {
+      "id": "sit:skya-tender-2026",
+      "lane": "warrants",
+      "lanes": [
+        "warrants"
+      ],
+      "book": "ranked",
+      "ticker": "SKYA",
+      "company": "SkyAI, Inc.",
+      "what": "Amendment No. 2's October 27 release, filed October 28, extends expiration to one minute after 11:59 p.m. New York City time on November 12, 2026, unless the offer is extended again or ended sooner.",
+      "ends": "2026-11-12",
+      "ends_label": "2026-11-12",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1737995/000093041326003076/c117899_sctoi.htm",
+      "evidence_label": "SC TO-I 0000930413-26-003076",
+      "evidence_kind": "filing",
+      "source_feed": "situation_register",
+      "as_of": "2026-10-29",
+      "desk": "special_situations",
+      "status": "open",
+      "situation_status": "open",
+      "next": "Pass for a small holder if the common-stock class misses its 50 percent minimum, or if proration on the 95 percent cap leaves little stock accepted. Not a price target.",
+      "one_number": "$3.00 cash for up to 95% of common (48,311,489 shares)",
+      "inbox": true,
+      "situation_id": "sit:skya-tender-2026",
+      "situation_type": "tender_odd_lot",
+      "field_tags": {
+        "catalyst": "fact",
+        "forced_seller_or_ignored_buyer": "inference",
+        "one_number": "fact",
+        "pass_if": "inference",
+        "primary_filing": "fact",
+        "situation_type": "fact"
+      },
+      "drew_verdict": null,
+      "outcome": null,
+      "cross_desk_tags": [
+        "activism"
+      ],
+      "research_only": true,
+      "in_base_irr": false,
+      "authority": "none"
     }
   ],
   "discovery": [
@@ -2823,19 +2847,19 @@
       "book": "discovery",
       "ticker": "LEN",
       "company": "Lennar",
-      "what": "LEN DEADLINE: ROSEN, A TRUSTED AND LEADING LAW FIRM, Encourages Lennar Corporation Investors with Losses in Excess of $100K to Secure Counsel Before Important Deadline in Securities Class Action - LEN Terms are not extracted.",
+      "what": "LEN Stock Drop – Robbins LLP Reminds Investors They May Be Eligible to Lead the Class Action Lawsuit Against Lennar Corporation Terms are not extracted.",
       "ends": null,
       "ends_label": "Distribution window",
       "annualized_spread": null,
-      "evidence_url": "https://www.globenewswire.com/news-release/2026/12/27/3427567/673/en/len-deadline-rosen-a-trusted-and-leading-law-firm-encourages-lennar-corporation-investors-with-losses-in-excess-of-100k-to-secure-counsel-before-important-deadline-in-securities-cl.html",
+      "evidence_url": "https://www.globenewswire.com/news-release/2026/12/29/3427889/32719/en/len-stock-drop-robbins-llp-reminds-investors-they-may-be-eligible-to-lead-the-class-action-lawsuit-against-lennar-corporation.html",
       "evidence_label": "GlobeNewswire Inc.",
       "evidence_kind": "news",
       "source_feed": "portfolio_news",
-      "as_of": "2026-12-27",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Find the Form 10. Name the parent, the spun company, the ratio, and who must sell.",
-      "headline_count": 9,
+      "headline_count": 10,
       "inbox": false
     },
     {
@@ -3103,6 +3127,30 @@
       "status": "open",
       "next": "Find the Form 10. Name the parent, the spun company, the ratio, and who must sell.",
       "headline_count": 2,
+      "inbox": false
+    },
+    {
+      "id": "ss:a59397d0f7f6",
+      "lane": "spinoffs",
+      "lanes": [
+        "spinoffs"
+      ],
+      "book": "discovery",
+      "ticker": "T",
+      "company": "AT&T",
+      "what": "Her Father Gave Her $6,626 of AT&T Stock Between 1955 and 1962. She Reinvested the Dividends and Kept Every Spinoff. By 1999 She Had 10 Stocks Worth More Than $1 Million - 24/7 Wall St. Terms are not extracted.",
+      "ends": null,
+      "ends_label": "Distribution window",
+      "annualized_spread": null,
+      "evidence_url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxOYlZBMkZTS25NYTV2ZjZPRk9YWGtqbzRCX3JRdVJUWGpvU1Y4alRnWXRZdE02el9KZFhkQThVN3VBTkFSU25JSWNkenA2NWs5a184bjBlMGRjSWJoMW9vWC04OHlGR2ZGRTlDLV9UOVFBNlRIVVdLWUdUdVhHWER6ZHRoQnlrUUJTc2NSb1dKZDYyNER6ZVdybFpQUlBvUW9hYXFXOVpqV2FrZEpHOHpHOE9GdE1Xdk45bjhCcDZ1dWpKQ01xUmRERFh6R0RwTEdUTjZQcTdMQ2gyNVpZVWxCZmxSV0tmZUZQRzhXd21lTnBsNlhpWk1zX1JPSFdIalJkUkJNTnBNa2hlV1ZMNy1pV3UtT0xPanF3YUxKYzRvc0I4cWZxWlk4SVQyLU9DMVpPWkxrZS1rc0dQQQ?oc=5",
+      "evidence_label": "24/7 Wall St.",
+      "evidence_kind": "news",
+      "source_feed": "portfolio_news",
+      "as_of": "2026-12-28",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Find the Form 10. Name the parent, the spun company, the ratio, and who must sell.",
+      "headline_count": 1,
       "inbox": false
     },
     {
@@ -3526,11 +3574,11 @@
       "ends": null,
       "ends_label": "Terms unknown",
       "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2111542/000121390026129801/",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2111542/000121390026132502/",
       "evidence_label": "SEC filing",
       "evidence_kind": "filing",
       "source_feed": "cvr_universe",
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
@@ -3651,6 +3699,30 @@
       "evidence_kind": "filing",
       "source_feed": "cvr_universe",
       "as_of": "2026-10-05",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
+      "id": "ss:e4f1e4d28736",
+      "lane": "mergers",
+      "lanes": [
+        "mergers"
+      ],
+      "book": "discovery",
+      "ticker": "AIR",
+      "company": "AAR CORP",
+      "what": "SEC text matched contingent consideration. Terms are not extracted.",
+      "ends": null,
+      "ends_label": "Terms unknown",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1750/000110465926139912/",
+      "evidence_label": "SEC filing",
+      "evidence_kind": "filing",
+      "source_feed": "cvr_universe",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
@@ -3867,6 +3939,30 @@
       "evidence_kind": "filing",
       "source_feed": "cvr_universe",
       "as_of": "2026-09-28",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
+      "id": "ss:e38c6d0f5d61",
+      "lane": "mergers",
+      "lanes": [
+        "mergers"
+      ],
+      "book": "discovery",
+      "ticker": "APCX",
+      "company": "AppTech Payments Corp.",
+      "what": "SEC text matched contingent consideration. Terms are not extracted.",
+      "ends": null,
+      "ends_label": "Terms unknown",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1070050/000168316826009673/",
+      "evidence_label": "SEC filing",
+      "evidence_kind": "filing",
+      "source_feed": "cvr_universe",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
@@ -4402,6 +4498,30 @@
       "inbox": false
     },
     {
+      "id": "ss:eda8d1e51136",
+      "lane": "mergers",
+      "lanes": [
+        "mergers"
+      ],
+      "book": "discovery",
+      "ticker": "BLCO",
+      "company": "Bausch & Lomb Corp",
+      "what": "SEC text matched contingent consideration. Terms are not extracted.",
+      "ends": null,
+      "ends_label": "Terms unknown",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1860742/000119312526500303/",
+      "evidence_label": "SEC filing",
+      "evidence_kind": "filing",
+      "source_feed": "cvr_universe",
+      "as_of": "2026-12-29",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
       "id": "ss:c35931ad60ac",
       "lane": "mergers",
       "lanes": [
@@ -4570,6 +4690,30 @@
       "inbox": false
     },
     {
+      "id": "ss:e0dd68d675f1",
+      "lane": "mergers",
+      "lanes": [
+        "mergers"
+      ],
+      "book": "discovery",
+      "ticker": "CABR",
+      "company": "Caring Brands, Inc.",
+      "what": "SEC text matched contingent consideration. Terms are not extracted.",
+      "ends": null,
+      "ends_label": "Terms unknown",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2020737/000149315226057889/",
+      "evidence_label": "SEC filing",
+      "evidence_kind": "filing",
+      "source_feed": "cvr_universe",
+      "as_of": "2026-12-29",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
       "id": "ss:b555119d4080",
       "lane": "mergers",
       "lanes": [
@@ -4582,11 +4726,11 @@
       "ends": null,
       "ends_label": "Terms unknown",
       "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1818201/000114036126045928/",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1818201/000119312526506077/",
       "evidence_label": "SEC filing",
       "evidence_kind": "filing",
       "source_feed": "cvr_universe",
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
@@ -4882,6 +5026,30 @@
       "inbox": false
     },
     {
+      "id": "ss:da5bd98d705f",
+      "lane": "mergers",
+      "lanes": [
+        "mergers"
+      ],
+      "book": "discovery",
+      "ticker": "CNDT",
+      "company": "CONDUENT Inc",
+      "what": "SEC text matched contingent consideration. Terms are not extracted.",
+      "ends": null,
+      "ends_label": "Terms unknown",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1677703/000167770326000166/",
+      "evidence_label": "SEC filing",
+      "evidence_kind": "filing",
+      "source_feed": "cvr_universe",
+      "as_of": "2026-12-29",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
       "id": "ss:3be54dd51f71",
       "lane": "mergers",
       "lanes": [
@@ -5163,6 +5331,30 @@
       "evidence_kind": "filing",
       "source_feed": "cvr_universe",
       "as_of": "2026-10-19",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
+      "id": "ss:72b936cf301c",
+      "lane": "mergers",
+      "lanes": [
+        "mergers"
+      ],
+      "book": "discovery",
+      "ticker": "CTRVP",
+      "company": "Hepion Pharmaceuticals, Inc.",
+      "what": "SEC text matched contingent consideration. Terms are not extracted.",
+      "ends": null,
+      "ends_label": "Terms unknown",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1583771/000149315226057914/",
+      "evidence_label": "SEC filing",
+      "evidence_kind": "filing",
+      "source_feed": "cvr_universe",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
@@ -5787,6 +5979,30 @@
       "evidence_kind": "filing",
       "source_feed": "cvr_universe",
       "as_of": "2026-12-22",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
+      "id": "ss:a6b9cc4214dc",
+      "lane": "mergers",
+      "lanes": [
+        "mergers"
+      ],
+      "book": "discovery",
+      "ticker": "EWAV",
+      "company": "East West Ave Acquisition Corp.",
+      "what": "SEC text matched contingent consideration. Terms are not extracted.",
+      "ends": null,
+      "ends_label": "Terms unknown",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2100704/000149315226057792/",
+      "evidence_label": "SEC filing",
+      "evidence_kind": "filing",
+      "source_feed": "cvr_universe",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
@@ -6747,6 +6963,30 @@
       "evidence_kind": "filing",
       "source_feed": "cvr_universe",
       "as_of": "2026-12-22",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
+      "id": "ss:63b98b7472df",
+      "lane": "mergers",
+      "lanes": [
+        "mergers"
+      ],
+      "book": "discovery",
+      "ticker": "INFQ",
+      "company": "Infleqtion, Inc.",
+      "what": "SEC text matched contingent consideration. Terms are not extracted.",
+      "ends": null,
+      "ends_label": "Terms unknown",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2007825/000162828026081325/",
+      "evidence_label": "SEC filing",
+      "evidence_kind": "filing",
+      "source_feed": "cvr_universe",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
@@ -8074,6 +8314,30 @@
       "inbox": false
     },
     {
+      "id": "ss:de3b71cd554c",
+      "lane": "mergers",
+      "lanes": [
+        "mergers"
+      ],
+      "book": "discovery",
+      "ticker": "NMAD",
+      "company": "NOMAD POWER SOLUTIONS, INC.",
+      "what": "SEC text matched contingent consideration. Terms are not extracted.",
+      "ends": null,
+      "ends_label": "Terms unknown",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1335105/000149315226057876/",
+      "evidence_label": "SEC filing",
+      "evidence_kind": "filing",
+      "source_feed": "cvr_universe",
+      "as_of": "2026-12-29",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
       "id": "ss:ee9dade10505",
       "lane": "mergers",
       "lanes": [
@@ -8482,6 +8746,30 @@
       "inbox": false
     },
     {
+      "id": "ss:5d49da7e4d13",
+      "lane": "mergers",
+      "lanes": [
+        "mergers"
+      ],
+      "book": "discovery",
+      "ticker": "OPHC",
+      "company": "OptimumBank Holdings, Inc.",
+      "what": "SEC text matched contingent consideration. Terms are not extracted.",
+      "ends": null,
+      "ends_label": "Terms unknown",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1288855/000149315226057241/",
+      "evidence_label": "SEC filing",
+      "evidence_kind": "filing",
+      "source_feed": "cvr_universe",
+      "as_of": "2026-12-29",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
       "id": "ss:4468a6b13200",
       "lane": "mergers",
       "lanes": [
@@ -8691,6 +8979,30 @@
       "evidence_kind": "filing",
       "source_feed": "cvr_universe",
       "as_of": "2026-12-08",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
+      "id": "ss:18a90794ea6a",
+      "lane": "mergers",
+      "lanes": [
+        "mergers"
+      ],
+      "book": "discovery",
+      "ticker": "PAYX",
+      "company": "PAYCHEX INC",
+      "what": "SEC text matched contingent consideration. Terms are not extracted.",
+      "ends": null,
+      "ends_label": "Terms unknown",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/723531/000072353126000011/",
+      "evidence_label": "SEC filing",
+      "evidence_kind": "filing",
+      "source_feed": "cvr_universe",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
@@ -9226,6 +9538,30 @@
       "inbox": false
     },
     {
+      "id": "ss:6db6311ed8a9",
+      "lane": "mergers",
+      "lanes": [
+        "mergers"
+      ],
+      "book": "discovery",
+      "ticker": "RNGR",
+      "company": "Ranger Energy Services, Inc.",
+      "what": "SEC text matched contingent consideration. Terms are not extracted.",
+      "ends": null,
+      "ends_label": "Terms unknown",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1699039/000162828026080857/",
+      "evidence_label": "SEC filing",
+      "evidence_kind": "filing",
+      "source_feed": "cvr_universe",
+      "as_of": "2026-12-29",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
       "id": "ss:f981f55ee714",
       "lane": "mergers",
       "lanes": [
@@ -9526,11 +9862,11 @@
       "ends": null,
       "ends_label": "Terms unknown",
       "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1819142/000181914226000066/",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1819142/000181914226000084/",
       "evidence_label": "SEC filing",
       "evidence_kind": "filing",
       "source_feed": "cvr_universe",
-      "as_of": "2026-11-24",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
@@ -9819,6 +10155,30 @@
       "evidence_kind": "filing",
       "source_feed": "cvr_universe",
       "as_of": "2026-08-31",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
+      "id": "ss:4872958e4f79",
+      "lane": "mergers",
+      "lanes": [
+        "mergers"
+      ],
+      "book": "discovery",
+      "ticker": "SPEG",
+      "company": "Silver Pegasus Acquisition Corp.",
+      "what": "SEC text matched contingent consideration. Terms are not extracted.",
+      "ends": null,
+      "ends_label": "Terms unknown",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2028735/000121390026132810/",
+      "evidence_label": "SEC filing",
+      "evidence_kind": "filing",
+      "source_feed": "cvr_universe",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
@@ -10486,11 +10846,11 @@
       "ends": null,
       "ends_label": "Terms unknown",
       "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2033991/000119312526478821/",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2033991/000119312526508805/",
       "evidence_label": "SEC filing",
       "evidence_kind": "filing",
       "source_feed": "cvr_universe",
-      "as_of": "2026-12-01",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
@@ -10515,6 +10875,30 @@
       "evidence_kind": "filing",
       "source_feed": "cvr_universe",
       "as_of": "2026-10-05",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
+      "id": "ss:3d6442f45b7c",
+      "lane": "mergers",
+      "lanes": [
+        "mergers"
+      ],
+      "book": "discovery",
+      "ticker": "TWLV",
+      "company": "Twelve Seas Investment Co III/Cayman",
+      "what": "SEC text matched contingent consideration. Terms are not extracted.",
+      "ends": null,
+      "ends_label": "Terms unknown",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2052243/000121390026132150/",
+      "evidence_label": "SEC filing",
+      "evidence_kind": "filing",
+      "source_feed": "cvr_universe",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
@@ -11134,11 +11518,11 @@
       "ends": null,
       "ends_label": "Terms unknown",
       "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1894954/000190359626000456/",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1894954/000190359626000463/",
       "evidence_label": "SEC filing",
       "evidence_kind": "filing",
       "source_feed": "cvr_universe",
-      "as_of": "2026-12-22",
+      "as_of": "2026-12-29",
       "desk": "special_situations",
       "status": "open",
       "next": "Confirm the exhibit. Do not size a candidate whose terms are unknown.",
@@ -11458,23 +11842,23 @@
       "inbox": false
     },
     {
-      "id": "ss:50028bcb7e50",
+      "id": "ss:2ebdc2991943",
       "lane": "warrants",
       "lanes": [
         "warrants"
       ],
       "book": "discovery",
-      "ticker": "BANK 2026-BNK52  (CIK 0002138709)",
-      "company": "BANK 2026-BNK52  (CIK 0002138709)",
+      "ticker": "BANK 2026-BNK53  (CIK 0002167004)",
+      "company": "BANK 2026-BNK53  (CIK 0002167004)",
       "what": "SEC warrant-language filing. Lane hint other. Identity is not verified.",
       "ends": null,
       "ends_label": "Not a listed series yet",
       "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2138709/000153949726002442/exh4_1-bnk52psa.htm",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2167004/000153949726003406/exh4_1-bnk53psa.htm",
       "evidence_label": "8-K/A",
       "evidence_kind": "filing",
       "source_feed": "warrants",
-      "as_of": "2026-09-02",
+      "as_of": "2026-12-22",
       "desk": "special_situations",
       "status": "open",
       "next": "Promote only after identity and transferability are verified.",
@@ -11506,6 +11890,30 @@
       "inbox": false
     },
     {
+      "id": "ss:4bd3e8f47b27",
+      "lane": "warrants",
+      "lanes": [
+        "warrants"
+      ],
+      "book": "discovery",
+      "ticker": "BBCMS Mortgage Trust 2026-5C44  (CIK 0002168148)",
+      "company": "BBCMS Mortgage Trust 2026-5C44  (CIK 0002168148)",
+      "what": "SEC warrant-language filing. Lane hint other. Identity is not verified.",
+      "ends": null,
+      "ends_label": "Not a listed series yet",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2168148/000153949726003416/exh4_1-5c44psa.htm",
+      "evidence_label": "8-K/A",
+      "evidence_kind": "filing",
+      "source_feed": "warrants",
+      "as_of": "2026-12-23",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Promote only after identity and transferability are verified.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
       "id": "ss:9cee768eb024",
       "lane": "warrants",
       "lanes": [
@@ -11530,30 +11938,6 @@
       "inbox": false
     },
     {
-      "id": "ss:7031de274e38",
-      "lane": "warrants",
-      "lanes": [
-        "warrants"
-      ],
-      "book": "discovery",
-      "ticker": "BMO 2026-C15 Mortgage Trust  (CIK 0002063009)",
-      "company": "BMO 2026-C15 Mortgage Trust  (CIK 0002063009)",
-      "what": "SEC warrant-language filing. Lane hint other. Identity is not verified.",
-      "ends": null,
-      "ends_label": "Not a listed series yet",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2063009/000153949726002402/exh4_1c15psa.htm",
-      "evidence_label": "8-K/A",
-      "evidence_kind": "filing",
-      "source_feed": "warrants",
-      "as_of": "2026-08-31",
-      "desk": "special_situations",
-      "status": "open",
-      "next": "Promote only after identity and transferability are verified.",
-      "headline_count": 1,
-      "inbox": false
-    },
-    {
       "id": "ss:d0efb9013b26",
       "lane": "warrants",
       "lanes": [
@@ -11571,30 +11955,6 @@
       "evidence_kind": "filing",
       "source_feed": "warrants",
       "as_of": "2026-09-24",
-      "desk": "special_situations",
-      "status": "open",
-      "next": "Promote only after identity and transferability are verified.",
-      "headline_count": 1,
-      "inbox": false
-    },
-    {
-      "id": "ss:9a012361130a",
-      "lane": "warrants",
-      "lanes": [
-        "warrants"
-      ],
-      "book": "discovery",
-      "ticker": "Benchmark 2026-V23 Mortgage Trust  (CIK 0002148615)",
-      "company": "Benchmark 2026-V23 Mortgage Trust  (CIK 0002148615)",
-      "what": "SEC warrant-language filing. Lane hint other. Identity is not verified.",
-      "ends": null,
-      "ends_label": "Not a listed series yet",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2148615/000153949726002375/exh4_1-v23psa.htm",
-      "evidence_label": "8-K/A",
-      "evidence_kind": "filing",
-      "source_feed": "warrants",
-      "as_of": "2026-08-28",
       "desk": "special_situations",
       "status": "open",
       "next": "Promote only after identity and transferability are verified.",
@@ -11890,6 +12250,30 @@
       "inbox": false
     },
     {
+      "id": "ss:3bd70614d693",
+      "lane": "warrants",
+      "lanes": [
+        "warrants"
+      ],
+      "book": "discovery",
+      "ticker": "FibroBiologics, Inc.  (FBLG)  (CIK 0001958777)",
+      "company": "FibroBiologics, Inc.  (FBLG)  (CIK 0001958777)",
+      "what": "SEC warrant-language filing. Lane hint rescue_financing. Identity is not verified.",
+      "ends": null,
+      "ends_label": "Not a listed series yet",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1958777/000119312526510697/fblg-ex10_1.htm",
+      "evidence_label": "8-K/A",
+      "evidence_kind": "filing",
+      "source_feed": "warrants",
+      "as_of": "2026-12-28",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Promote only after identity and transferability are verified.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
       "id": "ss:ecd6f2bebd0b",
       "lane": "warrants",
       "lanes": [
@@ -12082,23 +12466,23 @@
       "inbox": false
     },
     {
-      "id": "ss:5dfb52721510",
+      "id": "ss:9cb370b2d50a",
       "lane": "warrants",
       "lanes": [
         "warrants"
       ],
       "book": "discovery",
-      "ticker": "RUM Group Inc.  (RUM, RUMBW)  (CIK 0001830081)",
-      "company": "RUM Group Inc.  (RUM, RUMBW)  (CIK 0001830081)",
+      "ticker": "SOAR AI, Inc.  (SOAR, SOARW)  (CIK 0001853070)",
+      "company": "SOAR AI, Inc.  (SOAR, SOARW)  (CIK 0001853070)",
       "what": "SEC warrant-language filing. Lane hint other. Identity is not verified.",
       "ends": null,
       "ends_label": "Not a listed series yet",
       "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1830081/000121390026095047/ea0303717-8ka1_rumgroup.htm",
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1853070/000149315226057713/form8-ka.htm",
       "evidence_label": "8-K/A",
       "evidence_kind": "filing",
       "source_feed": "warrants",
-      "as_of": "2026-08-28",
+      "as_of": "2026-12-22",
       "desk": "special_situations",
       "status": "open",
       "next": "Promote only after identity and transferability are verified.",
@@ -12147,30 +12531,6 @@
       "evidence_kind": "filing",
       "source_feed": "warrants",
       "as_of": "2026-11-13",
-      "desk": "special_situations",
-      "status": "open",
-      "next": "Promote only after identity and transferability are verified.",
-      "headline_count": 1,
-      "inbox": false
-    },
-    {
-      "id": "ss:65820c1464f5",
-      "lane": "warrants",
-      "lanes": [
-        "warrants"
-      ],
-      "book": "discovery",
-      "ticker": "Tenon Medical, Inc.  (TNON, TNONW)  (CIK 0001560293)",
-      "company": "Tenon Medical, Inc.  (TNON, TNONW)  (CIK 0001560293)",
-      "what": "SEC warrant-language filing. Lane hint rescue_financing. Identity is not verified.",
-      "ends": null,
-      "ends_label": "Not a listed series yet",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1560293/000121390026093926/ea030343501ex4-1.htm",
-      "evidence_label": "8-K/A",
-      "evidence_kind": "filing",
-      "source_feed": "warrants",
-      "as_of": "2026-08-26",
       "desk": "special_situations",
       "status": "open",
       "next": "Promote only after identity and transferability are verified.",
@@ -12291,6 +12651,30 @@
       "evidence_kind": "filing",
       "source_feed": "warrants",
       "as_of": "2026-12-04",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Promote only after identity and transferability are verified.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
+      "id": "ss:d18c537532bc",
+      "lane": "warrants",
+      "lanes": [
+        "warrants"
+      ],
+      "book": "discovery",
+      "ticker": "nmr 2026-nv1 commercial mortgage trust  (CIK 0002167696)",
+      "company": "nmr 2026-nv1 commercial mortgage trust  (CIK 0002167696)",
+      "what": "SEC warrant-language filing. Lane hint other. Identity is not verified.",
+      "ends": null,
+      "ends_label": "Not a listed series yet",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/2167696/000153949726003412/exh4_1-nmr2026nv1psa.htm",
+      "evidence_label": "8-K/A",
+      "evidence_kind": "filing",
+      "source_feed": "warrants",
+      "as_of": "2026-12-23",
       "desk": "special_situations",
       "status": "open",
       "next": "Promote only after identity and transferability are verified.",
@@ -25173,55 +25557,6 @@
       ]
     },
     {
-      "id": "sit:mdt-mmed-2026",
-      "lane": "split_offs",
-      "lanes": [
-        "split_offs"
-      ],
-      "book": "history",
-      "ticker": "MDT",
-      "company": "Medtronic plc / MiniMed Group, Inc.",
-      "what": "The exchange offer and withdrawal rights expired at 12:00 midnight, New York City time, at the end of October 9, 2026. Final results were released October 14, 2026.",
-      "ends": "2026-10-09",
-      "ends_label": "2026-10-09",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1613103/000162828026061683/kangaroo-scheduleto.htm",
-      "evidence_label": "SC TO-I 0001628280-26-061683",
-      "evidence_kind": "filing",
-      "source_feed": "situation_register",
-      "as_of": "2026-10-29",
-      "desk": "special_situations",
-      "status": "ended",
-      "situation_status": "closed",
-      "next": "The offer is over. A new pass would be a later filing that changes the accepted count or the proration factor.",
-      "one_number": "proration 18.289133%; odd lots accepted in full",
-      "inbox": false,
-      "situation_id": "sit:mdt-mmed-2026",
-      "situation_type": "tender_odd_lot",
-      "field_tags": {
-        "catalyst": "fact",
-        "forced_seller_or_ignored_buyer": "fact",
-        "one_number": "fact",
-        "outcome": "fact",
-        "pass_if": "inference",
-        "primary_filing": "fact",
-        "situation_type": "fact"
-      },
-      "drew_verdict": null,
-      "outcome": {
-        "accession": "0001628280-26-065819",
-        "as_of": "2026-10-14",
-        "tag": "fact",
-        "text": "Offer expired October 9, 2026. Final proration 18.289133 percent. Odd lots under 100 shares accepted in full. Medtronic keeps no MiniMed shares."
-      },
-      "cross_desk_tags": [
-        "tape_index"
-      ],
-      "research_only": true,
-      "in_base_irr": false,
-      "authority": "none"
-    },
-    {
       "id": "ss:8dda4109ecbb",
       "lane": "warrants",
       "lanes": [
@@ -25973,13 +26308,61 @@
       },
       "snapshot_id": "b32e3ed4b9acd313b353",
       "research_only": true
+    },
+    {
+      "id": "sit:mdt-mmed-2026",
+      "lane": "split_offs",
+      "lanes": [
+        "split_offs"
+      ],
+      "book": "history",
+      "ticker": "MDT",
+      "company": "Medtronic plc / MiniMed Group, Inc.",
+      "what": "The exchange offer and withdrawal rights expired at 12:00 midnight, New York City time, at the end of October 9, 2026. Final results were released October 14, 2026.",
+      "ends": "2026-10-09",
+      "ends_label": "2026-10-09",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1613103/000162828026061683/kangaroo-scheduleto.htm",
+      "evidence_label": "SC TO-I 0001628280-26-061683",
+      "evidence_kind": "filing",
+      "source_feed": "situation_register",
+      "as_of": "2026-10-29",
+      "desk": "special_situations",
+      "status": "ended",
+      "situation_status": "closed",
+      "next": "The offer is over. A new pass would be a later filing that changes the accepted count or the proration factor.",
+      "one_number": "proration 18.289133%; odd lots accepted in full",
+      "inbox": false,
+      "situation_id": "sit:mdt-mmed-2026",
+      "situation_type": "tender_odd_lot",
+      "field_tags": {
+        "catalyst": "fact",
+        "forced_seller_or_ignored_buyer": "fact",
+        "one_number": "fact",
+        "outcome": "fact",
+        "pass_if": "inference",
+        "primary_filing": "fact",
+        "situation_type": "fact"
+      },
+      "drew_verdict": null,
+      "outcome": {
+        "accession": "0001628280-26-065819",
+        "as_of": "2026-10-14",
+        "tag": "fact",
+        "text": "Offer expired October 9, 2026. Final proration 18.289133 percent. Odd lots under 100 shares accepted in full. Medtronic keeps no MiniMed shares."
+      },
+      "cross_desk_tags": [
+        "tape_index"
+      ],
+      "research_only": true,
+      "in_base_irr": false,
+      "authority": "none"
     }
   ],
   "buyback_mentions": [],
   "buyback_snapshot": {
     "snapshot_id": "b32e3ed4b9acd313b353",
-    "as_of": "2026-12-29",
-    "generated_at": "2026-12-29T01:23:10Z"
+    "as_of": "2026-12-29"
   },
   "situation_rows": [
     {

@@ -2,707 +2,495 @@
  "ticker": "PBR",
  "cik": "0001119639",
  "source": "sec_companyfacts",
- "fetched_at": "2026-10-09T03:28:19Z",
+ "taxonomy": "ifrs-full",
+ "fetched_at": "2026-12-29T12:26:25Z",
  "metrics": {
-  "revenues": [
-   {
-    "period": "2009-03-31",
-    "value": 22899000000.0,
-    "fy": 2010,
-    "fp": "Q1",
-    "form": "6-K",
-    "filed": "2010-05-28",
-    "tag": "SalesRevenueNet"
-   },
-   {
-    "period": "2009-06-30",
-    "value": 27001000000.0,
-    "fy": 2010,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2010-08-25",
-    "tag": "SalesRevenueNet",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2009-03-31",
-     "2009-06-30"
-    ]
-   },
-   {
-    "period": "2010-03-31",
-    "value": 34620000000.0,
-    "fy": 2010,
-    "fp": "Q1",
-    "form": "6-K",
-    "filed": "2010-05-28",
-    "tag": "SalesRevenueNet"
-   },
-   {
-    "period": "2010-06-30",
-    "value": 36928000000.0,
-    "fy": 2011,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2011-08-25",
-    "tag": "SalesRevenueNet",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2010-03-31",
-     "2010-06-30"
-    ]
-   },
-   {
-    "period": "2010-09-30",
-    "value": 38859000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "SalesRevenueNet",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2010-06-30",
-     "2010-09-30"
-    ]
-   },
-   {
-    "period": "2010-12-31",
-    "value": 40445000000.0,
-    "fy": 2010,
-    "fp": "FY",
-    "form": "20-F",
-    "filed": "2011-11-22",
-    "tag": "SalesRevenueNet",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2010-09-30",
-     "2010-12-31"
-    ]
-   },
-   {
-    "period": "2011-09-30",
-    "value": 48966000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "SalesRevenueNet",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2011-06-30",
-     "2011-09-30"
-    ]
-   }
-  ],
-  "operating_income": [
-   {
-    "period": "2009-03-31",
-    "value": 4256000000.0,
-    "fy": 2010,
-    "fp": "Q1",
-    "form": "6-K",
-    "filed": "2010-05-28",
-    "tag": "OperatingIncomeLoss"
-   },
-   {
-    "period": "2009-06-30",
-    "value": 6560000000.0,
-    "fy": 2010,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2010-08-25",
-    "tag": "OperatingIncomeLoss",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2009-03-31",
-     "2009-06-30"
-    ]
-   },
-   {
-    "period": "2010-03-31",
-    "value": 6209000000.0,
-    "fy": 2010,
-    "fp": "Q1",
-    "form": "6-K",
-    "filed": "2010-05-28",
-    "tag": "OperatingIncomeLoss"
-   },
-   {
-    "period": "2010-06-30",
-    "value": 6358000000.0,
-    "fy": 2011,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2011-08-25",
-    "tag": "OperatingIncomeLoss",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2010-03-31",
-     "2010-06-30"
-    ]
-   },
-   {
-    "period": "2010-09-30",
-    "value": 5683000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "OperatingIncomeLoss",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2010-06-30",
-     "2010-09-30"
-    ]
-   },
-   {
-    "period": "2010-12-31",
-    "value": 5908000000.0,
-    "fy": 2010,
-    "fp": "FY",
-    "form": "20-F",
-    "filed": "2011-11-22",
-    "tag": "OperatingIncomeLoss",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2010-09-30",
-     "2010-12-31"
-    ]
-   },
-   {
-    "period": "2011-09-30",
-    "value": 7434000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "OperatingIncomeLoss",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2011-06-30",
-     "2011-09-30"
-    ]
-   }
-  ],
-  "net_income": [
-   {
-    "period": "2009-03-31",
-    "value": 2750000000.0,
-    "fy": 2010,
-    "fp": "Q1",
-    "form": "6-K",
-    "filed": "2010-05-28",
-    "tag": "NetIncomeLoss"
-   },
-   {
-    "period": "2009-06-30",
-    "value": 4998000000.0,
-    "fy": 2010,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2010-08-25",
-    "tag": "NetIncomeLoss",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2009-03-31",
-     "2009-06-30"
-    ]
-   },
-   {
-    "period": "2010-03-31",
-    "value": 4366000000.0,
-    "fy": 2010,
-    "fp": "Q1",
-    "form": "6-K",
-    "filed": "2010-05-28",
-    "tag": "NetIncomeLoss"
-   },
-   {
-    "period": "2010-06-30",
-    "value": 4236000000.0,
-    "fy": 2011,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2011-08-25",
-    "tag": "NetIncomeLoss",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2010-03-31",
-     "2010-06-30"
-    ]
-   },
-   {
-    "period": "2010-09-30",
-    "value": 5031000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "NetIncomeLoss",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2010-06-30",
-     "2010-09-30"
-    ]
-   },
-   {
-    "period": "2010-12-31",
-    "value": 5842000000.0,
-    "fy": 2010,
-    "fp": "FY",
-    "form": "20-F",
-    "filed": "2011-11-22",
-    "tag": "NetIncomeLoss",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2010-09-30",
-     "2010-12-31"
-    ]
-   },
-   {
-    "period": "2011-09-30",
-    "value": 3257000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "NetIncomeLoss",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2011-06-30",
-     "2011-09-30"
-    ]
-   }
-  ],
-  "cfo": [
-   {
-    "period": "2009-03-31",
-    "value": 5902000000.0,
-    "fy": 2010,
-    "fp": "Q1",
-    "form": "6-K",
-    "filed": "2010-05-28",
-    "tag": "NetCashProvidedByUsedInOperatingActivities"
-   },
-   {
-    "period": "2009-06-30",
-    "value": 3869000000.0,
-    "fy": 2010,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2010-08-25",
-    "tag": "NetCashProvidedByUsedInOperatingActivities",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2009-03-31",
-     "2009-06-30"
-    ]
-   },
-   {
-    "period": "2010-03-31",
-    "value": 5525000000.0,
-    "fy": 2010,
-    "fp": "Q1",
-    "form": "6-K",
-    "filed": "2010-05-28",
-    "tag": "NetCashProvidedByUsedInOperatingActivities"
-   },
-   {
-    "period": "2010-06-30",
-    "value": 7716000000.0,
-    "fy": 2011,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2011-08-25",
-    "tag": "NetCashProvidedByUsedInOperatingActivities",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2010-03-31",
-     "2010-06-30"
-    ]
-   },
-   {
-    "period": "2010-09-30",
-    "value": 5392000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "NetCashProvidedByUsedInOperatingActivities",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2010-06-30",
-     "2010-09-30"
-    ]
-   },
-   {
-    "period": "2010-12-31",
-    "value": 9862000000.0,
-    "fy": 2010,
-    "fp": "FY",
-    "form": "20-F",
-    "filed": "2011-11-22",
-    "tag": "NetCashProvidedByUsedInOperatingActivities",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2010-09-30",
-     "2010-12-31"
-    ]
-   },
-   {
-    "period": "2011-09-30",
-    "value": 9471000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "NetCashProvidedByUsedInOperatingActivities",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2011-06-30",
-     "2011-09-30"
-    ]
-   }
-  ],
   "cash": [
    {
-    "period": "2006-12-31",
-    "value": 12688000000.0,
-    "fy": 2009,
+    "period": "2014-12-31",
+    "value": 16655000000.0,
+    "fy": 2017,
     "fp": "FY",
     "form": "20-F",
-    "filed": "2010-05-20",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
+    "filed": "2018-04-18",
+    "tag": "CashAndCashEquivalents",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2007-12-31",
-    "value": 6987000000.0,
-    "fy": 2010,
+    "period": "2015-12-31",
+    "value": 25058000000.0,
+    "fy": null,
+    "fp": null,
+    "form": "6-K",
+    "filed": "2020-01-02",
+    "tag": "CashAndCashEquivalents",
+    "taxonomy": "ifrs-full"
+   },
+   {
+    "period": "2016-12-31",
+    "value": 21205000000.0,
+    "fy": null,
+    "fp": null,
+    "form": "6-K",
+    "filed": "2020-01-02",
+    "tag": "CashAndCashEquivalents",
+    "taxonomy": "ifrs-full"
+   },
+   {
+    "period": "2017-06-30",
+    "value": 23569000000.0,
+    "fy": 2018,
+    "fp": "H1",
+    "form": "6-K",
+    "filed": "2018-08-20",
+    "tag": "CashAndCashEquivalents",
+    "taxonomy": "ifrs-full"
+   },
+   {
+    "period": "2017-12-31",
+    "value": 22519000000.0,
+    "fy": null,
+    "fp": null,
+    "form": "6-K",
+    "filed": "2020-01-02",
+    "tag": "CashAndCashEquivalents",
+    "taxonomy": "ifrs-full"
+   },
+   {
+    "period": "2018-06-30",
+    "value": 16997000000.0,
+    "fy": 2018,
+    "fp": "H1",
+    "form": "6-K",
+    "filed": "2018-08-20",
+    "tag": "CashAndCashEquivalents",
+    "taxonomy": "ifrs-full"
+   },
+   {
+    "period": "2018-12-31",
+    "value": 13899000000.0,
+    "fy": 2019,
     "fp": "FY",
     "form": "20-F",
-    "filed": "2011-05-26",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
+    "filed": "2020-03-23",
+    "tag": "CashAndCashEquivalents",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2008-12-31",
-    "value": 6499000000.0,
-    "fy": 2010,
+    "period": "2019-12-31",
+    "value": 7372000000.0,
+    "fy": 2020,
     "fp": "FY",
     "form": "20-F",
-    "filed": "2011-05-26",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
+    "filed": "2021-03-25",
+    "tag": "CashAndCashEquivalents",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2009-03-31",
-    "value": 6499000000.0,
-    "fy": 2010,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2010-08-25",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
+    "period": "2020-12-31",
+    "value": 11711000000.0,
+    "fy": 2021,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2022-03-30",
+    "tag": "CashAndCashEquivalents",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2009-06-30",
-    "value": 4870000000.0,
-    "fy": 2010,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2010-08-25",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
+    "period": "2021-12-31",
+    "value": 10467000000.0,
+    "fy": 2022,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2023-03-29",
+    "tag": "CashAndCashEquivalents",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2009-12-31",
-    "value": 16169000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
+    "period": "2022-12-31",
+    "value": 7996000000.0,
+    "fy": 2023,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2024-04-12",
+    "tag": "CashAndCashEquivalents",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2010-03-31",
-    "value": 16169000000.0,
-    "fy": 2010,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2010-08-25",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
+    "period": "2023-12-31",
+    "value": 12727000000.0,
+    "fy": 2024,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2025-04-03",
+    "tag": "CashAndCashEquivalents",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2010-06-30",
-    "value": 12972000000.0,
-    "fy": 2011,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2011-08-25",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2010-09-30",
-    "value": 27451000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2010-12-31",
-    "value": 17633000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2011-06-30",
-    "value": 21689000000.0,
-    "fy": 2011,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2011-08-25",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2011-09-30",
-    "value": 17624000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
+    "period": "2024-12-31",
+    "value": 3271000000.0,
+    "fy": 2024,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2025-04-03",
+    "tag": "CashAndCashEquivalents",
+    "taxonomy": "ifrs-full"
    }
   ],
   "total_assets": [
    {
-    "period": "2008-12-31",
-    "value": 125695000000.0,
-    "fy": 2009,
+    "period": "2016-12-31",
+    "value": 246983000000.0,
+    "fy": 2017,
     "fp": "FY",
     "form": "20-F",
-    "filed": "2010-05-20",
-    "tag": "Assets"
+    "filed": "2018-04-18",
+    "tag": "Assets",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2009-12-31",
-    "value": 200270000000.0,
-    "fy": 2010,
+    "period": "2017-06-30",
+    "value": 251366000000.0,
+    "fy": 2018,
+    "fp": "H1",
+    "form": "6-K",
+    "filed": "2018-08-20",
+    "tag": "Assets",
+    "taxonomy": "ifrs-full"
+   },
+   {
+    "period": "2017-12-31",
+    "value": 251366000000.0,
+    "fy": null,
+    "fp": null,
+    "form": "6-K",
+    "filed": "2020-01-02",
+    "tag": "Assets",
+    "taxonomy": "ifrs-full"
+   },
+   {
+    "period": "2018-06-30",
+    "value": 220521000000.0,
+    "fy": 2018,
+    "fp": "H1",
+    "form": "6-K",
+    "filed": "2018-08-20",
+    "tag": "Assets",
+    "taxonomy": "ifrs-full"
+   },
+   {
+    "period": "2018-12-31",
+    "value": 222068000000.0,
+    "fy": 2019,
     "fp": "FY",
     "form": "20-F",
-    "filed": "2011-05-26",
-    "tag": "Assets"
+    "filed": "2020-03-23",
+    "tag": "Assets",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2010-03-31",
-    "value": 204215000000.0,
-    "fy": 2010,
-    "fp": "Q1",
-    "form": "6-K",
-    "filed": "2010-05-28",
-    "tag": "Assets"
+    "period": "2019-12-31",
+    "value": 229740000000.0,
+    "fy": 2020,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2021-03-25",
+    "tag": "Assets",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2010-06-30",
-    "value": 210564000000.0,
-    "fy": 2010,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2010-08-25",
-    "tag": "Assets"
+    "period": "2020-12-31",
+    "value": 190010000000.0,
+    "fy": 2021,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2022-03-30",
+    "tag": "Assets",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2010-12-31",
-    "value": 308683000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "Assets"
+    "period": "2021-12-31",
+    "value": 174348000000.0,
+    "fy": 2022,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2023-03-29",
+    "tag": "Assets",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2011-06-30",
-    "value": 350661000000.0,
-    "fy": 2011,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2011-08-25",
-    "tag": "Assets"
+    "period": "2022-12-31",
+    "value": 187191000000.0,
+    "fy": 2023,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2024-04-12",
+    "tag": "Assets",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2011-09-30",
-    "value": 308956000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "Assets"
+    "period": "2023-12-31",
+    "value": 217067000000.0,
+    "fy": 2024,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2025-04-03",
+    "tag": "Assets",
+    "taxonomy": "ifrs-full"
+   },
+   {
+    "period": "2024-12-31",
+    "value": 181645000000.0,
+    "fy": 2024,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2025-04-03",
+    "tag": "Assets",
+    "taxonomy": "ifrs-full"
    }
   ],
   "stockholders_equity": [
    {
-    "period": "2006-12-31",
-    "value": 67511000000.0,
-    "fy": 2009,
+    "period": "2014-12-31",
+    "value": 116978000000.0,
+    "fy": 2017,
     "fp": "FY",
     "form": "20-F",
-    "filed": "2010-05-20",
-    "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+    "filed": "2018-04-18",
+    "tag": "Equity",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2007-12-31",
-    "value": 67511000000.0,
-    "fy": 2009,
+    "period": "2015-12-31",
+    "value": 66055000000.0,
+    "fy": null,
+    "fp": null,
+    "form": "6-K",
+    "filed": "2020-01-02",
+    "tag": "Equity",
+    "taxonomy": "ifrs-full"
+   },
+   {
+    "period": "2016-12-31",
+    "value": 77550000000.0,
+    "fy": 2019,
     "fp": "FY",
     "form": "20-F",
-    "filed": "2010-05-20",
-    "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+    "filed": "2020-03-23",
+    "tag": "Equity",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2008-12-31",
-    "value": 62568000000.0,
-    "fy": 2010,
-    "fp": "Q4",
+    "period": "2017-06-30",
+    "value": 78938000000.0,
+    "fy": 2018,
+    "fp": "H1",
     "form": "6-K",
-    "filed": "2011-03-17",
-    "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+    "filed": "2018-08-20",
+    "tag": "Equity",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2009-03-31",
-    "value": 80960000000.0,
-    "fy": 2010,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2010-08-25",
-    "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+    "period": "2017-12-31",
+    "value": 81245000000.0,
+    "fy": 2020,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2021-03-25",
+    "tag": "Equity",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2009-12-31",
-    "value": 95420000000.0,
-    "fy": 2011,
-    "fp": "Q3",
+    "period": "2018-06-30",
+    "value": 74550000000.0,
+    "fy": 2018,
+    "fp": "H1",
     "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+    "filed": "2018-08-20",
+    "tag": "Equity",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2010-03-31",
-    "value": 96806000000.0,
-    "fy": 2010,
-    "fp": "Q1",
-    "form": "6-K",
-    "filed": "2010-05-28",
-    "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+    "period": "2018-12-31",
+    "value": 73175000000.0,
+    "fy": 2021,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2022-03-30",
+    "tag": "Equity",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2010-06-30",
-    "value": 96806000000.0,
-    "fy": 2011,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2011-08-25",
-    "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+    "period": "2019-12-31",
+    "value": 74215000000.0,
+    "fy": 2022,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2023-03-29",
+    "tag": "Equity",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2010-09-30",
-    "value": 176814000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+    "period": "2020-12-31",
+    "value": 59876000000.0,
+    "fy": 2023,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2024-04-12",
+    "tag": "Equity",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2010-12-31",
-    "value": 183397000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+    "period": "2021-12-31",
+    "value": 69812000000.0,
+    "fy": 2024,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2025-04-03",
+    "tag": "Equity",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2011-06-30",
-    "value": 205917000000.0,
-    "fy": 2011,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2011-08-25",
-    "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+    "period": "2022-12-31",
+    "value": 69836000000.0,
+    "fy": 2024,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2025-04-03",
+    "tag": "Equity",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2011-09-30",
-    "value": 175464000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+    "period": "2023-12-31",
+    "value": 78975000000.0,
+    "fy": 2024,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2025-04-03",
+    "tag": "Equity",
+    "taxonomy": "ifrs-full"
+   },
+   {
+    "period": "2024-12-31",
+    "value": 59350000000.0,
+    "fy": 2024,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2025-04-03",
+    "tag": "Equity",
+    "taxonomy": "ifrs-full"
    }
   ],
   "long_term_debt": [
    {
-    "period": "2008-12-31",
-    "value": 20640000000.0,
-    "fy": 2009,
+    "period": "2016-12-31",
+    "value": 108371000000.0,
+    "fy": 2017,
     "fp": "FY",
     "form": "20-F",
-    "filed": "2010-05-20",
-    "tag": "LongTermDebtNoncurrent"
+    "filed": "2018-04-18",
+    "tag": "LongtermBorrowings",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2009-12-31",
-    "value": 49041000000.0,
-    "fy": 2010,
+    "period": "2017-12-31",
+    "value": 102045000000.0,
+    "fy": null,
+    "fp": null,
+    "form": "6-K",
+    "filed": "2020-01-02",
+    "tag": "LongtermBorrowings",
+    "taxonomy": "ifrs-full"
+   },
+   {
+    "period": "2018-01-01",
+    "value": 102286000000.0,
+    "fy": null,
+    "fp": null,
+    "form": "6-K",
+    "filed": "2020-01-02",
+    "tag": "LongtermBorrowings",
+    "taxonomy": "ifrs-full"
+   },
+   {
+    "period": "2018-06-30",
+    "value": 87557000000.0,
+    "fy": 2018,
+    "fp": "H1",
+    "form": "6-K",
+    "filed": "2018-08-20",
+    "tag": "LongtermBorrowings",
+    "taxonomy": "ifrs-full"
+   },
+   {
+    "period": "2018-12-31",
+    "value": 80508000000.0,
+    "fy": 2019,
     "fp": "FY",
     "form": "20-F",
-    "filed": "2011-05-26",
-    "tag": "LongTermDebtNoncurrent"
+    "filed": "2020-03-23",
+    "tag": "LongtermBorrowings",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2010-03-31",
-    "value": 48254000000.0,
-    "fy": 2010,
-    "fp": "Q1",
-    "form": "6-K",
-    "filed": "2010-05-28",
-    "tag": "LongTermDebtNoncurrent"
+    "period": "2019-12-31",
+    "value": 58791000000.0,
+    "fy": 2020,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2021-03-25",
+    "tag": "LongtermBorrowings",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2010-06-30",
-    "value": 50477000000.0,
-    "fy": 2010,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2010-08-25",
-    "tag": "LongTermDebtNoncurrent"
+    "period": "2020-12-31",
+    "value": 49702000000.0,
+    "fy": 2021,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2022-03-30",
+    "tag": "LongtermBorrowings",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2010-12-31",
-    "value": 60471000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "LongTermDebtNoncurrent"
+    "period": "2021-12-31",
+    "value": 32059000000.0,
+    "fy": 2022,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2023-03-29",
+    "tag": "LongtermBorrowings",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2011-06-30",
-    "value": 70529000000.0,
-    "fy": 2011,
-    "fp": "Q2",
-    "form": "6-K",
-    "filed": "2011-08-25",
-    "tag": "LongTermDebtNoncurrent"
+    "period": "2022-12-31",
+    "value": 26378000000.0,
+    "fy": 2023,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2024-04-12",
+    "tag": "LongtermBorrowings",
+    "taxonomy": "ifrs-full"
    },
    {
-    "period": "2011-09-30",
-    "value": 67528000000.0,
-    "fy": 2011,
-    "fp": "Q3",
-    "form": "6-K",
-    "filed": "2011-11-22",
-    "tag": "LongTermDebtNoncurrent"
+    "period": "2023-12-31",
+    "value": 24479000000.0,
+    "fy": 2024,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2025-04-03",
+    "tag": "LongtermBorrowings",
+    "taxonomy": "ifrs-full"
+   },
+   {
+    "period": "2024-12-31",
+    "value": 20596000000.0,
+    "fy": 2024,
+    "fp": "FY",
+    "form": "20-F",
+    "filed": "2025-04-03",
+    "tag": "LongtermBorrowings",
+    "taxonomy": "ifrs-full"
    }
   ]
  }
