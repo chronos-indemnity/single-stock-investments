@@ -3,8 +3,8 @@
 **Work ID:** `383e6900d15bb0d5294a13d0`  
 **Task:** `review_forecast` for `operating_business_and_net_assets`  
 **Draft:** `CRM/research/falsifier_drafts/01d9e3c381ada1ca50dc1fe5.json`  
-**Evidence hash:** `c99d8f605153fc6b17b22fcadf1bc75b57fe9feade689d655039a6533dd65102`  
-**Input SHA (work item):** `02c3e838e28a3c35cbee527bb8ce9180e398e50c`  
+**Evidence hash:** `a063d2fe915ce3a53210b006c39a0d8c616289fba956972ec75d5dcef661d8b5`  
+**Input SHA (work item):** `1d895e7f2e705a3bb1b658e434c6b87ba62198da`  
 **Author registration:** `epistemic_input_sha` `4b9ff7ab22e039de6ce61581f7e47153f5bb0f25` (frozen; not adapted in this review)
 
 ## Epistemic loop status
