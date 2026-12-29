@@ -2,20 +2,20 @@
 
 > Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].
 
-**ICS:** 7.07 (strong) · **Bull case support:** moderate
+**ICS:** 7.01 (strong) · **Bull case support:** moderate
 
 | Scenario | Prior weight | Tilted weight |
 |----------|--------------|---------------|
 | Bear | 20% | 20% |
-| Base | 55% | 47% |
-| Bull | 25% | 33% |
+| Base | 55% | 48% |
+| Bull | 25% | 32% |
 
 | Insider | Date | Shares | Price | Value | Contrib |
 |---------|------|--------|-------|-------|---------|
-| MILLER DOUGLAS S | 2026-11-30 | 20000 | $13.79 | $275800.0 | 2.355 |
-| Zhang Jason Gechen | 2026-11-27 | 75000 | $12.91 | $968250.0 | 1.809 |
-| Zhang Jason Gechen | 2026-10-16 | 300000 | $18.86 | $5658000.0 | 1.502 |
-| Cummins Wes | 2026-10-16 | 55803 | $18.04 | $1006686.12 | 1.485 |
+| MILLER DOUGLAS S | 2026-11-30 | 20000 | $13.79 | $275800.0 | 2.336 |
+| Zhang Jason Gechen | 2026-11-27 | 75000 | $12.91 | $968250.0 | 1.794 |
+| Zhang Jason Gechen | 2026-10-16 | 300000 | $18.86 | $5658000.0 | 1.49 |
+| Cummins Wes | 2026-10-16 | 55803 | $18.04 | $1006686.12 | 1.473 |
 
 **Routine / planned sales (context):**
 

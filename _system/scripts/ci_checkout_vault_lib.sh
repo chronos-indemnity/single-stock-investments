@@ -27,7 +27,7 @@ trim_clone_token() {
 # fine-grained PATs, and gh OAuth tokens (gho_*) all work for clone/fetch/push.
 vault_authenticated_url() {
   local url token rest
-  url="$(normalize_repo_url "${1:-${RESEARCH_VAULT_REPO_URL:-https://github.com/magis-capital-partners/research-vault.git}}")"
+  url="$(normalize_repo_url "${1:-${RESEARCH_VAULT_REPO_URL:-https://github.com/chronos-indemnity/research-vault.git}}")"
   token="$(trim_clone_token "${RESEARCH_VAULT_CLONE_TOKEN:-}")"
   if [ -z "$token" ]; then
     printf '%s' "$url"

@@ -11,6 +11,7 @@ Coverage: Thin. Most Elliott campaigns stay under 5% and never produce a 13D, so
 |---|---|---|---|---|---|---|---|---|---|
 | ELL-LUV | LUV | 2024-08-05 | 7.0% | 10.2% | N | board | 2024-10-23 | 79 days | resolved |
 | ELL-ETWO | ETWO | 2023-10-16 | 9.0% | 9.0% | Y | sale | 2024-03-07 | 143 days | resolved |
+| ELL-AMRZ | AMRZ | none (sub-5%, no 13D) | 3.26% | 3.26% | N | focus/strategic |  |  | open |
 
 ## Campaigns since 2023
 
@@ -54,6 +55,12 @@ Coverage: Thin. Most Elliott campaigns stay under 5% and never produce a 13D, so
 - Outcome: Strategic review, then sale to WiseTech
 - Days from first 13D to first concession: 143 days
 - Status: resolved
+
+### AMRZ: Amrize Ltd (ELL-AMRZ), sub-5%, no 13D
+
+- 2026-12-22: Elliott statement (PR Newswire / elliottmgmt.com) discloses a "significant investment", one of the largest holders; Reuters reports 3.26% voting stake. Ask: "enhanced business focus", constructive engagement with board and management; no specific demand. Analysts (Berenberg) flag a Building Envelope (roofing) sale or spinoff.
+- Source: https://www.elliottmgmt.com/perspectives/elliott-management-statement-on-amrize-ltd/
+- Status: open (first seen by desk 2026-12-29).
 
 ## Non-campaign 13Ds (control, merger, spin or financing)
 

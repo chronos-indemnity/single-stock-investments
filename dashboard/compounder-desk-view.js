@@ -1,5 +1,5 @@
 /* Draws the Quality compounders list and the owner-model section on each company's Valuation tab.
-   compounder-desk.js holds the arithmetic, the states and the call rule. Nothing is decided here. */
+   compounder-desk.js holds the arithmetic, the states, the put rule and the call rule. Nothing is decided here. */
 (function (global) {
   'use strict';
   const Desk = global.CompounderDesk, D = global.ResearchData, F = global.DashboardFormat;
@@ -14,6 +14,8 @@
   const upper = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
   const stop = s => s && !/[.!?]$/.test(s) ? s + '.' : s || '';
   const nice = Desk.nice;
+  /** Up to four names, for a line that says how many there are. */
+  const named = list => list.length ? ` (${list.slice(0, 4).join(', ')}${list.length > 4 ? ` and ${list.length - 4} more` : ''})` : '';
   const small = (text, cls = '') => text ? `<small${cls ? ` class="${cls}"` : ''}>${esc(text)}</small>` : '';
   const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
   const policy = () => Desk.desk?.policy || null;
@@ -67,20 +69,25 @@
     const position = Desk.holding(ticker, { aliases: [...(listed?.aliases || []), ...(t.legacy_tickers || [])], symbols: t.owned?.broker_symbols || [], currency });
     const owned = t.owned?.role === 'long' || position?.shares > 0 || position?.other.length > 0;
     const seen = position && (position.shares !== 0 || position.other.length > 0);
+    // Nothing held is a size of zero. Held out of the feed's sight, or not matched, is a size we do not know.
+    const weight = !position || owned && !seen ? null : position.weight;
     const newest = [m?.newest_report, t.shared_forecast?.market_sync?.latest_report].filter(r => r?.period).sort((a, b) => b.period.localeCompare(a.period))[0];
     const last = D.indexedPrimary?.(t)?.as_of || D.bestCompleted?.(t)?.as_of || null;
     const decision = Desk.decide({
       model, other, price, price_as_of: priced, today: now, newest, reports: { loaded: !!measures, read: m && (m.kept_from || m.read_on) },
       split: event?.split, spin_off: event?.spin_off, filed_shares: m?.shares?.count_m, found: m, policy: policy(), treasury: Desk.treasury(), review: Desk.desk?.reviews?.[ticker],
       misfit: model && currency && currency !== model.price_currency ? `The price is in ${currency} and the model in ${model.price_currency}` : null,
-      // Nothing held is a size of zero. Held out of the feed's sight, or not matched, is a size we do not know.
-      owned, weight: !position || owned && !seen ? null : position.weight, last_model: last, first_pass: v.ready && !reviewed ? v.d.dates?.model_as_of : null,
+      owned, weight, last_model: last, first_pass: v.ready && !reviewed ? v.d.dates?.model_as_of : null,
     });
     const signal = scan && global.DarwinCCViz?.signal ? global.DarwinCCViz.signal(scan, ticker) : null;
-    const call = Desk.callPlan({ state: decision.state, call_share: decision.call_share, signal, holding: position, owned, price, currency, today: now, stale: Desk.positions?.stale });
+    const call = Desk.callPlan({ state: decision.state, call_share: decision.call_share, signal, holding: position, owned, price, currency, today: now, stale: Desk.positions?.stale, fair_price: decision.result?.fair_price });
+    // Only a model the owner has confirmed sets the price for a put.
+    const confirmed = decision.source === 'model' && !decision.draft, used = decision.used, reports = nextReport(ticker, now);
+    const put = Desk.putPlan({ state: confirmed ? decision.state : null, puts: signal?.name?.puts, as_of: scan?.trading_date, holding: position, price, buy_price: decision.buy_price, currency, today: now, stale: Desk.positions?.stale, reports,
+      book: Desk.positions?.gross, weight, size_at: strike => Desk.sizeFor(policy(), Desk.engine.outcome(used, used.cases.base, strike / (used.fx || 1))) });
     const distance = number(decision.buy_price) && price > 0 ? 100 * (price / decision.buy_price - 1) : null;
     return { ticker, model: decision.used || model, measures: m, business: measures?.business?.[ticker] || [], estimates: Desk.desk?.estimates?.rows?.[ticker] || null, claims: Desk.desk?.claims?.[ticker] || [],
-      decision, position, owned, call, price, priced, currency, distance, listed, reports: nextReport(ticker, now),
+      decision, position, owned, call, put, price, priced, currency, distance, listed, reports,
       money: (n, digits = 2) => F.quote(n, { currency }, { minimumFractionDigits: digits, maximumFractionDigits: digits }) };
   }
 
@@ -106,14 +113,20 @@
   const stateCell = r => `<span class="cd-line">${chip(r.decision)}<span><span class="cd-reason">${esc(r.decision.reason)}</span>${small(basis(r.decision))}${warning(r.measures)}</span></span>`;
   function buyGap(r) {
     const buy = r.decision.buy_price, gap = Math.abs(100 * (buy / r.price - 1));
-    return gap < .05 ? 'the price now' : `${gap.toFixed(gap < 10 ? 1 : 0)}% ${r.distance > 0 ? 'lower' : 'higher'}`;
+    return gap < .5 ? 'the price now' : `${gap.toFixed(0)}% ${r.distance > 0 ? 'lower' : 'higher'}`;
+  }
+  /** A price from a model, without digits the model cannot know. */
+  function rough(r, price) {
+    if (!number(price)) return NONE;
+    const unit = price >= 1000 ? 10 : price >= 20 ? 1 : .1;
+    return `about ${r.money(Math.round(price / unit) * unit, unit < 1 ? 2 : 0)}`;
   }
   function priceCell(r, usual) {
     if (!number(r.price)) return NONE;
     const buy = r.decision.buy_price;
-    return `${esc(r.money(r.price))}${number(buy) ? small(`Buy below ${r.money(buy)}`) + small(buyGap(r)) : ''}${r.priced && r.priced !== usual ? small(`Price from ${nice(r.priced)}`) : ''}`;
+    return `${esc(r.money(r.price))}${number(buy) ? small(`Buy below ${rough(r, buy)}`) + small(buyGap(r)) : ''}${r.priced && r.priced !== usual ? small(`Price from ${nice(r.priced)}`) : ''}`;
   }
-  const rangeText = t => `${pct(t.low)} to ${pct(t.high)}`;
+  const rangeText = t => `${pct(t.low, 0)} to ${pct(t.high, 0)}`;
   /** The likely return on a scale from nothing to 20% a year. The part above a fair return is the filled one. */
   function rangeBar(t) {
     const at = v => Math.max(0, Math.min(100, 100 * v / 20)), low = at(t.low), high = at(t.high), split = Math.max(low, Math.min(high, at(FAIR)));
@@ -123,7 +136,7 @@
   function returnCell(r) {
     const d = r.decision, range = d.result?.return_pct;
     if (!number(d.return_pct)) return NONE;
-    if (d.trust) return `${rangeBar(d.trust)}<span class="cd-span">${esc(rangeText(d.trust))}</span>${small(`Base case ${pct(d.return_pct)}`)}`;
+    if (d.trust) return `${rangeBar(d.trust)}<span class="cd-span">${esc(rangeText(d.trust))}</span>${small(`Base case ${pct(d.return_pct, 0)}`)}`;
     return `${esc(pct(d.return_pct))}${small(range ? `${pct(range.bear)} to ${pct(range.bull)}` : '')}`;
   }
   const sizeText = p => number(p.weight) ? `${pct(Math.abs(p.weight) * 100)} of the book` : 'size unknown';
@@ -137,11 +150,28 @@
     return r.call.open.map(o => `Sold ${o.sold} × ${o.other ? `${o.other} ` : ''}${nice(o.expiry)} ${F.quote(o.strike, { currency: o.currency || r.currency }, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} call${
       o.buy_back ? ': in the money, buy it back' : o.in_the_money ? ', in the money' : o.adjusted ? ', adjusted after a split or a deal: check what it delivers' : ''}`);
   }
-  const hasPosition = r => r.owned || r.position?.shares < 0 || r.call.open.length > 0;
-  function callCell(r) {
-    if (!hasPosition(r)) return NONE;
-    const act = r.call.action !== 'none';
-    return `${esc(holdingText(r))}${openCalls(r).map(text => small(text, /buy it back/.test(text) ? 'cd-warn' : '')).join('')}<small class="${act ? 'cd-act' : ''}">${esc(r.call.text)}</small>`;
+  const openPuts = r => r.put.open.map(o => `Sold ${o.sold} × ${o.other ? `${o.other} ` : ''}${nice(o.expiry)} ${F.quote(o.strike, { currency: o.currency || r.currency }, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} put${o.in_the_money ? ', in the money' : ''}: ${dollars(o.cash, o.currency || r.currency)} if assigned`);
+  const dollars = (v, currency = 'USD') => F.currency(v, currency, { maximumFractionDigits: 0 });
+  const hasPosition = r => r.owned || r.position?.shares < 0 || r.call.open.length > 0 || r.put.open.length > 0;
+  /** The small print under a put or an order. */
+  const putNote = ({ put }) => (put.action === 'put' ? [`Sets aside ${dollars(put.cash)} a contract${put.over ? ', more than the size we would hold' : ''}`, put.short ? `${count(put.short, 'day')} to run, and the test behind puts held about 35` : '', put.unsure]
+    : put.action === 'order' ? [put.why, put.unsure] : []).filter(Boolean).join('. ');
+  /** What there is to do about one company now, most important first. Nothing is the usual answer. */
+  function acts(r) {
+    const d = r.decision;
+    return [r.call.open.some(o => o.buy_back) ? 'Buy back a call that is in the money' : '', d.state === 'buy' ? `Buy shares${d.size ? `, up to ${d.size}% of the book` : ''}` : d.state === 'sell_review' ? 'Review for sale' : '',
+      ['put', 'order'].includes(r.put.action) ? r.put.text : '', r.call.action !== 'none' ? r.call.text : ''].filter(Boolean);
+  }
+  // The list sorts by this. A put to look at after results is the last thing worth a place above nothing.
+  const urgency = r => r.decision.state === 'buy' ? 0 : r.decision.state === 'sell_review' || r.call.open.some(o => o.buy_back) ? 1 : r.put.action === 'put' ? 2 : r.call.action !== 'none' ? 3 : r.put.action === 'order' ? 4 : r.put.action === 'report' ? 5 : hasPosition(r) ? 6 : null;
+  function actCell(r) {
+    const list = acts(r), own = hasPosition(r), notes = [];
+    // Far from our price a missing put is no news, so only the company page gives the reason.
+    notes.push(small(putNote(r) || (r.put.action === 'report' || r.put.action === 'none' && r.put.open.length ? r.put.text : '')));
+    if (own) notes.push(r.owned || r.position?.shares || r.call.open.length ? small(holdingText(r)) : '', ...openCalls(r).map(text => small(text, /buy it back/.test(text) ? 'cd-warn' : '')), ...openPuts(r).map(text => small(text)));
+    if (own && r.call.action === 'none') notes.push(small(r.call.text));
+    if (!list.length && !notes.some(Boolean)) return NONE;
+    return `${list.length ? list.map(text => `<span class="cd-act cd-todo">${esc(text)}</span>`).join('') : '<span class="cd-todo cd-idle">Nothing now</span>'}${notes.join('')}`;
   }
   // Above 100% the figure says only that growth needs almost no capital. More digits would mislead.
   const capital = v => number(v) && v > 100 ? 'Over 100%' : pct(v);
@@ -182,8 +212,8 @@
       col('cd-price', 'Price', r => r.distance, r => priceCell(r, usual), `Last close, and the highest price at which ${c ? `we are ${c.start_sure}% sure` : `the base case returns ${need}% a year`}. Sorted by how close the two are.`, { owner: true, first: 1 }),
       c ? col('cd-return', 'Likely return a year', r => r.decision.return_pct, returnCell, `The average return to expect from the last close: the true figure lies in this range eight times in ten. What one stock returns varies more. It counts ${Math.round(100 * c.counted)}% of the gap between the base case and ${FAIR}%, because only part of such a gap was real in a replay. The filled part is above ${FAIR}%.`, { owner: true })
         : col('cd-return', 'Return a year', r => r.decision.return_pct, returnCell, 'Base case over ten years at the last close, dividends included. Underneath: bear case to bull case. A description, not a signal: it is only as good as the growth assumed.', { owner: true }),
-      col('cd-call', 'Position and call', r => hasPosition(r) ? r.position?.weight ?? 0 : null, callCell,
-        'What you hold, calls already sold, and whether a call is worth selling now. The usual answer is no.', { owner: true }),
+      col('cd-call', 'What to do', urgency, actCell,
+        'Buy when the price is low enough. Until then, a put at our price if one pays enough, or a buy order when the price is close. On shares we own, a call when the rule allows it. Underneath: what you hold. These are ideas to look at, and the usual answer is nothing.', { owner: true, first: 1 }),
       col('cd-new-capital', 'Return on new capital', r => r.measures?.return_on_new_capital?.pct, r => newCapitalCell(r.measures),
         'After-tax operating profit added in three years, divided by the capital added to get it.', { section: 'financials' }),
       col('cd-priced-in', 'Growth priced in', pricedIn, pricedInCell, 'Cash growth a year that the price needs in order to earn 9% a year.', { owner: true }),
@@ -197,17 +227,22 @@
   /** One line above the list: what there is to do, and how fresh the records are. */
   function summary(rows) {
     const list = rows.map(r => r.desk).filter(Boolean), is = state => list.filter(r => r.decision.state === state).length;
+    const who = test => { const found = list.filter(test).map(r => r.ticker); return [found.length, named(found)]; }, state = name => r => r.decision.state === name;
+    const [buys, buyers] = who(state('buy')), [close, closest] = who(state('near')), [puts, putNames] = who(r => r.put.action === 'put'), [later, laterNames] = who(r => r.put.action === 'report');
+    const sold = list.flatMap(r => r.put.open), owed = sold.filter(o => !o.currency || o.currency === 'USD').reduce((sum, o) => sum + o.cash, 0);
     const near = bySure() ? 0 : list.filter(r => ['hold', 'wait'].includes(r.decision.state) && number(r.distance) && r.distance <= 10).length;
-    const sell = list.filter(r => r.call.action === 'sell' || r.call.action === 'signal').length, back = list.filter(r => r.call.open.some(o => o.buy_back)).length;
+    const [sell, sellers] = who(r => r.call.action === 'sell' || r.call.action === 'signal'), back = list.filter(r => r.call.open.some(o => o.buy_back)).length;
     // One with a model has a fault to clear up now, so it is named. One that never had a model does not.
     const look = list.filter(r => r.model && r.decision.state === 'update').map(r => r.ticker), without = is('update') - look.length;
-    const todo = [`${is('buy')} to buy`, is('near') ? `${is('near')} nearly a buy` : '', near ? `${near} within 10% of a buy` : '', is('sell_review') ? `${is('sell_review')} to review for sale` : '',
-      list.some(r => r.owned) ? `${count(sell, 'call')} worth selling` : '', back ? `${count(back, 'call')} to buy back` : '',
-      look.length ? `${look.length} need${look.length === 1 ? 's' : ''} an update (${look.slice(0, 4).join(', ')}${look.length > 4 ? ` and ${look.length - 4} more` : ''})` : '', without ? `${without} without a current model` : ''].filter(Boolean);
+    const live = (n, text) => n ? `<span class="cd-act">${esc(text)}</span>` : esc(text);
+    const todo = [live(buys, `${buys} to buy${buyers}`), close ? esc(`${close} nearly a buy${closest}`) : '', near ? `${near} within 10% of a buy` : '', live(is('sell_review'), is('sell_review') ? `${is('sell_review')} to review for sale` : ''),
+      list.some(r => r.model) ? live(puts, `${count(puts, 'put')} worth a look${putNames}`) : '', later ? esc(`${count(later, 'put')} to look at after results${laterNames}`) : '',
+      list.some(r => r.owned) ? live(sell, `${count(sell, 'call')} worth selling${sellers}`) : '', sold.length ? esc(`puts sold set aside ${dollars(owed)}`) : '', live(back, back ? `${count(back, 'call')} to buy back` : ''),
+      look.length ? esc(`${look.length} need${look.length === 1 ? 's' : ''} an update${named(look)}`) : '', without ? `${without} without a current model` : ''].filter(Boolean);
     const missing = { denied: 'Owner models are private. Sign in as an owner to see them.', none: 'Owner models have not been published yet.', offline: 'Owner models could not be loaded.' }[Desk.reason] || '';
     const next = list.filter(r => r.model && r.reports).sort((a, b) => a.reports.day.localeCompare(b.reports.day)).slice(0, 3).map(r => `${r.ticker} ${brief(r.reports.day)}`);
     const key = bySure() && !missing ? `<span class="cd-dates"><span class="cd-likely cd-key" aria-hidden="true"><i class="cd-above" style="left:0;width:100%"></i></span>Likely return above ${FAIR}% a year, what a fair price gives</span>` : '';
-    return `<strong>${count(list.length, 'compounder')}</strong> · ${esc(todo.join(' · '))}<span class="cd-dates">${missing ? esc(missing) : freshness(list).join(' · ')}${
+    return `<strong>${count(list.length, 'compounder')}</strong> · ${todo.join(' · ')}<span class="cd-dates">${missing ? esc(missing) : freshness(list).join(' · ')}${
       missing || !next.length ? '' : esc(` · Next to report: ${next.join(', ')}`)}</span>${key}`;
   }
   // How many days old each feed may be before its date is marked. Weekends and a holiday fit inside.
@@ -223,7 +258,7 @@
     };
     const rates = (Desk.desk?.rates?.rows || []).map(r => r.as_of).filter(Boolean).sort().pop();
     return [line('Prices', usual, FEEDS.prices), line('Results read', measures?.as_of, FEEDS.results), line('Estimates', Desk.desk?.estimates?.as_of, FEEDS.estimates), line('Rates', rates, FEEDS.rates),
-      line('Calls', scan?.trading_date, FEEDS.calls), held ? line('Positions', String(Desk.positions.as_of).slice(0, 10), Desk.positions.stale ? -1 : Infinity) : Desk.desk ? 'Positions unavailable' : ''].filter(Boolean);
+      line('Options', scan?.trading_date, FEEDS.calls), held ? line('Positions', String(Desk.positions.as_of).slice(0, 10), Desk.positions.stale ? -1 : Infinity) : Desk.desk ? 'Positions unavailable' : ''].filter(Boolean);
   }
 
   // ---------------------------------------------------------------- company page
@@ -253,10 +288,10 @@
     const goal = Desk.engine.targets(policy()), start = +goal.start.toFixed(1), full = +goal.full.toFixed(1);
     const share = p && `Growth gives ${change(p.growth)} a year, a falling share count ${change(p.fewer_shares)}, a change in the multiple ${change(p.price_to_cash)}, and dividends and leftover cash ${change(p.dividends_and_other)}.`;
     // These say what to do, so a model that needs an update leaves them out. The rest helps to redo it.
-    const acts = r.decision.state === 'update' ? '' : `${trust ? `<div><dt>How sure we are that it is cheap</dt><dd>${Math.floor(trust.sure + 1e-9)}%</dd></div>
+    const acts = r.decision.state === 'update' ? '' : `${trust ? `<div><dt>How sure we are that it is cheap</dt><dd>${esc(Desk.sureText(trust.sure))}</dd></div>
       <div><dt>Likely return a year, 80% range</dt><dd>${esc(rangeText(trust))}${rangeBar(trust)}</dd></div>` : ''}
-      <div><dt>Buy below, ${c ? `where we are ${c.start_sure}% sure` : `for ${start}% a year`}</dt><dd>${esc(r.money(result.buy_price))}</dd></div>
-      <div><dt>Full size below, ${c ? `at ${c.full_sure}% sure` : `for ${full}% a year`}</dt><dd>${esc(r.money(result.full_price))}</dd></div>`;
+      <div><dt>Buy below, ${c ? `where we are ${c.start_sure}% sure` : `for ${start}% a year`}</dt><dd>${esc(upper(rough(r, result.buy_price)))}</dd></div>
+      <div><dt>Full size below, ${c ? `at ${c.full_sure}% sure` : `for ${full}% a year`}</dt><dd>${esc(upper(rough(r, result.full_price)))}</dd></div>`;
     return `<dl class="cd-facts">
       ${acts}
       <div><dt>Base return if it sells at the bear multiple</dt><dd>${esc(pct(result.low_exit_pct))}</dd></div>
@@ -312,13 +347,14 @@
       `${b.before ? `${esc(b.before)}. ` : ''}${link(h, b.source, upTo(b))}${b.late ? ' <span class="cd-warn">Out of date</span>' : ''}`])).join(''), 'cd-text cd-stack')}`;
   }
   function positionHTML(r) {
-    if (!hasPosition(r) && !r.position?.unsure.length) return '';
+    const idea = r.put.text ? `<p class="${r.put.action === 'put' || r.put.action === 'order' ? 'cd-act' : ''}">${esc(stop(r.put.text))}</p>${putNote(r) ? `<p>${esc(stop(putNote(r)))}</p>` : ''}` : '';
+    if (!hasPosition(r) && !r.position?.unsure.length) return idea && `<h4>While waiting to buy</h4>${idea}`;
     const p = r.position, size = p && `${sizeText(p)}${p.shares && p.other.length ? `, counting ${p.other.join(', ')}` : ''}`;
     const held = !p ? 'On the holdings list. Positions have not loaded.' : p.shares ? `${F.number(Math.abs(p.shares), { maximumFractionDigits: 0 })} shares${p.shares < 0 ? ' sold short' : ''}, ${size}.`
       : p.other.length ? `Held as ${p.other.join(', ')}, ${size}.` : r.owned ? 'On the holdings list. Its share count is not in the broker feed.' : r.call.open.length ? 'The shares are not in the broker feed.' : '';
     const unsure = p?.unsure.length ? `The broker feed also lists ${p.unsure.join(' and ')}. It may be this company, so the size held is not known.` : '';
     const members = r.call.outside ? 'It is not in the S&P 500, and the evidence for the call rule comes from index members only.' : '';
-    return `<h4>Position and calls</h4>${[held, unsure].filter(Boolean).map(text => `<p>${esc(text)}</p>`).join('')}${openCalls(r).map(text => `<p class="${/buy it back/.test(text) ? 'cd-warn' : ''}">${esc(text)}.</p>`).join('')}${
+    return `<h4>Position, puts and calls</h4>${[held, unsure].filter(Boolean).map(text => `<p>${esc(text)}</p>`).join('')}${openCalls(r).map(text => `<p class="${/buy it back/.test(text) ? 'cd-warn' : ''}">${esc(text)}.</p>`).join('')}${openPuts(r).map(text => `<p>${esc(text)}.</p>`).join('')}${idea}${
       r.call.text ? `<p class="${r.call.action !== 'none' ? 'cd-act' : ''}">${esc(stop(r.call.text))}</p>` : ''}${members ? `<p>${esc(members)}</p>` : ''}`;
   }
   function modelNotes(r, h) {
@@ -356,7 +392,7 @@
     try { if (m) [body, views, notes] = [modelHTML(r, h), outside(r), modelNotes(r, h)]; } catch { m = null; }
     if (!m) {
       views = outside({ ...r, model: null });
-      body = hidden ? `<p class="rw-meta">${esc(hidden)}</p>` : d.source === 'other' ? `<p class="rw-meta">${esc(basis(d))}. ${number(d.buy_price) ? `Buy below ${esc(r.money(d.buy_price))}.` : ''}</p>` : '';
+      body = hidden ? `<p class="rw-meta">${esc(hidden)}</p>` : d.source === 'other' ? `<p class="rw-meta">${esc(basis(d))}. ${number(d.buy_price) ? `Buy below ${esc(rough(r, d.buy_price))}.` : ''}</p>` : '';
     }
     return `<section class="rl-block cd-section"><div class="cd-head"><h3>${m ? 'Owner model' : 'Where it stands'}</h3>${chip(d)}</div><p>${esc(stop(d.reason))}</p>
       ${body}${businessHTML(r, h)}${views}${positionHTML(r)}<h4>Measures</h4>${measureTable(r, h)}${notes}</section>`;

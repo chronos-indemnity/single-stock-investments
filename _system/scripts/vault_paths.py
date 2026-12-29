@@ -1,4 +1,4 @@
-"""Research vault path resolution for magis-capital-partners/research-vault.
+"""Research vault path resolution for chronos-indemnity/research-vault.
 
 Physical letter/HK/SumZero content lives in a private sibling repo (or
 RESEARCH_VAULT_ROOT). JSON refs in document_registry and dashboard payloads
@@ -207,7 +207,7 @@ def require_vault() -> Path:
     root = research_vault_root()
     if root is None:
         raise RuntimeError(
-            "Research vault not found. Clone magis-capital-partners/research-vault "
+            "Research vault not found. Clone chronos-indemnity/research-vault "
             "to ../research-vault or set RESEARCH_VAULT_ROOT."
         )
     return root

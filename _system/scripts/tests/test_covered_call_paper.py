@@ -88,7 +88,7 @@ def test_results_are_the_bid_less_commission_less_what_the_stock_ran_past_the_st
     rows = [call("UP", cover=100, value=30), call("FLAT", cover=50, value=20), call("DOWN", why="score"), call("RAN", why="score"),
             call("THIN", why="thin", liquid=False), call("DUE", why="earnings", veto=True), call("MINE", why="score", outside=True)]
     ends = {"UP": 108.0, "FLAT": 100.0, "DOWN": 90.0, "RAN": 115.0, "THIN": 200.0, "DUE": 200.0, "MINE": 104.0}
-    assert paper.update(log, scan(rows), {"MINE"}, BEFORE, feed(ends)) == ["opened 2027-02-19 with 7 calls"]
+    assert paper.update(log, scan(rows), {"MINE"}, BEFORE, feed(ends)) == ["opened 2027-02-19 with 7 calls and 0 puts"]
     assert paper.update(log, None, set(), BEFORE, feed(ends)) == [], "nothing settles before the expiry"
     assert paper.update(log, None, set(), AFTER, feed(ends)) == ["settled 2027-02-19"]
     month = log["months"][0]
@@ -102,7 +102,9 @@ def test_results_are_the_bid_less_commission_less_what_the_stock_ran_past_the_st
     assert twenty["turned_down"] == {"calls": 2, "mean_bp": near(-400.65), "called_pct": 50}, "thin quotes, reports due and names outside the index are left out"
     assert month["gap_bp"] == near(350)
     assert month["suggested"]["per_share_covered_bp"] == near(-100.65), "twice as many shares ride on the first call"
-    assert log["record"] == {"months": 1, "suggested": {"months": 1, "mean_bp": near(-100.65), "t": None}, "gap": {"months": 1, "mean_bp": near(350), "t": None}}
+    assert log["record"] == {"months": 1, "suggested": {"months": 1, "mean_bp": near(-100.65), "t": None}, "gap": {"months": 1, "mean_bp": near(350), "t": None},
+                             "puts": {"months": 0, "mean_bp": None, "t": None}, "orders": {"months": 0, "mean_bp": None, "t": None}}
+    assert month["put_summary"] == {"puts": 0, "mean_bp": None, "order_bp": None, "assigned": 0, "missing": []}
 
 
 def test_the_gap_compares_like_with_like_and_the_page_suggests_one_call_a_stock():
@@ -115,6 +117,44 @@ def test_the_gap_compares_like_with_like_and_the_page_suggests_one_call_a_stock(
     assert month["by_delta"]["0.1"]["sold"]["calls"] == month["by_delta"]["0.2"]["sold"]["calls"] == 1
     assert month["gap_bp"] == near(50), "nothing at 10 delta, 100 bp at 20 delta"
     assert month["suggested"]["calls"] == 1 and month["suggested"]["per_share_covered_bp"] == near(99.35)
+
+
+def put(symbol, strike, *, stock=100.0, bid=.5, pays=5, liquid=True, report=False, expiry=EXPIRY):
+    return {"symbol": symbol, "strike": strike, "stock": stock, "bid": bid, "pays_pct": pays, "liquid": liquid, "report": report, "expiry": expiry}
+
+
+def days(rows, splits=()):
+    """A chart from (open, low, close) by day."""
+    out = chart({d: c for d, (_, _, c) in rows.items()}, splits)
+    out["chart"]["result"][0]["indicators"]["quote"][0].update(open=[o for o, _, _ in rows.values()], low=[low for _, low, _ in rows.values()])
+    return out
+
+
+def test_one_put_a_stock_is_written_down_by_the_price_alone():
+    rows = [put("AAA", 95), put("AAA", 92), put("AAA", 90), put("BBB", 90, pays=3.5), put("CCC", 90, liquid=False), put("DDD", 90, report=True), put("EEE", 90, expiry="2027-02-12")]
+    month = paper.open_month(fresh(), {**scan([call("AAA")]), "puts": rows}, set())
+    assert month["puts"] == [{"symbol": "AAA", "strike": 92, "stock": 100.0, "bid_bp": 50}], "8% below or more, paying 4%, traded, no report"
+    assert "bid" not in month["puts"][0] and paper.open_month(fresh(), scan([call("AAA")]), set())["puts"] == [], "a scan from before there were puts"
+
+
+def test_a_put_settles_beside_a_buy_order_at_its_strike():
+    ends = {"UP": {ENTRY: (100, 80, 100), EXPIRY: (101, 99, 105)},                                         # the low on the entry day was before the order
+            "DIP": {ENTRY: (100, 99, 100), "2027-01-20": (95, 89, 96), EXPIRY: (99, 98, 100)},             # touched and came back: only the order bought
+            "GAP": {ENTRY: (100, 99, 100), "2027-01-20": (84, 82, 83), EXPIRY: (80, 79, 80)}}              # opened below the order
+    log = fresh()
+    paper.update(log, {**scan([call(s) for s in ends]), "puts": [put(s, 90) for s in [*ends, "GONE"]]}, set(), BEFORE)
+    assert paper.update(log, None, set(), AFTER, lambda symbol, entered: days(ends[symbol]) if symbol in ends else None) == ["settled 2027-02-19"]
+    got = {p["symbol"]: (p["result_bp"], p["order_bp"], p["assigned"]) for p in log["months"][0]["puts"]}
+    assert got == {"UP": (near(49.35), 0, False), "DIP": (near(49.35), near(1000), False), "GAP": (near(-950.65), near(-400), True)}
+    assert log["months"][0]["put_summary"] == {"puts": 3, "mean_bp": near(-283.98), "order_bp": near(200), "assigned": 1, "missing": ["GONE"]}
+    assert log["record"]["puts"]["mean_bp"] == near(-283.98) and log["record"]["orders"]["mean_bp"] == near(200)
+
+
+def test_a_buy_order_is_read_on_the_share_basis_of_the_entry_day():
+    halved = days({ENTRY: (50, 49, 50), "2027-02-01": (48, 44, 46), EXPIRY: (47, 46, 48)}, [("2027-02-01", 2, 1)])
+    assert paper.order_result(halved, ENTRY, EXPIRY, 90.0, 100.0) == pytest.approx(6), "bought at 90, worth 96"
+    assert paper.order_result(chart({ENTRY: 100.0, EXPIRY: 95.0}), ENTRY, EXPIRY, 90.0, 100.0) is None, "without lows nobody knows"
+    assert paper.order_result(None, ENTRY, EXPIRY, 90.0, 100.0) is None
 
 
 def test_a_split_before_the_expiry_is_undone_and_a_stranger_under_the_symbol_is_not_used():

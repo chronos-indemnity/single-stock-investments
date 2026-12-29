@@ -1,5 +1,5 @@
 /* The Compounders page's own numbers: what each owner model returns at today's price, the state that
-   follows from it, and whether a call may be sold.
+   follows from it, and whether a put or a call is worth a look.
 
    The arithmetic is the same as _system/scripts/compounder_desk.py, line for line.
    _system/scripts/tests/test_compounder_desk.py runs both on the same models and fails if they differ.
@@ -108,6 +108,11 @@
     const gap = c.counted * (pct - BUYER_RETURN), side = EIGHT_IN_TEN * c.error_pts;
     return { sure: 100 * normal(gap / c.error_pts), likely: BUYER_RETURN + gap, low: BUYER_RETURN + gap - side, high: BUYER_RETURN + gap + side };
   }
+  /** How sure, in steps of five and rounded down. The estimate behind it knows no more than that. */
+  function sureText(sure) {
+    const step = 5 * Math.floor(sure / 5 + 1e-9);
+    return step < 5 ? 'Under 5%' : `About ${step}%`;
+  }
   /** The base case that makes us so sure. */
   function returnFor(sure, policy) {
     let low = BUYER_RETURN - 60, high = BUYER_RETURN + 60;
@@ -129,7 +134,7 @@
     const at = wanted => { const p = priceFor(model, base, wanted); return p && p * fx; };
     return {
       return_pct: Object.fromEntries(CASES.map(name => [name, outcome(model, model.cases[name], own)])),
-      buy_price: at(buy), full_price: at(full), value: at(policy.sell_review.value_return_pct),
+      buy_price: at(buy), full_price: at(full), value: at(policy.sell_review.value_return_pct), fair_price: at(BUYER_RETURN),
       price_to_cash: (own - extra) / model.cash_ps,
       growth_in_price_pct: growthNeeded(model, own, BUYER_RETURN), growth_for_buy_pct: growthNeeded(model, own, buy),
       low_exit_pct: lowExit(model, own),
@@ -286,7 +291,7 @@
       return owned ? finish('sell_review', why) : finish('wait', why);
     }
     // Never round up to a line it did not reach.
-    const says = trust ? `${Math.floor(trust.sure + 1e-9)}% sure it is cheap` : `Returns ${pct(base)}`, c = policy?.confidence;
+    const says = trust ? `${sureText(trust.sure)} sure it is cheap` : `Returns ${pct(base)}`, c = policy?.confidence;
     if (trust ? trust.sure >= c.start_sure : base >= hurdle) {
       const size = policy ? sizeFor(policy, base) : 0, have = number(weight) ? weight * 100 : null;
       if (owned && have !== null && size && have > size - (trust ? ROOM : 1e-9)) return finish('hold', `${says}, but you hold ${weightText(weight)} against a ${size}% limit`, { size, ...(trust && { call_share: 0 }) });
@@ -311,9 +316,10 @@
    * `holding` is null when positions are unavailable. `owned` without shares means the stock sits in an
    * account the broker feed does not cover. `currency` is the currency of `price`. `call_share` is how much of the
    * signal's cover the state leaves: less as the stock comes closer to a buy, and none once it is cheap enough to buy,
-   * even when the position is already at its size.
+   * even when the position is already at its size. `fair_price` is what the model says a fair price is: a call that
+   * could take the shares away for less is not sold.
    */
-  function callPlan({ state, signal, holding, owned, price, currency, today, stale, call_share: share = 1 }) {
+  function callPlan({ state, signal, holding, owned, price, currency, today, stale, call_share: share = 1, fair_price: fair = null }) {
     const open = (holding?.options || []).filter(o => o.right === 'C' && o.contracts < 0 && o.expiry >= today).map(o => {
       // The strike can be compared with this price only for the same share, in the same currency, on unchanged terms.
       const alike = !o.other && !o.adjusted && (!o.currency || !currency || o.currency === currency);
@@ -336,6 +342,7 @@
     if (!(signal.call.expiry > today)) return answer('No call: the one in the last scan has expired');
     if (currency && currency !== 'USD') return answer('No call: only calls in dollars are scanned');
     if (!(number(price) && price < signal.call.strike)) return answer(number(price) ? `No call: the price has passed the $${signal.call.strike} strike` : 'No call: no price');
+    if (number(fair) && signal.call.strike < fair) return answer(`No call: the $${signal.call.strike} strike is below a fair price`);
     const cover = Math.floor(signal.cover * share / 10 + 1e-9) * 10;
     if (!cover) return answer(state === 'near' ? 'No call: this is nearly a buy' : 'No call: the price is low enough to buy');
     const contract = `${nice(signal.call.expiry)} $${signal.call.strike} call`, more = { cover, call: signal.call, open, outside: !!signal.outside };
@@ -349,6 +356,55 @@
     if (supported < 1) return answer(`No call: ${cover}% of your shares is less than one contract`);
     if (lots < 1) return answer(`Already covered: the signal supports ${Math.floor(supported + 1e-9)}`);
     return { action: 'sell', lots, ...more, text: `Sell ${lots} × ${contract}` };
+  }
+
+  // ---------------------------------------------------------------- puts
+  // Closer to the price than PUT_BELOW percent, a plain buy order does the work. Puts that paid under PUT_PAYS percent a
+  // year kept nothing. The test held them about 35 days, so one with less than PUT_SHORT to run says so. These are round
+  // numbers: docs/COMPOUNDER_DESK.md has the test. A sold put with PUT_ENDING days or less no longer stands in for an order.
+  const PUT_BELOW = 8, PUT_PAYS = 4, PUT_SHORT = 28, PUT_ENDING = 7;
+  /**
+   * What to do while a stock we want is not cheap enough yet. `action` is 'put' when one is worth a look, 'report' when
+   * one pays enough but results come first, 'order' when a plain buy order does as well, and 'none' otherwise. An order
+   * is the answer when the price is close, and for a stock that is nearly a buy and has no put worth selling. `why` then
+   * says what was wrong with the puts. `open` lists puts already sold, each with the cash it would take.
+   *
+   * `puts` are the strikes in the scan, `buy_price` the price our model asks for. `book` and `weight` are the size of the
+   * book and the part of it held in this stock, and `size_at` the most to hold at a given price, in percent. Nothing is
+   * suggested for a holding already at that size. A contract that would go past it is shown and says so: this points at
+   * an idea and orders nothing. `unsure` says when we cannot see what is held.
+   */
+  function putPlan({ state, puts, as_of: scanned, holding, price, buy_price: buy, currency, today, stale, reports, book, weight, size_at: sizeAt }) {
+    const open = (holding?.options || []).filter(o => o.right === 'P' && o.contracts < 0 && o.expiry >= today).map(o => ({
+      ...o, sold: -o.contracts, days: days(today, o.expiry), cash: o.strike * -o.contracts * (o.multiplier || 100),
+      in_the_money: !o.other && !o.adjusted && (!o.currency || !currency || o.currency === currency) && number(price) ? price < o.strike : null,
+    })).sort((a, b) => a.expiry.localeCompare(b.expiry));
+    const answer = (action, text, more = {}) => ({ action, text, open, ...more });
+    if (!['near', 'hold', 'wait'].includes(state) || !(buy > 0) || !(price > buy)) return answer('none', '');
+    if (holding?.shares < 0) return answer('none', 'No put: the broker feed shows a short position');
+    if (holding?.options?.some(o => o.unread && !o.other)) return answer('none', 'No put: an option on this stock could not be read');
+    // A put sold near our price, with time left, already commits us to buy. Strikes compare only on unchanged terms.
+    const sold = lowest => open.some(o => o.in_the_money !== null && o.days > PUT_ENDING && o.strike >= lowest), taken = 'A put near our price is already sold';
+    if (sold(.9 * buy)) return answer('none', taken);
+    const deep = price * (1 - PUT_BELOW / 100), near = state === 'near' || buy > deep;
+    const full = at => { const most = sizeAt?.(at); return weight > 0 && number(most) && 100 * weight >= most - ROOM; }, enough = 'Nothing to add: you hold the size we want at our price';
+    const unsure = stale ? 'Positions are out of date' : number(weight) && book > 0 ? '' : 'How much you hold is not known';
+    // A hair under the buy price, where rounding cannot take half a point off the size.
+    const order = why => !near ? answer('none', why) : full(.995 * buy) ? answer('none', enough) : answer('order', 'Set a buy order at the buy price', { why, unsure });
+    if (buy > deep || currency !== 'USD') return order('');
+    if (!puts) return order('No put: not in the last scan');
+    if (!(days(scanned, today) <= SCAN_AGE)) return order(scanned ? `No put: the last scan is from ${nice(scanned)}` : 'No put: the scan has no date');
+    // The highest strike that still buys at our price pays the most.
+    const paying = puts.filter(p => p.expiry > today && p.strike <= buy && p.strike <= deep && p.pays_pct >= PUT_PAYS).sort((a, b) => b.strike - a.strike);
+    if (!paying.length) return order(`No put: none at our price pays ${PUT_PAYS}% a year`);
+    if (full(paying[0].strike)) return answer('none', enough);
+    const clear = paying.filter(p => !p.report), best = clear.find(p => p.liquid);
+    if (!clear.length) return answer('report', `Look again after results${reports ? ` ${reports.estimate ? 'around' : 'on'} ${nice(reports.day)}` : ''}. A put at our price pays about ${paying[0].pays_pct}% a year`, { put: paying[0] });
+    if (!best) return order('No put: those at our price are thinly traded');
+    if (sold(best.strike)) return answer('none', taken);
+    const cash = 100 * best.strike, most = sizeAt?.(best.strike), left = days(today, best.expiry);
+    const held = open.reduce((sum, o) => sum + o.cash, 0) + cash, after = book > 0 && number(weight) ? 100 * (weight + held / book) : null;
+    return answer('put', `Look at the ${nice(best.expiry)} $${best.strike} put. It pays about ${best.pays_pct}% a year`, { put: best, cash, unsure, short: left < PUT_SHORT ? left : null, over: number(after) && number(most) && after > most + ROOM });
   }
 
   // ---------------------------------------------------------------- owner data, in memory only
@@ -422,7 +478,7 @@
 
   global.CompounderDesk = Object.freeze({
     engine: { fair_pct: BUYER_RETURN, yearly, project, irr, outcome, priceFor, growthNeeded, lowExit, parts, summary, egregious, confidence, returnFor, targets, bringForward },
-    LABELS, ORDER, decide, callPlan, sizeFor, load, holding, treasury, nice, plain, listings,
+    LABELS, ORDER, decide, callPlan, putPlan, sizeFor, sureText, load, holding, treasury, nice, plain, listings,
     get desk() { return desk; }, get positions() { return positions; }, get reason() { return reason; },
     /** Tests and the local preview put a file in place of the two requests. */
     use(file, held) { desk = file; positions = held; next = Date.now() + 300000; reason = file ? null : 'none'; global.dispatchEvent?.(new Event('compounder-desk')); },

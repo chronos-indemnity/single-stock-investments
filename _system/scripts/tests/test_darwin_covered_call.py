@@ -136,6 +136,55 @@ def test_one_expiry_per_bucket_and_delta_within_tolerance():
         assert c["otm_pct"] >= -5
 
 
+def test_followed_names_list_puts_below_the_price_and_never_their_quotes():
+    def build(followed, earnings=None, meta=None, **more):
+        raw = []
+        out = cc.build_payload(["AAA", "BBB"], {s: tech(0.5, -5) for s in ("AAA", "BBB")}, {s: chain(s, **more) for s in ("AAA", "BBB")}, earnings or {}, LOOKUP,
+                               today=TODAY, now=NOW, followed=followed, put_reference=raw, earnings_meta=meta)
+        return {n["symbol"]: n.get("puts") for n in out["names"]}, raw
+    puts, raw = build({"AAA"})
+    assert puts["BBB"] is None and len(puts["AAA"]) == len(raw) > 5, "only names we might want to buy"
+    assert {(p["dte"], p["expiry"]) for p in puts["AAA"]} == {(35, "2026-11-20")}, "one expiry, the nearest to 35 days"
+    strikes = [p["strike"] for p in puts["AAA"]]
+    assert strikes == sorted(strikes, reverse=True) and max(strikes) == 95 and min(strikes) >= 70
+    assert all(set(p) == {"expiry", "dte", "strike", "below_pct", "pays_pct", "report", "liquid"} for p in puts["AAA"]), "no bid, ask or implied volatility"
+    first = raw[0]
+    exact = 100 * (round(first["bid"] / .05) * .05 - cc.COMMISSION) / first["strike"] * 365 / 35
+    assert first["symbol"] == "AAA" and first["stock"] == 100 and 0 <= exact - first["pays_pct"] < .5 and first["pays_pct"] * 2 % 1 == 0, "rounded down to half a point"
+    assert any(p["bid"] % .05 > .01 for p in raw), "the bids here are to the cent"
+    assert all(p["pays_pct"] >= cc.PUT_LOWEST_PAY and p["liquid"] and not p["report"] for p in puts["AAA"])
+    assert not any(p["liquid"] for p in build({"AAA"}, oi=100)[0]["AAA"])
+    assert all(p["report"] for p in build({"AAA"}, {"AAA": "2026-11-20"})[0]["AAA"]) and not any(p["report"] for p in build({"AAA"}, {"AAA": "2026-11-23"})[0]["AAA"])
+    assert all(p["report"] for p in build({"AAA"}, meta={"failed_days": ["2026-11-02"]})[0]["AAA"]), "a day the calendar could not load may hold its report"
+
+
+def _put(dte, strike=90.0, bid=1.0):
+    return {"right": "P", "dte": dte, "expiry": TODAY + timedelta(days=dte), "strike": strike, "bid": bid, "oi": 900, "rel_spread": .1}
+
+
+def test_the_bid_cannot_be_worked_out_from_what_a_put_pays():
+    # On a $1,000 stock 5 bp is 50 cents, so every bid within a quarter of $12 must look the same.
+    pays = {p["pays_pct"] for bid in (11.76, 11.9, 12.0, 12.1, 12.24) for p in cc.put_ladder([_put(35, 900.0, bid)], 1000.0, TODAY, None, None)}
+    assert len(pays) == 1
+
+
+@pytest.mark.parametrize("today, listed, chosen", [
+    (date(2026, 10, 16), (28, 35, 42), 35),
+    (date(2026, 10, 21), (30, 37), 30),         # a weekly is nearer 35 days, but the paper record settles the monthly
+    (date(2026, 10, 22), (29, 36), 36),         # too near for the paper record, so the nearest to 35 days
+    (date(2026, 10, 30), (21,), 21),            # the Yahoo chains hold the monthly alone
+    (date(2026, 10, 21), (23, 37), 37),         # the monthly is not in the chain
+])
+def test_the_ladder_takes_the_monthly_expiry_when_the_paper_record_wants_it(today, listed, chosen):
+    rows = [{**_put(d), "expiry": today + timedelta(days=d)} for d in listed]
+    assert [p["dte"] for p in cc.put_ladder(rows, 100.0, today, None, None)] == [chosen]
+
+
+def test_followed_names_are_the_watchlist_and_the_reviewed_extras():
+    followed = cc.load_followed(["BRK.B", "BN"])
+    assert {"BRKB", "BN", "MA", "CPRT"} <= followed and "AAPL" not in followed
+
+
 def test_scoring_veto_and_published_fields():
     universe = ["LOWB", "HIGHB", "EARN", "NOCHAIN"]
     technicals = {"LOWB": tech(0.4, -2), "HIGHB": tech(1.8, -35), "EARN": tech(0.5, -3)}
@@ -555,6 +604,7 @@ def test_the_paper_record_gets_every_35_day_call_and_the_page_gets_no_quote(monk
     assert {r["delta"] for r in got["rows"]} >= {0.1, 0.2} and all(r["bid"] > 0 and r["stock"] == 100 for r in got["rows"])
     shown = {(c["expiry"], c["strike"]): c["blocked"] for c in doc["names"][0]["calls"]}
     assert all(shown[(r["expiry"], r["strike"])] == r["blocked"] for r in got["rows"] if (r["expiry"], r["strike"]) in shown)
+    assert got["puts"] == [], "AAA is not a name we follow"
     assert '"bid"' not in out_path.read_text(encoding="utf-8")
 
 
@@ -818,6 +868,22 @@ def test_session_catchup_requires_a_missing_or_unusable_live_session(tmp_path):
         assert cc.session_catchup_due(when, path)
     path.write_text("invalid")
     assert cc.session_catchup_due(when, path)
+
+
+def test_an_hourly_run_scans_again_only_when_the_last_scan_is_old(tmp_path):
+    path = tmp_path / "current.json"
+    path.write_text(json.dumps({"trading_date": "2026-12-16", "generated_at": "2026-12-16T15:00:00Z", "universe": {"count": 503, "scored": 448}}))
+    at, two = (lambda hour, minute=0: datetime(2026, 12, 16, hour, minute, tzinfo=timezone.utc)), timedelta(hours=2)
+    assert not cc.session_catchup_due(at(16, 59), path, refresh=two) and cc.session_catchup_due(at(17), path, refresh=two)
+    assert not cc.session_catchup_due(at(17), path), "another workflow only asks for the first scan of the day"
+    assert not cc.session_catchup_due(at(21), path, refresh=two) and not cc.session_catchup_due(at(9), path, refresh=two), "the market is shut"
+
+
+def test_the_workflow_asks_every_hour_and_still_fails_a_day_without_a_scan():
+    workflow = (Path(__file__).resolve().parents[3] / ".github/workflows/darwin-covered-call.yml").read_text(encoding="utf-8")
+    assert workflow.count("23 5-20 * * 1-5") == 2, "the hourly schedule and the step that holds it back name the same one"
+    assert '"47 21 * * 1-5"' in workflow and workflow.count("steps.catchup.outputs.due != 'false'") == 5
+    assert "workflow_run.conclusion" not in workflow, "on December 28, 2026 a failed health check kept the only run in market hours from scanning"
 
 
 def test_the_workflow_checks_out_every_script_the_job_imports():
