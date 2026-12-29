@@ -403,7 +403,7 @@
 | GDXJ | no_hit | — | — | No activist index hits |
 | GE | indexed | L22/S0 | 2025-11-10 | 22 long, 0 short indexed; 0 short feed-eligible |
 | GEHC | no_hit | — | — | No activist index hits |
-| GEMI | indexed | L1/S0 | 2026-05-18 | 1 long, 0 short indexed; 0 short feed-eligible |
+| GEMI | indexed | L2/S0 | 2026-12-28 | 2 long, 0 short indexed; 0 short feed-eligible |
 | GEN | indexed | L10/S0 | 2023-07-28 | 10 long, 0 short indexed; 0 short feed-eligible |
 | GEV | no_hit | — | — | No activist index hits |
 | GFS | no_hit | — | — | No activist index hits |

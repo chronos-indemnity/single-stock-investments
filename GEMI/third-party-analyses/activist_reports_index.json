@@ -4,7 +4,7 @@
       "accession": "0001193125-26-229103",
       "activist_intent": true,
       "campaign_freshness_floor": null,
-      "campaign_group_size": 1,
+      "campaign_group_size": 2,
       "confidence": 0.97,
       "cusip": "36866J105",
       "date_precision": "day",
@@ -51,11 +51,14 @@
     },
     {
       "accession": "0001104659-26-141054",
+      "activist_intent": false,
+      "campaign_freshness_floor": null,
+      "campaign_group_size": 2,
       "confidence": 0.97,
       "cusip": "36866J105",
       "date_precision": "day",
       "date_source": "sec_filing_date",
-      "filer_class": "insider",
+      "filer_class": "unknown",
       "filer_resolution": "schedule_13_xml",
       "filing_class": "activist_13d",
       "firm_id": "sec_filer:winklevoss_capital_fund_llc",
@@ -64,6 +67,8 @@
       "include_in_feed": true,
       "local_file": "GEMI/third-party-analyses/activist_reports/long/SC-13D/A_20261228_acc0001104659_26_141054.xml",
       "local_pdf": null,
+      "materiality_floor": 40,
+      "milly_verdict": "context",
       "report_date": "2026-12-28",
       "reporting_person_ciks": [
         "2085726",
@@ -81,11 +86,16 @@
       "source": "sec_edgar",
       "source_url": "https://www.sec.gov/Archives/edgar/data/2055592/000110465926141054/xslSCHEDULE_13D_X02/primary_doc.xml",
       "stake_percent": 63.7,
-      "status": "new",
+      "status": "triaged_auto",
       "tier": "context",
-      "title": "Winklevoss Capital Fund, LLC \u2014 SC 13D/A"
+      "title": "Winklevoss Capital Fund, LLC \u2014 SC 13D/A",
+      "triage_confidence": 0.97,
+      "triage_rules": [
+        "default_recent_filing"
+      ],
+      "triage_verdict": "auto_context"
     }
   ],
   "ticker": "GEMI",
-  "updated_at": "2026-12-29T15:11:37Z"
+  "updated_at": "2026-12-29T15:54:16Z"
 }

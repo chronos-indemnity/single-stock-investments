@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-12-29T13:06:43Z",
+  "generated_at": "2026-12-29T16:15:11Z",
   "surfaces": [
     {
       "id": "atlas",
@@ -10,18 +10,18 @@
       "api": null,
       "artifact": "dashboard/data/feed_status.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-29T13:06:43Z",
+      "stamp": "2026-12-29T16:15:11Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
       "label_text": "Fresh",
       "lane": "deploy",
-      "lane_receipt_at": "2026-12-29T08:10:45Z",
+      "lane_receipt_at": "2026-12-29T12:39:46Z",
       "lane_run": {
         "job": "build",
         "step": "Verify production dashboard snapshot",
-        "id": 52460724644,
-        "at": "2026-12-29T08:10:45Z",
+        "id": 52503834606,
+        "at": "2026-12-29T12:39:46Z",
         "outcome": "success"
       },
       "healer": "Check the Pages publication and its source registry build.",
@@ -91,12 +91,12 @@
       "status": "api",
       "label_text": "Check observation dates",
       "lane": "deploy",
-      "lane_receipt_at": "2026-12-29T08:10:45Z",
+      "lane_receipt_at": "2026-12-29T12:39:46Z",
       "lane_run": {
         "job": "build",
         "step": "Verify production dashboard snapshot",
-        "id": 52460724644,
-        "at": "2026-12-29T08:10:45Z",
+        "id": 52503834606,
+        "at": "2026-12-29T12:39:46Z",
         "outcome": "success"
       },
       "healer": "Wait for the next Flex report. This page does not read the Gateway.",
@@ -126,7 +126,7 @@
         "outcome": "success"
       },
       "healer": "When the snapshot is stopped, unknown, or older than its cadence, spx-0dte owns the next action. This page does not probe the Gateway.",
-      "next_action": "When the snapshot is stopped, unknown, or older than its cadence, spx-0dte owns the next action. This page does not probe the Gateway. A lane-failure issue is open.",
+      "next_action": "When the snapshot is stopped, unknown, or older than its cadence, spx-0dte owns the next action. This page does not probe the Gateway.",
       "coverage": null
     },
     {
@@ -153,7 +153,7 @@
       },
       "clock": "us_close",
       "healer": "python _system/scripts/build_spx_surface.py (data-pipeline technicals lane, cron 15 2 * * 1-5)",
-      "next_action": "python _system/scripts/build_spx_surface.py (data-pipeline technicals lane, cron 15 2 * * 1-5) A lane-failure issue is open.",
+      "next_action": "python _system/scripts/build_spx_surface.py (data-pipeline technicals lane, cron 15 2 * * 1-5)",
       "coverage": null
     },
     {
@@ -174,12 +174,12 @@
       "lane_run": {
         "job": "intake",
         "step": null,
-        "id": 52275273975,
-        "at": "2026-12-28T11:00:54Z",
-        "outcome": "success"
+        "id": 52496745797,
+        "at": "2026-12-29T10:45:10Z",
+        "outcome": "failure"
       },
       "healer": "When the snapshot is stopped, unknown, or older than its cadence, ls-algo owns the next action. This page does not probe the Gateway.",
-      "next_action": "When the snapshot is stopped, unknown, or older than its cadence, ls-algo owns the next action. This page does not probe the Gateway.",
+      "next_action": "When the snapshot is stopped, unknown, or older than its cadence, ls-algo owns the next action. This page does not probe the Gateway. A lane-failure issue is open.",
       "coverage": null
     },
     {
@@ -196,12 +196,12 @@
       "status": "stale",
       "label_text": "Stale",
       "lane": "darwin-covered-call",
-      "lane_receipt_at": "2026-12-29T05:52:46Z",
+      "lane_receipt_at": "2026-12-29T12:08:52Z",
       "lane_run": {
         "job": "signal",
         "step": null,
-        "id": 52459804885,
-        "at": "2026-12-29T05:52:46Z",
+        "id": 52517317333,
+        "at": "2026-12-29T12:08:52Z",
         "outcome": "success"
       },
       "detail": "448/503 scored \u00b7 Yahoo Finance monthly options use trailing dividend yield. Modeled IV and delta use delayed quotes and exclude early exercise.",
@@ -230,7 +230,7 @@
       "api": null,
       "artifact": "dashboard/data/core.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-29T13:04:30Z",
+      "stamp": "2026-12-29T16:12:42Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -272,7 +272,7 @@
       },
       "clock": "us_close",
       "healer": "python _system/scripts/build_technical_signals.py (data-pipeline lane, cron 15 2 * * 1-5)",
-      "next_action": "python _system/scripts/build_technical_signals.py (data-pipeline lane, cron 15 2 * * 1-5) A lane-failure issue is open.",
+      "next_action": "python _system/scripts/build_technical_signals.py (data-pipeline lane, cron 15 2 * * 1-5)",
       "coverage": {
         "total_rows": 983,
         "complete_rows": 956,
@@ -329,12 +329,12 @@
       "status": "api",
       "label_text": "Check observation dates",
       "lane": "stock-financial-research",
-      "lane_receipt_at": "2026-12-26T11:12:29Z",
+      "lane_receipt_at": "2026-12-29T12:08:10Z",
       "lane_run": {
         "job": "refresh",
         "step": "Refresh sourced charts and switch verified private release",
-        "id": 51934047433,
-        "at": "2026-12-26T11:12:29Z",
+        "id": 52509831538,
+        "at": "2026-12-29T12:08:10Z",
         "outcome": "success"
       },
       "healer": "Check the last verified stock financial release and its filing coverage.",
@@ -364,7 +364,7 @@
         "outcome": "success"
       },
       "healer": "Check the daily shared forecasts, then inspect listing, filing and model gaps in Valuations.",
-      "next_action": "Check the daily shared forecasts, then inspect listing, filing and model gaps in Valuations. A lane-failure issue is open.",
+      "next_action": "Check the daily shared forecasts, then inspect listing, filing and model gaps in Valuations.",
       "coverage": null
     },
     {
@@ -375,7 +375,7 @@
       "api": null,
       "artifact": "dashboard/data/core.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-29T13:04:30Z",
+      "stamp": "2026-12-29T16:12:42Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -438,7 +438,7 @@
       "api": null,
       "artifact": "dashboard/data/reverse_splits.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-29T13:00:24Z",
+      "stamp": "2026-12-29T16:09:09Z",
       "max_age_hours": 100.0,
       "exists": true,
       "status": "fresh",
@@ -464,7 +464,7 @@
       "api": null,
       "artifact": "dashboard/data/desk_briefs.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-29T13:00:33Z",
+      "stamp": "2026-12-29T16:09:21Z",
       "max_age_hours": 100.0,
       "exists": true,
       "status": "fresh",
@@ -517,7 +517,7 @@
       "api": null,
       "artifact": "dashboard/data/separations.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-29T13:00:16Z",
+      "stamp": "2026-12-29T16:09:02Z",
       "max_age_hours": 100.0,
       "exists": true,
       "status": "fresh",
@@ -543,7 +543,7 @@
       "api": null,
       "artifact": "dashboard/data/special_situations.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-29T13:00:33Z",
+      "stamp": "2026-12-29T16:09:21Z",
       "max_age_hours": 100.0,
       "exists": true,
       "status": "fresh",
@@ -585,7 +585,7 @@
       },
       "clock": "us_close",
       "healer": "python -m spac.refresh daily",
-      "next_action": "python -m spac.refresh daily A lane-failure issue is open.",
+      "next_action": "python -m spac.refresh daily",
       "coverage": null
     },
     {
@@ -596,7 +596,7 @@
       "api": null,
       "artifact": "dashboard/data/nol_screener.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-29T13:05:24Z",
+      "stamp": "2026-12-29T16:13:47Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -635,7 +635,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "ADAP",
@@ -645,7 +645,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "ALDX",
@@ -654,7 +654,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "APLS",
@@ -663,7 +663,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "AVDL",
@@ -672,7 +672,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "BDSI",
@@ -681,7 +681,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "CDTX",
@@ -691,7 +691,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "DRRX",
@@ -700,7 +700,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "DXC",
@@ -709,7 +709,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "FOLD",
@@ -718,7 +718,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "GAIA",
@@ -727,7 +727,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "GPRO",
@@ -737,7 +737,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "HNST",
@@ -746,7 +746,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "IGMS",
@@ -755,7 +755,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "IMGN",
@@ -764,7 +764,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "IMUX",
@@ -773,7 +773,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "KPTI",
@@ -782,7 +782,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "MTRX",
@@ -791,7 +791,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "PARA",
@@ -801,7 +801,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "PERI",
@@ -811,7 +811,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "PRPL",
@@ -820,7 +820,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "PRQR",
@@ -830,7 +830,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "RMTI",
@@ -839,7 +839,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "SGMO",
@@ -848,7 +848,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "SND",
@@ -857,7 +857,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "SUP",
@@ -866,7 +866,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "TRUE",
@@ -875,7 +875,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "XOMA",
@@ -884,7 +884,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:24Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           }
         ]
       }
@@ -897,7 +897,7 @@
       "api": null,
       "artifact": "dashboard/data/advantaged_banks_screener.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-29T13:05:29Z",
+      "stamp": "2026-12-29T16:13:53Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -939,7 +939,7 @@
               "p_tbv": "A dated USD quote and verified common-share / tangible-equity basis are required."
             },
             "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001392272.json",
-            "checked_at": "2026-12-29T13:05:29.007227+00:00"
+            "checked_at": "2026-12-29T16:13:53.096502+00:00"
           },
           {
             "entity": "VBNK",
@@ -956,7 +956,7 @@
               "p_tbv": "A dated USD quote and verified common-share / tangible-equity basis are required."
             },
             "source": null,
-            "checked_at": "2026-12-29T13:05:29.143590+00:00"
+            "checked_at": "2026-12-29T16:13:53.359989+00:00"
           },
           {
             "entity": "NU",
@@ -969,7 +969,7 @@
               "p_tbv": "A dated USD quote and verified common-share / tangible-equity basis are required."
             },
             "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001691493.json",
-            "checked_at": "2026-12-29T13:05:29.736123+00:00"
+            "checked_at": "2026-12-29T16:13:53.878154+00:00"
           }
         ]
       }
@@ -982,7 +982,7 @@
       "api": null,
       "artifact": "dashboard/data/rock_aggregates_screener.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-29T13:05:39.006312+00:00",
+      "stamp": "2026-12-29T16:14:06.836129+00:00",
       "max_age_hours": 102.0,
       "exists": true,
       "status": "fresh",
@@ -1027,7 +1027,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:39Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "MLM",
@@ -1038,7 +1038,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:39Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "CRH",
@@ -1050,7 +1050,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:39Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "AMRZ",
@@ -1062,7 +1062,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:39Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "EXP",
@@ -1076,7 +1076,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:39Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "KNF",
@@ -1086,7 +1086,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:39Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "ACA",
@@ -1098,7 +1098,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:39Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "USLM",
@@ -1111,7 +1111,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:39Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "GVA",
@@ -1123,7 +1123,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:39Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "ROAD",
@@ -1136,7 +1136,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:39Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "CX",
@@ -1151,7 +1151,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-29T13:05:39Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           }
         ]
       }
@@ -1216,7 +1216,7 @@
       "api": null,
       "artifact": "dashboard/data/activist_feed.json",
       "stamp_field": "last_scan",
-      "stamp": "2026-12-28T16:41:54Z",
+      "stamp": "2026-12-29T15:12:37Z",
       "max_age_hours": 48.0,
       "exists": true,
       "status": "fresh",
@@ -1399,7 +1399,7 @@
       "api": null,
       "artifact": "dashboard/data/index_membership.json",
       "stamp_field": "generated",
-      "stamp": "2026-12-29T12:46:06Z",
+      "stamp": "2026-12-29T16:08:44Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -1494,7 +1494,7 @@
       "api": null,
       "artifact": "dashboard/data/document_catalog.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-29T13:01:18Z",
+      "stamp": "2026-12-29T16:09:55Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -1653,7 +1653,7 @@
       },
       "clock": "us_close",
       "healer": "python _system/scripts/build_criticality_signals.py --workers 4 (data-pipeline lane, cron 15 2 * * 1-5)",
-      "next_action": "python _system/scripts/build_criticality_signals.py --workers 4 (data-pipeline lane, cron 15 2 * * 1-5) A lane-failure issue is open.",
+      "next_action": "python _system/scripts/build_criticality_signals.py --workers 4 (data-pipeline lane, cron 15 2 * * 1-5)",
       "coverage": null
     },
     {
@@ -1680,7 +1680,7 @@
       },
       "clock": "us_close",
       "healer": "python _system/scripts/build_vol_metrics.py (self-healing composite sources; data-pipeline technicals lane, cron 15 2 * * 1-5)",
-      "next_action": "python _system/scripts/build_vol_metrics.py (self-healing composite sources; data-pipeline technicals lane, cron 15 2 * * 1-5) A lane-failure issue is open.",
+      "next_action": "python _system/scripts/build_vol_metrics.py (self-healing composite sources; data-pipeline technicals lane, cron 15 2 * * 1-5)",
       "coverage": null
     },
     {
@@ -1707,7 +1707,7 @@
       },
       "clock": "us_close",
       "healer": "python _system/scripts/build_capitulation_daily.py --workers 6 (forced-flow-daily weekdays 22:00 UTC; data-pipeline technicals lane, heal-technicals)",
-      "next_action": "python _system/scripts/build_capitulation_daily.py --workers 6 (forced-flow-daily weekdays 22:00 UTC; data-pipeline technicals lane, heal-technicals) A lane-failure issue is open.",
+      "next_action": "python _system/scripts/build_capitulation_daily.py --workers 6 (forced-flow-daily weekdays 22:00 UTC; data-pipeline technicals lane, heal-technicals)",
       "coverage": null
     },
     {
