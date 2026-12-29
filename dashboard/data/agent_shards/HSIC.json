@@ -211,7 +211,7 @@
     "feed_id": "agent-shard-hsic",
     "generated_at": "2026-10-16T20:26:21Z",
     "as_of": "2026-07-29",
-    "content_sha256": "sha256:7244a6747e8479a40bc670155530b610115b2aebcbfa5b3eb9887776bf64546a",
+    "content_sha256": "sha256:68a9360766ee8f95c00979b7038580786ff88ba36187861b24bfcabe2a62d0f3",
     "row_count": 13,
     "upstream_inputs": [],
     "health": {
@@ -229,16 +229,16 @@
     "aliases": [
       "HSIC"
     ],
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-29",
     "shares_end": "2026-10-26",
     "data_status": "verified",
     "data_reason": null,
     "confidence": "high",
     "rank_eligible": true,
-    "share_age_days": 59,
-    "price_as_of": "2026-12-24",
-    "price_age_business_days": 0,
-    "price_age_trading_sessions": 0,
+    "share_age_days": 64,
+    "price_as_of": "2026-12-26",
+    "price_age_business_days": 2,
+    "price_age_trading_sessions": 2,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -247,10 +247,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 9499682299,
+    "market_value_usd": 9564900039,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 85.94,
+    "price": 86.53,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 110538542.0,
@@ -359,7 +359,7 @@
         "formula_version": "buyback.v2"
       },
       "gross_cash_ratio": {
-        "value": 6.8423,
+        "value": 6.7957,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -410,8 +410,8 @@
             "url": "https://finance.yahoo.com/quote/HSIC",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "HSIC",
-            "end": "2026-12-24",
-            "value": 85.94,
+            "end": "2026-12-26",
+            "value": 86.53,
             "unit": "USD_per_share"
           }
         ],
@@ -419,7 +419,7 @@
         "period_label": "TTM"
       },
       "net_cash_ratio": {
-        "value": 6.8423,
+        "value": 6.7957,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -500,8 +500,8 @@
             "url": "https://finance.yahoo.com/quote/HSIC",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "HSIC",
-            "end": "2026-12-24",
-            "value": 85.94,
+            "end": "2026-12-26",
+            "value": 86.53,
             "unit": "USD_per_share"
           }
         ],
@@ -521,7 +521,7 @@
     "retired_since_peak_pct": null,
     "change_1y_pct": -6.1043,
     "change_5y_pct": -20.2892,
-    "buyback_yield_pct": 6.8423,
+    "buyback_yield_pct": 6.7957,
     "yield_period": "TTM",
     "repurchase_fy_usd": 650000000,
     "repurchase_end": "2026-09-26",
@@ -604,14 +604,14 @@
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
-    "refresh_status": "unchanged",
+    "refresh_status": "fetched",
     "source_cutoff": "2026-11-03",
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
-    "detail_ref": "buyback_snapshots/fd8a77871ddfc9c2d05e/details/cik_1000228.json",
-    "snapshot_id": "fd8a77871ddfc9c2d05e"
+    "detail_ref": "buyback_snapshots/b32e3ed4b9acd313b353/details/cik_1000228.json",
+    "snapshot_id": "b32e3ed4b9acd313b353"
   }
 }

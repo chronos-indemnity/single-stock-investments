@@ -223,6 +223,7 @@
       return `<tr><td class="mono">${esc(m.expiry)}</td><td class="mono">${esc(m.entered)}</td><td>${m.suggested.calls}</td>${cell(m.suggested.per_share_covered_bp)}
         <td>${m.suggested.called_pct == null ? '—' : m.suggested.called_pct + '%'}</td><td>${total(Object.values(m.by_delta).map((d) => d.turned_down))}</td>${cell(m.gap_bp)}</tr>`;
     };
+    const waiting = months.find((m) => m.status !== 'settled' && m.puts?.length);
     const mine = (months.find((m) => m.status === 'settled')?.rows || []).filter((r) => r.followed);
     return `<h3>The rule on paper</h3>
       <p class="dcc-text dcc-muted">Once a month, five weeks before the monthly expiry, every 10Δ and 20Δ call is written down as the rule saw it: sold at its bid, or turned down.
@@ -232,6 +233,8 @@
       ${months.length ? `<div class="dcc-scroll"><table class="darwin-table"><thead><tr><th>Expiry</th><th>Written down</th><th>Stocks with a call sold</th><th>Result for each share covered</th><th>Called away</th><th>Calls turned down</th><th>Gap</th></tr></thead>
         <tbody>${months.slice(0, 12).map(line).join('')}</tbody></table></div>`
         : `<p class="dcc-text">No month yet.${next ? ` The first is written down on ${esc(next.opens)}, for the ${esc(next.expiry)} expiry.` : ''}</p>`}
+      <p class="dcc-text"><strong>Puts on followed names.</strong> The same day, one put a stock at least 8% below the price, against a plain buy order at that strike. ${score.puts?.months
+        ? `After ${score.puts.months} month${score.puts.months === 1 ? '' : 's'} with any: ${share(score.puts.mean_bp)} a put and ${share(score.orders.mean_bp)} an order.` : 'None settled yet.'}${waiting ? ` Open now: ${esc(waiting.puts.map((p) => `${p.symbol} $${p.strike}`).join(', '))}.` : ''}</p>
       ${mine.length ? `<details><summary>Followed names, last settled month · ${new Set(mine.map((r) => r.symbol)).size}</summary><div class="dcc-scroll"><table class="darwin-table"><thead><tr><th>Stock</th><th>Call</th><th>The rule</th><th>Result at the bid</th></tr></thead>
         <tbody>${mine.map((r) => `<tr><td>${esc(r.symbol)}</td><td class="mono">${esc(String(r.strike))} · ${Math.round(r.delta * 100)}Δ</td><td>${r.why ? `Turned down: ${esc((whyNot({ blocked: r.why, score: r.score }) || r.why).toLowerCase())}` : `Sold, covering ${r.cover_pct}%`}</td>${cell(r.result_bp)}</tr>`).join('')}</tbody></table></div></details>` : ''}`;
   }

@@ -227,7 +227,7 @@
     "feed_id": "agent-shard-cien",
     "generated_at": "2026-10-16T20:26:21Z",
     "as_of": "2026-07-29",
-    "content_sha256": "sha256:01ad70ed9499989b9591a3ff0dd109f7595fb890c928a939adb7e8fd88ce1750",
+    "content_sha256": "sha256:4b2851406259fab28d6c2b44531e324f6544a660408b845c923339803bc93860",
     "row_count": 15,
     "upstream_inputs": [],
     "health": {
@@ -245,16 +245,16 @@
     "aliases": [
       "CIEN"
     ],
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-29",
     "shares_end": "2026-12-04",
     "data_status": "verified",
     "data_reason": null,
     "confidence": "high",
     "rank_eligible": true,
-    "share_age_days": 20,
-    "price_as_of": "2026-12-24",
-    "price_age_business_days": 0,
-    "price_age_trading_sessions": 0,
+    "share_age_days": 25,
+    "price_as_of": "2026-12-26",
+    "price_age_business_days": 2,
+    "price_age_trading_sessions": 2,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -263,10 +263,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 38893672306,
+    "market_value_usd": 37897161932,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 274.38,
+    "price": 267.35,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 141751120.0,
@@ -375,7 +375,7 @@
         "formula_version": "buyback.v2"
       },
       "gross_cash_ratio": {
-        "value": 1.1604,
+        "value": 1.1909,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -406,8 +406,8 @@
             "url": "https://finance.yahoo.com/quote/CIEN",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "CIEN",
-            "end": "2026-12-24",
-            "value": 274.38,
+            "end": "2026-12-26",
+            "value": 267.35,
             "unit": "USD_per_share"
           }
         ],
@@ -415,7 +415,7 @@
         "period_label": "FY"
       },
       "net_cash_ratio": {
-        "value": 1.0626,
+        "value": 1.0905,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -456,8 +456,8 @@
             "url": "https://finance.yahoo.com/quote/CIEN",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "CIEN",
-            "end": "2026-12-24",
-            "value": 274.38,
+            "end": "2026-12-26",
+            "value": 267.35,
             "unit": "USD_per_share"
           }
         ],
@@ -526,7 +526,7 @@
     "retired_since_peak_pct": null,
     "change_1y_pct": 0.6364,
     "change_5y_pct": -8.4784,
-    "buyback_yield_pct": 1.1604,
+    "buyback_yield_pct": 1.1909,
     "yield_period": "FY",
     "repurchase_fy_usd": 451309000,
     "repurchase_end": "2026-10-31",
@@ -589,14 +589,14 @@
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
-    "refresh_status": "unchanged",
+    "refresh_status": "fetched",
     "source_cutoff": "2026-12-11",
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
-    "detail_ref": "buyback_snapshots/fd8a77871ddfc9c2d05e/details/cik_936395.json",
-    "snapshot_id": "fd8a77871ddfc9c2d05e"
+    "detail_ref": "buyback_snapshots/b32e3ed4b9acd313b353/details/cik_936395.json",
+    "snapshot_id": "b32e3ed4b9acd313b353"
   }
 }

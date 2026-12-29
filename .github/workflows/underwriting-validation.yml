@@ -99,7 +99,7 @@ jobs:
         # before the independent financial validator even starts.
         uses: actions/checkout@v4
         with:
-          repository: magis-capital-partners/research-vault
+          repository: chronos-indemnity/research-vault
           ref: main
           path: _external/research-vault
           token: ${{ secrets.RESEARCH_VAULT_CLONE_TOKEN }}

@@ -4,53 +4,25 @@
   "workflow_file": "autonomous-compounders.yml",
   "job": "refresh",
   "work_step": "Validate source-bound replay and complete universe",
-  "last_success_at": "2026-12-25T02:06:11Z",
-  "run_id": 51703933280,
-  "head_sha": "5b55f43d7b6263cb69a45bd754d38846f236f580",
-  "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/51703933280",
+  "last_success_at": "2026-12-29T04:17:55Z",
+  "run_id": 52445041897,
+  "head_sha": "5b7c1e2a2e3b5f3eddfacecf68ab5690c5bba608",
+  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52445041897",
   "conclusion": "success",
   "latest": {
-    "run_id": 51883030180,
-    "at": "2026-12-26T02:37:10Z",
-    "outcome": "failure",
-    "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/51883030180",
-    "event": "repository_dispatch",
-    "job_id": 160406642019,
-    "failed_step": "Publish dated research estimates"
+    "run_id": 52445041897,
+    "at": "2026-12-29T04:17:55Z",
+    "outcome": "success",
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52445041897",
+    "event": "schedule",
+    "job_id": 162237174794,
+    "failed_step": null
   },
-  "failures": [
-    {
-      "run_id": 51883030180,
-      "at": "2026-12-26T02:37:10Z",
-      "outcome": "failure",
-      "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/51883030180",
-      "event": "repository_dispatch",
-      "job_id": 160406642019,
-      "failed_step": "Publish dated research estimates"
-    },
-    {
-      "run_id": 51881049795,
-      "at": "2026-12-26T02:19:13Z",
-      "outcome": "failure",
-      "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/51881049795",
-      "event": "repository_dispatch",
-      "job_id": 160400219629,
-      "failed_step": "Publish dated research estimates"
-    },
-    {
-      "run_id": 51879079525,
-      "at": "2026-12-26T02:01:02Z",
-      "outcome": "failure",
-      "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/51879079525",
-      "event": "schedule",
-      "job_id": 160393936207,
-      "failed_step": "Publish dated research estimates"
-    }
-  ],
-  "scanned_through": 52345892651,
+  "failures": [],
+  "scanned_through": 52589041589,
   "scan_low": null,
   "history_complete": true,
-  "scan_floor_at": "2026-12-20T07:26:45Z",
+  "scan_floor_at": "2026-12-21T06:45:59Z",
   "in_flight": false,
   "workflow_state": "active"
 }

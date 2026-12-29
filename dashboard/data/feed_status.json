@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-12-28T23:24:08Z",
+  "generated_at": "2026-12-29T16:15:11Z",
   "surfaces": [
     {
       "id": "atlas",
@@ -10,19 +10,19 @@
       "api": null,
       "artifact": "dashboard/data/feed_status.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T23:24:08Z",
+      "stamp": "2026-12-29T16:15:11Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
       "label_text": "Fresh",
       "lane": "deploy",
-      "lane_receipt_at": "2026-12-28T16:23:19Z",
+      "lane_receipt_at": "2026-12-29T12:39:46Z",
       "lane_run": {
         "job": "build",
         "step": "Verify production dashboard snapshot",
-        "id": 52328224925,
-        "at": "2026-12-28T16:55:40Z",
-        "outcome": "failure"
+        "id": 52503834606,
+        "at": "2026-12-29T12:39:46Z",
+        "outcome": "success"
       },
       "healer": "Check the Pages publication and its source registry build.",
       "next_action": "Check the Pages publication and its source registry build. A lane-failure issue is open.",
@@ -36,36 +36,36 @@
       "api": null,
       "artifact": "dashboard/data/buyback_manifest.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-24T21:25:02Z",
+      "stamp": "2026-12-29T01:23:10Z",
       "max_age_hours": 102.0,
       "exists": true,
       "status": "degraded",
       "label_text": "Review required",
       "lane": "data-pipeline-buyback-radar",
-      "lane_receipt_at": "2026-12-24T21:33:37Z",
+      "lane_receipt_at": "2026-12-29T01:35:09Z",
       "lane_run": {
         "job": "buyback-radar",
         "step": null,
-        "id": 51847793796,
-        "at": "2026-12-25T21:37:06Z",
-        "outcome": "failure"
+        "id": 52414392067,
+        "at": "2026-12-29T01:35:09Z",
+        "outcome": "success"
       },
-      "detail": "806/1111 verified \u00b7 22 overdue \u00b7 136 need evidence or review \u00b7 147 excluded",
+      "detail": "803/1111 verified \u00b7 24 overdue \u00b7 137 need evidence or review \u00b7 147 excluded",
       "healer": "data-pipeline buyback-radar; repository_dispatch heal-buyback-radar",
-      "next_action": "data-pipeline buyback-radar; repository_dispatch heal-buyback-radar A lane-failure issue is open.",
+      "next_action": "data-pipeline buyback-radar; repository_dispatch heal-buyback-radar",
       "coverage": {
         "total_rows": 1111,
-        "complete_rows": 806,
-        "incomplete_rows": 305,
+        "complete_rows": 803,
+        "incomplete_rows": 308,
         "excluded_rows": 147,
-        "coverage_pct": 72.5,
+        "coverage_pct": 72.3,
         "missing_by_field": {
           "actual_shares_unavailable": 64,
           "companyfacts_unavailable": 9,
           "issuer_identity_unresolved": 42,
           "no_outstanding_common_shares": 4,
-          "share_observation_overdue": 22,
-          "unexplained_share_discontinuity": 17,
+          "share_observation_overdue": 24,
+          "unexplained_share_discontinuity": 18,
           "unsupported_ended_listing": 2,
           "unsupported_market_source": 141,
           "unsupported_security_type": 4
@@ -91,13 +91,13 @@
       "status": "api",
       "label_text": "Check observation dates",
       "lane": "deploy",
-      "lane_receipt_at": "2026-12-28T16:23:19Z",
+      "lane_receipt_at": "2026-12-29T12:39:46Z",
       "lane_run": {
         "job": "build",
         "step": "Verify production dashboard snapshot",
-        "id": 52328224925,
-        "at": "2026-12-28T16:55:40Z",
-        "outcome": "failure"
+        "id": 52503834606,
+        "at": "2026-12-29T12:39:46Z",
+        "outcome": "success"
       },
       "healer": "Wait for the next Flex report. This page does not read the Gateway.",
       "next_action": "Wait for the next Flex report. This page does not read the Gateway. A lane-failure issue is open.",
@@ -117,16 +117,16 @@
       "status": "api",
       "label_text": "Check observation dates",
       "lane": "data-pipeline-technicals",
-      "lane_receipt_at": "2026-12-24T09:17:43Z",
+      "lane_receipt_at": "2026-12-29T10:06:33Z",
       "lane_run": {
         "job": "technicals",
         "step": null,
-        "id": 51923074883,
-        "at": "2026-12-26T09:11:39Z",
-        "outcome": "failure"
+        "id": 52492779251,
+        "at": "2026-12-29T10:06:33Z",
+        "outcome": "success"
       },
       "healer": "When the snapshot is stopped, unknown, or older than its cadence, spx-0dte owns the next action. This page does not probe the Gateway.",
-      "next_action": "When the snapshot is stopped, unknown, or older than its cadence, spx-0dte owns the next action. This page does not probe the Gateway. A lane-failure issue is open.",
+      "next_action": "When the snapshot is stopped, unknown, or older than its cadence, spx-0dte owns the next action. This page does not probe the Gateway.",
       "coverage": null
     },
     {
@@ -137,23 +137,23 @@
       "api": null,
       "artifact": "dashboard/data/spx_surface_latest.json",
       "stamp_field": "session_date",
-      "stamp": "2026-12-24",
+      "stamp": "2026-12-28",
       "max_age_hours": 100.0,
       "exists": true,
-      "status": "stale",
-      "label_text": "Stale",
+      "status": "fresh",
+      "label_text": "Fresh",
       "lane": "data-pipeline-technicals",
-      "lane_receipt_at": "2026-12-24T09:17:43Z",
+      "lane_receipt_at": "2026-12-29T10:06:33Z",
       "lane_run": {
         "job": "technicals",
         "step": null,
-        "id": 51923074883,
-        "at": "2026-12-26T09:11:39Z",
-        "outcome": "failure"
+        "id": 52492779251,
+        "at": "2026-12-29T10:06:33Z",
+        "outcome": "success"
       },
       "clock": "us_close",
       "healer": "python _system/scripts/build_spx_surface.py (data-pipeline technicals lane, cron 15 2 * * 1-5)",
-      "next_action": "python _system/scripts/build_spx_surface.py (data-pipeline technicals lane, cron 15 2 * * 1-5) A lane-failure issue is open.",
+      "next_action": "python _system/scripts/build_spx_surface.py (data-pipeline technicals lane, cron 15 2 * * 1-5)",
       "coverage": null
     },
     {
@@ -174,9 +174,9 @@
       "lane_run": {
         "job": "intake",
         "step": null,
-        "id": 52275273975,
-        "at": "2026-12-28T11:00:54Z",
-        "outcome": "success"
+        "id": 52496745797,
+        "at": "2026-12-29T10:45:10Z",
+        "outcome": "failure"
       },
       "healer": "When the snapshot is stopped, unknown, or older than its cadence, ls-algo owns the next action. This page does not probe the Gateway.",
       "next_action": "When the snapshot is stopped, unknown, or older than its cadence, ls-algo owns the next action. This page does not probe the Gateway. A lane-failure issue is open.",
@@ -196,17 +196,17 @@
       "status": "stale",
       "label_text": "Stale",
       "lane": "darwin-covered-call",
-      "lane_receipt_at": "2026-12-28T07:26:31Z",
+      "lane_receipt_at": "2026-12-29T12:08:52Z",
       "lane_run": {
         "job": "signal",
         "step": null,
-        "id": 52247762983,
-        "at": "2026-12-28T07:26:31Z",
+        "id": 52517317333,
+        "at": "2026-12-29T12:08:52Z",
         "outcome": "success"
       },
       "detail": "448/503 scored \u00b7 Yahoo Finance monthly options use trailing dividend yield. Modeled IV and delta use delayed quotes and exclude early exercise.",
       "healer": "Darwin checks dated Nasdaq chains during the session and can use Polygon snapshots. It retains the last release if fewer than 80% of names score or earnings coverage is incomplete.",
-      "next_action": "Darwin checks dated Nasdaq chains during the session and can use Polygon snapshots. It retains the last release if fewer than 80% of names score or earnings coverage is incomplete.",
+      "next_action": "Darwin checks dated Nasdaq chains during the session and can use Polygon snapshots. It retains the last release if fewer than 80% of names score or earnings coverage is incomplete. A lane-failure issue is open.",
       "coverage": {
         "total_rows": 503,
         "complete_rows": 448,
@@ -230,7 +230,7 @@
       "api": null,
       "artifact": "dashboard/data/core.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T23:21:35Z",
+      "stamp": "2026-12-29T16:12:42Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -245,7 +245,7 @@
         "outcome": "success"
       },
       "healer": "Nightly intake republishes this surface. This page does not dispatch that job.",
-      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job. A lane-failure issue is open.",
+      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job.",
       "coverage": null
     },
     {
@@ -256,23 +256,23 @@
       "api": null,
       "artifact": "dashboard/data/technical_summary.json",
       "stamp_field": "market_context.internal.as_of",
-      "stamp": "2026-12-24",
+      "stamp": "2026-12-28",
       "max_age_hours": 100.0,
       "exists": true,
-      "status": "stale",
-      "label_text": "Stale",
+      "status": "fresh",
+      "label_text": "Fresh",
       "lane": "data-pipeline-technicals",
-      "lane_receipt_at": "2026-12-24T09:17:43Z",
+      "lane_receipt_at": "2026-12-29T10:06:33Z",
       "lane_run": {
         "job": "technicals",
         "step": null,
-        "id": 51923074883,
-        "at": "2026-12-26T09:11:39Z",
-        "outcome": "failure"
+        "id": 52492779251,
+        "at": "2026-12-29T10:06:33Z",
+        "outcome": "success"
       },
       "clock": "us_close",
       "healer": "python _system/scripts/build_technical_signals.py (data-pipeline lane, cron 15 2 * * 1-5)",
-      "next_action": "python _system/scripts/build_technical_signals.py (data-pipeline lane, cron 15 2 * * 1-5) A lane-failure issue is open.",
+      "next_action": "python _system/scripts/build_technical_signals.py (data-pipeline lane, cron 15 2 * * 1-5)",
       "coverage": {
         "total_rows": 983,
         "complete_rows": 956,
@@ -297,18 +297,18 @@
       "api": null,
       "artifact": "dashboard/data/compounder_measures.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-26T03:22:52+00:00",
+      "stamp": "2026-12-29T04:57:32+00:00",
       "max_age_hours": 102.0,
       "exists": true,
       "status": "fresh",
       "label_text": "Fresh",
       "lane": "compounder-desk",
-      "lane_receipt_at": "2026-12-26T03:25:02Z",
+      "lane_receipt_at": "2026-12-29T04:59:45Z",
       "lane_run": {
         "job": "refresh",
         "step": "Read reported measures",
-        "id": 51889714435,
-        "at": "2026-12-26T03:25:02Z",
+        "id": 52452501347,
+        "at": "2026-12-29T04:59:45Z",
         "outcome": "success"
       },
       "healer": "Run compounder_measures.py --collect. It keeps the last file when fewer than 80% of companies, or fewer than 25 SEC filers, could be read.",
@@ -329,12 +329,12 @@
       "status": "api",
       "label_text": "Check observation dates",
       "lane": "stock-financial-research",
-      "lane_receipt_at": "2026-12-26T11:12:29Z",
+      "lane_receipt_at": "2026-12-29T12:08:10Z",
       "lane_run": {
         "job": "refresh",
         "step": "Refresh sourced charts and switch verified private release",
-        "id": 51934047433,
-        "at": "2026-12-26T11:12:29Z",
+        "id": 52509831538,
+        "at": "2026-12-29T12:08:10Z",
         "outcome": "success"
       },
       "healer": "Check the last verified stock financial release and its filing coverage.",
@@ -349,22 +349,22 @@
       "api": null,
       "artifact": "dashboard/data/core.json",
       "stamp_field": "calculation_as_of",
-      "stamp": "2026-12-28",
+      "stamp": "2026-12-29",
       "max_age_hours": 102.0,
       "exists": true,
       "status": "fresh",
       "label_text": "Fresh",
       "lane": "autonomous-compounder-irrs",
-      "lane_receipt_at": "2026-12-25T02:06:11Z",
+      "lane_receipt_at": "2026-12-29T04:17:55Z",
       "lane_run": {
         "job": "refresh",
         "step": "Validate source-bound replay and complete universe",
-        "id": 51883030180,
-        "at": "2026-12-26T02:37:10Z",
-        "outcome": "failure"
+        "id": 52445041897,
+        "at": "2026-12-29T04:17:55Z",
+        "outcome": "success"
       },
       "healer": "Check the daily shared forecasts, then inspect listing, filing and model gaps in Valuations.",
-      "next_action": "Check the daily shared forecasts, then inspect listing, filing and model gaps in Valuations. A lane-failure issue is open.",
+      "next_action": "Check the daily shared forecasts, then inspect listing, filing and model gaps in Valuations.",
       "coverage": null
     },
     {
@@ -375,7 +375,7 @@
       "api": null,
       "artifact": "dashboard/data/core.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T23:21:35Z",
+      "stamp": "2026-12-29T16:12:42Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -390,7 +390,7 @@
         "outcome": "success"
       },
       "healer": "Nightly intake republishes this surface. This page does not dispatch that job.",
-      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job. A lane-failure issue is open.",
+      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job.",
       "coverage": null
     },
     {
@@ -401,7 +401,7 @@
       "api": null,
       "artifact": "dashboard/data/short_alpha.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28",
+      "stamp": "2026-12-29",
       "max_age_hours": 100.0,
       "exists": true,
       "status": "fresh",
@@ -416,11 +416,11 @@
         "outcome": "success"
       },
       "healer": "python _system/scripts/build_short_alpha_dashboard.py (build_dashboard_data.build_short_alpha inside data-pipeline intake-full, check=True; --check also runs in the automerge data-guard for PRs touching _system/research/short-alpha/)",
-      "next_action": "python _system/scripts/build_short_alpha_dashboard.py (build_dashboard_data.build_short_alpha inside data-pipeline intake-full, check=True; --check also runs in the automerge data-guard for PRs touching _system/research/short-alpha/) A lane-failure issue is open.",
+      "next_action": "python _system/scripts/build_short_alpha_dashboard.py (build_dashboard_data.build_short_alpha inside data-pipeline intake-full, check=True; --check also runs in the automerge data-guard for PRs touching _system/research/short-alpha/)",
       "coverage": {
-        "total_rows": 186,
+        "total_rows": 187,
         "complete_rows": 2,
-        "incomplete_rows": 184,
+        "incomplete_rows": 185,
         "excluded_rows": 0,
         "coverage_pct": 1.1,
         "missing_by_field": {},
@@ -438,18 +438,18 @@
       "api": null,
       "artifact": "dashboard/data/reverse_splits.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T17:35:55Z",
+      "stamp": "2026-12-29T16:09:09Z",
       "max_age_hours": 100.0,
       "exists": true,
       "status": "fresh",
       "label_text": "Fresh",
       "lane": "data-pipeline-reverse-splits",
-      "lane_receipt_at": "2026-12-21T22:54:09Z",
+      "lane_receipt_at": "2026-12-29T00:22:31Z",
       "lane_run": {
         "job": "reverse-splits",
         "step": null,
-        "id": 50915330084,
-        "at": "2026-12-21T22:54:09Z",
+        "id": 52414392067,
+        "at": "2026-12-29T00:22:31Z",
         "outcome": "success"
       },
       "healer": "python _system/scripts/build_reverse_splits_dashboard.py (data-pipeline nightly intake-full rebuild + Monday reverse-splits job; repository_dispatch heal-reverse-splits)",
@@ -464,7 +464,7 @@
       "api": null,
       "artifact": "dashboard/data/desk_briefs.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T17:36:05Z",
+      "stamp": "2026-12-29T16:09:21Z",
       "max_age_hours": 100.0,
       "exists": true,
       "status": "fresh",
@@ -479,7 +479,7 @@
         "outcome": "success"
       },
       "healer": "python _system/scripts/check_desk_briefs.py --warn-only && python _system/scripts/build_desk_briefs.py (data-pipeline nightly intake-full; briefs arrive by grok/<desk>/<date>-<slug> PR and the automerge data-guard)",
-      "next_action": "python _system/scripts/check_desk_briefs.py --warn-only && python _system/scripts/build_desk_briefs.py (data-pipeline nightly intake-full; briefs arrive by grok/<desk>/<date>-<slug> PR and the automerge data-guard) A lane-failure issue is open.",
+      "next_action": "python _system/scripts/check_desk_briefs.py --warn-only && python _system/scripts/build_desk_briefs.py (data-pipeline nightly intake-full; briefs arrive by grok/<desk>/<date>-<slug> PR and the automerge data-guard)",
       "coverage": null
     },
     {
@@ -490,18 +490,18 @@
       "api": null,
       "artifact": "dashboard/data/warrants.json",
       "stamp_field": "quote_date",
-      "stamp": "2026-12-24",
+      "stamp": "2026-12-28",
       "max_age_hours": 100.0,
       "exists": true,
-      "status": "stale",
-      "label_text": "Stale",
+      "status": "fresh",
+      "label_text": "Fresh",
       "lane": "data-pipeline-warrant-discover",
-      "lane_receipt_at": "2026-12-21T22:48:46Z",
+      "lane_receipt_at": "2026-12-29T00:18:12Z",
       "lane_run": {
         "job": "warrant-discover",
         "step": null,
-        "id": 50915330084,
-        "at": "2026-12-21T22:48:46Z",
+        "id": 52414392067,
+        "at": "2026-12-29T00:18:12Z",
         "outcome": "success"
       },
       "clock": "us_close",
@@ -517,18 +517,18 @@
       "api": null,
       "artifact": "dashboard/data/separations.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T17:35:49Z",
+      "stamp": "2026-12-29T16:09:02Z",
       "max_age_hours": 100.0,
       "exists": true,
       "status": "fresh",
       "label_text": "Fresh",
       "lane": "data-pipeline-separation-discover",
-      "lane_receipt_at": "2026-12-21T22:47:57Z",
+      "lane_receipt_at": "2026-12-29T00:20:52Z",
       "lane_run": {
         "job": "separation-discover",
         "step": null,
-        "id": 50915330084,
-        "at": "2026-12-21T22:47:57Z",
+        "id": 52414392067,
+        "at": "2026-12-29T00:20:52Z",
         "outcome": "success"
       },
       "healer": "python _system/scripts/build_separation_flows.py && python _system/scripts/build_separations_dashboard.py (data-pipeline nightly + Monday separation-discover; repository_dispatch heal-separations)",
@@ -543,7 +543,7 @@
       "api": null,
       "artifact": "dashboard/data/special_situations.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T17:36:05Z",
+      "stamp": "2026-12-29T16:09:21Z",
       "max_age_hours": 100.0,
       "exists": true,
       "status": "fresh",
@@ -558,7 +558,7 @@
         "outcome": "success"
       },
       "healer": "python _system/scripts/build_special_situations.py (ci_rebuild_profile intake-full step after build_separations_dashboard.py)",
-      "next_action": "python _system/scripts/build_special_situations.py (ci_rebuild_profile intake-full step after build_separations_dashboard.py) A lane-failure issue is open.",
+      "next_action": "python _system/scripts/build_special_situations.py (ci_rebuild_profile intake-full step after build_separations_dashboard.py)",
       "coverage": null
     },
     {
@@ -569,23 +569,23 @@
       "api": null,
       "artifact": "dashboard/data/spac_tracker.json",
       "stamp_field": "health.prices.session",
-      "stamp": "2026-12-24",
+      "stamp": "2026-12-28",
       "max_age_hours": 96.0,
       "exists": true,
-      "status": "stale",
-      "label_text": "Stale",
+      "status": "degraded",
+      "label_text": "Review required",
       "lane": "market-close",
-      "lane_receipt_at": "2026-12-26T16:50:19Z",
+      "lane_receipt_at": "2026-12-29T05:52:04Z",
       "lane_run": {
         "job": "refresh",
         "step": null,
-        "id": 51977983657,
-        "at": "2026-12-26T16:50:19Z",
+        "id": 52445156422,
+        "at": "2026-12-29T05:52:04Z",
         "outcome": "success"
       },
       "clock": "us_close",
       "healer": "python -m spac.refresh daily",
-      "next_action": "python -m spac.refresh daily A lane-failure issue is open.",
+      "next_action": "python -m spac.refresh daily",
       "coverage": null
     },
     {
@@ -596,7 +596,7 @@
       "api": null,
       "artifact": "dashboard/data/nol_screener.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T23:22:50Z",
+      "stamp": "2026-12-29T16:13:47Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -611,7 +611,7 @@
         "outcome": "success"
       },
       "healer": "Nightly intake republishes this surface. This page does not dispatch that job.",
-      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job. A lane-failure issue is open.",
+      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job.",
       "coverage": {
         "total_rows": 89,
         "complete_rows": 61,
@@ -635,7 +635,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "ADAP",
@@ -645,7 +645,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "ALDX",
@@ -654,7 +654,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "APLS",
@@ -663,7 +663,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "AVDL",
@@ -672,7 +672,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "BDSI",
@@ -681,7 +681,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "CDTX",
@@ -691,7 +691,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "DRRX",
@@ -700,7 +700,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "DXC",
@@ -709,7 +709,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "FOLD",
@@ -718,7 +718,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "GAIA",
@@ -727,7 +727,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "GPRO",
@@ -737,7 +737,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "HNST",
@@ -746,7 +746,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "IGMS",
@@ -755,7 +755,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "IMGN",
@@ -764,7 +764,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "IMUX",
@@ -773,7 +773,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "KPTI",
@@ -782,7 +782,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "MTRX",
@@ -791,7 +791,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "PARA",
@@ -801,7 +801,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "PERI",
@@ -811,7 +811,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "PRPL",
@@ -820,7 +820,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "PRQR",
@@ -830,7 +830,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "RMTI",
@@ -839,7 +839,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "SGMO",
@@ -848,7 +848,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "SND",
@@ -857,7 +857,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "SUP",
@@ -866,7 +866,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "TRUE",
@@ -875,7 +875,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           },
           {
             "entity": "XOMA",
@@ -884,7 +884,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:22:50Z"
+            "checked_at": "2026-12-29T16:13:47Z"
           }
         ]
       }
@@ -897,7 +897,7 @@
       "api": null,
       "artifact": "dashboard/data/advantaged_banks_screener.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T23:22:58Z",
+      "stamp": "2026-12-29T16:13:53Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -912,7 +912,7 @@
         "outcome": "success"
       },
       "healer": "Nightly intake republishes this surface. This page does not dispatch that job.",
-      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job. A lane-failure issue is open.",
+      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job.",
       "coverage": {
         "total_rows": 9,
         "complete_rows": 6,
@@ -939,7 +939,7 @@
               "p_tbv": "A dated USD quote and verified common-share / tangible-equity basis are required."
             },
             "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001392272.json",
-            "checked_at": "2026-12-28T23:22:57.472602+00:00"
+            "checked_at": "2026-12-29T16:13:53.096502+00:00"
           },
           {
             "entity": "VBNK",
@@ -956,7 +956,7 @@
               "p_tbv": "A dated USD quote and verified common-share / tangible-equity basis are required."
             },
             "source": null,
-            "checked_at": "2026-12-28T23:22:57.609208+00:00"
+            "checked_at": "2026-12-29T16:13:53.359989+00:00"
           },
           {
             "entity": "NU",
@@ -969,7 +969,7 @@
               "p_tbv": "A dated USD quote and verified common-share / tangible-equity basis are required."
             },
             "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001691493.json",
-            "checked_at": "2026-12-28T23:22:58.293924+00:00"
+            "checked_at": "2026-12-29T16:13:53.878154+00:00"
           }
         ]
       }
@@ -982,18 +982,18 @@
       "api": null,
       "artifact": "dashboard/data/rock_aggregates_screener.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T23:23:10.594318+00:00",
+      "stamp": "2026-12-29T16:14:06.836129+00:00",
       "max_age_hours": 102.0,
       "exists": true,
       "status": "fresh",
       "label_text": "Fresh",
       "lane": "aggregates-screener",
-      "lane_receipt_at": "2026-12-26T03:17:38Z",
+      "lane_receipt_at": "2026-12-29T04:51:40Z",
       "lane_run": {
         "job": "refresh",
         "step": null,
-        "id": 51888795936,
-        "at": "2026-12-26T03:17:38Z",
+        "id": 52451325058,
+        "at": "2026-12-29T04:51:40Z",
         "outcome": "success"
       },
       "healer": "Aggregates Screener daily source refresh; repair with heal-aggregates",
@@ -1027,7 +1027,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:23:10Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "MLM",
@@ -1038,7 +1038,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:23:10Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "CRH",
@@ -1050,7 +1050,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:23:10Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "AMRZ",
@@ -1062,7 +1062,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:23:10Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "EXP",
@@ -1076,7 +1076,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:23:10Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "KNF",
@@ -1086,7 +1086,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:23:10Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "ACA",
@@ -1098,7 +1098,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:23:10Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "USLM",
@@ -1111,7 +1111,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:23:10Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "GVA",
@@ -1123,7 +1123,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:23:10Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "ROAD",
@@ -1136,7 +1136,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:23:10Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           },
           {
             "entity": "CX",
@@ -1151,7 +1151,7 @@
             ],
             "reason": "Required values are absent from this source publication; verify issuer filings, periods and reporting currency.",
             "source": null,
-            "checked_at": "2026-12-28T23:23:10Z"
+            "checked_at": "2026-12-29T16:14:06Z"
           }
         ]
       }
@@ -1164,7 +1164,7 @@
       "api": null,
       "artifact": "dashboard/data/insights/events.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T13:16:21Z",
+      "stamp": "2026-12-29T12:53:38Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -1179,7 +1179,7 @@
         "outcome": "success"
       },
       "healer": "Nightly intake republishes this surface. This page does not dispatch that job.",
-      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job. A lane-failure issue is open.",
+      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job.",
       "coverage": null
     },
     {
@@ -1190,19 +1190,19 @@
       "api": null,
       "artifact": "dashboard/data/fund_holdings_summary.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-26T18:55:23Z",
+      "stamp": "2026-12-29T00:06:28Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
       "label_text": "Fresh",
       "lane": "data-pipeline-thirteen-f",
-      "lane_receipt_at": "2026-12-26T18:58:56Z",
+      "lane_receipt_at": "2026-12-29T00:08:12Z",
       "lane_run": {
         "job": "thirteen-f",
         "step": "Check 13F filings",
-        "id": 52152991041,
-        "at": "2026-12-27T18:34:08Z",
-        "outcome": "failure"
+        "id": 52408355741,
+        "at": "2026-12-29T00:08:12Z",
+        "outcome": "success"
       },
       "healer": "The 13:29 UTC data-pipeline thirteen-f job refreshes filings. This page does not dispatch that job.",
       "next_action": "The 13:29 UTC data-pipeline thirteen-f job refreshes filings. This page does not dispatch that job.",
@@ -1216,7 +1216,7 @@
       "api": null,
       "artifact": "dashboard/data/activist_feed.json",
       "stamp_field": "last_scan",
-      "stamp": "2026-12-28T16:41:54Z",
+      "stamp": "2026-12-29T15:12:37Z",
       "max_age_hours": 48.0,
       "exists": true,
       "status": "fresh",
@@ -1231,7 +1231,7 @@
         "outcome": "success"
       },
       "healer": "The activist scan is the 06:00 UTC data-pipeline job. This page does not dispatch that job.",
-      "next_action": "The activist scan is the 06:00 UTC data-pipeline job. This page does not dispatch that job. A lane-failure issue is open.",
+      "next_action": "The activist scan is the 06:00 UTC data-pipeline job. This page does not dispatch that job.",
       "coverage": null
     },
     {
@@ -1242,7 +1242,7 @@
       "api": null,
       "artifact": "dashboard/data/insights/manifest.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T13:16:21Z",
+      "stamp": "2026-12-29T12:53:38Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -1257,7 +1257,7 @@
         "outcome": "success"
       },
       "healer": "This table is written with the dashboard build. It does not dispatch refreshes.",
-      "next_action": "This table is written with the dashboard build. It does not dispatch refreshes. A lane-failure issue is open.",
+      "next_action": "This table is written with the dashboard build. It does not dispatch refreshes.",
       "coverage": null
     },
     {
@@ -1268,7 +1268,7 @@
       "api": null,
       "artifact": "dashboard/data/insights/letters.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T13:16:21Z",
+      "stamp": "2026-12-29T12:53:38Z",
       "max_age_hours": 174.0,
       "exists": true,
       "status": "fresh",
@@ -1309,7 +1309,7 @@
         "outcome": "success"
       },
       "healer": "The Mac media lane publishes this shard after its reader-summary phase (media_lane_supervisor.py, publish_podcast_dashboard.py). podcast-refresh.yml rebuilds it from the GitHub vault on manual dispatch only.",
-      "next_action": "The Mac media lane publishes this shard after its reader-summary phase (media_lane_supervisor.py, publish_podcast_dashboard.py). podcast-refresh.yml rebuilds it from the GitHub vault on manual dispatch only. A lane-failure issue is open.",
+      "next_action": "The Mac media lane publishes this shard after its reader-summary phase (media_lane_supervisor.py, publish_podcast_dashboard.py). podcast-refresh.yml rebuilds it from the GitHub vault on manual dispatch only.",
       "coverage": {
         "total_rows": 4740,
         "complete_rows": 4026,
@@ -1349,7 +1349,7 @@
         "outcome": "success"
       },
       "healer": "Nightly intake republishes this surface. This page does not dispatch that job.",
-      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job. A lane-failure issue is open.",
+      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job.",
       "coverage": null
     },
     {
@@ -1360,7 +1360,7 @@
       "api": null,
       "artifact": "dashboard/data/kpi_trends.json",
       "stamp_field": "accounts_read_at",
-      "stamp": "2026-10-09T03:23:34Z",
+      "stamp": "2026-10-09T03:23:58Z",
       "max_age_hours": 240.0,
       "exists": true,
       "status": "stale",
@@ -1375,7 +1375,7 @@
         "outcome": "success"
       },
       "healer": "Nightly intake republishes this surface. This page does not dispatch that job.",
-      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job. A lane-failure issue is open.",
+      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job.",
       "coverage": {
         "total_rows": 986,
         "complete_rows": 789,
@@ -1399,7 +1399,7 @@
       "api": null,
       "artifact": "dashboard/data/index_membership.json",
       "stamp_field": "generated",
-      "stamp": "2026-12-28T17:35:35Z",
+      "stamp": "2026-12-29T16:08:44Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -1414,7 +1414,7 @@
         "outcome": "success"
       },
       "healer": "Index membership is rebuilt by nightly intake (insights, activist, and full profiles). This page does not run that job.",
-      "next_action": "Index membership is rebuilt by nightly intake (insights, activist, and full profiles). This page does not run that job. A lane-failure issue is open.",
+      "next_action": "Index membership is rebuilt by nightly intake (insights, activist, and full profiles). This page does not run that job.",
       "coverage": {
         "total_rows": 986,
         "complete_rows": 505,
@@ -1442,7 +1442,7 @@
       "api": null,
       "artifact": "dashboard/data/insights/consensus.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T13:16:21Z",
+      "stamp": "2026-12-29T12:53:38Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -1457,7 +1457,7 @@
         "outcome": "success"
       },
       "healer": "Nightly intake republishes this surface. This page does not dispatch that job.",
-      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job. A lane-failure issue is open.",
+      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job.",
       "coverage": null
     },
     {
@@ -1468,7 +1468,7 @@
       "api": null,
       "artifact": "dashboard/data/insights/registry.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T13:16:21Z",
+      "stamp": "2026-12-29T12:53:38Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -1483,7 +1483,7 @@
         "outcome": "success"
       },
       "healer": "Nightly intake republishes this surface. This page does not dispatch that job.",
-      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job. A lane-failure issue is open.",
+      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job.",
       "coverage": null
     },
     {
@@ -1494,7 +1494,7 @@
       "api": null,
       "artifact": "dashboard/data/document_catalog.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T23:19:06Z",
+      "stamp": "2026-12-29T16:09:55Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -1509,7 +1509,7 @@
         "outcome": "success"
       },
       "healer": "Nightly intake republishes this surface. This page does not dispatch that job.",
-      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job. A lane-failure issue is open.",
+      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job.",
       "coverage": null
     },
     {
@@ -1520,7 +1520,7 @@
       "api": null,
       "artifact": "dashboard/data/research_memory.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-28T13:20:08Z",
+      "stamp": "2026-12-29T12:58:59Z",
       "max_age_hours": 54.0,
       "exists": true,
       "status": "fresh",
@@ -1535,7 +1535,7 @@
         "outcome": "success"
       },
       "healer": "Nightly intake republishes this surface. This page does not dispatch that job.",
-      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job. A lane-failure issue is open.",
+      "next_action": "Nightly intake republishes this surface. This page does not dispatch that job.",
       "coverage": null
     },
     {
@@ -1552,12 +1552,12 @@
       "status": "api",
       "label_text": "Check observation dates",
       "lane": "market-risk",
-      "lane_receipt_at": "2026-12-26T16:51:21Z",
+      "lane_receipt_at": "2026-12-29T05:53:29Z",
       "lane_run": {
         "job": "build-and-publish",
         "step": null,
-        "id": 51978040350,
-        "at": "2026-12-26T16:51:21Z",
+        "id": 52459758136,
+        "at": "2026-12-29T05:53:29Z",
         "outcome": "success"
       },
       "clock": "us_close",
@@ -1598,30 +1598,30 @@
       "api": null,
       "artifact": "dashboard/data/market_risk_components.json",
       "stamp_field": "generated_at",
-      "stamp": "2026-12-26T16:51:12.072092+00:00",
+      "stamp": "2026-12-29T05:53:20.205849+00:00",
       "max_age_hours": 100.0,
       "exists": true,
       "status": "fresh",
       "label_text": "Fresh",
       "lane": "market-risk",
-      "lane_receipt_at": "2026-12-26T16:51:21Z",
+      "lane_receipt_at": "2026-12-29T05:53:29Z",
       "lane_run": {
         "job": "build-and-publish",
         "step": null,
-        "id": 51978040350,
-        "at": "2026-12-26T16:51:21Z",
+        "id": 52459758136,
+        "at": "2026-12-29T05:53:29Z",
         "outcome": "success"
       },
       "healer": "market-risk-components.yml commit-once-daily step (lands the $RUNNER_TEMP snapshot it already builds)",
       "next_action": "market-risk-components.yml commit-once-daily step (lands the $RUNNER_TEMP snapshot it already builds)",
       "coverage": {
         "total_rows": 29,
-        "complete_rows": 16,
-        "incomplete_rows": 13,
+        "complete_rows": 28,
+        "incomplete_rows": 1,
         "excluded_rows": 0,
-        "coverage_pct": 55.2,
+        "coverage_pct": 96.6,
         "missing_by_field": {
-          "unavailable": 13
+          "unavailable": 1
         },
         "definition": "Ready source components / registered components",
         "kind": "source_readiness",
@@ -1637,23 +1637,23 @@
       "api": null,
       "artifact": "dashboard/data/criticality_summary.json",
       "stamp_field": "by_symbol.*.as_of",
-      "stamp": "2026-12-24",
+      "stamp": "2026-12-28",
       "max_age_hours": 100.0,
       "exists": true,
-      "status": "stale",
-      "label_text": "Stale",
+      "status": "fresh",
+      "label_text": "Fresh",
       "lane": "data-pipeline-technicals",
-      "lane_receipt_at": "2026-12-24T09:17:43Z",
+      "lane_receipt_at": "2026-12-29T10:06:33Z",
       "lane_run": {
         "job": "technicals",
         "step": null,
-        "id": 51923074883,
-        "at": "2026-12-26T09:11:39Z",
-        "outcome": "failure"
+        "id": 52492779251,
+        "at": "2026-12-29T10:06:33Z",
+        "outcome": "success"
       },
       "clock": "us_close",
       "healer": "python _system/scripts/build_criticality_signals.py --workers 4 (data-pipeline lane, cron 15 2 * * 1-5)",
-      "next_action": "python _system/scripts/build_criticality_signals.py --workers 4 (data-pipeline lane, cron 15 2 * * 1-5) A lane-failure issue is open.",
+      "next_action": "python _system/scripts/build_criticality_signals.py --workers 4 (data-pipeline lane, cron 15 2 * * 1-5)",
       "coverage": null
     },
     {
@@ -1664,23 +1664,23 @@
       "api": null,
       "artifact": "dashboard/data/vol_metrics_latest.json",
       "stamp_field": "session_date",
-      "stamp": "2026-12-24",
+      "stamp": "2026-12-28",
       "max_age_hours": 100.0,
       "exists": true,
-      "status": "stale",
-      "label_text": "Stale",
+      "status": "fresh",
+      "label_text": "Fresh",
       "lane": "data-pipeline-technicals",
-      "lane_receipt_at": "2026-12-24T09:17:43Z",
+      "lane_receipt_at": "2026-12-29T10:06:33Z",
       "lane_run": {
         "job": "technicals",
         "step": null,
-        "id": 51923074883,
-        "at": "2026-12-26T09:11:39Z",
-        "outcome": "failure"
+        "id": 52492779251,
+        "at": "2026-12-29T10:06:33Z",
+        "outcome": "success"
       },
       "clock": "us_close",
       "healer": "python _system/scripts/build_vol_metrics.py (self-healing composite sources; data-pipeline technicals lane, cron 15 2 * * 1-5)",
-      "next_action": "python _system/scripts/build_vol_metrics.py (self-healing composite sources; data-pipeline technicals lane, cron 15 2 * * 1-5) A lane-failure issue is open.",
+      "next_action": "python _system/scripts/build_vol_metrics.py (self-healing composite sources; data-pipeline technicals lane, cron 15 2 * * 1-5)",
       "coverage": null
     },
     {
@@ -1691,23 +1691,23 @@
       "api": null,
       "artifact": "dashboard/data/capitulation_daily.json",
       "stamp_field": "as_of",
-      "stamp": "2026-12-24",
+      "stamp": "2026-12-28",
       "max_age_hours": 100.0,
       "exists": true,
-      "status": "stale",
-      "label_text": "Stale",
+      "status": "fresh",
+      "label_text": "Fresh",
       "lane": "data-pipeline-technicals",
-      "lane_receipt_at": "2026-12-24T09:17:43Z",
+      "lane_receipt_at": "2026-12-29T10:06:33Z",
       "lane_run": {
         "job": "technicals",
         "step": null,
-        "id": 51923074883,
-        "at": "2026-12-26T09:11:39Z",
-        "outcome": "failure"
+        "id": 52492779251,
+        "at": "2026-12-29T10:06:33Z",
+        "outcome": "success"
       },
       "clock": "us_close",
       "healer": "python _system/scripts/build_capitulation_daily.py --workers 6 (forced-flow-daily weekdays 22:00 UTC; data-pipeline technicals lane, heal-technicals)",
-      "next_action": "python _system/scripts/build_capitulation_daily.py --workers 6 (forced-flow-daily weekdays 22:00 UTC; data-pipeline technicals lane, heal-technicals) A lane-failure issue is open.",
+      "next_action": "python _system/scripts/build_capitulation_daily.py --workers 6 (forced-flow-daily weekdays 22:00 UTC; data-pipeline technicals lane, heal-technicals)",
       "coverage": null
     },
     {
@@ -1724,12 +1724,12 @@
       "status": "fresh",
       "label_text": "Fresh",
       "lane": "data-pipeline-reverse-splits",
-      "lane_receipt_at": "2026-12-21T22:54:09Z",
+      "lane_receipt_at": "2026-12-29T00:22:31Z",
       "lane_run": {
         "job": "reverse-splits",
         "step": null,
-        "id": 50915330084,
-        "at": "2026-12-21T22:54:09Z",
+        "id": 52414392067,
+        "at": "2026-12-29T00:22:31Z",
         "outcome": "success"
       },
       "healer": "Frozen historical study. Reconcile all scenario hashes and cash flows before replacing this publication; no live execution authority.",
@@ -1759,7 +1759,7 @@
         "outcome": "success"
       },
       "clock": "roster",
-      "reviewed_at": "2026-12-28T12:54:39+00:00",
+      "reviewed_at": "2026-12-29T12:31:52+00:00",
       "detail": "46 listings match \u00b7 Owner review due",
       "healer": "Maintain the shared company roster and verify company valuation evidence.",
       "next_action": "Maintain the shared company roster and verify company valuation evidence. A lane-failure issue is open.",
@@ -1788,7 +1788,7 @@
         "outcome": "success"
       },
       "clock": "roster",
-      "reviewed_at": "2026-12-28T12:54:39+00:00",
+      "reviewed_at": "2026-12-29T12:31:52+00:00",
       "detail": "Listing review needed",
       "healer": "Reconcile the public M&A tracker with the maintained serial-acquirer roster and rebuild the dashboard lists.",
       "next_action": "Reconcile the public M&A tracker with the maintained serial-acquirer roster and rebuild the dashboard lists. A lane-failure issue is open.",
@@ -1808,12 +1808,12 @@
       "status": "fresh",
       "label_text": "Fresh",
       "lane": "data-pipeline-reverse-splits",
-      "lane_receipt_at": "2026-12-21T22:54:09Z",
+      "lane_receipt_at": "2026-12-29T00:22:31Z",
       "lane_run": {
         "job": "reverse-splits",
         "step": null,
-        "id": 50915330084,
-        "at": "2026-12-21T22:54:09Z",
+        "id": 52414392067,
+        "at": "2026-12-29T00:22:31Z",
         "outcome": "success"
       },
       "healer": "Frozen study. Check the market cutoff and point-in-time input coverage.",
@@ -1828,7 +1828,7 @@
       "api": null,
       "artifact": "dashboard/data/biotech_quant.json",
       "stamp_field": "as_of",
-      "stamp": "2026-12-28",
+      "stamp": "2026-12-29",
       "max_age_hours": 240.0,
       "exists": true,
       "status": "degraded",
@@ -1844,7 +1844,7 @@
       },
       "detail": "144/230 scored \u00b7 5/5 factors with current data",
       "healer": "Nightly intake checks issuer filings, closing prices, clinical sponsors and published short interest. Unverified companies stay unscored.",
-      "next_action": "Nightly intake checks issuer filings, closing prices, clinical sponsors and published short interest. Unverified companies stay unscored. A lane-failure issue is open.",
+      "next_action": "Nightly intake checks issuer filings, closing prices, clinical sponsors and published short interest. Unverified companies stay unscored.",
       "coverage": {
         "total_rows": 230,
         "complete_rows": 144,
@@ -1855,8 +1855,8 @@
           "specialist_consensus": 0,
           "spend_value": 84,
           "insider_non_ceo": 49,
-          "peer_momentum": 133,
-          "short_interest": 126
+          "peer_momentum": 129,
+          "short_interest": 46
         },
         "definition": "Scored companies / declared biotech universe; factor dates and validation are separate",
         "kind": "score_coverage",
@@ -1888,14 +1888,14 @@
             "observed_at": "2026-12-23",
             "populated": 181,
             "universe": 230,
-            "zeros": 163
+            "zeros": 164
           },
           {
             "id": "peer_momentum",
             "label": "Peer / cohort momentum",
             "status": "current",
             "observed_at": "2026-11-30",
-            "populated": 97,
+            "populated": 101,
             "universe": 230,
             "zeros": 0
           },
@@ -1904,7 +1904,7 @@
             "label": "Short interest",
             "status": "current",
             "observed_at": "2026-12-15",
-            "populated": 104,
+            "populated": 184,
             "universe": 230,
             "zeros": 0
           }
@@ -1947,7 +1947,7 @@
       "api": null,
       "artifact": "dashboard/data/irr_readiness.json",
       "stamp_field": "as_of",
-      "stamp": "2026-12-28",
+      "stamp": "2026-12-29",
       "max_age_hours": 56.0,
       "exists": true,
       "status": "fresh",

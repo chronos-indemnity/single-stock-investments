@@ -243,7 +243,7 @@
     "feed_id": "agent-shard-ftnt",
     "generated_at": "2026-10-16T20:26:21Z",
     "as_of": "2026-07-29",
-    "content_sha256": "sha256:8851ce5a3287c4f6443c3e48e4b9e7759a1e989911b678743437260f73a7046a",
+    "content_sha256": "sha256:be0421846923db22614d9614e88e72b12532a31bd1e230640b3d0233e04564ba",
     "row_count": 17,
     "upstream_inputs": [],
     "health": {
@@ -261,16 +261,16 @@
     "aliases": [
       "FTNT"
     ],
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-29",
     "shares_end": "2026-10-27",
     "data_status": "verified",
     "data_reason": null,
     "confidence": "high",
     "rank_eligible": true,
-    "share_age_days": 58,
-    "price_as_of": "2026-12-24",
-    "price_age_business_days": 0,
-    "price_age_trading_sessions": 0,
+    "share_age_days": 63,
+    "price_as_of": "2026-12-26",
+    "price_age_business_days": 2,
+    "price_age_trading_sessions": 2,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -279,10 +279,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 146508469453,
+    "market_value_usd": 148514227046,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 199.41,
+    "price": 202.14,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 734709741.0,
@@ -370,7 +370,7 @@
         "formula_version": "buyback.v2"
       },
       "gross_cash_ratio": {
-        "value": 0.703,
+        "value": 0.6935,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -421,8 +421,8 @@
             "url": "https://finance.yahoo.com/quote/FTNT",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "FTNT",
-            "end": "2026-12-24",
-            "value": 199.41,
+            "end": "2026-12-26",
+            "value": 202.14,
             "unit": "USD_per_share"
           }
         ],
@@ -430,7 +430,7 @@
         "period_label": "TTM"
       },
       "net_cash_ratio": {
-        "value": 0.6402,
+        "value": 0.6315,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -511,8 +511,8 @@
             "url": "https://finance.yahoo.com/quote/FTNT",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "FTNT",
-            "end": "2026-12-24",
-            "value": 199.41,
+            "end": "2026-12-26",
+            "value": 202.14,
             "unit": "USD_per_share"
           }
         ],
@@ -532,7 +532,7 @@
     "retired_since_peak_pct": null,
     "change_1y_pct": -1.202,
     "change_5y_pct": null,
-    "buyback_yield_pct": 0.703,
+    "buyback_yield_pct": 0.6935,
     "yield_period": "TTM",
     "repurchase_fy_usd": 1030000000,
     "repurchase_end": "2026-09-30",
@@ -615,14 +615,14 @@
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
-    "refresh_status": "unchanged",
+    "refresh_status": "fetched",
     "source_cutoff": "2026-10-30",
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
-    "detail_ref": "buyback_snapshots/fd8a77871ddfc9c2d05e/details/cik_1262039.json",
-    "snapshot_id": "fd8a77871ddfc9c2d05e"
+    "detail_ref": "buyback_snapshots/b32e3ed4b9acd313b353/details/cik_1262039.json",
+    "snapshot_id": "b32e3ed4b9acd313b353"
   }
 }

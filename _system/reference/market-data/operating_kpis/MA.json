@@ -1,7 +1,7 @@
 {
   "ticker": "MA",
   "schema": "magis.operating_kpis.v1",
-  "fetched_at": "2026-12-25T11:55:00Z",
+  "fetched_at": "2026-12-29",
   "sources": [
     {
       "ticker": "MA",
@@ -176,6 +176,12 @@
       "status": "ok",
       "source_url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000122/ma09302026-exx991xearnings.htm",
       "as_of": "2026-10-29"
+    },
+    {
+      "ticker": "MA",
+      "status": "ok",
+      "source_url": "_system/reference/market-data/compounders/MA.json",
+      "as_of": "2026-12-29"
     }
   ],
   "points": [
@@ -190,7 +196,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001193125-10-034065",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820264+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877239+00:00",
       "source_as_of": "2010-02-18",
       "fiscal_period_end": "2008-12-31",
       "claim_type": "inference",
@@ -205,7 +211,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:StockholdersEquity; 0001193125-10-034065",
-          "retrieved_at": "2026-12-25T01:46:21.820264+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877239+00:00"
         },
         {
           "field": "net_income",
@@ -216,7 +222,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic; 0001193125-11-044721",
-          "retrieved_at": "2026-12-25T01:46:21.820926+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877954+00:00"
         },
         {
           "field": "shares",
@@ -227,7 +233,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001193125-11-044721",
-          "retrieved_at": "2026-12-25T01:46:21.819895+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876886+00:00"
         }
       ]
     },
@@ -242,7 +248,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001193125-11-044721",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820274+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877248+00:00",
       "source_as_of": "2011-02-24",
       "fiscal_period_end": "2009-12-31",
       "claim_type": "inference",
@@ -257,7 +263,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:StockholdersEquity; 0001193125-11-044721",
-          "retrieved_at": "2026-12-25T01:46:21.820274+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877248+00:00"
         },
         {
           "field": "net_income",
@@ -268,7 +274,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic; 0001141391-12-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820938+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877968+00:00"
         },
         {
           "field": "shares",
@@ -279,7 +285,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-12-000003",
-          "retrieved_at": "2026-12-25T01:46:21.819914+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876904+00:00"
         }
       ]
     },
@@ -294,7 +300,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-12-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820286+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877256+00:00",
       "source_as_of": "2012-02-16",
       "fiscal_period_end": "2010-12-31",
       "claim_type": "inference",
@@ -309,7 +315,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:StockholdersEquity; 0001141391-12-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820286+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877256+00:00"
         },
         {
           "field": "net_income",
@@ -320,7 +326,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic; 0001141391-13-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820951+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877982+00:00"
         },
         {
           "field": "shares",
@@ -331,7 +337,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-13-000003",
-          "retrieved_at": "2026-12-25T01:46:21.819935+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876926+00:00"
         }
       ]
     },
@@ -346,7 +352,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-13-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820294+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877265+00:00",
       "source_as_of": "2013-02-14",
       "fiscal_period_end": "2011-12-31",
       "claim_type": "inference",
@@ -361,7 +367,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:StockholdersEquity; 0001141391-13-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820294+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877265+00:00"
         },
         {
           "field": "net_income",
@@ -372,7 +378,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820963+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877993+00:00"
         },
         {
           "field": "shares",
@@ -383,7 +389,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.819957+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876948+00:00"
         }
       ]
     },
@@ -398,7 +404,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-14-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820303+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877273+00:00",
       "source_as_of": "2014-02-14",
       "fiscal_period_end": "2012-12-31",
       "claim_type": "inference",
@@ -413,7 +419,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:StockholdersEquity; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820303+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877273+00:00"
         },
         {
           "field": "net_income",
@@ -424,7 +430,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820975+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.878006+00:00"
         },
         {
           "field": "shares",
@@ -435,7 +441,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.819992+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876974+00:00"
         }
       ]
     },
@@ -450,7 +456,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-15-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820311+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877281+00:00",
       "source_as_of": "2015-02-13",
       "fiscal_period_end": "2013-12-31",
       "claim_type": "inference",
@@ -465,7 +471,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:StockholdersEquity; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.820311+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877281+00:00"
         },
         {
           "field": "net_income",
@@ -476,7 +482,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820984+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.878015+00:00"
         },
         {
           "field": "shares",
@@ -487,7 +493,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-16-000085",
-          "retrieved_at": "2026-12-25T01:46:21.820018+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876997+00:00"
         }
       ]
     },
@@ -502,7 +508,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-23-000020",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820378+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877364+00:00",
       "source_as_of": "2023-02-14",
       "fiscal_period_end": "2021-12-31",
       "claim_type": "inference",
@@ -517,7 +523,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:StockholdersEquity; 0001141391-23-000020",
-          "retrieved_at": "2026-12-25T01:46:21.820378+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877364+00:00"
         },
         {
           "field": "net_income",
@@ -528,7 +534,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetIncomeLoss; 0001141391-26-000021",
-          "retrieved_at": "2026-12-25T01:46:21.821064+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.878096+00:00"
         },
         {
           "field": "shares",
@@ -539,7 +545,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-24-000022",
-          "retrieved_at": "2026-12-25T01:46:21.820188+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877168+00:00"
         }
       ]
     },
@@ -554,7 +560,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-24-000022",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820386+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877372+00:00",
       "source_as_of": "2024-02-13",
       "fiscal_period_end": "2022-12-31",
       "claim_type": "inference",
@@ -569,7 +575,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:StockholdersEquity; 0001141391-24-000022",
-          "retrieved_at": "2026-12-25T01:46:21.820386+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877372+00:00"
         },
         {
           "field": "net_income",
@@ -580,7 +586,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetIncomeLoss; 0001141391-26-000021",
-          "retrieved_at": "2026-12-25T01:46:21.821067+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.878099+00:00"
         },
         {
           "field": "shares",
@@ -591,7 +597,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-25-000011",
-          "retrieved_at": "2026-12-25T01:46:21.820205+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877184+00:00"
         }
       ]
     },
@@ -606,7 +612,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-25-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820394+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877380+00:00",
       "source_as_of": "2025-02-12",
       "fiscal_period_end": "2023-12-31",
       "claim_type": "inference",
@@ -621,7 +627,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:StockholdersEquity; 0001141391-25-000011",
-          "retrieved_at": "2026-12-25T01:46:21.820394+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877380+00:00"
         },
         {
           "field": "net_income",
@@ -632,7 +638,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetIncomeLoss; 0001141391-26-000021",
-          "retrieved_at": "2026-12-25T01:46:21.821070+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.878103+00:00"
         },
         {
           "field": "shares",
@@ -643,7 +649,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820221+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877201+00:00"
         }
       ]
     },
@@ -658,7 +664,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820402+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877389+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2024-12-31",
       "claim_type": "inference",
@@ -673,7 +679,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:StockholdersEquity; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820402+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877389+00:00"
         },
         {
           "field": "net_income",
@@ -684,7 +690,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetIncomeLoss; 0001141391-26-000021",
-          "retrieved_at": "2026-12-25T01:46:21.821073+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.878106+00:00"
         },
         {
           "field": "shares",
@@ -695,7 +701,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820235+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877214+00:00"
         }
       ]
     },
@@ -710,7 +716,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820406+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877395+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2025-12-31",
       "claim_type": "inference",
@@ -725,7 +731,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:StockholdersEquity; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820406+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877395+00:00"
         },
         {
           "field": "net_income",
@@ -736,7 +742,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetIncomeLoss; 0001141391-26-000021",
-          "retrieved_at": "2026-12-25T01:46:21.821077+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.878109+00:00"
         },
         {
           "field": "shares",
@@ -747,7 +753,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820248+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877224+00:00"
         }
       ]
     },
@@ -762,7 +768,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001193125-10-034065",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818872+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875883+00:00",
       "source_as_of": "2010-02-18",
       "fiscal_period_end": "2007-12-31",
       "claim_type": "fact",
@@ -779,7 +785,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001193125-11-044721",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818882+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875892+00:00",
       "source_as_of": "2011-02-24",
       "fiscal_period_end": "2008-12-31",
       "claim_type": "fact",
@@ -796,7 +802,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-12-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818896+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875906+00:00",
       "source_as_of": "2012-02-16",
       "fiscal_period_end": "2009-12-31",
       "claim_type": "fact",
@@ -813,7 +819,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-13-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818910+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875922+00:00",
       "source_as_of": "2013-02-14",
       "fiscal_period_end": "2010-12-31",
       "claim_type": "fact",
@@ -830,7 +836,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-14-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818924+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875937+00:00",
       "source_as_of": "2014-02-14",
       "fiscal_period_end": "2011-12-31",
       "claim_type": "fact",
@@ -847,7 +853,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-15-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818945+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875951+00:00",
       "source_as_of": "2015-02-13",
       "fiscal_period_end": "2012-12-31",
       "claim_type": "fact",
@@ -864,7 +870,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-16-000085",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818960+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875965+00:00",
       "source_as_of": "2016-02-12",
       "fiscal_period_end": "2013-12-31",
       "claim_type": "fact",
@@ -881,7 +887,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-17-000014",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818974+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875980+00:00",
       "source_as_of": "2017-02-15",
       "fiscal_period_end": "2014-12-31",
       "claim_type": "fact",
@@ -898,7 +904,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-18-000009",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818988+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875996+00:00",
       "source_as_of": "2018-02-14",
       "fiscal_period_end": "2015-12-31",
       "claim_type": "fact",
@@ -915,7 +921,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-19-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819002+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876010+00:00",
       "source_as_of": "2019-02-13",
       "fiscal_period_end": "2016-12-31",
       "claim_type": "fact",
@@ -932,7 +938,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-20-000032",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819016+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876024+00:00",
       "source_as_of": "2020-02-14",
       "fiscal_period_end": "2017-12-31",
       "claim_type": "fact",
@@ -949,7 +955,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-21-000018",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819030+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876038+00:00",
       "source_as_of": "2021-02-12",
       "fiscal_period_end": "2018-12-31",
       "claim_type": "fact",
@@ -966,7 +972,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-22-000023",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819044+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876051+00:00",
       "source_as_of": "2022-02-11",
       "fiscal_period_end": "2019-12-31",
       "claim_type": "fact",
@@ -983,7 +989,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-23-000020",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819059+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876064+00:00",
       "source_as_of": "2023-02-14",
       "fiscal_period_end": "2020-12-31",
       "claim_type": "fact",
@@ -1000,7 +1006,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-24-000022",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819075+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876078+00:00",
       "source_as_of": "2024-02-13",
       "fiscal_period_end": "2021-12-31",
       "claim_type": "fact",
@@ -1017,7 +1023,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-25-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819089+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876092+00:00",
       "source_as_of": "2025-02-12",
       "fiscal_period_end": "2022-12-31",
       "claim_type": "fact",
@@ -1034,7 +1040,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819103+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876105+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2023-12-31",
       "claim_type": "fact",
@@ -1051,7 +1057,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819114+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876116+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2024-12-31",
       "claim_type": "fact",
@@ -1068,7 +1074,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819121+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876123+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2025-12-31",
       "claim_type": "fact",
@@ -1085,7 +1091,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001193125-10-034065",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818556+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875559+00:00",
       "source_as_of": "2010-02-18",
       "fiscal_period_end": "2007-12-31",
       "claim_type": "inference",
@@ -1100,7 +1106,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001193125-10-034065",
-          "retrieved_at": "2026-12-25T01:46:21.818556+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875559+00:00"
         },
         {
           "field": "capex",
@@ -1111,7 +1117,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001193125-10-034065",
-          "retrieved_at": "2026-12-25T01:46:21.818872+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875883+00:00"
         },
         {
           "field": "shares",
@@ -1122,7 +1128,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001193125-10-034065",
-          "retrieved_at": "2026-12-25T01:46:21.819885+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876875+00:00"
         },
         {
           "field": "sbc",
@@ -1133,7 +1139,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001193125-10-034065",
-          "retrieved_at": "2026-12-25T01:46:21.820663+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877635+00:00"
         },
         {
           "field": "revenue",
@@ -1144,7 +1150,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:Revenues; 0001193125-10-034065",
-          "retrieved_at": "2026-12-25T01:46:21.819201+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876200+00:00"
         }
       ]
     },
@@ -1159,7 +1165,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001193125-11-044721",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818593+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875601+00:00",
       "source_as_of": "2011-02-24",
       "fiscal_period_end": "2008-12-31",
       "claim_type": "inference",
@@ -1174,7 +1180,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001193125-11-044721",
-          "retrieved_at": "2026-12-25T01:46:21.818593+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875601+00:00"
         },
         {
           "field": "capex",
@@ -1185,7 +1191,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001193125-11-044721",
-          "retrieved_at": "2026-12-25T01:46:21.818882+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875892+00:00"
         },
         {
           "field": "shares",
@@ -1196,7 +1202,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001193125-11-044721",
-          "retrieved_at": "2026-12-25T01:46:21.819895+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876886+00:00"
         },
         {
           "field": "sbc",
@@ -1207,7 +1213,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001193125-11-044721",
-          "retrieved_at": "2026-12-25T01:46:21.820675+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877643+00:00"
         },
         {
           "field": "revenue",
@@ -1218,7 +1224,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:Revenues; 0001193125-11-044721",
-          "retrieved_at": "2026-12-25T01:46:21.819214+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876210+00:00"
         }
       ]
     },
@@ -1233,7 +1239,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-12-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818623+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875631+00:00",
       "source_as_of": "2012-02-16",
       "fiscal_period_end": "2009-12-31",
       "claim_type": "inference",
@@ -1248,7 +1254,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-12-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818623+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875631+00:00"
         },
         {
           "field": "capex",
@@ -1259,7 +1265,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-12-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818896+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875906+00:00"
         },
         {
           "field": "shares",
@@ -1270,7 +1276,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-12-000003",
-          "retrieved_at": "2026-12-25T01:46:21.819914+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876904+00:00"
         },
         {
           "field": "sbc",
@@ -1281,7 +1287,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-12-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820691+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877657+00:00"
         },
         {
           "field": "revenue",
@@ -1292,7 +1298,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:Revenues; 0001141391-12-000003",
-          "retrieved_at": "2026-12-25T01:46:21.819234+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876231+00:00"
         }
       ]
     },
@@ -1307,7 +1313,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-13-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818639+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875647+00:00",
       "source_as_of": "2013-02-14",
       "fiscal_period_end": "2010-12-31",
       "claim_type": "inference",
@@ -1322,7 +1328,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-13-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818639+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875647+00:00"
         },
         {
           "field": "capex",
@@ -1333,7 +1339,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-13-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818910+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875922+00:00"
         },
         {
           "field": "shares",
@@ -1344,7 +1350,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-13-000003",
-          "retrieved_at": "2026-12-25T01:46:21.819935+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876926+00:00"
         },
         {
           "field": "sbc",
@@ -1355,7 +1361,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-13-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820706+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877670+00:00"
         },
         {
           "field": "revenue",
@@ -1366,7 +1372,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:Revenues; 0001141391-13-000003",
-          "retrieved_at": "2026-12-25T01:46:21.819256+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876254+00:00"
         }
       ]
     },
@@ -1381,7 +1387,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-14-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818655+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875663+00:00",
       "source_as_of": "2014-02-14",
       "fiscal_period_end": "2011-12-31",
       "claim_type": "inference",
@@ -1396,7 +1402,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818655+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875663+00:00"
         },
         {
           "field": "capex",
@@ -1407,7 +1413,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818924+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875937+00:00"
         },
         {
           "field": "shares",
@@ -1418,7 +1424,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.819957+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876948+00:00"
         },
         {
           "field": "sbc",
@@ -1429,7 +1435,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820720+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877684+00:00"
         },
         {
           "field": "revenue",
@@ -1440,7 +1446,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:Revenues; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.819279+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876278+00:00"
         }
       ]
     },
@@ -1455,7 +1461,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-15-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818670+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875677+00:00",
       "source_as_of": "2015-02-13",
       "fiscal_period_end": "2012-12-31",
       "claim_type": "inference",
@@ -1470,7 +1476,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.818670+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875677+00:00"
         },
         {
           "field": "capex",
@@ -1481,7 +1487,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.818945+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875951+00:00"
         },
         {
           "field": "shares",
@@ -1492,7 +1498,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.819992+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876974+00:00"
         },
         {
           "field": "sbc",
@@ -1503,7 +1509,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.820735+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877698+00:00"
         },
         {
           "field": "revenue",
@@ -1514,7 +1520,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:Revenues; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.819305+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876303+00:00"
         }
       ]
     },
@@ -1529,7 +1535,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-16-000085",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818687+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875691+00:00",
       "source_as_of": "2016-02-12",
       "fiscal_period_end": "2013-12-31",
       "claim_type": "inference",
@@ -1544,7 +1550,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-16-000085",
-          "retrieved_at": "2026-12-25T01:46:21.818687+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875691+00:00"
         },
         {
           "field": "capex",
@@ -1555,7 +1561,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-16-000085",
-          "retrieved_at": "2026-12-25T01:46:21.818960+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875965+00:00"
         },
         {
           "field": "shares",
@@ -1566,7 +1572,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-16-000085",
-          "retrieved_at": "2026-12-25T01:46:21.820018+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876997+00:00"
         },
         {
           "field": "sbc",
@@ -1577,7 +1583,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-16-000085",
-          "retrieved_at": "2026-12-25T01:46:21.820750+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877711+00:00"
         },
         {
           "field": "revenue",
@@ -1588,7 +1594,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:Revenues; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.819325+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876323+00:00"
         }
       ]
     },
@@ -1603,7 +1609,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-17-000014",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818702+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875707+00:00",
       "source_as_of": "2017-02-15",
       "fiscal_period_end": "2014-12-31",
       "claim_type": "inference",
@@ -1618,7 +1624,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-17-000014",
-          "retrieved_at": "2026-12-25T01:46:21.818702+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875707+00:00"
         },
         {
           "field": "capex",
@@ -1629,7 +1635,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-17-000014",
-          "retrieved_at": "2026-12-25T01:46:21.818974+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875980+00:00"
         },
         {
           "field": "shares",
@@ -1640,7 +1646,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-17-000014",
-          "retrieved_at": "2026-12-25T01:46:21.820041+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877020+00:00"
         },
         {
           "field": "sbc",
@@ -1651,7 +1657,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-17-000014",
-          "retrieved_at": "2026-12-25T01:46:21.820764+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877727+00:00"
         },
         {
           "field": "revenue",
@@ -1662,7 +1668,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:Revenues; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.819338+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876338+00:00"
         }
       ]
     },
@@ -1677,7 +1683,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-19-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818731+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875739+00:00",
       "source_as_of": "2019-02-13",
       "fiscal_period_end": "2016-12-31",
       "claim_type": "inference",
@@ -1692,7 +1698,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-19-000013",
-          "retrieved_at": "2026-12-25T01:46:21.818731+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875739+00:00"
         },
         {
           "field": "capex",
@@ -1703,7 +1709,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-19-000013",
-          "retrieved_at": "2026-12-25T01:46:21.819002+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876010+00:00"
         },
         {
           "field": "shares",
@@ -1714,7 +1720,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-19-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820087+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877066+00:00"
         },
         {
           "field": "sbc",
@@ -1725,7 +1731,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-19-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820793+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877786+00:00"
         },
         {
           "field": "revenue",
@@ -1736,7 +1742,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:Revenues; 0001141391-19-000013",
-          "retrieved_at": "2026-12-25T01:46:21.819346+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876345+00:00"
         }
       ]
     },
@@ -1751,7 +1757,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-20-000032",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818747+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875754+00:00",
       "source_as_of": "2020-02-14",
       "fiscal_period_end": "2017-12-31",
       "claim_type": "inference",
@@ -1766,7 +1772,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-20-000032",
-          "retrieved_at": "2026-12-25T01:46:21.818747+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875754+00:00"
         },
         {
           "field": "capex",
@@ -1777,7 +1783,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-20-000032",
-          "retrieved_at": "2026-12-25T01:46:21.819016+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876024+00:00"
         },
         {
           "field": "shares",
@@ -1788,7 +1794,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-20-000032",
-          "retrieved_at": "2026-12-25T01:46:21.820109+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877089+00:00"
         },
         {
           "field": "sbc",
@@ -1799,7 +1805,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-20-000032",
-          "retrieved_at": "2026-12-25T01:46:21.820808+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877815+00:00"
         },
         {
           "field": "revenue",
@@ -1810,7 +1816,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:Revenues; 0001141391-20-000032",
-          "retrieved_at": "2026-12-25T01:46:21.819356+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876384+00:00"
         }
       ]
     },
@@ -1825,7 +1831,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-21-000018",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818761+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875769+00:00",
       "source_as_of": "2021-02-12",
       "fiscal_period_end": "2018-12-31",
       "claim_type": "inference",
@@ -1840,7 +1846,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-21-000018",
-          "retrieved_at": "2026-12-25T01:46:21.818761+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875769+00:00"
         },
         {
           "field": "capex",
@@ -1851,7 +1857,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-21-000018",
-          "retrieved_at": "2026-12-25T01:46:21.819030+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876038+00:00"
         },
         {
           "field": "shares",
@@ -1862,7 +1868,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-21-000018",
-          "retrieved_at": "2026-12-25T01:46:21.820131+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877112+00:00"
         },
         {
           "field": "sbc",
@@ -1873,7 +1879,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-21-000018",
-          "retrieved_at": "2026-12-25T01:46:21.820823+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877832+00:00"
         },
         {
           "field": "revenue",
@@ -1884,7 +1890,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; 0001141391-21-000018",
-          "retrieved_at": "2026-12-25T01:46:21.819151+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876150+00:00"
         }
       ]
     },
@@ -1899,7 +1905,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-22-000023",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818776+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875784+00:00",
       "source_as_of": "2022-02-11",
       "fiscal_period_end": "2019-12-31",
       "claim_type": "inference",
@@ -1914,7 +1920,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-22-000023",
-          "retrieved_at": "2026-12-25T01:46:21.818776+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875784+00:00"
         },
         {
           "field": "capex",
@@ -1925,7 +1931,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-22-000023",
-          "retrieved_at": "2026-12-25T01:46:21.819044+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876051+00:00"
         },
         {
           "field": "shares",
@@ -1936,7 +1942,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-22-000023",
-          "retrieved_at": "2026-12-25T01:46:21.820150+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877132+00:00"
         },
         {
           "field": "sbc",
@@ -1947,7 +1953,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-22-000023",
-          "retrieved_at": "2026-12-25T01:46:21.820840+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877846+00:00"
         },
         {
           "field": "revenue",
@@ -1958,7 +1964,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; 0001141391-22-000023",
-          "retrieved_at": "2026-12-25T01:46:21.819168+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876167+00:00"
         }
       ]
     },
@@ -1973,7 +1979,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-23-000020",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818790+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875798+00:00",
       "source_as_of": "2023-02-14",
       "fiscal_period_end": "2020-12-31",
       "claim_type": "inference",
@@ -1988,7 +1994,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-23-000020",
-          "retrieved_at": "2026-12-25T01:46:21.818790+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875798+00:00"
         },
         {
           "field": "capex",
@@ -1999,7 +2005,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-23-000020",
-          "retrieved_at": "2026-12-25T01:46:21.819059+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876064+00:00"
         },
         {
           "field": "shares",
@@ -2010,7 +2016,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-23-000020",
-          "retrieved_at": "2026-12-25T01:46:21.820171+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877149+00:00"
         },
         {
           "field": "sbc",
@@ -2021,7 +2027,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-23-000020",
-          "retrieved_at": "2026-12-25T01:46:21.820854+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877870+00:00"
         },
         {
           "field": "revenue",
@@ -2032,7 +2038,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; 0001141391-22-000023",
-          "retrieved_at": "2026-12-25T01:46:21.819182+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876181+00:00"
         }
       ]
     },
@@ -2047,7 +2053,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-24-000022",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818807+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875813+00:00",
       "source_as_of": "2024-02-13",
       "fiscal_period_end": "2021-12-31",
       "claim_type": "inference",
@@ -2062,7 +2068,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-24-000022",
-          "retrieved_at": "2026-12-25T01:46:21.818807+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875813+00:00"
         },
         {
           "field": "capex",
@@ -2073,7 +2079,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-24-000022",
-          "retrieved_at": "2026-12-25T01:46:21.819075+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876078+00:00"
         },
         {
           "field": "shares",
@@ -2084,7 +2090,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-24-000022",
-          "retrieved_at": "2026-12-25T01:46:21.820188+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877168+00:00"
         },
         {
           "field": "sbc",
@@ -2095,7 +2101,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-24-000022",
-          "retrieved_at": "2026-12-25T01:46:21.820868+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877894+00:00"
         },
         {
           "field": "revenue",
@@ -2106,7 +2112,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; 0001141391-22-000023",
-          "retrieved_at": "2026-12-25T01:46:21.819192+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876191+00:00"
         }
       ]
     },
@@ -2121,7 +2127,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-25-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818822+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875831+00:00",
       "source_as_of": "2025-02-12",
       "fiscal_period_end": "2022-12-31",
       "claim_type": "inference",
@@ -2136,7 +2142,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-25-000011",
-          "retrieved_at": "2026-12-25T01:46:21.818822+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875831+00:00"
         },
         {
           "field": "capex",
@@ -2147,7 +2153,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-25-000011",
-          "retrieved_at": "2026-12-25T01:46:21.819089+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876092+00:00"
         },
         {
           "field": "shares",
@@ -2158,7 +2164,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-25-000011",
-          "retrieved_at": "2026-12-25T01:46:21.820205+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877184+00:00"
         },
         {
           "field": "sbc",
@@ -2169,7 +2175,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-25-000011",
-          "retrieved_at": "2026-12-25T01:46:21.820882+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877911+00:00"
         },
         {
           "field": "revenue",
@@ -2180,7 +2186,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:Revenues; 0001141391-25-000011",
-          "retrieved_at": "2026-12-25T01:46:21.819422+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876452+00:00"
         }
       ]
     },
@@ -2195,7 +2201,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818836+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875846+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2023-12-31",
       "claim_type": "inference",
@@ -2210,7 +2216,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.818836+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875846+00:00"
         },
         {
           "field": "capex",
@@ -2221,7 +2227,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.819103+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876105+00:00"
         },
         {
           "field": "shares",
@@ -2232,7 +2238,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820221+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877201+00:00"
         },
         {
           "field": "sbc",
@@ -2243,7 +2249,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820898+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877925+00:00"
         },
         {
           "field": "revenue",
@@ -2254,7 +2260,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:Revenues; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.819441+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876470+00:00"
         }
       ]
     },
@@ -2269,7 +2275,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818847+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875857+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2024-12-31",
       "claim_type": "inference",
@@ -2284,7 +2290,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.818847+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875857+00:00"
         },
         {
           "field": "capex",
@@ -2295,7 +2301,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.819114+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876116+00:00"
         },
         {
           "field": "shares",
@@ -2306,7 +2312,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820235+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877214+00:00"
         },
         {
           "field": "sbc",
@@ -2317,7 +2323,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820909+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877935+00:00"
         },
         {
           "field": "revenue",
@@ -2328,7 +2334,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:Revenues; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.819486+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876485+00:00"
         }
       ]
     },
@@ -2343,7 +2349,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818855+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875865+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2025-12-31",
       "claim_type": "inference",
@@ -2358,7 +2364,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.818855+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875865+00:00"
         },
         {
           "field": "capex",
@@ -2369,7 +2375,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.819121+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876123+00:00"
         },
         {
           "field": "shares",
@@ -2380,7 +2386,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820248+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877224+00:00"
         },
         {
           "field": "sbc",
@@ -2391,7 +2397,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820917+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877943+00:00"
         },
         {
           "field": "revenue",
@@ -2402,7 +2408,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:Revenues; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.819497+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876496+00:00"
         }
       ]
     },
@@ -2574,10 +2580,10 @@
       "unit": "usd_m",
       "yoy": null,
       "yoy_basis": "ratio",
-      "source_url": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/MA?type=annualOperatingCashFlow,annualCapitalExpenditure,annualTotalRevenue,annualOperatingIncome,annualDepreciationAndAmortization,annualStockholdersEquity,annualDilutedAverageShares,annualOrdinarySharesNumber,annualPurchaseOfBusiness,annualStockBasedCompensation,annualCashDividendsPaid,annualMinorityInterest,annualNetIncomeCommonStockholders,annualTotalAssets,annualTotalDebt,annualCashAndCashEquivalents&period1=1577836800&period2=1798156800",
+      "source_url": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/MA?type=annualOperatingCashFlow,annualCapitalExpenditure,annualTotalRevenue,annualOperatingIncome,annualDepreciationAndAmortization,annualStockholdersEquity,annualDilutedAverageShares,annualOrdinarySharesNumber,annualPurchaseOfBusiness,annualStockBasedCompensation,annualCashDividendsPaid,annualMinorityInterest,annualNetIncomeCommonStockholders,annualTotalAssets,annualTotalDebt,annualCashAndCashEquivalents&period1=1577836800&period2=1798502400",
       "doc": "annualDepreciationAndAmortization",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.064864+00:00",
+      "fetched_at": "2026-12-29T03:59:47.757663+00:00",
       "source_as_of": "2022-12-31",
       "fiscal_period_end": "2022-12-31",
       "claim_type": "fact",
@@ -2591,10 +2597,10 @@
       "unit": "usd_m",
       "yoy": 0.065333,
       "yoy_basis": "ratio",
-      "source_url": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/MA?type=annualOperatingCashFlow,annualCapitalExpenditure,annualTotalRevenue,annualOperatingIncome,annualDepreciationAndAmortization,annualStockholdersEquity,annualDilutedAverageShares,annualOrdinarySharesNumber,annualPurchaseOfBusiness,annualStockBasedCompensation,annualCashDividendsPaid,annualMinorityInterest,annualNetIncomeCommonStockholders,annualTotalAssets,annualTotalDebt,annualCashAndCashEquivalents&period1=1577836800&period2=1798156800",
+      "source_url": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/MA?type=annualOperatingCashFlow,annualCapitalExpenditure,annualTotalRevenue,annualOperatingIncome,annualDepreciationAndAmortization,annualStockholdersEquity,annualDilutedAverageShares,annualOrdinarySharesNumber,annualPurchaseOfBusiness,annualStockBasedCompensation,annualCashDividendsPaid,annualMinorityInterest,annualNetIncomeCommonStockholders,annualTotalAssets,annualTotalDebt,annualCashAndCashEquivalents&period1=1577836800&period2=1798502400",
       "doc": "annualDepreciationAndAmortization",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.064867+00:00",
+      "fetched_at": "2026-12-29T03:59:47.757667+00:00",
       "source_as_of": "2023-12-31",
       "fiscal_period_end": "2023-12-31",
       "claim_type": "fact",
@@ -2608,10 +2614,10 @@
       "unit": "usd_m",
       "yoy": 0.122653,
       "yoy_basis": "ratio",
-      "source_url": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/MA?type=annualOperatingCashFlow,annualCapitalExpenditure,annualTotalRevenue,annualOperatingIncome,annualDepreciationAndAmortization,annualStockholdersEquity,annualDilutedAverageShares,annualOrdinarySharesNumber,annualPurchaseOfBusiness,annualStockBasedCompensation,annualCashDividendsPaid,annualMinorityInterest,annualNetIncomeCommonStockholders,annualTotalAssets,annualTotalDebt,annualCashAndCashEquivalents&period1=1577836800&period2=1798156800",
+      "source_url": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/MA?type=annualOperatingCashFlow,annualCapitalExpenditure,annualTotalRevenue,annualOperatingIncome,annualDepreciationAndAmortization,annualStockholdersEquity,annualDilutedAverageShares,annualOrdinarySharesNumber,annualPurchaseOfBusiness,annualStockBasedCompensation,annualCashDividendsPaid,annualMinorityInterest,annualNetIncomeCommonStockholders,annualTotalAssets,annualTotalDebt,annualCashAndCashEquivalents&period1=1577836800&period2=1798502400",
       "doc": "annualDepreciationAndAmortization",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.064870+00:00",
+      "fetched_at": "2026-12-29T03:59:47.757670+00:00",
       "source_as_of": "2024-12-31",
       "fiscal_period_end": "2024-12-31",
       "claim_type": "fact",
@@ -2625,10 +2631,10 @@
       "unit": "usd_m",
       "yoy": 0.274247,
       "yoy_basis": "ratio",
-      "source_url": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/MA?type=annualOperatingCashFlow,annualCapitalExpenditure,annualTotalRevenue,annualOperatingIncome,annualDepreciationAndAmortization,annualStockholdersEquity,annualDilutedAverageShares,annualOrdinarySharesNumber,annualPurchaseOfBusiness,annualStockBasedCompensation,annualCashDividendsPaid,annualMinorityInterest,annualNetIncomeCommonStockholders,annualTotalAssets,annualTotalDebt,annualCashAndCashEquivalents&period1=1577836800&period2=1798156800",
+      "source_url": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/MA?type=annualOperatingCashFlow,annualCapitalExpenditure,annualTotalRevenue,annualOperatingIncome,annualDepreciationAndAmortization,annualStockholdersEquity,annualDilutedAverageShares,annualOrdinarySharesNumber,annualPurchaseOfBusiness,annualStockBasedCompensation,annualCashDividendsPaid,annualMinorityInterest,annualNetIncomeCommonStockholders,annualTotalAssets,annualTotalDebt,annualCashAndCashEquivalents&period1=1577836800&period2=1798502400",
       "doc": "annualDepreciationAndAmortization",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.064872+00:00",
+      "fetched_at": "2026-12-29T03:59:47.757673+00:00",
       "source_as_of": "2025-12-31",
       "fiscal_period_end": "2025-12-31",
       "claim_type": "fact",
@@ -2645,7 +2651,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001193125-10-034065",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818556+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875559+00:00",
       "source_as_of": "2010-02-18",
       "fiscal_period_end": "2007-12-31",
       "claim_type": "inference",
@@ -2660,7 +2666,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001193125-10-034065",
-          "retrieved_at": "2026-12-25T01:46:21.818556+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875559+00:00"
         },
         {
           "field": "capex",
@@ -2671,7 +2677,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001193125-10-034065",
-          "retrieved_at": "2026-12-25T01:46:21.818872+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875883+00:00"
         },
         {
           "field": "shares",
@@ -2682,7 +2688,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001193125-10-034065",
-          "retrieved_at": "2026-12-25T01:46:21.819885+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876875+00:00"
         },
         {
           "field": "sbc",
@@ -2693,7 +2699,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001193125-10-034065",
-          "retrieved_at": "2026-12-25T01:46:21.820663+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877635+00:00"
         }
       ]
     },
@@ -2708,7 +2714,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001193125-11-044721",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818593+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875601+00:00",
       "source_as_of": "2011-02-24",
       "fiscal_period_end": "2008-12-31",
       "claim_type": "inference",
@@ -2723,7 +2729,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001193125-11-044721",
-          "retrieved_at": "2026-12-25T01:46:21.818593+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875601+00:00"
         },
         {
           "field": "capex",
@@ -2734,7 +2740,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001193125-11-044721",
-          "retrieved_at": "2026-12-25T01:46:21.818882+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875892+00:00"
         },
         {
           "field": "shares",
@@ -2745,7 +2751,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001193125-11-044721",
-          "retrieved_at": "2026-12-25T01:46:21.819895+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876886+00:00"
         },
         {
           "field": "sbc",
@@ -2756,7 +2762,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001193125-11-044721",
-          "retrieved_at": "2026-12-25T01:46:21.820675+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877643+00:00"
         }
       ]
     },
@@ -2771,7 +2777,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-12-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818623+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875631+00:00",
       "source_as_of": "2012-02-16",
       "fiscal_period_end": "2009-12-31",
       "claim_type": "inference",
@@ -2786,7 +2792,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-12-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818623+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875631+00:00"
         },
         {
           "field": "capex",
@@ -2797,7 +2803,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-12-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818896+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875906+00:00"
         },
         {
           "field": "shares",
@@ -2808,7 +2814,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-12-000003",
-          "retrieved_at": "2026-12-25T01:46:21.819914+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876904+00:00"
         },
         {
           "field": "sbc",
@@ -2819,7 +2825,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-12-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820691+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877657+00:00"
         }
       ]
     },
@@ -2834,7 +2840,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-13-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818639+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875647+00:00",
       "source_as_of": "2013-02-14",
       "fiscal_period_end": "2010-12-31",
       "claim_type": "inference",
@@ -2849,7 +2855,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-13-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818639+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875647+00:00"
         },
         {
           "field": "capex",
@@ -2860,7 +2866,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-13-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818910+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875922+00:00"
         },
         {
           "field": "shares",
@@ -2871,7 +2877,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-13-000003",
-          "retrieved_at": "2026-12-25T01:46:21.819935+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876926+00:00"
         },
         {
           "field": "sbc",
@@ -2882,7 +2888,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-13-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820706+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877670+00:00"
         }
       ]
     },
@@ -2897,7 +2903,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-14-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818655+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875663+00:00",
       "source_as_of": "2014-02-14",
       "fiscal_period_end": "2011-12-31",
       "claim_type": "inference",
@@ -2912,7 +2918,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818655+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875663+00:00"
         },
         {
           "field": "capex",
@@ -2923,7 +2929,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818924+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875937+00:00"
         },
         {
           "field": "shares",
@@ -2934,7 +2940,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.819957+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876948+00:00"
         },
         {
           "field": "sbc",
@@ -2945,7 +2951,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820720+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877684+00:00"
         }
       ]
     },
@@ -2960,7 +2966,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-15-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818670+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875677+00:00",
       "source_as_of": "2015-02-13",
       "fiscal_period_end": "2012-12-31",
       "claim_type": "inference",
@@ -2975,7 +2981,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.818670+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875677+00:00"
         },
         {
           "field": "capex",
@@ -2986,7 +2992,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.818945+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875951+00:00"
         },
         {
           "field": "shares",
@@ -2997,7 +3003,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.819992+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876974+00:00"
         },
         {
           "field": "sbc",
@@ -3008,7 +3014,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.820735+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877698+00:00"
         }
       ]
     },
@@ -3023,7 +3029,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-16-000085",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818687+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875691+00:00",
       "source_as_of": "2016-02-12",
       "fiscal_period_end": "2013-12-31",
       "claim_type": "inference",
@@ -3038,7 +3044,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-16-000085",
-          "retrieved_at": "2026-12-25T01:46:21.818687+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875691+00:00"
         },
         {
           "field": "capex",
@@ -3049,7 +3055,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-16-000085",
-          "retrieved_at": "2026-12-25T01:46:21.818960+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875965+00:00"
         },
         {
           "field": "shares",
@@ -3060,7 +3066,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-16-000085",
-          "retrieved_at": "2026-12-25T01:46:21.820018+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876997+00:00"
         },
         {
           "field": "sbc",
@@ -3071,7 +3077,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-16-000085",
-          "retrieved_at": "2026-12-25T01:46:21.820750+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877711+00:00"
         }
       ]
     },
@@ -3086,7 +3092,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-17-000014",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818702+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875707+00:00",
       "source_as_of": "2017-02-15",
       "fiscal_period_end": "2014-12-31",
       "claim_type": "inference",
@@ -3101,7 +3107,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-17-000014",
-          "retrieved_at": "2026-12-25T01:46:21.818702+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875707+00:00"
         },
         {
           "field": "capex",
@@ -3112,7 +3118,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-17-000014",
-          "retrieved_at": "2026-12-25T01:46:21.818974+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875980+00:00"
         },
         {
           "field": "shares",
@@ -3123,7 +3129,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-17-000014",
-          "retrieved_at": "2026-12-25T01:46:21.820041+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877020+00:00"
         },
         {
           "field": "sbc",
@@ -3134,7 +3140,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-17-000014",
-          "retrieved_at": "2026-12-25T01:46:21.820764+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877727+00:00"
         }
       ]
     },
@@ -3149,7 +3155,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-18-000009",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818716+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875724+00:00",
       "source_as_of": "2018-02-14",
       "fiscal_period_end": "2015-12-31",
       "claim_type": "inference",
@@ -3164,7 +3170,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-18-000009",
-          "retrieved_at": "2026-12-25T01:46:21.818716+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875724+00:00"
         },
         {
           "field": "capex",
@@ -3175,7 +3181,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-18-000009",
-          "retrieved_at": "2026-12-25T01:46:21.818988+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875996+00:00"
         },
         {
           "field": "shares",
@@ -3186,7 +3192,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-18-000009",
-          "retrieved_at": "2026-12-25T01:46:21.820064+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877044+00:00"
         },
         {
           "field": "sbc",
@@ -3197,7 +3203,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-18-000009",
-          "retrieved_at": "2026-12-25T01:46:21.820779+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877757+00:00"
         }
       ]
     },
@@ -3212,7 +3218,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-19-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818731+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875739+00:00",
       "source_as_of": "2019-02-13",
       "fiscal_period_end": "2016-12-31",
       "claim_type": "inference",
@@ -3227,7 +3233,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-19-000013",
-          "retrieved_at": "2026-12-25T01:46:21.818731+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875739+00:00"
         },
         {
           "field": "capex",
@@ -3238,7 +3244,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-19-000013",
-          "retrieved_at": "2026-12-25T01:46:21.819002+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876010+00:00"
         },
         {
           "field": "shares",
@@ -3249,7 +3255,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-19-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820087+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877066+00:00"
         },
         {
           "field": "sbc",
@@ -3260,7 +3266,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-19-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820793+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877786+00:00"
         }
       ]
     },
@@ -3275,7 +3281,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-20-000032",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818747+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875754+00:00",
       "source_as_of": "2020-02-14",
       "fiscal_period_end": "2017-12-31",
       "claim_type": "inference",
@@ -3290,7 +3296,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-20-000032",
-          "retrieved_at": "2026-12-25T01:46:21.818747+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875754+00:00"
         },
         {
           "field": "capex",
@@ -3301,7 +3307,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-20-000032",
-          "retrieved_at": "2026-12-25T01:46:21.819016+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876024+00:00"
         },
         {
           "field": "shares",
@@ -3312,7 +3318,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-20-000032",
-          "retrieved_at": "2026-12-25T01:46:21.820109+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877089+00:00"
         },
         {
           "field": "sbc",
@@ -3323,7 +3329,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-20-000032",
-          "retrieved_at": "2026-12-25T01:46:21.820808+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877815+00:00"
         }
       ]
     },
@@ -3338,7 +3344,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-21-000018",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818761+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875769+00:00",
       "source_as_of": "2021-02-12",
       "fiscal_period_end": "2018-12-31",
       "claim_type": "inference",
@@ -3353,7 +3359,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-21-000018",
-          "retrieved_at": "2026-12-25T01:46:21.818761+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875769+00:00"
         },
         {
           "field": "capex",
@@ -3364,7 +3370,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-21-000018",
-          "retrieved_at": "2026-12-25T01:46:21.819030+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876038+00:00"
         },
         {
           "field": "shares",
@@ -3375,7 +3381,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-21-000018",
-          "retrieved_at": "2026-12-25T01:46:21.820131+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877112+00:00"
         },
         {
           "field": "sbc",
@@ -3386,7 +3392,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-21-000018",
-          "retrieved_at": "2026-12-25T01:46:21.820823+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877832+00:00"
         }
       ]
     },
@@ -3401,7 +3407,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-22-000023",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818776+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875784+00:00",
       "source_as_of": "2022-02-11",
       "fiscal_period_end": "2019-12-31",
       "claim_type": "inference",
@@ -3416,7 +3422,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-22-000023",
-          "retrieved_at": "2026-12-25T01:46:21.818776+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875784+00:00"
         },
         {
           "field": "capex",
@@ -3427,7 +3433,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-22-000023",
-          "retrieved_at": "2026-12-25T01:46:21.819044+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876051+00:00"
         },
         {
           "field": "shares",
@@ -3438,7 +3444,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-22-000023",
-          "retrieved_at": "2026-12-25T01:46:21.820150+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877132+00:00"
         },
         {
           "field": "sbc",
@@ -3449,7 +3455,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-22-000023",
-          "retrieved_at": "2026-12-25T01:46:21.820840+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877846+00:00"
         }
       ]
     },
@@ -3464,7 +3470,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-23-000020",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818790+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875798+00:00",
       "source_as_of": "2023-02-14",
       "fiscal_period_end": "2020-12-31",
       "claim_type": "inference",
@@ -3479,7 +3485,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-23-000020",
-          "retrieved_at": "2026-12-25T01:46:21.818790+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875798+00:00"
         },
         {
           "field": "capex",
@@ -3490,7 +3496,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-23-000020",
-          "retrieved_at": "2026-12-25T01:46:21.819059+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876064+00:00"
         },
         {
           "field": "shares",
@@ -3501,7 +3507,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-23-000020",
-          "retrieved_at": "2026-12-25T01:46:21.820171+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877149+00:00"
         },
         {
           "field": "sbc",
@@ -3512,7 +3518,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-23-000020",
-          "retrieved_at": "2026-12-25T01:46:21.820854+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877870+00:00"
         }
       ]
     },
@@ -3527,7 +3533,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-24-000022",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818807+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875813+00:00",
       "source_as_of": "2024-02-13",
       "fiscal_period_end": "2021-12-31",
       "claim_type": "inference",
@@ -3542,7 +3548,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-24-000022",
-          "retrieved_at": "2026-12-25T01:46:21.818807+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875813+00:00"
         },
         {
           "field": "capex",
@@ -3553,7 +3559,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-24-000022",
-          "retrieved_at": "2026-12-25T01:46:21.819075+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876078+00:00"
         },
         {
           "field": "shares",
@@ -3564,7 +3570,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-24-000022",
-          "retrieved_at": "2026-12-25T01:46:21.820188+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877168+00:00"
         },
         {
           "field": "sbc",
@@ -3575,7 +3581,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-24-000022",
-          "retrieved_at": "2026-12-25T01:46:21.820868+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877894+00:00"
         }
       ]
     },
@@ -3590,7 +3596,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-25-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818822+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875831+00:00",
       "source_as_of": "2025-02-12",
       "fiscal_period_end": "2022-12-31",
       "claim_type": "inference",
@@ -3605,7 +3611,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-25-000011",
-          "retrieved_at": "2026-12-25T01:46:21.818822+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875831+00:00"
         },
         {
           "field": "capex",
@@ -3616,7 +3622,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-25-000011",
-          "retrieved_at": "2026-12-25T01:46:21.819089+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876092+00:00"
         },
         {
           "field": "shares",
@@ -3627,7 +3633,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-25-000011",
-          "retrieved_at": "2026-12-25T01:46:21.820205+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877184+00:00"
         },
         {
           "field": "sbc",
@@ -3638,7 +3644,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-25-000011",
-          "retrieved_at": "2026-12-25T01:46:21.820882+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877911+00:00"
         }
       ]
     },
@@ -3653,7 +3659,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818836+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875846+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2023-12-31",
       "claim_type": "inference",
@@ -3668,7 +3674,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.818836+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875846+00:00"
         },
         {
           "field": "capex",
@@ -3679,7 +3685,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.819103+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876105+00:00"
         },
         {
           "field": "shares",
@@ -3690,7 +3696,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820221+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877201+00:00"
         },
         {
           "field": "sbc",
@@ -3701,7 +3707,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820898+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877925+00:00"
         }
       ]
     },
@@ -3716,7 +3722,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818847+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875857+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2024-12-31",
       "claim_type": "inference",
@@ -3731,7 +3737,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.818847+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875857+00:00"
         },
         {
           "field": "capex",
@@ -3742,7 +3748,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.819114+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876116+00:00"
         },
         {
           "field": "shares",
@@ -3753,7 +3759,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820235+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877214+00:00"
         },
         {
           "field": "sbc",
@@ -3764,7 +3770,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820909+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877935+00:00"
         }
       ]
     },
@@ -3779,7 +3785,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818855+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875865+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2025-12-31",
       "claim_type": "inference",
@@ -3794,7 +3800,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.818855+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875865+00:00"
         },
         {
           "field": "capex",
@@ -3805,7 +3811,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.819121+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876123+00:00"
         },
         {
           "field": "shares",
@@ -3816,7 +3822,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820248+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877224+00:00"
         },
         {
           "field": "sbc",
@@ -3827,7 +3833,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820917+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877943+00:00"
         }
       ]
     },
@@ -3842,7 +3848,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001193125-10-034065",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818556+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875559+00:00",
       "source_as_of": "2010-02-18",
       "fiscal_period_end": "2007-12-31",
       "claim_type": "fact",
@@ -3859,7 +3865,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001193125-11-044721",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818593+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875601+00:00",
       "source_as_of": "2011-02-24",
       "fiscal_period_end": "2008-12-31",
       "claim_type": "fact",
@@ -3876,7 +3882,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-12-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818623+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875631+00:00",
       "source_as_of": "2012-02-16",
       "fiscal_period_end": "2009-12-31",
       "claim_type": "fact",
@@ -3893,7 +3899,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-13-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818639+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875647+00:00",
       "source_as_of": "2013-02-14",
       "fiscal_period_end": "2010-12-31",
       "claim_type": "fact",
@@ -3910,7 +3916,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-14-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818655+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875663+00:00",
       "source_as_of": "2014-02-14",
       "fiscal_period_end": "2011-12-31",
       "claim_type": "fact",
@@ -3927,7 +3933,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-15-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818670+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875677+00:00",
       "source_as_of": "2015-02-13",
       "fiscal_period_end": "2012-12-31",
       "claim_type": "fact",
@@ -3944,7 +3950,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-16-000085",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818687+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875691+00:00",
       "source_as_of": "2016-02-12",
       "fiscal_period_end": "2013-12-31",
       "claim_type": "fact",
@@ -3961,7 +3967,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-17-000014",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818702+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875707+00:00",
       "source_as_of": "2017-02-15",
       "fiscal_period_end": "2014-12-31",
       "claim_type": "fact",
@@ -3978,7 +3984,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-18-000009",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818716+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875724+00:00",
       "source_as_of": "2018-02-14",
       "fiscal_period_end": "2015-12-31",
       "claim_type": "fact",
@@ -3995,7 +4001,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-19-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818731+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875739+00:00",
       "source_as_of": "2019-02-13",
       "fiscal_period_end": "2016-12-31",
       "claim_type": "fact",
@@ -4012,7 +4018,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-20-000032",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818747+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875754+00:00",
       "source_as_of": "2020-02-14",
       "fiscal_period_end": "2017-12-31",
       "claim_type": "fact",
@@ -4029,7 +4035,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-21-000018",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818761+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875769+00:00",
       "source_as_of": "2021-02-12",
       "fiscal_period_end": "2018-12-31",
       "claim_type": "fact",
@@ -4046,7 +4052,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-22-000023",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818776+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875784+00:00",
       "source_as_of": "2022-02-11",
       "fiscal_period_end": "2019-12-31",
       "claim_type": "fact",
@@ -4063,7 +4069,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-23-000020",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818790+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875798+00:00",
       "source_as_of": "2023-02-14",
       "fiscal_period_end": "2020-12-31",
       "claim_type": "fact",
@@ -4080,7 +4086,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-24-000022",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818807+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875813+00:00",
       "source_as_of": "2024-02-13",
       "fiscal_period_end": "2021-12-31",
       "claim_type": "fact",
@@ -4097,7 +4103,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-25-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818822+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875831+00:00",
       "source_as_of": "2025-02-12",
       "fiscal_period_end": "2022-12-31",
       "claim_type": "fact",
@@ -4114,7 +4120,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818836+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875846+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2023-12-31",
       "claim_type": "fact",
@@ -4131,7 +4137,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818847+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875857+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2024-12-31",
       "claim_type": "fact",
@@ -4148,7 +4154,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818855+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875865+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2025-12-31",
       "claim_type": "fact",
@@ -4165,7 +4171,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001193125-10-034065",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819511+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876513+00:00",
       "source_as_of": "2010-02-18",
       "fiscal_period_end": "2007-12-31",
       "claim_type": "fact",
@@ -4182,7 +4188,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001193125-11-044721",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819521+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876523+00:00",
       "source_as_of": "2011-02-24",
       "fiscal_period_end": "2008-12-31",
       "claim_type": "fact",
@@ -4199,7 +4205,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-12-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819540+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876542+00:00",
       "source_as_of": "2012-02-16",
       "fiscal_period_end": "2009-12-31",
       "claim_type": "fact",
@@ -4216,7 +4222,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-13-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819563+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876564+00:00",
       "source_as_of": "2013-02-14",
       "fiscal_period_end": "2010-12-31",
       "claim_type": "fact",
@@ -4233,7 +4239,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-14-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819586+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876587+00:00",
       "source_as_of": "2014-02-14",
       "fiscal_period_end": "2011-12-31",
       "claim_type": "fact",
@@ -4250,7 +4256,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-15-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819609+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876610+00:00",
       "source_as_of": "2015-02-13",
       "fiscal_period_end": "2012-12-31",
       "claim_type": "fact",
@@ -4267,7 +4273,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-16-000085",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819635+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876631+00:00",
       "source_as_of": "2016-02-12",
       "fiscal_period_end": "2013-12-31",
       "claim_type": "fact",
@@ -4284,7 +4290,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-17-000014",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819658+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876656+00:00",
       "source_as_of": "2017-02-15",
       "fiscal_period_end": "2014-12-31",
       "claim_type": "fact",
@@ -4301,7 +4307,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-18-000009",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819680+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876678+00:00",
       "source_as_of": "2018-02-14",
       "fiscal_period_end": "2015-12-31",
       "claim_type": "fact",
@@ -4318,7 +4324,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-19-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819704+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876700+00:00",
       "source_as_of": "2019-02-13",
       "fiscal_period_end": "2016-12-31",
       "claim_type": "fact",
@@ -4335,7 +4341,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-20-000032",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819727+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876724+00:00",
       "source_as_of": "2020-02-14",
       "fiscal_period_end": "2017-12-31",
       "claim_type": "fact",
@@ -4352,7 +4358,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-21-000018",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819749+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876746+00:00",
       "source_as_of": "2021-02-12",
       "fiscal_period_end": "2018-12-31",
       "claim_type": "fact",
@@ -4369,7 +4375,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-22-000023",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819770+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876767+00:00",
       "source_as_of": "2022-02-11",
       "fiscal_period_end": "2019-12-31",
       "claim_type": "fact",
@@ -4386,7 +4392,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-23-000020",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819788+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876784+00:00",
       "source_as_of": "2023-02-14",
       "fiscal_period_end": "2020-12-31",
       "claim_type": "fact",
@@ -4403,7 +4409,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-24-000022",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819808+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876801+00:00",
       "source_as_of": "2024-02-13",
       "fiscal_period_end": "2021-12-31",
       "claim_type": "fact",
@@ -4420,7 +4426,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-25-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819826+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876819+00:00",
       "source_as_of": "2025-02-12",
       "fiscal_period_end": "2022-12-31",
       "claim_type": "fact",
@@ -4437,7 +4443,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819845+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876836+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2023-12-31",
       "claim_type": "fact",
@@ -4454,7 +4460,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819859+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876849+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2024-12-31",
       "claim_type": "fact",
@@ -4471,7 +4477,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:OperatingIncomeLoss; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819869+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876860+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2025-12-31",
       "claim_type": "fact",
@@ -4488,7 +4494,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001193125-10-034065",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818556+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875559+00:00",
       "source_as_of": "2010-02-18",
       "fiscal_period_end": "2007-12-31",
       "claim_type": "inference",
@@ -4503,7 +4509,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001193125-10-034065",
-          "retrieved_at": "2026-12-25T01:46:21.818556+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875559+00:00"
         },
         {
           "field": "capex",
@@ -4514,7 +4520,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001193125-10-034065",
-          "retrieved_at": "2026-12-25T01:46:21.818872+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875883+00:00"
         },
         {
           "field": "shares",
@@ -4525,7 +4531,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001193125-10-034065",
-          "retrieved_at": "2026-12-25T01:46:21.819885+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876875+00:00"
         },
         {
           "field": "sbc",
@@ -4536,7 +4542,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001193125-10-034065",
-          "retrieved_at": "2026-12-25T01:46:21.820663+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877635+00:00"
         }
       ]
     },
@@ -4551,7 +4557,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001193125-11-044721",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818593+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875601+00:00",
       "source_as_of": "2011-02-24",
       "fiscal_period_end": "2008-12-31",
       "claim_type": "inference",
@@ -4566,7 +4572,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001193125-11-044721",
-          "retrieved_at": "2026-12-25T01:46:21.818593+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875601+00:00"
         },
         {
           "field": "capex",
@@ -4577,7 +4583,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001193125-11-044721",
-          "retrieved_at": "2026-12-25T01:46:21.818882+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875892+00:00"
         },
         {
           "field": "shares",
@@ -4588,7 +4594,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001193125-11-044721",
-          "retrieved_at": "2026-12-25T01:46:21.819895+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876886+00:00"
         },
         {
           "field": "sbc",
@@ -4599,7 +4605,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001193125-11-044721",
-          "retrieved_at": "2026-12-25T01:46:21.820675+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877643+00:00"
         }
       ]
     },
@@ -4614,7 +4620,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-12-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818623+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875631+00:00",
       "source_as_of": "2012-02-16",
       "fiscal_period_end": "2009-12-31",
       "claim_type": "inference",
@@ -4629,7 +4635,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-12-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818623+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875631+00:00"
         },
         {
           "field": "capex",
@@ -4640,7 +4646,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-12-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818896+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875906+00:00"
         },
         {
           "field": "shares",
@@ -4651,7 +4657,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-12-000003",
-          "retrieved_at": "2026-12-25T01:46:21.819914+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876904+00:00"
         },
         {
           "field": "sbc",
@@ -4662,7 +4668,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-12-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820691+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877657+00:00"
         }
       ]
     },
@@ -4677,7 +4683,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-13-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818639+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875647+00:00",
       "source_as_of": "2013-02-14",
       "fiscal_period_end": "2010-12-31",
       "claim_type": "inference",
@@ -4692,7 +4698,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-13-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818639+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875647+00:00"
         },
         {
           "field": "capex",
@@ -4703,7 +4709,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-13-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818910+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875922+00:00"
         },
         {
           "field": "shares",
@@ -4714,7 +4720,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-13-000003",
-          "retrieved_at": "2026-12-25T01:46:21.819935+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876926+00:00"
         },
         {
           "field": "sbc",
@@ -4725,7 +4731,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-13-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820706+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877670+00:00"
         }
       ]
     },
@@ -4740,7 +4746,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-14-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818655+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875663+00:00",
       "source_as_of": "2014-02-14",
       "fiscal_period_end": "2011-12-31",
       "claim_type": "inference",
@@ -4755,7 +4761,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818655+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875663+00:00"
         },
         {
           "field": "capex",
@@ -4766,7 +4772,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.818924+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875937+00:00"
         },
         {
           "field": "shares",
@@ -4777,7 +4783,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.819957+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876948+00:00"
         },
         {
           "field": "sbc",
@@ -4788,7 +4794,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-14-000003",
-          "retrieved_at": "2026-12-25T01:46:21.820720+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877684+00:00"
         }
       ]
     },
@@ -4803,7 +4809,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-15-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818670+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875677+00:00",
       "source_as_of": "2015-02-13",
       "fiscal_period_end": "2012-12-31",
       "claim_type": "inference",
@@ -4818,7 +4824,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.818670+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875677+00:00"
         },
         {
           "field": "capex",
@@ -4829,7 +4835,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.818945+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875951+00:00"
         },
         {
           "field": "shares",
@@ -4840,7 +4846,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.819992+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876974+00:00"
         },
         {
           "field": "sbc",
@@ -4851,7 +4857,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-15-000011",
-          "retrieved_at": "2026-12-25T01:46:21.820735+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877698+00:00"
         }
       ]
     },
@@ -4866,7 +4872,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-16-000085",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818687+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875691+00:00",
       "source_as_of": "2016-02-12",
       "fiscal_period_end": "2013-12-31",
       "claim_type": "inference",
@@ -4881,7 +4887,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-16-000085",
-          "retrieved_at": "2026-12-25T01:46:21.818687+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875691+00:00"
         },
         {
           "field": "capex",
@@ -4892,7 +4898,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-16-000085",
-          "retrieved_at": "2026-12-25T01:46:21.818960+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875965+00:00"
         },
         {
           "field": "shares",
@@ -4903,7 +4909,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-16-000085",
-          "retrieved_at": "2026-12-25T01:46:21.820018+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876997+00:00"
         },
         {
           "field": "sbc",
@@ -4914,7 +4920,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-16-000085",
-          "retrieved_at": "2026-12-25T01:46:21.820750+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877711+00:00"
         }
       ]
     },
@@ -4929,7 +4935,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-17-000014",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818702+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875707+00:00",
       "source_as_of": "2017-02-15",
       "fiscal_period_end": "2014-12-31",
       "claim_type": "inference",
@@ -4944,7 +4950,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-17-000014",
-          "retrieved_at": "2026-12-25T01:46:21.818702+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875707+00:00"
         },
         {
           "field": "capex",
@@ -4955,7 +4961,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-17-000014",
-          "retrieved_at": "2026-12-25T01:46:21.818974+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875980+00:00"
         },
         {
           "field": "shares",
@@ -4966,7 +4972,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-17-000014",
-          "retrieved_at": "2026-12-25T01:46:21.820041+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877020+00:00"
         },
         {
           "field": "sbc",
@@ -4977,7 +4983,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-17-000014",
-          "retrieved_at": "2026-12-25T01:46:21.820764+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877727+00:00"
         }
       ]
     },
@@ -4992,7 +4998,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-18-000009",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818716+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875724+00:00",
       "source_as_of": "2018-02-14",
       "fiscal_period_end": "2015-12-31",
       "claim_type": "inference",
@@ -5007,7 +5013,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-18-000009",
-          "retrieved_at": "2026-12-25T01:46:21.818716+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875724+00:00"
         },
         {
           "field": "capex",
@@ -5018,7 +5024,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-18-000009",
-          "retrieved_at": "2026-12-25T01:46:21.818988+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875996+00:00"
         },
         {
           "field": "shares",
@@ -5029,7 +5035,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-18-000009",
-          "retrieved_at": "2026-12-25T01:46:21.820064+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877044+00:00"
         },
         {
           "field": "sbc",
@@ -5040,7 +5046,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-18-000009",
-          "retrieved_at": "2026-12-25T01:46:21.820779+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877757+00:00"
         }
       ]
     },
@@ -5055,7 +5061,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-19-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818731+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875739+00:00",
       "source_as_of": "2019-02-13",
       "fiscal_period_end": "2016-12-31",
       "claim_type": "inference",
@@ -5070,7 +5076,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-19-000013",
-          "retrieved_at": "2026-12-25T01:46:21.818731+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875739+00:00"
         },
         {
           "field": "capex",
@@ -5081,7 +5087,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-19-000013",
-          "retrieved_at": "2026-12-25T01:46:21.819002+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876010+00:00"
         },
         {
           "field": "shares",
@@ -5092,7 +5098,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-19-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820087+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877066+00:00"
         },
         {
           "field": "sbc",
@@ -5103,7 +5109,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-19-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820793+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877786+00:00"
         }
       ]
     },
@@ -5118,7 +5124,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-20-000032",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818747+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875754+00:00",
       "source_as_of": "2020-02-14",
       "fiscal_period_end": "2017-12-31",
       "claim_type": "inference",
@@ -5133,7 +5139,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-20-000032",
-          "retrieved_at": "2026-12-25T01:46:21.818747+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875754+00:00"
         },
         {
           "field": "capex",
@@ -5144,7 +5150,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-20-000032",
-          "retrieved_at": "2026-12-25T01:46:21.819016+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876024+00:00"
         },
         {
           "field": "shares",
@@ -5155,7 +5161,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-20-000032",
-          "retrieved_at": "2026-12-25T01:46:21.820109+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877089+00:00"
         },
         {
           "field": "sbc",
@@ -5166,7 +5172,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-20-000032",
-          "retrieved_at": "2026-12-25T01:46:21.820808+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877815+00:00"
         }
       ]
     },
@@ -5181,7 +5187,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-21-000018",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818761+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875769+00:00",
       "source_as_of": "2021-02-12",
       "fiscal_period_end": "2018-12-31",
       "claim_type": "inference",
@@ -5196,7 +5202,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-21-000018",
-          "retrieved_at": "2026-12-25T01:46:21.818761+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875769+00:00"
         },
         {
           "field": "capex",
@@ -5207,7 +5213,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-21-000018",
-          "retrieved_at": "2026-12-25T01:46:21.819030+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876038+00:00"
         },
         {
           "field": "shares",
@@ -5218,7 +5224,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-21-000018",
-          "retrieved_at": "2026-12-25T01:46:21.820131+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877112+00:00"
         },
         {
           "field": "sbc",
@@ -5229,7 +5235,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-21-000018",
-          "retrieved_at": "2026-12-25T01:46:21.820823+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877832+00:00"
         }
       ]
     },
@@ -5244,7 +5250,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-22-000023",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818776+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875784+00:00",
       "source_as_of": "2022-02-11",
       "fiscal_period_end": "2019-12-31",
       "claim_type": "inference",
@@ -5259,7 +5265,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-22-000023",
-          "retrieved_at": "2026-12-25T01:46:21.818776+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875784+00:00"
         },
         {
           "field": "capex",
@@ -5270,7 +5276,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-22-000023",
-          "retrieved_at": "2026-12-25T01:46:21.819044+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876051+00:00"
         },
         {
           "field": "shares",
@@ -5281,7 +5287,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-22-000023",
-          "retrieved_at": "2026-12-25T01:46:21.820150+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877132+00:00"
         },
         {
           "field": "sbc",
@@ -5292,7 +5298,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-22-000023",
-          "retrieved_at": "2026-12-25T01:46:21.820840+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877846+00:00"
         }
       ]
     },
@@ -5307,7 +5313,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-23-000020",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818790+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875798+00:00",
       "source_as_of": "2023-02-14",
       "fiscal_period_end": "2020-12-31",
       "claim_type": "inference",
@@ -5322,7 +5328,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-23-000020",
-          "retrieved_at": "2026-12-25T01:46:21.818790+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875798+00:00"
         },
         {
           "field": "capex",
@@ -5333,7 +5339,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-23-000020",
-          "retrieved_at": "2026-12-25T01:46:21.819059+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876064+00:00"
         },
         {
           "field": "shares",
@@ -5344,7 +5350,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-23-000020",
-          "retrieved_at": "2026-12-25T01:46:21.820171+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877149+00:00"
         },
         {
           "field": "sbc",
@@ -5355,7 +5361,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-23-000020",
-          "retrieved_at": "2026-12-25T01:46:21.820854+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877870+00:00"
         }
       ]
     },
@@ -5370,7 +5376,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-24-000022",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818807+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875813+00:00",
       "source_as_of": "2024-02-13",
       "fiscal_period_end": "2021-12-31",
       "claim_type": "inference",
@@ -5385,7 +5391,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-24-000022",
-          "retrieved_at": "2026-12-25T01:46:21.818807+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875813+00:00"
         },
         {
           "field": "capex",
@@ -5396,7 +5402,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-24-000022",
-          "retrieved_at": "2026-12-25T01:46:21.819075+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876078+00:00"
         },
         {
           "field": "shares",
@@ -5407,7 +5413,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-24-000022",
-          "retrieved_at": "2026-12-25T01:46:21.820188+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877168+00:00"
         },
         {
           "field": "sbc",
@@ -5418,7 +5424,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-24-000022",
-          "retrieved_at": "2026-12-25T01:46:21.820868+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877894+00:00"
         }
       ]
     },
@@ -5433,7 +5439,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-25-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818822+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875831+00:00",
       "source_as_of": "2025-02-12",
       "fiscal_period_end": "2022-12-31",
       "claim_type": "inference",
@@ -5448,7 +5454,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-25-000011",
-          "retrieved_at": "2026-12-25T01:46:21.818822+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875831+00:00"
         },
         {
           "field": "capex",
@@ -5459,7 +5465,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-25-000011",
-          "retrieved_at": "2026-12-25T01:46:21.819089+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876092+00:00"
         },
         {
           "field": "shares",
@@ -5470,7 +5476,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-25-000011",
-          "retrieved_at": "2026-12-25T01:46:21.820205+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877184+00:00"
         },
         {
           "field": "sbc",
@@ -5481,7 +5487,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-25-000011",
-          "retrieved_at": "2026-12-25T01:46:21.820882+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877911+00:00"
         }
       ]
     },
@@ -5496,7 +5502,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818836+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875846+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2023-12-31",
       "claim_type": "inference",
@@ -5511,7 +5517,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.818836+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875846+00:00"
         },
         {
           "field": "capex",
@@ -5522,7 +5528,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.819103+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876105+00:00"
         },
         {
           "field": "shares",
@@ -5533,7 +5539,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820221+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877201+00:00"
         },
         {
           "field": "sbc",
@@ -5544,7 +5550,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820898+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877925+00:00"
         }
       ]
     },
@@ -5559,7 +5565,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818847+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875857+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2024-12-31",
       "claim_type": "inference",
@@ -5574,7 +5580,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.818847+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875857+00:00"
         },
         {
           "field": "capex",
@@ -5585,7 +5591,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.819114+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876116+00:00"
         },
         {
           "field": "shares",
@@ -5596,7 +5602,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820235+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877214+00:00"
         },
         {
           "field": "sbc",
@@ -5607,7 +5613,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820909+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877935+00:00"
         }
       ]
     },
@@ -5622,7 +5628,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.818855+00:00",
+      "fetched_at": "2026-12-29T03:59:47.875865+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2025-12-31",
       "claim_type": "inference",
@@ -5637,7 +5643,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.818855+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.875865+00:00"
         },
         {
           "field": "capex",
@@ -5648,7 +5654,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.819121+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.876123+00:00"
         },
         {
           "field": "shares",
@@ -5659,7 +5665,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820248+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877224+00:00"
         },
         {
           "field": "sbc",
@@ -5670,7 +5676,7 @@
           "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
           "source_kind": "primary",
           "locator": "us-gaap:ShareBasedCompensation; 0001141391-26-000013",
-          "retrieved_at": "2026-12-25T01:46:21.820917+00:00"
+          "retrieved_at": "2026-12-29T03:59:47.877943+00:00"
         }
       ]
     },
@@ -5845,7 +5851,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:Revenues; 0001193125-10-034065",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819201+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876200+00:00",
       "source_as_of": "2010-02-18",
       "fiscal_period_end": "2007-12-31",
       "claim_type": "fact",
@@ -5862,7 +5868,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:Revenues; 0001193125-11-044721",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819214+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876210+00:00",
       "source_as_of": "2011-02-24",
       "fiscal_period_end": "2008-12-31",
       "claim_type": "fact",
@@ -5879,7 +5885,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:Revenues; 0001141391-12-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819234+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876231+00:00",
       "source_as_of": "2012-02-16",
       "fiscal_period_end": "2009-12-31",
       "claim_type": "fact",
@@ -5896,7 +5902,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:Revenues; 0001141391-13-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819256+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876254+00:00",
       "source_as_of": "2013-02-14",
       "fiscal_period_end": "2010-12-31",
       "claim_type": "fact",
@@ -5913,7 +5919,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:Revenues; 0001141391-14-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819279+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876278+00:00",
       "source_as_of": "2014-02-14",
       "fiscal_period_end": "2011-12-31",
       "claim_type": "fact",
@@ -5930,7 +5936,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:Revenues; 0001141391-15-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819305+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876303+00:00",
       "source_as_of": "2015-02-13",
       "fiscal_period_end": "2012-12-31",
       "claim_type": "fact",
@@ -5947,7 +5953,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:Revenues; 0001141391-15-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819325+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876323+00:00",
       "source_as_of": "2015-02-13",
       "fiscal_period_end": "2013-12-31",
       "claim_type": "fact",
@@ -5964,7 +5970,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:Revenues; 0001141391-15-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819338+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876338+00:00",
       "source_as_of": "2015-02-13",
       "fiscal_period_end": "2014-12-31",
       "claim_type": "fact",
@@ -5981,7 +5987,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:Revenues; 0001141391-19-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819346+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876345+00:00",
       "source_as_of": "2019-02-13",
       "fiscal_period_end": "2016-12-31",
       "claim_type": "fact",
@@ -5998,7 +6004,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:Revenues; 0001141391-20-000032",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819356+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876384+00:00",
       "source_as_of": "2020-02-14",
       "fiscal_period_end": "2017-12-31",
       "claim_type": "fact",
@@ -6015,7 +6021,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; 0001141391-21-000018",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819151+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876150+00:00",
       "source_as_of": "2021-02-12",
       "fiscal_period_end": "2018-12-31",
       "claim_type": "fact",
@@ -6032,7 +6038,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; 0001141391-22-000023",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819168+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876167+00:00",
       "source_as_of": "2022-02-11",
       "fiscal_period_end": "2019-12-31",
       "claim_type": "fact",
@@ -6049,7 +6055,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; 0001141391-22-000023",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819182+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876181+00:00",
       "source_as_of": "2022-02-11",
       "fiscal_period_end": "2020-12-31",
       "claim_type": "fact",
@@ -6066,7 +6072,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax; 0001141391-22-000023",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819192+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876191+00:00",
       "source_as_of": "2022-02-11",
       "fiscal_period_end": "2021-12-31",
       "claim_type": "fact",
@@ -6083,7 +6089,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:Revenues; 0001141391-25-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819422+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876452+00:00",
       "source_as_of": "2025-02-12",
       "fiscal_period_end": "2022-12-31",
       "claim_type": "fact",
@@ -6100,7 +6106,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:Revenues; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819441+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876470+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2023-12-31",
       "claim_type": "fact",
@@ -6117,7 +6123,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:Revenues; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819486+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876485+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2024-12-31",
       "claim_type": "fact",
@@ -6134,7 +6140,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:Revenues; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.819497+00:00",
+      "fetched_at": "2026-12-29T03:59:47.876496+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2025-12-31",
       "claim_type": "fact",
@@ -6231,7 +6237,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001193125-10-034065",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820264+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877239+00:00",
       "source_as_of": "2010-02-18",
       "fiscal_period_end": "2008-12-31",
       "claim_type": "fact",
@@ -6248,7 +6254,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001193125-11-044721",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820274+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877248+00:00",
       "source_as_of": "2011-02-24",
       "fiscal_period_end": "2009-12-31",
       "claim_type": "fact",
@@ -6265,7 +6271,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-12-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820286+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877256+00:00",
       "source_as_of": "2012-02-16",
       "fiscal_period_end": "2010-12-31",
       "claim_type": "fact",
@@ -6282,7 +6288,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-13-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820294+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877265+00:00",
       "source_as_of": "2013-02-14",
       "fiscal_period_end": "2011-12-31",
       "claim_type": "fact",
@@ -6299,7 +6305,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-14-000003",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820303+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877273+00:00",
       "source_as_of": "2014-02-14",
       "fiscal_period_end": "2012-12-31",
       "claim_type": "fact",
@@ -6316,7 +6322,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-15-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820311+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877281+00:00",
       "source_as_of": "2015-02-13",
       "fiscal_period_end": "2013-12-31",
       "claim_type": "fact",
@@ -6333,7 +6339,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-16-000085",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820320+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877289+00:00",
       "source_as_of": "2016-02-12",
       "fiscal_period_end": "2014-12-31",
       "claim_type": "fact",
@@ -6350,7 +6356,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-17-000014",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820328+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877297+00:00",
       "source_as_of": "2017-02-15",
       "fiscal_period_end": "2015-12-31",
       "claim_type": "fact",
@@ -6367,7 +6373,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-18-000009",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820337+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877306+00:00",
       "source_as_of": "2018-02-14",
       "fiscal_period_end": "2016-12-31",
       "claim_type": "fact",
@@ -6384,7 +6390,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-19-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820345+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877315+00:00",
       "source_as_of": "2019-02-13",
       "fiscal_period_end": "2017-12-31",
       "claim_type": "fact",
@@ -6401,7 +6407,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-20-000032",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820353+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877323+00:00",
       "source_as_of": "2020-02-14",
       "fiscal_period_end": "2018-12-31",
       "claim_type": "fact",
@@ -6418,7 +6424,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-21-000018",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820361+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877331+00:00",
       "source_as_of": "2021-02-12",
       "fiscal_period_end": "2019-12-31",
       "claim_type": "fact",
@@ -6435,7 +6441,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-22-000023",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820369+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877342+00:00",
       "source_as_of": "2022-02-11",
       "fiscal_period_end": "2020-12-31",
       "claim_type": "fact",
@@ -6452,7 +6458,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-23-000020",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820378+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877364+00:00",
       "source_as_of": "2023-02-14",
       "fiscal_period_end": "2021-12-31",
       "claim_type": "fact",
@@ -6469,7 +6475,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-24-000022",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820386+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877372+00:00",
       "source_as_of": "2024-02-13",
       "fiscal_period_end": "2022-12-31",
       "claim_type": "fact",
@@ -6486,7 +6492,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-25-000011",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820394+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877380+00:00",
       "source_as_of": "2025-02-12",
       "fiscal_period_end": "2023-12-31",
       "claim_type": "fact",
@@ -6503,7 +6509,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820402+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877389+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2024-12-31",
       "claim_type": "fact",
@@ -6520,7 +6526,7 @@
       "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
       "doc": "us-gaap:StockholdersEquity; 0001141391-26-000013",
       "accession": null,
-      "fetched_at": "2026-12-25T01:46:21.820406+00:00",
+      "fetched_at": "2026-12-29T03:59:47.877395+00:00",
       "source_as_of": "2026-02-11",
       "fiscal_period_end": "2025-12-31",
       "claim_type": "fact",

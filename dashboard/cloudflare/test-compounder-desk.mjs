@@ -33,6 +33,8 @@ const priceAt = (wanted, model = MODEL) => Desk.engine.priceFor(model, model.cas
 const decide = (more = {}) => Desk.decide({ model: MODEL, price: priceAt(10), price_as_of: "2027-03-09", today: NOW, newest: { period: "2026-12-31", filed: "2027-01-29" },
   reports: { loaded: true, read: NOW }, policy: POLICY, treasury: 4, owned: false, weight: 0, ...more });
 const plain = (value) => JSON.parse(JSON.stringify(value));
+/** What a reader sees of the line above the list. */
+const words = (html) => html.replace(/<[^>]*>/g, "");
 
 test("a model that is missing, overtaken, old or under review gives no opinion", () => {
   const reason = (more) => { const d = decide(more); assert.equal(d.state, "update"); assert.equal(d.return_pct, undefined); return d.reason; };
@@ -149,12 +151,12 @@ test("with confidence settings the state and the size follow how sure we are tha
   const at = (wanted, more = {}) => decide({ price: priceAt(wanted), policy: SURE, ...more }), sure = (wanted) => Desk.engine.confidence(wanted, SURE).sure;
   assert.equal(sure(9), 50, "a fair price is as likely dear as cheap"); assert.ok(sure(13) > sure(12) && sure(4) < 20);
   assert.ok(Math.abs(sure(12.1) - 72.57) < .01, "0.6 x 3.1 points over an error of 3.1 is 0.6 standard errors");
-  assert.deepEqual([at(9.2).state, at(9.2, { owned: true, weight: .02 }).state, at(9.2).reason], ["wait", "hold", "51% sure it is cheap. A buy needs 65%"]);
+  assert.deepEqual([at(9.2).state, at(9.2, { owned: true, weight: .02 }).state, at(9.2).reason], ["wait", "hold", "About 50% sure it is cheap. A buy needs 65%"]);
   const near = at(10.5);
-  assert.deepEqual([near.state, near.label, near.reason], ["near", "Nearly a buy", "61% sure it is cheap. A buy needs 65%"]); assert.equal(at(10.5, { owned: true, weight: .02 }).state, "near", "owned or not");
-  assert.match(at(10.95).reason, /^64% sure/, "never rounded up to a line it did not reach"); assert.equal(at(10.95).state, "near");
+  assert.deepEqual([near.state, near.label, near.reason], ["near", "Nearly a buy", "About 60% sure it is cheap. A buy needs 65%"]); assert.equal(at(10.5, { owned: true, weight: .02 }).state, "near", "owned or not");
+  assert.match(at(10.95).reason, /^About 60% sure/, "never rounded up to a line it did not reach"); assert.equal(at(10.95).state, "near");
   const level = (percent) => at(Desk.engine.returnFor(percent, SURE)).state; assert.deepEqual([level(54), level(56), level(64), level(66)], ["wait", "near", "near", "buy"]);
-  assert.deepEqual([at(11.1).state, at(11.1).reason], ["buy", "65% sure it is cheap. Size up to 2%"]);
+  assert.deepEqual([at(11.1).state, at(11.1).reason], ["buy", "About 65% sure it is cheap. Size up to 2%"]);
   assert.deepEqual([11.1, 12, 13, 13.8, 14.1, 19].map((r) => at(r).size), [2, 3.5, 4.5, 5.5, 6, 6], "it grows in half points and stops at the full size");
   assert.deepEqual([68.9, 69, 82.9, 83].map((percent) => at(Desk.engine.returnFor(percent, SURE)).size), [2.5, 3, 5.5, 6], "half of the way from 55% to 83% is half the size, and the full size starts at the level the page names");
   assert.ok(Math.abs(at(9).buy_price - priceAt(Desk.engine.returnFor(65, SURE))) < 1e-6); assert.equal(at(9).buy_price > at(9).result.full_price, true);
@@ -165,14 +167,14 @@ test("with confidence settings the state and the size follow how sure we are tha
 
 test("a holding within a quarter point of its size is not worth a trade", () => {
   const held = (weight) => decide({ price: priceAt(12), policy: SURE, owned: true, weight });
-  assert.equal(held(.012).reason, "71% sure it is cheap. Size up to 3.5%; you hold 1.2%"); assert.equal(held(.032).state, "buy");
-  assert.deepEqual([held(.0335).state, held(.0335).reason], ["hold", "71% sure it is cheap, but you hold 3.4% against a 3.5% limit"]); assert.equal(held(.09).state, "hold", "never a call to trim");
+  assert.equal(held(.012).reason, "About 70% sure it is cheap. Size up to 3.5%; you hold 1.2%"); assert.equal(held(.032).state, "buy");
+  assert.deepEqual([held(.0335).state, held(.0335).reason], ["hold", "About 70% sure it is cheap, but you hold 3.4% against a 3.5% limit"]); assert.equal(held(.09).state, "hold", "never a call to trim");
   assert.match(held(null).reason, /how much you hold is not known$/); assert.equal(held(null).state, "buy");
 });
 
 test("an older study is read with the same confidence, and an egregious price still comes first", () => {
   const study = decide({ model: null, policy: SURE, other: { return_pct: 12, buy_price: 100, as_of: "2027-02-01", label: "Owner study" } });
-  assert.deepEqual([study.state, study.reason], ["buy", "71% sure it is cheap. Size up to 3.5%"]);
+  assert.deepEqual([study.state, study.reason], ["buy", "About 70% sure it is cheap. Size up to 3.5%"]);
   const high = priceAt(9) * 3.05, bull = Desk.engine.outcome(MODEL, MODEL.cases.bull, high);
   assert.equal(decide({ price: high, policy: SURE, owned: true, weight: .05, treasury: bull + 1 }).state, "sell_review");
 });
@@ -302,6 +304,78 @@ test("a call from an old scan is not sold: it may have expired, or the price may
   assert.match(signal({ call: { expiry: NOW, strike: 120 } }).text, /the one in the last scan has expired/);
   assert.match(call({ price: 120 }).text, /the price has passed the \$120 strike/); assert.match(call({ price: null }).text, /no price/);
   assert.match(call({ currency: "CAD" }).text, /only calls in dollars are scanned/);
+});
+
+test("a call that could take the shares for less than a fair price is not sold", () => {
+  assert.equal(call({ fair_price: 121 }).text, "No call: the $120 strike is below a fair price"); assert.equal(call({ fair_price: 121 }).action, "none");
+  assert.equal(call({ fair_price: 120 }).action, "sell"); assert.equal(call({ fair_price: null }).action, "sell", "an older study has none");
+});
+
+const PUTS = [{ expiry: "2027-04-16", dte: 37, strike: 95, below_pct: 5, pays_pct: 14, report: false, liquid: true }, { expiry: "2027-04-16", dte: 37, strike: 90, below_pct: 10, pays_pct: 8.5, report: false, liquid: true },
+  { expiry: "2027-04-16", dte: 37, strike: 85, below_pct: 15, pays_pct: 5, report: false, liquid: true }, { expiry: "2027-04-16", dte: 37, strike: 80, below_pct: 20, pays_pct: 2.5, report: false, liquid: true }];
+const put = (more = {}) => Desk.putPlan({ state: "wait", puts: PUTS, as_of: "2027-03-09", holding: null, price: 100, buy_price: 88, currency: "USD", today: NOW, book: 1e6, weight: 0, size_at: () => 2, ...more });
+const all = (more) => PUTS.map((p) => ({ ...p, ...more }));
+test("a put is worth a look only at our price, well below the market, when it pays enough", () => {
+  assert.deepEqual([put().action, put().put.strike, put().cash], ["put", 85, 8500]); assert.equal(put().text, "Look at the Apr 16, 2027 $85 put. It pays about 5% a year");
+  assert.equal(put({ buy_price: 90 }).put.strike, 90, "the highest strike that still buys at our price"); assert.equal(put({ buy_price: 89.99 }).put.strike, 85);
+  assert.deepEqual([put({ buy_price: 84 }).action, put({ buy_price: 84 }).text], ["none", "No put: none at our price pays 4% a year"]); assert.equal(put({ buy_price: 40 }).text, "No put: none at our price pays 4% a year");
+  assert.deepEqual([put({ buy_price: 93 }).action, put({ buy_price: 93 }).text], ["order", "Set a buy order at the buy price"], "this close a plain order does as well");
+  assert.equal(put({ buy_price: 92 }).action, "put");
+  for (const state of ["buy", "update", "sell_review", null]) assert.deepEqual([put({ state }).action, put({ state }).text], ["none", ""]);
+  for (const more of [{ buy_price: null }, { price: null }, { price: 80 }]) assert.deepEqual([put(more).action, put(more).text], ["none", ""], "nothing to compare, or already at the price");
+  assert.equal(put({ state: "near" }).action, "put"); assert.equal(put({ state: "hold" }).action, "put");
+});
+
+test("a stock that is nearly a buy gets a buy order when no put will do, unless one is already sold", () => {
+  const near = (more) => { const p = put({ state: "near", ...more }); return [p.action, p.text, p.why]; }, order = "Set a buy order at the buy price";
+  assert.deepEqual(near({ buy_price: 84 }), ["order", order, "No put: none at our price pays 4% a year"]); assert.deepEqual(near({ puts: all({ liquid: false }) }), ["order", order, "No put: those at our price are thinly traded"]);
+  assert.deepEqual(near({ as_of: "2027-03-05" }), ["order", order, "No put: the last scan is from Mar 5, 2027"]); assert.deepEqual(near({ as_of: undefined }), ["order", order, "No put: the scan has no date"]);
+  assert.deepEqual(near({ currency: "CAD" }), ["order", order, ""]); assert.equal(near({ puts: all({ report: true }) })[0], "report");
+  const sold = { expiry: "2027-04-16", right: "P", strike: 85, contracts: -1 }, taken = "A put near our price is already sold", after = (option, more) => near({ buy_price: 94, holding: { options: [{ ...sold, ...option }] }, ...more });
+  assert.deepEqual(after({}).slice(0, 2), ["none", taken]); assert.deepEqual(after({}, { buy_price: 84 }).slice(0, 2), ["none", taken]); assert.deepEqual(after({}, { buy_price: 88 }).slice(0, 2), ["none", taken], "nor a second put");
+  assert.equal(after({ other: "AAA.B" })[0], "order", "that one buys another class"); assert.equal(after({ adjusted: true })[0], "order", "its strike is on other terms");
+  assert.equal(after({ strike: 84 })[0], "order", "more than 10% below our price it may never buy"); assert.equal(after({ expiry: "2027-03-17" })[0], "order", "a week left"); assert.equal(after({ expiry: "2027-03-18" })[0], "none");
+  const low = { buy_price: 92, puts: PUTS.slice(3).map((p) => ({ ...p, pays_pct: 6 })) };
+  assert.equal(after({ strike: 80 }, low)[0], "none", "the very put it would name"); assert.equal(after({ strike: 79 }, low)[0], "put");
+});
+
+test("nothing is suggested for a holding at its size, sold short, or with an option nobody can read", () => {
+  const enough = "Nothing to add: you hold the size we want at our price", said = (more) => { const p = put(more); return [p.action, p.text]; };
+  assert.deepEqual(said({ weight: .02 }), ["none", enough]); assert.deepEqual(said({ weight: .0175 }), ["none", enough], "a quarter point short is not worth a trade"); assert.equal(said({ weight: .017 })[0], "put");
+  assert.deepEqual(said({ weight: .02, buy_price: 95 }), ["none", enough], "nor an order"); assert.equal(said({ weight: .017, buy_price: 95 })[0], "order");
+  assert.deepEqual(said({ weight: .02, puts: all({ report: true }) }), ["none", enough], "nor a look after results");
+  assert.equal(said({ weight: .02, size_at: (at) => at <= 85 ? 4 : 2 })[0], "put", "a lower strike may allow more");
+  assert.equal(said({ weight: .017, buy_price: 95, size_at: (at) => at < 95 ? 2 : 1.5 })[0], "order", "rounding at the buy price itself costs nothing"); assert.equal(said({ size_at: () => 0 })[0], "put", "nothing held is never enough");
+  for (const buy_price of [88, 95]) {
+    assert.deepEqual(said({ buy_price, holding: { shares: -100, options: [] } }), ["none", "No put: the broker feed shows a short position"]);
+    assert.deepEqual(said({ buy_price, holding: { shares: 0, options: [{ unread: true, contracts: -1 }] } }), ["none", "No put: an option on this stock could not be read"]);
+  }
+  assert.equal(said({ holding: { shares: 0, options: [{ unread: true, contracts: -1, other: "AAA.B" }] } })[0], "put");
+});
+
+test("a put says when positions are out of sight and when it is shorter than the ones tested", () => {
+  assert.equal(put().unsure, ""); assert.equal(put({ stale: true }).unsure, "Positions are out of date");
+  for (const more of [{ weight: null }, { book: null }]) for (const buy_price of [88, 95]) assert.equal(put({ buy_price, ...more }).unsure, "How much you hold is not known");
+  assert.equal(put().short, null); assert.equal(put({ puts: all({ expiry: "2027-04-07" }) }).short, null, "four weeks"); assert.equal(put({ puts: all({ expiry: "2027-04-06" }) }).short, 27);
+});
+
+test("a put waits for results, for a new scan and for a market in it", () => {
+  const later = put({ puts: all({ report: true }), reports: { day: "2027-04-06", estimate: false } });
+  assert.deepEqual([later.action, later.text], ["report", "Look again after results on Apr 6, 2027. A put at our price pays about 5% a year"]);
+  assert.match(put({ puts: all({ report: true }), reports: { day: "2027-04-06", estimate: true } }).text, /after results around Apr 6, 2027\./); assert.match(put({ puts: all({ report: true }), reports: null }).text, /^Look again after results\. A put/);
+  assert.equal(put({ puts: all({ liquid: false }) }).text, "No put: those at our price are thinly traded");
+  assert.equal(put({ as_of: "2027-03-06" }).action, "put", "a long weekend"); assert.equal(put({ as_of: "2027-03-05" }).text, "No put: the last scan is from Mar 5, 2027");
+  assert.equal(put({ puts: undefined }).text, "No put: not in the last scan"); assert.equal(put({ puts: all({ expiry: NOW }) }).action, "none", "it expires today");
+  assert.deepEqual([put({ currency: "CAD" }).action, put({ currency: "CAD" }).text], ["none", ""]); assert.equal(put({ currency: "CAD", buy_price: 95 }).action, "order", "an order works in any currency");
+});
+
+test("a put larger than the position we would hold is shown, and says so", () => {
+  assert.equal(put().over, false, "$8,500 of a million"); assert.equal(put({ book: 3e5 }).over, true, "2.8% against 2%"); assert.equal(put({ book: 3e5 }).action, "put");
+  assert.equal(put({ weight: .015 }).over, true, "what is held counts"); assert.equal(put({ weight: null }).over, false); assert.equal(put({ book: 0 }).over, false); assert.equal(put({ book: 3e5, size_at: () => null }).over, false);
+  const sold = { expiry: "2027-04-16", right: "P", strike: 90, contracts: -2 }, plan = put({ holding: { shares: 0, options: [{ ...sold, strike: 75 }, { ...sold, contracts: 1 }, { ...sold, expiry: "2027-03-05" }, { ...sold, right: "C" }] } });
+  assert.deepEqual(plain(plan.open.map((o) => [o.sold, o.cash, o.in_the_money])), [[2, 15000, false]], "bought and expired puts, and calls, are not counted"); assert.equal(plan.over, true, "$23,500 with the two already sold");
+  assert.equal(put({ price: 89, holding: { options: [sold] } }).open[0].in_the_money, true);
+  for (const more of [{ adjusted: true }, { other: "AAA.B" }, { currency: "CAD" }]) assert.equal(put({ price: 89, holding: { options: [{ ...sold, ...more }] } }).open[0].in_the_money, null);
 });
 
 test("calls already sold count against the cover, and one about to be assigned is flagged", () => {
@@ -444,9 +518,9 @@ test("one row joins the state, the price to buy at, the measures, the position a
   const columns = View.columns([r]), cell = (id) => columns.find((c) => c.id === id).html(r);
   assert.deepEqual(plain(columns.map((c) => c.id)), plain(View.IDS));
   assert.match(cell("cd-state"), /cd-hold">Hold<.*Returns 9\.5% a year, needs 11%.*Draft model, results to Dec 31, 2026.*Warning: operating margin down &lt;4&gt; points/s);
-  assert.match(cell("cd-price"), /Buy below \$\d+\.\d\d<\/small><small>\d+(\.\d)?% lower/); assert.doesNotMatch(cell("cd-price"), /Price from/);
+  assert.match(cell("cd-price"), /Buy below about \$\d+<\/small><small>\d+% lower/); assert.doesNotMatch(cell("cd-price"), /Price from/);
   assert.match(cell("cd-return"), /^9\.5%<small>−?\d+\.\d% to \d+\.\d%/);
-  assert.match(cell("cd-call"), /39\.7% of the book<small>Sold 2 × Apr 16, 2027 \$120\.00 call/);
+  assert.match(cell("cd-call"), /^<span class="cd-todo cd-idle">Nothing now<\/span><small>39\.7% of the book<\/small><small>Sold 2 × Apr 16, 2027 \$120\.00 call/);
   assert.match(cell("cd-new-capital"), /^Over 100%<small>needs little capital/, "three digits of return on capital say nothing");
   assert.match(cell("cd-priced-in"), /we assume 8\.0%/);
   assert.match(cell("cd-estimates"), /^−1\.[23]%<small>1 raised, 4 cut/);
@@ -461,8 +535,8 @@ test("buys come first, then the closest to a buy, then names without a current m
   const state = View.columns(rows)[0], order = window.ResearchData.sort(rows, [state], [["cd-state", 1]]).map((r) => r.ticker);
   assert.deepEqual(plain(order), ["3BBB", "2BBB", "1AAA", "0CCC"]);
   const text = View.summary(rows);
-  assert.match(text, /4 compounders<\/strong> · 1 to buy · 1 within 10% of a buy · 0 calls worth selling · 1 without a current model/);
-  assert.match(text, /Prices Mar 9 · Estimates Mar 8 · Rates Mar 9 · Calls Mar 9 · Positions Mar 9</);
+  assert.match(text, /<span class="cd-act">1 to buy \(BBB\)<\/span> · .* · 0 puts worth a look · /, "what there is to do stands out"); assert.match(words(text), /4 compounders · 1 to buy \(BBB\) · 1 within 10% of a buy · 0 puts worth a look · 0 calls worth selling · 1 without a current model/);
+  assert.match(text, /Prices Mar 9 · Estimates Mar 8 · Rates Mar 9 · Options Mar 9 · Positions Mar 9</);
 });
 
 test("the line above the list dates every feed, marks a late one, and names who reports next", async () => {
@@ -471,7 +545,7 @@ test("the line above the list dates every feed, marks a late one, and names who 
   const fine = await text({ ...scan(), "data/compounder_measures.json": { ...MEASURES, as_of: "2027-03-08" } });
   assert.match(fine, /Results read Mar 8 · /); assert.doesNotMatch(fine, /late|cd-warn/); assert.match(fine, /Next to report: BBB Apr 20, AAA Apr 27</, "only companies with a model, the first to come first");
   const late = await text({ ...scan({ trading_date: "2027-03-01" }), "data/compounder_measures.json": { ...MEASURES, as_of: "2026-12-30" } });
-  assert.match(late, /<span class="cd-warn">Results read Dec 30, 2026, late<\/span>/, "with its year when that is not this one"); assert.match(late, /<span class="cd-warn">Calls Mar 1, late<\/span>/); assert.match(late, /· Estimates Mar 8 ·/);
+  assert.match(late, /<span class="cd-warn">Results read Dec 30, 2026, late<\/span>/, "with its year when that is not this one"); assert.match(late, /<span class="cd-warn">Options Mar 1, late<\/span>/); assert.match(late, /· Estimates Mar 8 ·/);
   const old = await text({ "/api/compounder-desk": { ...DESK, estimates: { ...DESK.estimates, as_of: "2027-02-26" }, rates: { ...DESK.rates, rows: DESK.rates.rows.map((r) => ({ ...r, as_of: "2027-03-03" })) } }, "/api/v2/portfolio/book?owner=drew": { ...book(), snapshot: { session_date: "2027-03-05", stale: true } },
     "data/darwin_cc.json": { schema: "darwin_cc.v2", trading_date: "2027-03-09", names: [{ symbol: "AAA", status: "ok", next_earnings: "2027-03-09" }] } }, "2027-03-04");
   for (const feed of ["Prices Mar 4", "Estimates Feb 26", "Rates Mar 3", "Positions Mar 5"]) assert.match(old, new RegExp(`<span class="cd-warn">${feed}, late</span>`)); assert.doesNotMatch(old, /Next to report/, "a date that has passed is not the next one");
@@ -480,12 +554,64 @@ test("the line above the list dates every feed, marks a late one, and names who 
 test("with confidence settings the list shows the likely range and counts what is nearly a buy", async () => {
   const { View } = await filled({ "/api/compounder-desk": { ...DESK, policy: SURE } });
   const rows = [[9.2, "AAA"], [10.5, "BBB"], [12, "BBB"]].map(([wanted, t]) => ({ ticker: t, desk: View.row(quote(t, priceAt(wanted))) })), columns = View.columns(rows), html = (id, r) => columns.find((c) => c.id === id).html(r);
-  assert.match(View.summary(rows), /1 to buy · 1 nearly a buy · 0 calls/); assert.doesNotMatch(View.summary(rows), /within 10%/); assert.match(View.summary(rows), /cd-key.*Likely return above 9% a year, what a fair price gives/);
+  assert.match(words(View.summary(rows)), /1 to buy \(BBB\) · 1 nearly a buy \(BBB\) · 0 puts worth a look · 0 calls/); assert.doesNotMatch(View.summary(rows), /within 10%/); assert.match(View.summary(rows), /cd-key.*Likely return above 9% a year, what a fair price gives/);
   assert.equal(columns.find((c) => c.id === "cd-return").label, "Likely return a year"); assert.match(columns[0].help, /Buy from 65%, nearly a buy from 55%, full size at 83%/);
   const cell = html("cd-return", rows[2]);
-  assert.match(cell, /aria-label="Likely 6\.8% to 14\.8% a year, against 9% at a fair price"/); assert.match(cell, /<i style="left:34\.1%;width:10\.9%"><\/i><i class="cd-above" style="left:45\.0%;width:28\.9%"><\/i>/, "split at 9% on a scale to 20%");
-  assert.match(cell, /cd-span">6\.8% to 14\.8%<\/span><small>Base case 12\.0%/); assert.match(html("cd-state", rows[1]), /cd-near">Nearly a buy</);
+  assert.match(cell, /aria-label="Likely 7% to 15% a year, against 9% at a fair price"/); assert.match(cell, /<i style="left:34\.1%;width:10\.9%"><\/i><i class="cd-above" style="left:45\.0%;width:28\.9%"><\/i>/, "split at 9% on a scale to 20%");
+  assert.match(cell, /cd-span">7% to 15%<\/span><small>Base case 12%/); assert.match(html("cd-state", rows[1]), /cd-near">Nearly a buy</);
   const order = [...rows].sort((a, b) => columns[0].value(a) - columns[0].value(b)).map((r) => r.desk.decision.state); assert.deepEqual(order, ["buy", "near", "hold"]);
+});
+
+test("only a confirmed model puts a put on the page, and the line above the list names every idea", async () => {
+  const price = Math.round(priceAt(9)), buy = priceAt(Desk.engine.returnFor(65, SURE)), strike = Math.floor(Math.min(buy, price * .92)), next = { next_earnings: "2027-04-06", earnings_estimate: false };
+  const answers = (more, status = "confirmed") => ({ "/api/compounder-desk": { ...DESK, policy: SURE, models: { AAA: { ...MODEL, status }, BBB: { ...MODEL, ticker: "BBB", status } } },
+    "data/darwin_cc.json": { schema: "darwin_cc.v2", trading_date: "2027-03-09", names: ["AAA", "BBB"].map((symbol) => ({ symbol, status: "ok", calls: [], ...next, puts: [{ expiry: "2027-04-16", dte: 37, strike, below_pct: 10, pays_pct: 5.5, report: false, liquid: true, ...more }] })) } });
+  const shown = async (...args) => { const { View } = await filled(answers(...args)), r = { ticker: "BBB", desk: View.row(quote("BBB", price)) }, columns = View.columns([r]), column = columns.find((c) => c.id === "cd-call"); return { cell: column.html(r), rank: column.value(r), line: words(View.summary([r])), page: View.sectionHTML(quote("BBB", price), h) }; };
+  const now = await shown({});
+  assert.match(now.cell, new RegExp(`^<span class="cd-act cd-todo">Look at the Apr 16, 2027 \\$${strike} put\\. It pays about 5\\.5% a year</span><small>Sets aside \\$[\\d,]+ a contract`));
+  assert.match(now.line, /0 to buy · 1 put worth a look \(BBB\)/); assert.match(now.page, /<h4>While waiting to buy<\/h4><p class="cd-act">Look at the Apr 16, 2027/);
+  const later = await shown({ report: true });
+  assert.match(later.cell, /^<span class="cd-todo cd-idle">Nothing now<\/span><small>Look again after results on Apr 6, 2027/); assert.match(later.line, /0 puts worth a look · 1 put to look at after results \(BBB\)/); assert.ok(later.rank > now.rank);
+  const draft = await shown({}, "draft");
+  assert.equal(draft.cell, "—"); assert.match(draft.line, /0 puts worth a look/); assert.doesNotMatch(draft.page, /While waiting to buy/);
+});
+
+test("the page hands the put rule the book, the scan's date, the exchange rate and the puts already sold", async () => {
+  const price = Math.round(priceAt(9)), strike = Math.floor(Math.min(priceAt(Desk.engine.returnFor(65, SURE)), price * .92)), big = row("ETF", "STK", 1000, 9e7);
+  const shown = async ({ positions = [big], stale = false, trading_date = "2027-03-09", expiry = "2027-04-16", model = {}, times = 1, answers = {}, t = {} } = {}) => {
+    const p = await filled({ "/api/compounder-desk": { ...DESK, policy: SURE, models: { BBB: { ...MODEL, ticker: "BBB", status: "confirmed", ...model } } }, "/api/v2/portfolio/book?owner=drew": { ...book(), positions, snapshot: { session_date: "2027-03-09", stale } },
+      "data/darwin_cc.json": { schema: "darwin_cc.v2", trading_date, names: [{ symbol: "BBB", status: "ok", calls: [], puts: [{ expiry, dte: 37, strike: strike * times, below_pct: 10, pays_pct: 5.5, report: false, liquid: true }] }] }, ...answers });
+    const asked = quote("BBB", price * times, t), r = { ticker: "BBB", desk: p.View.row(asked) };
+    return { put: r.desk.put, cell: words(p.View.columns([r]).find((c) => c.id === "cd-call").html(r).replace(/<small>/g, " | ")), line: words(p.View.summary([r])), page: words(p.View.sectionHTML(asked, h).replace(/<\/p>/g, " | ")) };
+  };
+  const sets = `Sets aside \\$${(100 * strike).toLocaleString("en-US")} a contract`;
+  const wide = await shown(); assert.match(wide.cell, new RegExp(`${sets}$`), "one contract is little in a book this size"); assert.doesNotMatch(wide.line, /puts sold/);
+  const narrow = await shown({ positions: [row("ETF", "STK", 1, 90000)] }); assert.match(narrow.cell, new RegExp(`${sets}, more than the size we would hold$`)); assert.match(narrow.page, /more than the size we would hold\./);
+  assert.match((await shown({ stale: true })).cell, /a contract\. Positions are out of date$/);
+  const blind = await shown({ answers: { "/api/v2/portfolio/book?owner=drew": { __status: 500, __body: {} } } }); assert.match(blind.cell, /a contract\. How much you hold is not known$/); assert.match(blind.page, /How much you hold is not known\./);
+  assert.match((await shown({ t: { owned: { role: "long" } } })).cell, /How much you hold is not known/, "on the holdings list, and not in the broker feed");
+  assert.match((await shown({ expiry: "2027-03-26" })).cell, /a contract\. 16 days to run, and the test behind puts held about 35$/);
+  assert.equal((await shown({ trading_date: "2027-03-01" })).put.why ?? (await shown({ trading_date: "2027-03-01" })).put.text, "No put: the last scan is from Mar 1, 2027");
+  const pounds = await shown({ model: { currency: "GBP", fx: 2 }, times: 2, positions: [row("ETF", "STK", 1000, 2e6)] }); assert.equal(pounds.put.action, "put"); assert.equal(pounds.put.over, false, "the size allowed is read at the strike in pounds");
+  const held = await shown({ positions: [big, row("BBB", "STK", 40000, 9e6)] }); assert.equal(held.put.text, "Nothing to add: you hold the size we want at our price"); assert.match(held.page, /Nothing to add/); assert.match(held.cell, /^Nothing now/);
+  const code = `BBB   270416P${String(1000 * strike).padStart(8, "0")}`, sold = await shown({ positions: [big, { ...row("BBB", "OPT", -2, -300, { local: code }), multiplier_decimal: "150" }] }), owed = `\\$${(300 * strike).toLocaleString("en-US")}`;
+  assert.match(sold.cell, new RegExp(`^Nothing now \\| A put near our price is already sold \\| Sold 2 × Apr 16, 2027 \\$${strike}\\.00 put: ${owed} if assigned`)); assert.match(sold.line, new RegExp(`puts sold set aside ${owed}`));
+});
+
+test("the page never offers a call below the model's fair price", async () => {
+  const fair = priceAt(9), price = priceAt(9.6), text = async (strike) => {
+    const { View } = await filled({ "/api/v2/portfolio/book?owner=drew": { ...book(), positions: [row("AAA", "STK", 400, 40000)] }, "data/darwin_cc.json": { schema: "darwin_cc.v2", trading_date: "2027-03-09", names: [{ symbol: "AAA", status: "ok", score: 4, calls: [{ expiry: "2027-04-16", strike, cover_pct: 50 }] }] } });
+    return View.row(quote("AAA", price)).call.text;
+  };
+  const low = Math.floor(fair); assert.ok(low > price);
+  assert.equal(await text(low), `No call: the $${low} strike is below a fair price`); assert.match(await text(low + 1), /^Sell 2 × Apr 16, 2027/);
+});
+
+test("a price to buy at is shown without digits the model cannot know", async () => {
+  const { View } = await filled(), cell = (wanted, times) => { const r = { desk: View.row(quote("BBB", priceAt(wanted))) }; return View.columns([r]).find((c) => c.id === "cd-price").html(r); };
+  assert.match(cell(9), /Buy below about \$\d+<\/small>/); assert.doesNotMatch(cell(9), /Buy below about \$\d+\.\d/);
+  const cheap = await filled({ "/api/compounder-desk": { ...DESK, models: { BBB: { ...MODEL, ticker: "BBB", cash_ps: .4 } } } }), small = { ...MODEL, cash_ps: .4 }, r = { desk: cheap.View.row(quote("BBB", priceAt(9, small))) };
+  assert.match(cheap.View.columns([r]).find((c) => c.id === "cd-price").html(r), /Buy below about \$\d\.\d0</, "dimes under $20");
 });
 
 test("the page covers less of a stock that is nearly a buy, and none of one that is cheap enough to buy", async () => {
@@ -497,7 +623,7 @@ test("a model that needs an update gives no price to buy at and does not say how
   const later = (cash) => ({ ...MEASURES, companies: { AAA: { ...MEASURES.companies.AAA, period: "2027-02-28", newest_report: { period: "2027-02-28", filed: "2027-03-08" }, trail: [point("2026-12-31", 5.1, 1000), point("2027-02-28", cash, 1010)] } } });
   for (const policy of [SURE, POLICY]) {
     const shown = async (cash) => (await filled({ "/api/compounder-desk": { ...DESK, policy: { ...policy, models: { ...policy.models, carry: { cash_pct: 10, sales_pct: 5 } } } }, "data/compounder_measures.json": later(cash) })).View.sectionHTML(quote("AAA", priceAt(12)), h);
-    const fits = await shown(5.2), refused = await shown(4.1), money = (label) => +new RegExp(`${label}[^<]*</dt><dd>\\$([\\d.]+)<`).exec(fits)[1];
+    const fits = await shown(5.2), refused = await shown(4.1), money = (label) => +new RegExp(`${label}[^<]*</dt><dd>About \\$([\\d.]+)<`).exec(fits)[1];
     assert.ok(money("Full size below") < money("Buy below"), "the full size asks for a lower price");
     assert.match(refused, /Needs update.*Cash a share changed −19\.6% in the results to Feb 28, 2027/s); assert.match(refused, /Return a year<\/th>/, "its returns help to redo it"); assert.match(refused, /Growth the price needs for 9% a year/);
     assert.doesNotMatch(refused, /How sure we are|Likely return|Buy below|Full size below/);
@@ -510,7 +636,7 @@ test("the company page says how sure we are, when results were taken in and when
     "data/darwin_cc.json": { schema: "darwin_cc.v2", trading_date: "2027-03-09", names: [{ symbol: "AAA", status: "ok", next_earnings: "2027-05-27", earnings_estimate: true }] } });
   const html = View.sectionHTML(quote("AAA", priceAt(12)), h);
   assert.match(html, /Made Feb 1, 2027 from results to Dec 31, 2026\. Brought forward to Feb 28, 2027: sales a share changed \+1\.0% and cash a share \+2\.0%, so its cash moves \+1\.5%\. It expected \+\d\.\d%\. Next report: about May 27, 2027\./);
-  assert.equal(+/How sure we are that it is cheap<\/dt><dd>(\d+)%/.exec(html)[1], Math.floor(View.row(quote("AAA", priceAt(12))).decision.trust.sure), "rounded down here too"); assert.match(html, /Buy below, where we are 65% sure/); assert.match(html, /Full size below, at 83% sure/); assert.match(html, /It counts 60% of the gap/);
+  assert.match(html, /How sure we are that it is cheap<\/dt><dd>About 70%/, "71.9% is not a figure anyone can know"); assert.match(html, /Buy below, where we are 65% sure/); assert.match(html, /Full size below, at 83% sure/); assert.match(html, /It counts 60% of the gap/);
   assert.match(html, /\$5\.00 of cash a share on 100m shares\. From the cover\. Brought forward to Feb 28, 2027: \$5\.07\./, "the lines above it add up to the first figure");
   assert.match(View.columns([{ desk: View.row(quote("AAA", priceAt(12))) }])[0].html({ desk: View.row(quote("AAA", priceAt(12))) }), /Draft model, brought forward to Feb 28, 2027/);
   assert.match((await filled()).View.sectionHTML(quote("AAA", priceAt(12)), h), /A description, not a signal/, "as before without the settings");
@@ -582,8 +708,8 @@ test("calls already sold are shown for a stock whose shares are not in the feed"
   const near = { positions: [row("BBB", "OPT", -2, -900, { local: "BBB   270312C00050000" })] };
   const { View } = await filled({ "/api/v2/portfolio/book?owner=drew": { ...book(), ...near } }), r = { ticker: "BBB", desk: View.row(quote("BBB", priceAt(9))) };
   assert.equal(r.desk.owned, false);
-  assert.match(View.columns([r]).find((c) => c.id === "cd-call").html(r), /^Not in the broker feed<small class="cd-warn">Sold 2 × Mar 12, 2027 \$50\.00 call: in the money, buy it back/);
-  assert.match(View.summary([r]), /1 call to buy back/); assert.match(View.sectionHTML(quote("BBB", priceAt(9)), h), /The shares are not in the broker feed\..*Sold 2 ×.*No new call/s);
+  assert.match(View.columns([r]).find((c) => c.id === "cd-call").html(r), /^<span class="cd-act cd-todo">Buy back a call that is in the money<\/span><small>Not in the broker feed<\/small><small class="cd-warn">Sold 2 × Mar 12, 2027 \$50\.00 call: in the money, buy it back/);
+  assert.match(View.summary([r]), /<span class="cd-act">1 call to buy back<\/span>/); assert.match(View.sectionHTML(quote("BBB", priceAt(9)), h), /The shares are not in the broker feed\..*Sold 2 ×.*No new call/s);
 });
 
 test("only a reviewed forecast can stand in for a model", async () => {

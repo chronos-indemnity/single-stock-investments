@@ -33,6 +33,10 @@ Inputs
     outside the index in _system/data/darwin_cc/extra_names.json. Medians, coverage and the ranked
     list use index members only, because that is the group the evidence comes from
 
+For followed names the output also lists puts 5% to 30% below the price, for someone waiting to buy the
+stock lower. The file is public, so it lists every strike and never says which one is wanted. The
+Compounders page picks that in the browser, against a private price (putPlan in dashboard/compounder-desk.js).
+
 Output: dashboard/data/darwin_cc.json -- derived values only (scores, flags, strikes, rounded premium
 and value as % of price). No raw bid/ask/IV/open-interest tables are written: vendor datasets
 may not be copied to public exports (_system/trading/portfolio_hub/MARKET_DATA_SOURCES.md).
@@ -56,7 +60,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from darwin_nasdaq import fetch_nasdaq, quote_window
-from darwin_monthly import SOURCE as MONTHLY, fetch_monthly
+from darwin_monthly import SOURCE as MONTHLY, fetch_monthly, monthly_expiry
 from market_sessions import completed_session
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -65,6 +69,7 @@ EXTRA_NAMES = ROOT / "_system/data/darwin_cc/extra_names.json"
 TECHNICALS = ROOT / "dashboard/data/technical_signals.json"
 UNIVERSE = ROOT / "_system/reference/market-data/index/sp500_constituents.json"
 OUTPUT = ROOT / "dashboard/data/darwin_cc.json"
+ROSTER = ROOT / "dashboard/data/compounders.json"
 
 NASDAQ_URL = "https://api.nasdaq.com/api/calendar/earnings?date={day}"
 USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -98,6 +103,9 @@ CONDITIONS = ("low_beta", "rich_call_skew", "iv_above_forecast", "near_52w_high"
 # Why a call is not worth selling, in the order the checks run. A name reports the check that its
 # best candidate failed, so "no call" always comes with a reason.
 GATES = ("score", "earnings", "evidence", "thin", "value")
+PUT_DAYS = (14, 46)            # to the expiry. The test behind the puts was run at about 35
+PUT_BELOW_PCT = (5, 30)        # how far under the price a strike may lie
+PUT_LOWEST_PAY = 1.0           # percent a year on the cash set aside. Less is not worth a line
 OCC = re.compile(r"^(?P<root>.+?)(?P<yy>\d{2})(?P<mm>\d{2})(?P<dd>\d{2})(?P<cp>[CP])(?P<strike>\d{8})$")
 
 
@@ -620,14 +628,47 @@ def cover_pct(value_bp: float, dte: int) -> int:
     return int(min(max(share, 0.0), 1.0) * 10 + 0.5) * 10
 
 
+def put_ladder(rows: list[dict], spot: float, today: date, next_earnings: str | None, unread: str | None) -> list[dict]:
+    """Puts below the price at one expiry, dearest strike first.
+
+    The expiry is the standard monthly one when it is 30 to 38 days out, so that the paper record finds its puts.
+    Otherwise it is the nearest to 35 days. The Yahoo chains hold one monthly expiry, which can be as near as 14.
+
+    ``pays_pct`` is what the bid earns a year on the cash set aside, after commission and rounded down to half a
+    point. It comes on top of the interest on that cash. The bid is first rounded to 5 bp of the stock price, as in
+    the paper record, so that no quote can be worked out from it. ``report`` marks results due before the expiry.
+    ``bid`` is raw, so build_payload drops it before anything is published.
+    """
+    puts = [r for r in rows if r["right"] == "P" and PUT_DAYS[0] <= r["dte"] <= PUT_DAYS[1]]
+    if not puts:
+        return []
+    listed, monthly, window = {r["dte"] for r in puts}, monthly_expiry(today), TENORS["35d"]
+    month = (monthly - today).days if monthly else None
+    dte = month if month in listed and window[0] <= month <= window[1] else min(listed, key=lambda d: (abs(d - 35), d))
+    out = []
+    for r in sorted((r for r in puts if r["dte"] == dte), key=lambda r: -r["strike"]):
+        below, expiry = 100 * (1 - r["strike"] / spot), r["expiry"].isoformat()
+        bid = _round_to(r["bid"] / spot, .0005) * spot
+        pays = 100 * (bid - COMMISSION) / r["strike"] * 365 / dte
+        if not PUT_BELOW_PCT[0] <= below <= PUT_BELOW_PCT[1] or pays < PUT_LOWEST_PAY:
+            continue
+        due = today.isoformat() <= next_earnings <= expiry if next_earnings else unread is not None and unread <= expiry
+        out.append({"expiry": expiry, "dte": dte, "strike": r["strike"], "below_pct": round(below), "pays_pct": math.floor(2 * pays) / 2,
+                    "report": due, "liquid": r["oi"] >= LIQUID_OPEN_INTEREST and r["rel_spread"] <= LIQUID_REL_SPREAD, "bid": r["bid"]})
+    return out
+
+
 def _round_to(x: float, step: float) -> float:
     return round(round(x / step) * step, 4)
 
 
 def build_payload(universe: list[str], technicals: dict, chains: dict[str, dict], earnings: dict[str, str],
                   lookup: dict, *, today: date, now: datetime, earnings_meta: dict | None = None,
-                  extra: list[str] | tuple = (), reference: list | None = None) -> dict:
+                  extra: list[str] | tuple = (), reference: list | None = None,
+                  followed: set[str] | frozenset = frozenset(), put_reference: list | None = None) -> dict:
     """Score index members and, against the same medians, the followed names outside the index.
+
+    ``followed`` names get a list of puts. ``put_reference`` collects those with their raw bids, like ``reference``.
 
     ``reference`` collects every 35-day call as the rule judged it, for the paper record
     (covered_call_paper.py). It holds raw bids, so it is never written into the repository.
@@ -665,6 +706,11 @@ def build_payload(universe: list[str], technicals: dict, chains: dict[str, dict]
             rec["_spot"], rec["_rejected"] = spot, listed - len(rows)
             rec["_atm_iv"], rec["_skew"] = name_skew(rows, spot)
             rec["_calls"] = candidate_calls(rows, spot)
+            if _norm(sym) in followed:
+                ladder = put_ladder(rows, spot, today, rec["next_earnings"], unread)
+                rec["puts"] = [{k: v for k, v in put.items() if k != "bid"} for put in ladder]
+                if put_reference is not None:
+                    put_reference.extend({**put, "symbol": sym, "stock": spot} for put in ladder)
             for c in rec["_calls"]:
                 c["iv_fc"] = c["iv"] / rec["_vol"]
             if not rec["_calls"]:
@@ -754,6 +800,8 @@ def build_payload(universe: list[str], technicals: dict, chains: dict[str, dict]
         if "calls" in n:
             row.update(score=n["score"], conditions=n["conditions"], calls=n["calls"],
                        vetoed_calls=n["vetoed_calls"], blocked=n["blocked"])
+        if "puts" in n:
+            row["puts"] = n["puts"]
         out_names.append(row)
     hist = {str(s): sum(1 for n in members if n.get("score") == s) for s in range(5)}
     coverage = len(members) / max(len(universe), 1)
@@ -814,8 +862,14 @@ def load_extra() -> list[str]:
     return sorted({str(t).strip().upper() for t in doc["tickers"]})
 
 
-def session_catchup_due(now, path=OUTPUT):
-    """Use a completed supervisor run only to catch a missed live session."""
+def load_followed(extra: list[str]) -> set[str]:
+    """The quality watchlist and the reviewed names outside the index: the stocks we might want to buy lower."""
+    return {_norm(c["ticker"]) for c in json.loads(ROSTER.read_text(encoding="utf-8"))["companies"]} | {_norm(s) for s in extra}
+
+
+def session_catchup_due(now, path=OUTPUT, refresh=None):
+    """Whether a run that starts now, at no planned time, should scan: the market is open and today has no good
+    scan yet. With ``refresh``, also when today's scan is older than that."""
     from market_sessions import NEW_YORK, session_close
     if not quote_window(now):
         return False
@@ -827,9 +881,10 @@ def session_catchup_due(now, path=OUTPUT):
         prior = json.loads(Path(path).read_text(encoding="utf-8"))
         u = prior["universe"]
         at = datetime.fromisoformat(prior["generated_at"].replace("Z", "+00:00"))
-        return not (prior["trading_date"] == str(day) and at.tzinfo is not None
-                    and at <= now and at.astimezone(NEW_YORK).date() == day
-                    and u["count"] > 0 and MIN_COVERAGE * u["count"] <= u["scored"] <= u["count"])
+        good = (prior["trading_date"] == str(day) and at.tzinfo is not None
+                and at <= now and at.astimezone(NEW_YORK).date() == day
+                and u["count"] > 0 and MIN_COVERAGE * u["count"] <= u["scored"] <= u["count"])
+        return not good or refresh is not None and now - at >= refresh
     except (FileNotFoundError, KeyError, AttributeError, ValueError, TypeError):
         return True
 
@@ -915,8 +970,9 @@ def main(argv=None) -> int:
               f"signal, fetched {meta['fetched_at']} ({meta['age_hours']}h old, limit "
               f"{FALLBACK_MAX_AGE.total_seconds() / 3600:.0f}h)", flush=True)
     reference: list[dict] = []
+    puts: list[dict] = []
     payload = build_payload(universe, technicals, chains, earnings, lookup, today=today, now=now,
-                            earnings_meta=meta, extra=extra, reference=reference)
+                            earnings_meta=meta, extra=extra, reference=reference, followed=load_followed(extra), put_reference=puts)
     payload["technical_inputs"] = model_source
     listing = json.loads(UNIVERSE.read_text(encoding="utf-8"))
     if listing.get("verification") and set(listing["tickers"]) == set(universe):
@@ -936,7 +992,7 @@ def main(argv=None) -> int:
     Path(args.output).write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
     if args.reference:
         Path(args.reference).write_text(json.dumps({"trading_date": payload["trading_date"], "generated_at": payload["generated_at"],
-                                                    "coverage": cov, "failed_days": meta.get("failed_days") or [], "rows": reference}), encoding="utf-8")
+                                                    "coverage": cov, "failed_days": meta.get("failed_days") or [], "rows": reference, "puts": puts}), encoding="utf-8")
     print(f"wrote {args.output}: scored {payload['universe']['scored']}, top {len(payload['top'])}, "
           f"scores {payload['score_histogram']}", flush=True)
     return 0

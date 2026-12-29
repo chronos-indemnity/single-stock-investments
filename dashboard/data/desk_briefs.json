@@ -1,6 +1,6 @@
 {
   "schema_version": "desk_briefs.v1",
-  "generated_at": "2026-12-28T17:36:05Z",
+  "generated_at": "2026-12-29T16:09:21Z",
   "caption": "Ranked output from the Magis desk bots, one brief per desk per day, filed by pull request and checked by schema. A brief is research only: it carries no authority, sizes nothing, and never enters a base IRR. The one number on each row is the dashboard's or the filing's, not the bot's.",
   "desks": [
     {
@@ -9,7 +9,7 @@
       "owner": "drew",
       "author": "grok-drew-special-situations",
       "as_of": "2026-10-29",
-      "age_hours": 1457.6,
+      "age_hours": 1480.2,
       "stale": true,
       "path": "_system/data/desk_briefs/special_situations/2026-10-29.json",
       "items": [
@@ -141,167 +141,92 @@
       "desk_label": "Activism",
       "owner": "drew",
       "author": "grok-drew-activism",
-      "as_of": "2026-12-21",
-      "age_hours": 185.6,
-      "stale": true,
-      "path": "_system/data/desk_briefs/activism/2026-12-21.json",
+      "as_of": "2026-12-29",
+      "age_hours": 16.2,
+      "stale": false,
+      "path": "_system/data/desk_briefs/activism/2026-12-29.json",
       "items": [
         {
-          "ticker": "PCYO",
-          "headline": "Maran and Pure Cycle both filed DEFC14A for the 2027 annual meeting; Maran holds 14.7% and a 5-nominee control slate",
-          "one_number": "2027-02-10 meeting (record 2026-12-16); 14.7% / 5-nominee slate",
-          "lane": "proxy",
-          "evidence": [
-            {
-              "kind": "filing",
-              "ref": "DEFC14A 0001104659-26-139199, filed 2026-12-18 (accepted 17:17:48 ET). Maran Capital Management, LLC (CIK 0001829240), Daniel J. Roller; ~14.7%, 3,549,000 sh; 5-nominee control slate.",
-              "url": "https://www.sec.gov/Archives/edgar/data/276720/000110465926139199/0001104659-26-139199-index.htm"
-            },
-            {
-              "kind": "filing",
-              "ref": "DEFC14A 0001104659-26-139268, filed 2026-12-21 (accepted 2026-12-18 20:00:06 ET). Pure Cycle sets the 2027 annual meeting for 2027-02-10; record date 2026-12-16.",
-              "url": "https://www.sec.gov/Archives/edgar/data/276720/000110465926139268/0001104659-26-139268-index.htm"
-            }
-          ],
-          "confidence": "filing",
-          "next": "Meeting 2027-02-10, record 2026-12-16. Maran DEFC14A still said the record date was undisclosed; company DEFC14A set it. Feed tagged the Maran DEFC14A Unresolved SEC filer. Contest first posted 2026-12-11.",
-          "handoff": null
-        },
-        {
-          "ticker": "FLUX",
-          "headline": "Cleveland Capital filed an initial 13D at a 19.99% cap after a Series B placement, with 1 board seat and a strategic-review trigger",
-          "one_number": "19.99% capped (5,094,787 sh); 1 board seat + strategic-review trigger",
-          "lane": "13d",
-          "evidence": [
-            {
-              "kind": "filing",
-              "ref": "SCHEDULE 13D 0000919574-26-008494, filed 2026-12-17, event 2026-12-10. Cleveland Capital Management, L.L.C. (CIK 0001604742); 19.99% cap, 5,094,787 sh aggregate; 19.51% / 4,973,714 sh at CCM.",
-              "url": "https://www.sec.gov/Archives/edgar/data/1083743/000091957426008494/0000919574-26-008494-index.htm"
-            }
-          ],
-          "confidence": "filing",
-          "next": "13G to 13D after $6M Series B pref + warrant placement ($4M Cleveland LP). 1 board designee; Special Committee on strategic alternatives within 10 business days, with financial-advisor consent right. Nasdaq 5635 vote deadline 2027-03-01.",
-          "handoff": null
-        },
-        {
-          "ticker": "NVDA",
-          "headline": "Culper Research is short Nvidia (2026-12-18): alleges Nvidia may be financing up to $80B of Amazon's 2M GPU order",
-          "one_number": "$80B alleged Amazon GPU vendor financing",
-          "lane": "short_report",
+          "ticker": "AMRZ",
+          "headline": "Elliott discloses a 3.26% stake in Amrize (holdings book) and says it will engage the board on 'enhanced business focus'; no specific ask",
+          "one_number": "3.26% voting stake (disclosed 2026-12-22)",
+          "lane": "activist_campaign",
           "evidence": [
             {
               "kind": "web",
-              "ref": "Culper short 2026-12-18: alleges Nvidia may finance up to $80B of Amazon's 2M GPU order, citing Amazon's Oct 27 credit-agreement amendment and Nvidia 10-Q financing language.",
-              "url": "https://culperresearch.com/wp-content/uploads/2026/12/Culper_NVDA_12-18-26.pdf"
+              "ref": "Elliott statement Dec 22, 2026: 'significant investment', 'one of the Company's largest investors', 'enhanced business focus and substantial value creation'; will engage Board and management.",
+              "url": "https://www.elliottmgmt.com/perspectives/elliott-management-statement-on-amrize-ltd/"
+            },
+            {
+              "kind": "web",
+              "ref": "Reuters (via Euronext), Dec 22, 2026: Elliott built a 3.26% stake; did not outline specific changes; Berenberg flagged sale/spinoff of Building Envelope (roofing) as a way to narrow the discount.",
+              "url": "https://live.euronext.com/en/financial-news/elliott-discloses-326-stake-amrize-says-shares-undervalued"
+            },
+            {
+              "kind": "news",
+              "ref": "Lux Opes 2026-12-29 (unconfirmed): roofing likely disposal, probably not before mid-2027; Holcim tax deal limits disposals >20% of assets until 2027-06-23; roofing ~29% of assets end-2024.",
+              "url": null
             }
           ],
           "confidence": "web",
-          "next": "Track record: CBRS 2026-10-28 and APP 2026-12-08, both under 180 days, 0 scored confirming events. NVDA row added; scorable 2027-06-16. Culper is short. Claim stays Culper's.",
+          "next": "Sub-5%, no 13D expected; watch Amrize response, SIX/SEC threshold, Building Envelope talk. Elliott EDGAR since 2023: LUV 5 seats/79 days; ETWO sale/143 days. First seen 2026-12-29 (7 days late; no desk runs Dec 21-27; no 13D for feed).",
           "handoff": null
         }
       ],
       "inputs_read": [
         {
           "path": "dashboard/data/activist_feed.json",
-          "generated_at": "2026-12-20T13:10:04Z",
-          "age_hours_at_read": 34.8,
+          "generated_at": "2026-12-28T17:32:49Z",
+          "age_hours_at_read": 30.5,
           "exists": true
         },
         {
           "path": "_system/portfolio/registry.json",
-          "generated_at": "2026-12-21 copy; 986 holdings, 786 CIKs",
+          "generated_at": "HEAD 57d4a40 copy, 2026-12-29",
           "age_hours_at_read": null,
           "exists": true
         },
         {
-          "path": "dashboard/data/agent_shards/PCYO.json",
-          "generated_at": "stub: 17 entries, 12 documents",
+          "path": "dashboard/data/agent_shards/AMRZ.json",
+          "generated_at": "as_of 2026-09-08 (holdings, watch)",
           "age_hours_at_read": null,
           "exists": true
         },
         {
-          "path": "PCYO/research/latest.json",
-          "generated_at": "as_of 2026-06-03",
+          "path": "AMRZ/research/latest.json",
+          "generated_at": "2026-10-16T20:26:12Z (as_of 2026-09-08)",
           "age_hours_at_read": null,
           "exists": true
         },
         {
-          "path": "PCYO/research/thesis_card.json",
-          "generated_at": "2026-10-16T20:26:09+00:00",
-          "age_hours_at_read": 1587.6,
-          "exists": true
-        },
-        {
-          "path": "FLUX/research/latest.json",
-          "generated_at": "as_of 2026-07-20",
-          "age_hours_at_read": null,
-          "exists": true
-        },
-        {
-          "path": "FLUX/research/thesis_card.json",
-          "generated_at": "2026-10-17T08:43:15+00:00",
-          "age_hours_at_read": 1575.3,
-          "exists": true
-        },
-        {
-          "path": "dashboard/data/agent_shards/NVDA.json",
-          "generated_at": "stub: 17 entries, 15 documents",
-          "age_hours_at_read": null,
-          "exists": true
-        },
-        {
-          "path": "NVDA/research/latest.json",
-          "generated_at": "as_of 2026-06-08",
-          "age_hours_at_read": null,
-          "exists": true
-        },
-        {
-          "path": "NVDA/research/thesis_card.json",
-          "generated_at": "2026-10-16T20:26:09+00:00",
-          "age_hours_at_read": 1587.6,
-          "exists": true
-        },
-        {
-          "path": "_system/data/activist_records/culper.md",
-          "generated_at": "started 2026-10-30",
-          "age_hours_at_read": null,
-          "exists": true
-        },
-        {
-          "path": "_system/data/activist_records/muddy_waters.md",
+          "path": "_system/data/activist_records/elliott.md",
           "generated_at": "built 2026-10-29",
-          "age_hours_at_read": null,
-          "exists": true
-        },
-        {
-          "path": "_system/evals/activism/cases.jsonl",
-          "generated_at": "6 cases; Monday replay 6/6",
           "age_hours_at_read": null,
           "exists": true
         }
       ],
       "screens_empty": [],
-      "notes": "Dropped: CKX DEFA14A 0001104659-26-139334 (company, Special Situations); POST DEFA14A 0001530950-26-000124 (company proxy). MW nothing new (NVDA 2026-11-17). Feed 2026-12-20T13:10:04Z; PCYO DEFC14A 0001104659-26-139199 sat in review_queue as Unresolved SEC filer. Pending claims 0001104659-26-139199, 0001104659-26-139268, 0000919574-26-008494. Culper record gained NVDA 2026-12-18. Monday replay 6/6 (eix-muddy-waters-2026-10-13, pbt-softvest-defn14a-2026-10-23, ben-clarion-13da-2026-10-23, sats-strive-13da-2026-10-28, mgm-people-13da-2026-10-28, pcyo-maran-defa14a-2026-11-25), same as Dec 14."
+      "notes": "Dropped: PCYO DEFA14A 0001104659-26-140908 (shareholder letter vs Maran 5-of-8 slate; contest posted; meeting 2027-02-10); GEMI 13D/A 0001104659-26-141054 (Winklevoss 63.7%, 1,183,462 sh at $1.25); ABX 13G 0001172661-26-005509 (Doma 5.6% passive); BEN 13D/A 0000038777-26-000321 (Franklin filer; Clarion REIF not in universe). MW: site HTTP 500/SSL; Dec 28 posts healthcare-policy. Feed not stale. Pending claim AMRZ Elliott 3.26% (non-EDGAR). ELL-AMRZ added. Replay not run (Tuesday). Also read leads.json, EDGAR 2026-12-28 idx, accessions."
     },
     {
       "desk": "fundamentals",
       "desk_label": "Fundamentals",
       "owner": "drew",
       "author": "codex-core-compounders",
-      "as_of": "2026-12-28",
-      "age_hours": 17.6,
+      "as_of": "2026-12-29",
+      "age_hours": 16.2,
       "stale": false,
-      "path": "_system/data/desk_briefs/fundamentals/2026-12-28.json",
+      "path": "_system/data/desk_briefs/fundamentals/2026-12-29.json",
       "items": [
         {
-          "ticker": "META",
-          "headline": "META: kpi:henry hub gas changed; research review required",
+          "ticker": "CBOE",
+          "headline": "CBOE: what missing changed; research review required",
           "one_number": "1 changed research condition",
-          "lane": "kpi_inflection",
+          "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "META/research/kpi_ledger.json",
+              "ref": "CBOE/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -310,14 +235,14 @@
           "handoff": null
         },
         {
-          "ticker": "ICE",
-          "headline": "ICE: kpi:owner earnings m changed; research review required",
+          "ticker": "MIAX",
+          "headline": "MIAX: what missing changed; research review required",
           "one_number": "1 changed research condition",
-          "lane": "kpi_inflection",
+          "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "ICE/research/kpi_ledger.json",
+              "ref": "MIAX/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -326,14 +251,30 @@
           "handoff": null
         },
         {
-          "ticker": "ICE",
-          "headline": "ICE: kpi:price usd changed; research review required",
+          "ticker": "8697.T",
+          "headline": "8697.T: what missing changed; research review required",
           "one_number": "1 changed research condition",
-          "lane": "kpi_inflection",
+          "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "ICE/research/kpi_ledger.json",
+              "ref": "8697.T/research/valuation_contract.json",
+              "url": null
+            }
+          ],
+          "confidence": "provider",
+          "next": "Review sources and pending model proposal; no capital action authorized.",
+          "handoff": null
+        },
+        {
+          "ticker": "FRMO",
+          "headline": "FRMO: what missing changed; research review required",
+          "one_number": "1 changed research condition",
+          "lane": "what_missing",
+          "evidence": [
+            {
+              "kind": "dashboard",
+              "ref": "FRMO/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -343,13 +284,13 @@
         },
         {
           "ticker": "FNV",
-          "headline": "FNV: kpi:gold spot proxy changed; research review required",
+          "headline": "FNV: what missing changed; research review required",
           "one_number": "1 changed research condition",
-          "lane": "kpi_inflection",
+          "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "FNV/research/kpi_ledger.json",
+              "ref": "FNV/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -359,13 +300,13 @@
         },
         {
           "ticker": "WPM",
-          "headline": "WPM: kpi:gold spot proxy changed; research review required",
+          "headline": "WPM: what missing changed; research review required",
           "one_number": "1 changed research condition",
-          "lane": "kpi_inflection",
+          "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "WPM/research/kpi_ledger.json",
+              "ref": "WPM/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -375,13 +316,13 @@
         },
         {
           "ticker": "RGLD",
-          "headline": "RGLD: kpi:gold spot proxy changed; research review required",
+          "headline": "RGLD: what missing changed; research review required",
           "one_number": "1 changed research condition",
-          "lane": "kpi_inflection",
+          "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "RGLD/research/kpi_ledger.json",
+              "ref": "RGLD/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -391,61 +332,13 @@
         },
         {
           "ticker": "TPL",
-          "headline": "TPL: kpi:trailing owner cash m changed; research review required",
-          "one_number": "1 changed research condition",
-          "lane": "kpi_inflection",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "TPL/research/kpi_ledger.json",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "Review sources and pending model proposal; no capital action authorized.",
-          "handoff": null
-        },
-        {
-          "ticker": "TFPM",
-          "headline": "TFPM: kpi:gold spot proxy changed; research review required",
-          "one_number": "1 changed research condition",
-          "lane": "kpi_inflection",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "TFPM/research/kpi_ledger.json",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "Review sources and pending model proposal; no capital action authorized.",
-          "handoff": null
-        },
-        {
-          "ticker": "OR",
-          "headline": "OR: kpi:gold spot proxy changed; research review required",
-          "one_number": "1 changed research condition",
-          "lane": "kpi_inflection",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "OR/research/kpi_ledger.json",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "Review sources and pending model proposal; no capital action authorized.",
-          "handoff": null
-        },
-        {
-          "ticker": "V",
-          "headline": "V: what missing changed; research review required",
+          "headline": "TPL: what missing changed; research review required",
           "one_number": "1 changed research condition",
           "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "V/research/valuation_contract.json",
+              "ref": "TPL/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -454,14 +347,14 @@
           "handoff": null
         },
         {
-          "ticker": "CME",
-          "headline": "CME: what missing changed; research review required",
+          "ticker": "DRR.AX",
+          "headline": "DRR.AX: what missing changed; research review required",
           "one_number": "1 changed research condition",
           "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "CME/research/valuation_contract.json",
+              "ref": "DRR.AX/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -470,14 +363,46 @@
           "handoff": null
         },
         {
-          "ticker": "ICE",
-          "headline": "ICE: what missing changed; research review required",
+          "ticker": "AMZN",
+          "headline": "AMZN: what missing changed; research review required",
           "one_number": "1 changed research condition",
           "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "ICE/research/valuation_contract.json",
+              "ref": "AMZN/research/valuation_contract.json",
+              "url": null
+            }
+          ],
+          "confidence": "provider",
+          "next": "Review sources and pending model proposal; no capital action authorized.",
+          "handoff": null
+        },
+        {
+          "ticker": "COST",
+          "headline": "COST: what missing changed; research review required",
+          "one_number": "1 changed research condition",
+          "lane": "what_missing",
+          "evidence": [
+            {
+              "kind": "dashboard",
+              "ref": "COST/research/valuation_contract.json",
+              "url": null
+            }
+          ],
+          "confidence": "provider",
+          "next": "Review sources and pending model proposal; no capital action authorized.",
+          "handoff": null
+        },
+        {
+          "ticker": "CPRT",
+          "headline": "CPRT: what missing changed; research review required",
+          "one_number": "1 changed research condition",
+          "lane": "what_missing",
+          "evidence": [
+            {
+              "kind": "dashboard",
+              "ref": "CPRT/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -489,7 +414,7 @@
       "inputs_read": [
         {
           "path": "_system/data/core_compounder_state.json",
-          "generated_at": "2026-12-28",
+          "generated_at": "2026-12-29",
           "age_hours_at_read": 24.0,
           "exists": true
         }
@@ -503,7 +428,7 @@
       "owner": "drew",
       "author": "grok-drew-nol-tax-assets",
       "as_of": "2026-10-30",
-      "age_hours": 1433.6,
+      "age_hours": 1456.2,
       "stale": true,
       "path": "_system/data/desk_briefs/nol_tax_assets/2026-10-30.json",
       "items": [
@@ -745,7 +670,7 @@
       "owner": "drew",
       "author": "grok-drew-tape-index",
       "as_of": "2026-12-25",
-      "age_hours": 89.6,
+      "age_hours": 112.2,
       "stale": false,
       "path": "_system/data/desk_briefs/tape_index/2026-12-25.json",
       "items": [
@@ -1046,82 +971,45 @@
       "stale": true
     },
     {
-      "ticker": "PCYO",
-      "headline": "Maran and Pure Cycle both filed DEFC14A for the 2027 annual meeting; Maran holds 14.7% and a 5-nominee control slate",
-      "one_number": "2027-02-10 meeting (record 2026-12-16); 14.7% / 5-nominee slate",
-      "lane": "proxy",
-      "evidence": [
-        {
-          "kind": "filing",
-          "ref": "DEFC14A 0001104659-26-139199, filed 2026-12-18 (accepted 17:17:48 ET). Maran Capital Management, LLC (CIK 0001829240), Daniel J. Roller; ~14.7%, 3,549,000 sh; 5-nominee control slate.",
-          "url": "https://www.sec.gov/Archives/edgar/data/276720/000110465926139199/0001104659-26-139199-index.htm"
-        },
-        {
-          "kind": "filing",
-          "ref": "DEFC14A 0001104659-26-139268, filed 2026-12-21 (accepted 2026-12-18 20:00:06 ET). Pure Cycle sets the 2027 annual meeting for 2027-02-10; record date 2026-12-16.",
-          "url": "https://www.sec.gov/Archives/edgar/data/276720/000110465926139268/0001104659-26-139268-index.htm"
-        }
-      ],
-      "confidence": "filing",
-      "next": "Meeting 2027-02-10, record 2026-12-16. Maran DEFC14A still said the record date was undisclosed; company DEFC14A set it. Feed tagged the Maran DEFC14A Unresolved SEC filer. Contest first posted 2026-12-11.",
-      "handoff": null,
-      "desk": "activism",
-      "owner": "drew",
-      "as_of": "2026-12-21",
-      "author": "grok-drew-activism",
-      "stale": true
-    },
-    {
-      "ticker": "FLUX",
-      "headline": "Cleveland Capital filed an initial 13D at a 19.99% cap after a Series B placement, with 1 board seat and a strategic-review trigger",
-      "one_number": "19.99% capped (5,094,787 sh); 1 board seat + strategic-review trigger",
-      "lane": "13d",
-      "evidence": [
-        {
-          "kind": "filing",
-          "ref": "SCHEDULE 13D 0000919574-26-008494, filed 2026-12-17, event 2026-12-10. Cleveland Capital Management, L.L.C. (CIK 0001604742); 19.99% cap, 5,094,787 sh aggregate; 19.51% / 4,973,714 sh at CCM.",
-          "url": "https://www.sec.gov/Archives/edgar/data/1083743/000091957426008494/0000919574-26-008494-index.htm"
-        }
-      ],
-      "confidence": "filing",
-      "next": "13G to 13D after $6M Series B pref + warrant placement ($4M Cleveland LP). 1 board designee; Special Committee on strategic alternatives within 10 business days, with financial-advisor consent right. Nasdaq 5635 vote deadline 2027-03-01.",
-      "handoff": null,
-      "desk": "activism",
-      "owner": "drew",
-      "as_of": "2026-12-21",
-      "author": "grok-drew-activism",
-      "stale": true
-    },
-    {
-      "ticker": "NVDA",
-      "headline": "Culper Research is short Nvidia (2026-12-18): alleges Nvidia may be financing up to $80B of Amazon's 2M GPU order",
-      "one_number": "$80B alleged Amazon GPU vendor financing",
-      "lane": "short_report",
+      "ticker": "AMRZ",
+      "headline": "Elliott discloses a 3.26% stake in Amrize (holdings book) and says it will engage the board on 'enhanced business focus'; no specific ask",
+      "one_number": "3.26% voting stake (disclosed 2026-12-22)",
+      "lane": "activist_campaign",
       "evidence": [
         {
           "kind": "web",
-          "ref": "Culper short 2026-12-18: alleges Nvidia may finance up to $80B of Amazon's 2M GPU order, citing Amazon's Oct 27 credit-agreement amendment and Nvidia 10-Q financing language.",
-          "url": "https://culperresearch.com/wp-content/uploads/2026/12/Culper_NVDA_12-18-26.pdf"
+          "ref": "Elliott statement Dec 22, 2026: 'significant investment', 'one of the Company's largest investors', 'enhanced business focus and substantial value creation'; will engage Board and management.",
+          "url": "https://www.elliottmgmt.com/perspectives/elliott-management-statement-on-amrize-ltd/"
+        },
+        {
+          "kind": "web",
+          "ref": "Reuters (via Euronext), Dec 22, 2026: Elliott built a 3.26% stake; did not outline specific changes; Berenberg flagged sale/spinoff of Building Envelope (roofing) as a way to narrow the discount.",
+          "url": "https://live.euronext.com/en/financial-news/elliott-discloses-326-stake-amrize-says-shares-undervalued"
+        },
+        {
+          "kind": "news",
+          "ref": "Lux Opes 2026-12-29 (unconfirmed): roofing likely disposal, probably not before mid-2027; Holcim tax deal limits disposals >20% of assets until 2027-06-23; roofing ~29% of assets end-2024.",
+          "url": null
         }
       ],
       "confidence": "web",
-      "next": "Track record: CBRS 2026-10-28 and APP 2026-12-08, both under 180 days, 0 scored confirming events. NVDA row added; scorable 2027-06-16. Culper is short. Claim stays Culper's.",
+      "next": "Sub-5%, no 13D expected; watch Amrize response, SIX/SEC threshold, Building Envelope talk. Elliott EDGAR since 2023: LUV 5 seats/79 days; ETWO sale/143 days. First seen 2026-12-29 (7 days late; no desk runs Dec 21-27; no 13D for feed).",
       "handoff": null,
       "desk": "activism",
       "owner": "drew",
-      "as_of": "2026-12-21",
+      "as_of": "2026-12-29",
       "author": "grok-drew-activism",
-      "stale": true
+      "stale": false
     },
     {
-      "ticker": "META",
-      "headline": "META: kpi:henry hub gas changed; research review required",
+      "ticker": "CBOE",
+      "headline": "CBOE: what missing changed; research review required",
       "one_number": "1 changed research condition",
-      "lane": "kpi_inflection",
+      "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "META/research/kpi_ledger.json",
+          "ref": "CBOE/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1130,19 +1018,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "author": "codex-core-compounders",
       "stale": false
     },
     {
-      "ticker": "ICE",
-      "headline": "ICE: kpi:owner earnings m changed; research review required",
+      "ticker": "MIAX",
+      "headline": "MIAX: what missing changed; research review required",
       "one_number": "1 changed research condition",
-      "lane": "kpi_inflection",
+      "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "ICE/research/kpi_ledger.json",
+          "ref": "MIAX/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1151,19 +1039,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "author": "codex-core-compounders",
       "stale": false
     },
     {
-      "ticker": "ICE",
-      "headline": "ICE: kpi:price usd changed; research review required",
+      "ticker": "8697.T",
+      "headline": "8697.T: what missing changed; research review required",
       "one_number": "1 changed research condition",
-      "lane": "kpi_inflection",
+      "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "ICE/research/kpi_ledger.json",
+          "ref": "8697.T/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1172,19 +1060,40 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
+      "author": "codex-core-compounders",
+      "stale": false
+    },
+    {
+      "ticker": "FRMO",
+      "headline": "FRMO: what missing changed; research review required",
+      "one_number": "1 changed research condition",
+      "lane": "what_missing",
+      "evidence": [
+        {
+          "kind": "dashboard",
+          "ref": "FRMO/research/valuation_contract.json",
+          "url": null
+        }
+      ],
+      "confidence": "provider",
+      "next": "Review sources and pending model proposal; no capital action authorized.",
+      "handoff": null,
+      "desk": "fundamentals",
+      "owner": "drew",
+      "as_of": "2026-12-29",
       "author": "codex-core-compounders",
       "stale": false
     },
     {
       "ticker": "FNV",
-      "headline": "FNV: kpi:gold spot proxy changed; research review required",
+      "headline": "FNV: what missing changed; research review required",
       "one_number": "1 changed research condition",
-      "lane": "kpi_inflection",
+      "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "FNV/research/kpi_ledger.json",
+          "ref": "FNV/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1193,19 +1102,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "author": "codex-core-compounders",
       "stale": false
     },
     {
       "ticker": "WPM",
-      "headline": "WPM: kpi:gold spot proxy changed; research review required",
+      "headline": "WPM: what missing changed; research review required",
       "one_number": "1 changed research condition",
-      "lane": "kpi_inflection",
+      "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "WPM/research/kpi_ledger.json",
+          "ref": "WPM/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1214,19 +1123,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "author": "codex-core-compounders",
       "stale": false
     },
     {
       "ticker": "RGLD",
-      "headline": "RGLD: kpi:gold spot proxy changed; research review required",
+      "headline": "RGLD: what missing changed; research review required",
       "one_number": "1 changed research condition",
-      "lane": "kpi_inflection",
+      "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "RGLD/research/kpi_ledger.json",
+          "ref": "RGLD/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1235,82 +1144,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "author": "codex-core-compounders",
       "stale": false
     },
     {
       "ticker": "TPL",
-      "headline": "TPL: kpi:trailing owner cash m changed; research review required",
-      "one_number": "1 changed research condition",
-      "lane": "kpi_inflection",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "TPL/research/kpi_ledger.json",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "Review sources and pending model proposal; no capital action authorized.",
-      "handoff": null,
-      "desk": "fundamentals",
-      "owner": "drew",
-      "as_of": "2026-12-28",
-      "author": "codex-core-compounders",
-      "stale": false
-    },
-    {
-      "ticker": "TFPM",
-      "headline": "TFPM: kpi:gold spot proxy changed; research review required",
-      "one_number": "1 changed research condition",
-      "lane": "kpi_inflection",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "TFPM/research/kpi_ledger.json",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "Review sources and pending model proposal; no capital action authorized.",
-      "handoff": null,
-      "desk": "fundamentals",
-      "owner": "drew",
-      "as_of": "2026-12-28",
-      "author": "codex-core-compounders",
-      "stale": false
-    },
-    {
-      "ticker": "OR",
-      "headline": "OR: kpi:gold spot proxy changed; research review required",
-      "one_number": "1 changed research condition",
-      "lane": "kpi_inflection",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "OR/research/kpi_ledger.json",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "Review sources and pending model proposal; no capital action authorized.",
-      "handoff": null,
-      "desk": "fundamentals",
-      "owner": "drew",
-      "as_of": "2026-12-28",
-      "author": "codex-core-compounders",
-      "stale": false
-    },
-    {
-      "ticker": "V",
-      "headline": "V: what missing changed; research review required",
+      "headline": "TPL: what missing changed; research review required",
       "one_number": "1 changed research condition",
       "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "V/research/valuation_contract.json",
+          "ref": "TPL/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1319,19 +1165,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "author": "codex-core-compounders",
       "stale": false
     },
     {
-      "ticker": "CME",
-      "headline": "CME: what missing changed; research review required",
+      "ticker": "DRR.AX",
+      "headline": "DRR.AX: what missing changed; research review required",
       "one_number": "1 changed research condition",
       "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "CME/research/valuation_contract.json",
+          "ref": "DRR.AX/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1340,19 +1186,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "author": "codex-core-compounders",
       "stale": false
     },
     {
-      "ticker": "ICE",
-      "headline": "ICE: what missing changed; research review required",
+      "ticker": "AMZN",
+      "headline": "AMZN: what missing changed; research review required",
       "one_number": "1 changed research condition",
       "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "ICE/research/valuation_contract.json",
+          "ref": "AMZN/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1361,7 +1207,49 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
+      "author": "codex-core-compounders",
+      "stale": false
+    },
+    {
+      "ticker": "COST",
+      "headline": "COST: what missing changed; research review required",
+      "one_number": "1 changed research condition",
+      "lane": "what_missing",
+      "evidence": [
+        {
+          "kind": "dashboard",
+          "ref": "COST/research/valuation_contract.json",
+          "url": null
+        }
+      ],
+      "confidence": "provider",
+      "next": "Review sources and pending model proposal; no capital action authorized.",
+      "handoff": null,
+      "desk": "fundamentals",
+      "owner": "drew",
+      "as_of": "2026-12-29",
+      "author": "codex-core-compounders",
+      "stale": false
+    },
+    {
+      "ticker": "CPRT",
+      "headline": "CPRT: what missing changed; research review required",
+      "one_number": "1 changed research condition",
+      "lane": "what_missing",
+      "evidence": [
+        {
+          "kind": "dashboard",
+          "ref": "CPRT/research/valuation_contract.json",
+          "url": null
+        }
+      ],
+      "confidence": "provider",
+      "next": "Review sources and pending model proposal; no capital action authorized.",
+      "handoff": null,
+      "desk": "fundamentals",
+      "owner": "drew",
+      "as_of": "2026-12-29",
       "author": "codex-core-compounders",
       "stale": false
     },
@@ -1872,26 +1760,25 @@
   },
   "counts": {
     "briefs": 5,
-    "items": 40,
-    "files": 59,
+    "items": 38,
+    "files": 61,
     "by_desk": {
       "special_situations": 4,
-      "activism": 3,
+      "activism": 1,
       "fundamentals": 12,
       "nol_tax_assets": 12,
       "tape_index": 9
     },
     "by_owner": {
-      "drew": 40
+      "drew": 38
     }
   },
   "health": {
     "status": "degraded",
     "structural_errors": [],
     "problems": [
-      "special_situations brief is 61 days old (2026-10-29)",
-      "activism brief is 8 days old (2026-12-21)",
-      "nol_tax_assets brief is 60 days old (2026-10-30)"
+      "special_situations brief is 62 days old (2026-10-29)",
+      "nol_tax_assets brief is 61 days old (2026-10-30)"
     ],
     "warnings": [
       "_system/data/desk_briefs/activism/2026-10-29.json: items[0].evidence[2] (MGM): filing without a URL",
@@ -1943,7 +1830,7 @@
       "_system/data/desk_briefs/tape_index/2026-10-29.json: inputs_read[5] (_system/data/desk_briefs/schema.json) carries no stamp"
     ],
     "stale_days": 7,
-    "checked_at": "2026-12-28T17:36:05Z"
+    "checked_at": "2026-12-29T16:09:21Z"
   },
   "research_only": true,
   "in_base_irr": false,
@@ -1951,10 +1838,10 @@
   "_envelope": {
     "schema_version": "magis.feed.v2",
     "feed_id": "dashboard-desk-briefs",
-    "generated_at": "2026-12-28T17:36:05Z",
-    "as_of": "2026-12-28",
-    "content_sha256": "sha256:d8d34b025d33de4c7bd7ba5b0788c2a176d8b141fef3e586d816448ed240f259",
-    "row_count": 40,
+    "generated_at": "2026-12-29T16:09:21Z",
+    "as_of": "2026-12-29",
+    "content_sha256": "sha256:bef742111176cbe5f1bd2b7d3c1656ac334f5a29dd058e319429a85d9af71490",
+    "row_count": 38,
     "upstream_inputs": [],
     "health": {
       "status": "degraded",

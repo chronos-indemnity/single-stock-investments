@@ -211,7 +211,7 @@
     "feed_id": "agent-shard-cci",
     "generated_at": "2026-10-16T20:26:21Z",
     "as_of": "2026-07-29",
-    "content_sha256": "sha256:891c809cfb932b0939a1a4b0ce6cee0ee92921fff8bf9e658c263dd5e6b2c2e9",
+    "content_sha256": "sha256:3ef6e23f5af6800dc70c1002a8cf1be611925333a1208ee298237d2c8b25b986",
     "row_count": 13,
     "upstream_inputs": [],
     "health": {
@@ -229,16 +229,16 @@
     "aliases": [
       "CCI"
     ],
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-29",
     "shares_end": "2026-11-02",
     "data_status": "verified",
     "data_reason": null,
     "confidence": "high",
     "rank_eligible": true,
-    "share_age_days": 52,
-    "price_as_of": "2026-12-24",
-    "price_age_business_days": 0,
-    "price_age_trading_sessions": 0,
+    "share_age_days": 57,
+    "price_as_of": "2026-12-26",
+    "price_age_business_days": 2,
+    "price_age_trading_sessions": 2,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -247,10 +247,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 38510302416,
+    "market_value_usd": 39097466457,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 90.51,
+    "price": 91.89,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 425481189.0,
@@ -359,7 +359,7 @@
         "formula_version": "buyback.v2"
       },
       "gross_cash_ratio": {
-        "value": 2.5889,
+        "value": 2.55,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -410,8 +410,8 @@
             "url": "https://finance.yahoo.com/quote/CCI",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "CCI",
-            "end": "2026-12-24",
-            "value": 90.51,
+            "end": "2026-12-26",
+            "value": 91.89,
             "unit": "USD_per_share"
           }
         ],
@@ -491,7 +491,7 @@
     "retired_since_peak_pct": null,
     "change_1y_pct": -2.2958,
     "change_5y_pct": -1.5553,
-    "buyback_yield_pct": 2.5889,
+    "buyback_yield_pct": 2.55,
     "yield_period": "TTM",
     "repurchase_fy_usd": 997000000,
     "repurchase_end": "2026-09-30",
@@ -575,14 +575,14 @@
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
-    "refresh_status": "unchanged",
+    "refresh_status": "fetched",
     "source_cutoff": "2026-11-04",
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
-    "detail_ref": "buyback_snapshots/fd8a77871ddfc9c2d05e/details/cik_1051470.json",
-    "snapshot_id": "fd8a77871ddfc9c2d05e"
+    "detail_ref": "buyback_snapshots/b32e3ed4b9acd313b353/details/cik_1051470.json",
+    "snapshot_id": "b32e3ed4b9acd313b353"
   }
 }
