@@ -10,19 +10,47 @@
   "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52247762983",
   "conclusion": "success",
   "latest": {
-    "run_id": 52247762983,
-    "at": "2026-12-28T07:26:31Z",
-    "outcome": "success",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52247762983",
-    "event": "workflow_run",
-    "job_id": 161571687178,
-    "failed_step": null
+    "run_id": 52434450621,
+    "at": "2026-12-29T02:37:33Z",
+    "outcome": "failure",
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52434450621",
+    "event": "schedule",
+    "job_id": 162201875759,
+    "failed_step": "Build the covered-call signal from dated option chains"
   },
-  "failures": [],
-  "scanned_through": 52247762983,
+  "failures": [
+    {
+      "run_id": 52434450621,
+      "at": "2026-12-29T02:37:33Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52434450621",
+      "event": "schedule",
+      "job_id": 162201875759,
+      "failed_step": "Build the covered-call signal from dated option chains"
+    },
+    {
+      "run_id": 52421635522,
+      "at": "2026-12-29T01:01:49Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52421635522",
+      "event": "schedule",
+      "job_id": 162158794495,
+      "failed_step": "Build the covered-call signal from dated option chains"
+    },
+    {
+      "run_id": 52412825375,
+      "at": "2026-12-28T23:58:52Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52412825375",
+      "event": "schedule",
+      "job_id": 162128853531,
+      "failed_step": "Build the covered-call signal from dated option chains"
+    }
+  ],
+  "scanned_through": 52434450621,
   "scan_low": null,
   "history_complete": true,
-  "scan_floor_at": "2026-12-22T03:26:45Z",
+  "scan_floor_at": "2026-12-22T11:13:32Z",
   "in_flight": false,
   "workflow_state": "active"
 }
