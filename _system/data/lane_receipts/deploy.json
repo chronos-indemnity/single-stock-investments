@@ -4,25 +4,35 @@
   "workflow_file": "dashboard-pages.yml",
   "job": "build",
   "work_step": "Verify production dashboard snapshot",
-  "last_success_at": "2026-12-29T12:39:46Z",
-  "run_id": 52503834606,
-  "head_sha": "57d4a40a7da25e4edf79b4ab62b79ffa3d217c16",
-  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52503834606",
+  "last_success_at": "2026-12-29T15:10:01Z",
+  "run_id": 52530066846,
+  "head_sha": "bed4d1f981ad8ec3dbe0347e8d7223254a89bcf4",
+  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52530066846",
   "conclusion": "success",
   "latest": {
-    "run_id": 52503834606,
-    "at": "2026-12-29T12:39:46Z",
-    "outcome": "success",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52503834606",
-    "event": "workflow_run",
-    "job_id": 162432570370,
-    "failed_step": null
+    "run_id": 52531945940,
+    "at": "2026-12-29T16:53:34Z",
+    "outcome": "failure",
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52531945940",
+    "event": "workflow_dispatch",
+    "job_id": 162527496486,
+    "failed_step": "Verify production dashboard snapshot"
   },
-  "failures": [],
-  "scanned_through": 52517374841,
+  "failures": [
+    {
+      "run_id": 52531945940,
+      "at": "2026-12-29T16:53:34Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52531945940",
+      "event": "workflow_dispatch",
+      "job_id": 162527496486,
+      "failed_step": "Verify production dashboard snapshot"
+    }
+  ],
+  "scanned_through": 52562652766,
   "scan_low": 50274895280,
   "history_complete": true,
-  "scan_floor_at": "2026-12-25T01:05:30Z",
-  "in_flight": false,
+  "scan_floor_at": "2026-12-25T06:45:59Z",
+  "in_flight": true,
   "workflow_state": "active"
 }

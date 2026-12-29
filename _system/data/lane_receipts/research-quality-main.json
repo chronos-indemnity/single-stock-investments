@@ -10,15 +10,24 @@
   "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52411654725",
   "conclusion": "success",
   "latest": {
-    "run_id": 52484936187,
-    "at": "2026-12-29T08:54:29Z",
+    "run_id": 52562652631,
+    "at": "2026-12-29T16:27:44Z",
     "outcome": "failure",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52484936187",
-    "event": "schedule",
-    "job_id": 162368807093,
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52562652631",
+    "event": "push",
+    "job_id": 162633769763,
     "failed_step": "Run the invariant suite (hard invariants fail the job)"
   },
   "failures": [
+    {
+      "run_id": 52562652631,
+      "at": "2026-12-29T16:27:44Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52562652631",
+      "event": "push",
+      "job_id": 162633769763,
+      "failed_step": "Run the invariant suite (hard invariants fail the job)"
+    },
     {
       "run_id": 52484936187,
       "at": "2026-12-29T08:54:29Z",
@@ -65,10 +74,10 @@
       "failed_step": "Run the invariant suite (hard invariants fail the job)"
     }
   ],
-  "scanned_through": 52484936187,
+  "scanned_through": 52562652631,
   "scan_low": null,
   "history_complete": true,
-  "scan_floor_at": "2026-12-28T01:05:30Z",
+  "scan_floor_at": "2026-12-28T06:45:59Z",
   "in_flight": false,
   "workflow_state": "active"
 }
