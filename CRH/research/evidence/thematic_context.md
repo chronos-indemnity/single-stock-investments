@@ -1,4 +1,4 @@
-# CRH - Thematic context (2026-12-28)
+# CRH - Thematic context (2026-12-29)
 
 > Context only. Tailwinds inform stance and overlay sizing; they do not auto-inflate Lawrence base IRR. Promotion to base case requires [HUMAN REVIEW].
 
@@ -7,7 +7,7 @@
 | High-yield OAS credit spread (%) | 1.01 | 2026-12-28 | +38.4% | up | no (context) |
 | US Treasury 10Y yield (%) | 5.0360002517700195 | 2026-12-28 | +22.4% | up | no (context) |
 | US Treasury 2Y yield (%) | 4.869999885559082 | 2026-12-28 | +32.4% | up | no (context) |
-| Trade-weighted USD index (broad) | 106.41500091552734 | 2026-12-28 | +8.5% | up | no (context) |
+| Trade-weighted USD index (broad) | 106.4540023803711 | 2026-12-29 | +8.6% | up | no (context) |
 | VIX index level | 15.430000305175781 | 2026-12-28 | +8.7% | up | no (context) |
 | HYG vs TLT 1-month return spread (%) | 2.82 | 2026-12-28 | +15.6% | up | no (context) |
 | SPY 20-day realized vol (annualized %) | 19.8 | 2026-12-28 | +143.2% | up | no (context) |
