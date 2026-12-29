@@ -1,7 +1,7 @@
 # Core compounder review: COST
 
 Research only; pending human review.
-Proposal: `tci-855b70598588750cf14a`
+Proposal: `tci-623db3ddcb4946f8e835`
 
 ## Evidence and underwriting gaps
 
@@ -9,4 +9,4 @@ Proposal: `tci-855b70598588750cf14a`
 - Tracked lens-investor history must be reconciled; existing specialist signals do not establish Hohn coverage. — _system/lenses/personas.json (as of None; inference)
 - The strongest sourced bear argument is not available through latest.json. — COST/research/latest.json (as of 2026-07-20; opinion)
 - Issuer underwriting is missing; no growth rate or terminal multiple is inferred. — COST/research/valuation_contract.json (as of None; inference)
-- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/COST.json (as of 2026-12-25; inference)
+- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/COST.json (as of 2026-12-29; inference)
