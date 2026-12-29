@@ -28,7 +28,7 @@ The market may be treating Salesforce as a mature, low-growth CRM vendor while A
 
 ## Open questions (stable)
 - Contract is **decision_grade** mechanically but **screening_grade** for stock-specific underwriting; committee not eligible until assumptions are filing-grounded.
-- Prospective falsifier draft `01d9e3c381ada1ca50dc1fe5` awaits independent review before promotion.
+- Falsifier draft `01d9e3c381ada1ca50dc1fe5` (`crm-operating-business-oe-2026q3-v59`) approved 2026-12-29; scheduled promoter appends to `falsifier_specs.json`.
 - Incremental ROIC and reinvestment-rate legs of the prose falsifier remain untyped.
 - Debt funded buybacks: reconcile net-debt trajectory with owner-cash bridge.
 
@@ -110,8 +110,8 @@ Documents in folder: **88** (all listed below; Tier 1–3 extracted or keyword-s
 - deep_dive: CRM/research/deep_dive_2026-09-12.md (sha256 sha256:c632f2f5fe08adf0...)
 - filing_digest: CRM/research/evidence/filing_digest.md (sha256 sha256:4552c98bf38984c0...)
 - adversarial: CRM/research/adversarial_2026-09-12.md (sha256 sha256:e67ecda36a5792bc...)
-- valuation: CRM/research/valuation.json (sha256 sha256:664c3924ef599e89...)
-- thesis_card: CRM/research/thesis_card.json (sha256 sha256:af7309d073a969d4...)
+- valuation: CRM/research/valuation.json (sha256 sha256:4f930f383469024a...)
+- thesis_card: CRM/research/thesis_card.json (sha256 sha256:887cebfcb726086b...)
 - cross_check: CRM/research/cross_check_third_party_2026-09-12.md (sha256 sha256:ceeb9fe8b0e7f5b9...)
 
 ## Excluded from this pack
