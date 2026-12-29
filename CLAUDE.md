@@ -45,7 +45,7 @@ a time. Each stock uses one quote line, released when the connection ends.
 
 New shorts, client 60: only with the owner's signed `rs_live_arm.v5`, bound
 to the account, the policy hash, the sizes and at most 23 sessions. At most
-one order a day, two names at a time, $1,000 a name and $2,000 together, and
+one order a day, two names at a time, $5,000 a name and $10,000 together, and
 none on a day when another short is due. At most two connections a day, from
 100 seconds before the open until that order has ended. None opens unless SPX
 reported within two minutes and no protected program is in trouble.

@@ -1,8 +1,8 @@
 {
   "schema_version": "buyback_radar.v2",
-  "generated_at": "2026-12-24T21:25:02Z",
-  "as_of": "2026-12-24",
-  "snapshot_id": "fd8a77871ddfc9c2d05e",
+  "generated_at": "2026-12-29T01:23:10Z",
+  "as_of": "2026-12-29",
+  "snapshot_id": "b32e3ed4b9acd313b353",
   "research_only": true,
   "in_base_irr": false,
   "authority": "none",
@@ -12,8 +12,8 @@
       "companyfacts_unavailable": 9,
       "issuer_identity_unresolved": 42,
       "no_outstanding_common_shares": 4,
-      "share_observation_overdue": 22,
-      "unexplained_share_discontinuity": 17,
+      "share_observation_overdue": 24,
+      "unexplained_share_discontinuity": 18,
       "unsupported_ended_listing": 2,
       "unsupported_market_source": 141,
       "unsupported_security_type": 4
@@ -21,19 +21,19 @@
     "source_exclusions": 147,
     "companies": 1111,
     "aliases": 1118,
-    "verified": 806,
-    "rank_eligible": 709,
-    "with_yield": 455,
+    "verified": 803,
+    "rank_eligible": 707,
+    "with_yield": 452,
     "with_grade": 0,
-    "events": 152,
+    "events": 154,
     "active_events": 0,
-    "review_events": 146,
+    "review_events": 148,
     "program_mentions": 0,
-    "gaps": 305,
+    "gaps": 308,
     "pace": {
       "accelerating": 6,
       "steady": 198,
-      "stopped": 21,
+      "stopped": 20,
       "issuing_again": 1
     }
   },
@@ -480,26 +480,6 @@
       "snapshot_id": null
     },
     {
-      "id": "bb:9ad1edab4614cf78",
-      "issuer_id": "cik:2012139",
-      "ticker": "CIK:0002012139",
-      "company": "Fortress Private Lending Fund  (CIK 0002012139)",
-      "event_type": "issuer_tender",
-      "what": "Issuer tender: $0.01.",
-      "ends": "2026-08-19",
-      "ends_label": "Expires 2026-08-19",
-      "book": "discovery",
-      "status": "expired_unconfirmed",
-      "url": "https://www.sec.gov/Archives/edgar/data/2012139/000119312526368859/ck0002012139-20260826.htm",
-      "filed": "2026-08-26",
-      "one_number": "$0.01",
-      "next": "Find the final results or an extension.",
-      "terms_verified": false,
-      "review_reason": "deadline_passed_without_results",
-      "research_only": true,
-      "snapshot_id": null
-    },
-    {
       "id": "bb:cead8198336929b8",
       "issuer_id": "cik:1181848",
       "ticker": "CIK:0001181848",
@@ -740,26 +720,6 @@
       "snapshot_id": null
     },
     {
-      "id": "bb:aaa5a6c09d0fd90b",
-      "issuer_id": "cik:1918712",
-      "ticker": "CIK:0001918712",
-      "company": "ARES STRATEGIC INCOME FUND  (CIK 0001918712)",
-      "event_type": "issuer_tender",
-      "what": "Issuer tender: $0.01.",
-      "ends": "2026-09-18",
-      "ends_label": "Expires 2026-09-18",
-      "book": "discovery",
-      "status": "expired_unconfirmed",
-      "url": "https://www.sec.gov/Archives/edgar/data/1918712/000110465926129092/tm2630009-1_sctoi.htm",
-      "filed": "2026-11-17",
-      "one_number": "$0.01",
-      "next": "Find the final results or an extension.",
-      "terms_verified": false,
-      "review_reason": "deadline_passed_without_results",
-      "research_only": true,
-      "snapshot_id": null
-    },
-    {
       "id": "bb:e20195b6795f9fae",
       "issuer_id": "cik:2031750",
       "ticker": "CIK:0002031750",
@@ -793,26 +753,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1920145/000119312526447221/d192768dsctoia.htm",
       "filed": "2026-11-04",
       "one_number": "$0.00",
-      "next": "Find the final results or an extension.",
-      "terms_verified": false,
-      "review_reason": "deadline_passed_without_results",
-      "research_only": true,
-      "snapshot_id": null
-    },
-    {
-      "id": "bb:e42469abaefd60e4",
-      "issuer_id": "cik:1954360",
-      "ticker": "CIK:0001954360",
-      "company": "Crescent Private Credit Income Corp  (CIK 0001954360)",
-      "event_type": "issuer_tender",
-      "what": "Issuer tender: $0.01.",
-      "ends": "2026-09-24",
-      "ends_label": "Expires 2026-09-24",
-      "book": "discovery",
-      "status": "expired_unconfirmed",
-      "url": "https://www.sec.gov/Archives/edgar/data/1954360/000119312526407911/d101876dsctoia.htm",
-      "filed": "2026-09-30",
-      "one_number": "$0.01",
       "next": "Find the final results or an extension.",
       "terms_verified": false,
       "review_reason": "deadline_passed_without_results",
@@ -1620,6 +1560,26 @@
       "snapshot_id": null
     },
     {
+      "id": "bb:aaa5a6c09d0fd90b",
+      "issuer_id": "cik:1918712",
+      "ticker": "CIK:0001918712",
+      "company": "ARES STRATEGIC INCOME FUND  (CIK 0001918712)",
+      "event_type": "issuer_tender",
+      "what": "Issuer tender: $25.00.",
+      "ends": "2026-12-18",
+      "ends_label": "Expiration requires review",
+      "book": "discovery",
+      "status": "expired_unconfirmed",
+      "url": "https://www.sec.gov/Archives/edgar/data/1918712/000110465926140799/tm2632535d1_exh-a1vi.htm",
+      "filed": "2026-12-28",
+      "one_number": "$25.00",
+      "next": "Find the final results or an extension.",
+      "terms_verified": false,
+      "review_reason": "deadline_passed_without_results",
+      "research_only": true,
+      "snapshot_id": null
+    },
+    {
       "id": "bb:6bd0589a4c46fc40",
       "issuer_id": "cik:930236",
       "ticker": "RWT",
@@ -1627,11 +1587,51 @@
       "event_type": "issuer_tender",
       "what": "Issuer tender: $0.01.",
       "ends": "2026-12-18",
-      "ends_label": "Expiration requires review",
+      "ends_label": "Expires 2026-12-18",
       "book": "discovery",
       "status": "expired_unconfirmed",
-      "url": "https://www.sec.gov/Archives/edgar/data/930236/000110465926137561/tm2629603d8_ex99-a5iii.htm",
-      "filed": "2026-12-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/930236/000110465926140100/tm2629603-13_sctoia.htm",
+      "filed": "2026-12-22",
+      "one_number": "$0.01",
+      "next": "Find the final results or an extension.",
+      "terms_verified": true,
+      "review_reason": "deadline_passed_without_results",
+      "research_only": true,
+      "snapshot_id": null
+    },
+    {
+      "id": "bb:9ad1edab4614cf78",
+      "issuer_id": "cik:2012139",
+      "ticker": "CIK:0002012139",
+      "company": "Fortress Private Lending Fund  (CIK 0002012139)",
+      "event_type": "issuer_tender",
+      "what": "Issuer tender: $0.01.",
+      "ends": "2026-12-22",
+      "ends_label": "Expires 2026-12-22",
+      "book": "discovery",
+      "status": "expired_unconfirmed",
+      "url": "https://www.sec.gov/Archives/edgar/data/2012139/000119312526510683/ck0002012139-20261228.htm",
+      "filed": "2026-12-28",
+      "one_number": "$0.01",
+      "next": "Find the final results or an extension.",
+      "terms_verified": false,
+      "review_reason": "deadline_passed_without_results",
+      "research_only": true,
+      "snapshot_id": null
+    },
+    {
+      "id": "bb:e42469abaefd60e4",
+      "issuer_id": "cik:1954360",
+      "ticker": "CIK:0001954360",
+      "company": "Crescent Private Credit Income Corp  (CIK 0001954360)",
+      "event_type": "issuer_tender",
+      "what": "Issuer tender: $0.01.",
+      "ends": "2026-12-24",
+      "ends_label": "Expires 2026-12-24",
+      "book": "discovery",
+      "status": "expired_unconfirmed",
+      "url": "https://www.sec.gov/Archives/edgar/data/1954360/000119312526510707/d214023dsctoia.htm",
+      "filed": "2026-12-28",
       "one_number": "$0.01",
       "next": "Find the final results or an extension.",
       "terms_verified": false,
@@ -1993,6 +1993,46 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1988855/000119312526452963/d144121dsctoia.htm",
       "filed": "2026-11-09",
       "one_number": "$19.67",
+      "next": "Check the next amendment or settlement notice.",
+      "terms_verified": false,
+      "review_reason": "issuer_listing_unresolved",
+      "research_only": true,
+      "snapshot_id": null
+    },
+    {
+      "id": "bb:aa231a8eaa024462",
+      "issuer_id": "cik:2021966",
+      "ticker": "CIK:0002021966",
+      "company": "FT Vest Total Return Income Fund: Series A2  (CIK 0002021966)",
+      "event_type": "issuer_tender",
+      "what": "Issuer tender: $20.95.",
+      "ends": null,
+      "ends_label": "Expiration requires review",
+      "book": "discovery",
+      "status": "needs_review",
+      "url": "https://www.sec.gov/Archives/edgar/data/2021966/000110465926141049/tm2632756d1_ex99-b.htm",
+      "filed": "2026-12-28",
+      "one_number": "$20.95",
+      "next": "Check the next amendment or settlement notice.",
+      "terms_verified": false,
+      "review_reason": "issuer_listing_unresolved",
+      "research_only": true,
+      "snapshot_id": null
+    },
+    {
+      "id": "bb:97ea1a45103f8652",
+      "issuer_id": "cik:2069244",
+      "ticker": "CIK:0002069244",
+      "company": "FT Vest Total Return Income Fund: Series B4  (CIK 0002069244)",
+      "event_type": "issuer_tender",
+      "what": "Issuer tender: $22.27.",
+      "ends": null,
+      "ends_label": "Expiration requires review",
+      "book": "discovery",
+      "status": "needs_review",
+      "url": "https://www.sec.gov/Archives/edgar/data/2069244/000110465926141050/tm2631307d2_ex99-xb.htm",
+      "filed": "2026-12-28",
+      "one_number": "$22.27",
       "next": "Check the next amendment or settlement notice.",
       "terms_verified": false,
       "review_reason": "issuer_listing_unresolved",
@@ -2498,51 +2538,11 @@
       "review_reason": "legacy_program_requires_reconciliation",
       "research_only": true,
       "snapshot_id": null
-    },
-    {
-      "id": "bb:3940dbeb0159c37d",
-      "issuer_id": "cik:1564708",
-      "ticker": "NWS",
-      "company": null,
-      "event_type": "new_program",
-      "what": "Program $1.0 billion, 5.2% of market value. Not a situation row.",
-      "ends": null,
-      "ends_label": null,
-      "book": "discovery",
-      "status": "needs_review",
-      "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000230/appendix3cclassb20261015.htm",
-      "filed": "2026-10-16",
-      "one_number": null,
-      "next": "Monitor execution and remaining capacity.",
-      "terms_verified": false,
-      "review_reason": "legacy_program_requires_reconciliation",
-      "research_only": true,
-      "snapshot_id": null
-    },
-    {
-      "id": "bb:9b4dfc327e079f3a",
-      "issuer_id": "issuer:OLLI",
-      "ticker": "OLLI",
-      "company": null,
-      "event_type": "new_program",
-      "what": "Program $500.0 million. Market value not on file, so the 10% test was not run.",
-      "ends": null,
-      "ends_label": null,
-      "book": "discovery",
-      "status": "needs_review",
-      "url": "https://www.sec.gov/Archives/edgar/data/1639300/000114036126039374/ef20083658_8k.htm",
-      "filed": "2026-10-13",
-      "one_number": null,
-      "next": "Monitor execution and remaining capacity.",
-      "terms_verified": false,
-      "review_reason": "legacy_program_requires_reconciliation",
-      "research_only": true,
-      "snapshot_id": null
     }
   ],
   "program_mentions": [],
-  "companies_ref": "dashboard/data/buyback_snapshots/fd8a77871ddfc9c2d05e/companies.json",
-  "events_ref": "dashboard/data/buyback_snapshots/fd8a77871ddfc9c2d05e/events.json",
+  "companies_ref": "dashboard/data/buyback_snapshots/b32e3ed4b9acd313b353/companies.json",
+  "events_ref": "dashboard/data/buyback_snapshots/b32e3ed4b9acd313b353/events.json",
   "gaps_sample": [
     {
       "ticker": "0388.HK",
@@ -2625,100 +2625,100 @@
       "reason": "unsupported_market_source"
     }
   ],
-  "gaps_ref": "dashboard/data/buyback_snapshots/fd8a77871ddfc9c2d05e/coverage.json",
+  "gaps_ref": "dashboard/data/buyback_snapshots/b32e3ed4b9acd313b353/coverage.json",
   "changes": [
     {
       "ticker": "A",
       "issuer_id": "cik:1090872",
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
     {
       "ticker": "AAPL",
       "issuer_id": "cik:320193",
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
     {
       "ticker": "ABBV",
       "issuer_id": "cik:1551152",
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
     {
       "ticker": "ABT",
       "issuer_id": "cik:1800",
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
     {
       "ticker": "ABX",
       "issuer_id": "cik:1814287",
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
     {
       "ticker": "ACGL",
       "issuer_id": "cik:947484",
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
     {
       "ticker": "ACLS",
       "issuer_id": "cik:1113232",
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
     {
       "ticker": "ADBE",
       "issuer_id": "cik:796343",
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
     {
       "ticker": "ADI",
       "issuer_id": "cik:6281",
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
     {
       "ticker": "ADM",
       "issuer_id": "cik:7084",
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
     {
       "ticker": "ADP",
       "issuer_id": "cik:8670",
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     },
     {
       "ticker": "ADSK",
       "issuer_id": "cik:769397",
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-24"
+      "as_of": "2026-12-29"
     }
   ],
-  "changes_count": 455,
+  "changes_count": 461,
   "discovery": {
     "complete": true,
     "status": "complete",
-    "start": "2026-12-16",
-    "end": "2026-12-24",
-    "documents_read": 33,
+    "start": "2026-12-17",
+    "end": "2026-12-29",
+    "documents_read": 41,
     "errors": [
       {
         "ticker": "CEE",
@@ -2762,9 +2762,9 @@
   "_envelope": {
     "schema_version": "magis.feed.v2",
     "feed_id": "buyback-radar",
-    "generated_at": "2026-12-24T21:25:02Z",
-    "as_of": "2026-12-24",
-    "content_sha256": "sha256:a126dd9239f338e981f6edebd8abfd7a9702e3680d79d0522d448af4bb0e04d0",
+    "generated_at": "2026-12-29T01:23:10Z",
+    "as_of": "2026-12-29",
+    "content_sha256": "sha256:4eb916a81ad332633af00ba9e4dfa6bb77aa518b0200ee3043cff2c93482aa4a",
     "row_count": 1111,
     "upstream_inputs": [],
     "health": {
