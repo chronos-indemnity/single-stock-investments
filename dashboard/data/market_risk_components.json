@@ -1056,7 +1056,7 @@
       "value": 25078054725.11
     },
     {
-      "as_of": "2026-12-24T18:00:00+00:00",
+      "as_of": "2026-12-28T21:00:00+00:00",
       "available": 965,
       "cadence": "daily",
       "component": "market_breadth",
@@ -1064,41 +1064,41 @@
       "entitlement_mode": "derived",
       "failed": 33,
       "fear_states": {
-        "normal": 732,
-        "panic": 5,
-        "stress_building": 228
+        "normal": 659,
+        "panic": 16,
+        "stress_building": 290
       },
       "interpretation": "No broad technical fear condition",
       "label": "Single-stock stress breadth",
       "market_scores": {
         "confidence": 100.0,
-        "exhaustion": 98.3,
-        "panic": 36.8,
-        "pressure": 40.9
+        "exhaustion": 46.3,
+        "panic": 47.0,
+        "pressure": 52.2
       },
       "market_state": "normal",
       "model_version": "market-risk-components-v1",
       "quality_state": "ready",
       "requested": 983,
       "scope": "market",
-      "score": 14.21,
-      "session_date": "2026-12-24",
+      "score": 20.42,
+      "session_date": "2026-12-28",
       "setups": {
-        "deteriorating": 175,
+        "deteriorating": 195,
         "extended": 11,
-        "improving": 205,
-        "neutral": 556,
+        "improving": 197,
+        "neutral": 544,
         "washed_out": 18
       },
-      "severe_share": 0.0052,
+      "severe_share": 0.0166,
       "source": "single-stock-investments:dashboard/data/technical_summary.json",
-      "stress_share": 0.2415,
+      "stress_share": 0.3171,
       "symbol": "SSI_UNIVERSE",
       "unit": "share_of_universe",
-      "value": 0.241451
+      "value": 0.317098
     },
     {
-      "as_of": "2026-12-29T03:17:38.781192+00:00",
+      "as_of": "2026-12-29T04:15:35.773543+00:00",
       "cadence": "daily",
       "component": "observed_vol_target_flows",
       "description": "Observed vol-control and risk-parity holdings are not public; current vol-target output remains a scenario estimate.",
@@ -1123,7 +1123,7 @@
     "unavailable": 1
   },
   "expected_session": "2026-12-28",
-  "generated_at": "2026-12-29T03:17:38.781230+00:00",
+  "generated_at": "2026-12-29T04:15:35.773626+00:00",
   "model_version": "market-risk-components-v1",
   "reconciliation": {
     "basis": "Matching trading session and underlying universe only; both legs are modeled estimates.",
