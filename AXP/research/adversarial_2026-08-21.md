@@ -39,9 +39,9 @@ re_pass: false
 
 | # | Claim in dive | Dive cites | Filing value | Match? | Severity |
 |---|---------------|------------|--------------|--------|----------|
-| 1 | Latest revenue (filing) | — | **$6.31B** vs prior $41.33B (-84.7% YoY) | spot-check dive | — |
-| — | Stockholders' equity (filing) | — | **33474.0** | spot-check dive | — |
-| — | Net income (filing) | — | **10833.0** | spot-check dive | — |
+| 1 | Latest revenue (filing) | — | **$41304000.00B** vs prior $38825000.00B (+6.4% YoY) | spot-check dive | — |
+| — | Stockholders' equity (filing) | — | **33474000000.0** | spot-check dive | — |
+| — | Net income (filing) | — | **10833000000.0** | spot-check dive | — |
 | — | EPS basic (filing) | — | **15.41** | spot-check dive | — |
 
 ---

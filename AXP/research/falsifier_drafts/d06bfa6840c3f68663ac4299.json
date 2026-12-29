@@ -4,7 +4,7 @@
   "work_id": "d06bfa6840c3f68663ac4299",
   "input_sha": "c46d8cf571b7007c43ebfe0f7f0c7450de4b159c",
   "component_fingerprint": "5e2f6bf85dca571481d140aed18a64c832e123206d5ce7147c651fd6cf1f83c8",
-  "status": "awaiting_review",
+  "status": "approved",
   "author_receipt": {
     "authored_at": "2026-09-03T17:30:00Z",
     "author": "marvin-cloud-agent",
@@ -44,7 +44,53 @@
       "published_input_sha": "c46d8cf571b7007c43ebfe0f7f0c7450de4b159c"
     }
   },
-  "review_receipt": null,
+  "review_receipt": {
+    "reviewed_at": "2026-12-29T19:10:00Z",
+    "reviewer": "cursor-cloud-agent",
+    "reviewer_run_id": "bc-141986d5-0fd5-4a04-ac3f-0c8beb3994fb",
+    "author_independent": true,
+    "decision": "approved",
+    "checks": {
+      "component_fingerprint_matches": true,
+      "target_unobservable_at_registration": true,
+      "threshold_economically_material": true,
+      "historical_replay_adapter_verified": true,
+      "forward_period_blocked_at_registration": true,
+      "threshold_basis_matches_low_case_node": true,
+      "period_semantics_documented": true,
+      "look_ahead_avoided_at_review": true
+    },
+    "challenges": {
+      "period_mix": "Threshold 16,003 USD millions is FY2025 full-year normalized owner earnings locked in the low-case proof trace; the test metric is TTM at 2026-09-30. Accepted as a deliberate stress bridge (owner cash run-rate falling below the low-case annual anchor).",
+      "contract_hash_drift": "Spec freezes contract_hash c32a7f12e83e12adcc24f9c9b5fb56ee85a5efc21772748ca243102fb37bb79f at author time; live hash 3d139b4b05cd014bf6abab13e19c7272a2650d8c3d192be5f0241fd74106be5a at review. Low-case owner_earnings node remains 16,003 USD millions in valuation_contract.json calculation_proof (verified this run).",
+      "adapter_replay_rerun": "Independent resolve_spec replay on measurement 2025-09-30 (fiscal Q3 FY2025) reproduced 18,941 USD millions via sec_companyfacts_ttm (OCF TTM minus absolute capex TTM).",
+      "supersedes_cleared": "Author supersedes_spec_id axp-operating-owner-earnings-2026q3 cleared at review because that spec was never published to falsifier_specs.json (sibling draft 23363cd57 still awaiting_review).",
+      "probability_fires": "0.24 ex-ante probability is judgment given Q3 FY2025 TTM replay 18,941M vs 16,003M threshold; not re-derived at review."
+    },
+    "evidence": {
+      "threshold_m": 16003.0,
+      "low_case_per_share": 228.6534,
+      "base_case_per_share": 412.5193,
+      "replay_q3_fy2025_ttm_m": 18941.0,
+      "forecast_probability_fires": 0.24,
+      "source_ref": "AXP/research/evidence/sec_companyfacts.json",
+      "manifest_cadence_ref": "AXP/investor-documents/DOWNLOAD_MANIFEST.json (Q3 2025 filed 2025-10-17)",
+      "admitted_evidence_hash": "ff7680a46d3daac601e17f9a5c52bc528861a523a1e54db1b316ca1603748af1",
+      "manifest_sha256": "ca4e433e065220390d67902196d271976ba69cfcbf88ccda72d39ffafe7204d7"
+    },
+    "review_work_id": "1ddbb77e825eb6df02328296",
+    "calibration_release_hash": null,
+    "route": "quality_reinvestment",
+    "named_challenge": null,
+    "calibration_response": "not_applicable",
+    "calibration_note": "quality_reinvestment|owner_earnings_reinvestment_dcf has 4 eligible scored outcomes (<20 minimum); calibration_status=insufficient_outcomes; release_hash null. Calibration cannot change this review.",
+    "epistemic_work_receipt": {
+      "work_id": "1ddbb77e825eb6df02328296",
+      "task_type": "review_forecast",
+      "disposition": "success",
+      "published_input_sha": "02c3e838e28a3c35cbee527bb8ce9180e398e50c"
+    }
+  },
   "rejection_reasons": [],
   "spec": {
     "spec_id": "axp-operating-owner-earnings-2026q3-v2",
@@ -108,9 +154,10 @@
       }
     },
     "review": {
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "cursor-cloud-agent",
+      "reviewed_at": "2026-12-29T19:10:00Z",
+      "reason_codes": []
     },
     "probability_fires": 0.24,
     "severity": 4,
@@ -120,6 +167,6 @@
     "rationale": "Types the owner-earnings leg of the operating_business_and_net_assets prose falsifier for American Express using metric definition normalized_owner_earnings_ttm_m_v2 (TTM operating cash flow minus absolute TTM capital expenditures). The low-case owner_earnings_reinvestment_dcf proof trace locks normalized owner earnings at 16,003 USD millions (FY2025 operating cash flow of 18,428M minus capital spending of 2,425M per AXP/research/valuation_fact_ledger.json and AXP/investor-documents/sec-edgar/10-K_20260206_rpt20251231_acc0000004962_26_000080.htm). If trailing-twelve-month normalized owner earnings at 2026-09-30 resolve below that anchor, distributable owner cash has fallen below the low-case bridge and the bounded per-share range should compress toward the low case (228.65 USD per share vs 412.52 base per contract_hash c32a7f12). Incremental after-tax ROIC and reinvestment-rate legs remain judgment inputs without a resolvable SEC metric and are not typed here. Historical adapter replay on Q3 FY2025 (measurement end 2025-09-30) resolved 18,941 USD millions via sec_companyfacts_ttm. Target Q3 FY2026 is not observable at registration (2026-09-03); expected 10-Q filing ~2026-10-17 per prior-year cadence (AXP/investor-documents/DOWNLOAD_MANIFEST.json Q3 2025 filed 2025-10-17).",
     "untestable": false,
     "calibration_eligible": true,
-    "supersedes_spec_id": "axp-operating-owner-earnings-2026q3"
+    "supersedes_spec_id": null
   }
 }
