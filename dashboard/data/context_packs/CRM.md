@@ -17,7 +17,7 @@ The market may be treating Salesforce as a mature, low-growth CRM vendor while A
 - Base return: pending
 
 ## Key assumptions (stable)
-- Price today: **$156.67** (source: Yahoo CRM close 2026-12-24)
+- Price today: **$157.85** (source: Yahoo CRM close 2026-12-18)
 - Normalized owner earnings: **$14,402M** (source: us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0001108524-26-000060; form 10-K)
 - Cash: **$8,935M** (source: us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0001108524-26-000127; form 10-Q)
 - Debt: **$39,280M** (source: us-gaap:LongTermDebtNoncurrent; accession 0001108524-26-000127; form 10-Q)
@@ -28,7 +28,7 @@ The market may be treating Salesforce as a mature, low-growth CRM vendor while A
 
 ## Open questions (stable)
 - Contract is **decision_grade** mechanically but **screening_grade** for stock-specific underwriting; committee not eligible until assumptions are filing-grounded.
-- Falsifier draft `01d9e3c381ada1ca50dc1fe5` (`crm-operating-business-oe-2026q3-v59`) approved 2026-12-29; scheduled promoter appends to `falsifier_specs.json`.
+- Prospective falsifier draft `01d9e3c381ada1ca50dc1fe5` awaits independent review before promotion.
 - Incremental ROIC and reinvestment-rate legs of the prose falsifier remain untyped.
 - Debt funded buybacks: reconcile net-debt trajectory with owner-cash bridge.
 
@@ -107,11 +107,11 @@ Documents in folder: **88** (all listed below; Tier 1–3 extracted or keyword-s
 | scan | 8-K | 2024-08-28 | `third-party-analyses/activist_reports/long/8-K_20240828_acc0001108524_24_
 
 ## Canonical pointers (open only when needed)
-- deep_dive: CRM/research/deep_dive_2026-09-12.md (sha256 sha256:c632f2f5fe08adf0...)
+- deep_dive: CRM/research/deep_dive_2026-09-12.md (sha256 sha256:d6f2e1f94860ec45...)
 - filing_digest: CRM/research/evidence/filing_digest.md (sha256 sha256:4552c98bf38984c0...)
 - adversarial: CRM/research/adversarial_2026-09-12.md (sha256 sha256:e67ecda36a5792bc...)
-- valuation: CRM/research/valuation.json (sha256 sha256:4f930f383469024a...)
-- thesis_card: CRM/research/thesis_card.json (sha256 sha256:887cebfcb726086b...)
+- valuation: CRM/research/valuation.json (sha256 sha256:7216668bc25d2cd2...)
+- thesis_card: CRM/research/thesis_card.json (sha256 sha256:64da38b5d4274c01...)
 - cross_check: CRM/research/cross_check_third_party_2026-09-12.md (sha256 sha256:ceeb9fe8b0e7f5b9...)
 
 ## Excluded from this pack
