@@ -91,7 +91,8 @@
     "notes": [
       "Review frozen draft v59; did not rebind author epistemic_input_sha 4b9ff7ab or evidence_hash 98eebcad.",
       "Live valuation_contract regen changed contract_hash and component_fingerprint; low-case owner_earnings proof node still 14402.0 USD millions.",
-      "Q3 FY2026 TTM replay 12895M is already below threshold; 32% fire probability assumes material chance TTM recovers above 14402M by Q3 FY2027."
+      "Q3 FY2026 TTM replay 12895M is already below threshold; 32% fire probability assumes material chance TTM recovers above 14402M by Q3 FY2027.",
+      "Promotion gate: cleared supersedes_spec_id because CRM has no rows in falsifier_specs.json on main (v58 was draft-only)."
     ]
   },
   "rejection_reasons": [],
@@ -170,7 +171,7 @@
     "rationale": "Rebinds work item 01d9e3c381ada1ca50dc1fe5 to admitted evidence packet 98eebcad50e6 (DOWNLOAD_MANIFEST.json only; input_sha 4b9ff7ab). Types the owner-earnings leg of operating_business_and_net_assets for the quality_reinvestment DCF (145.56 / 282.00 / 559.47 USD per share). Low-case proof locks normalized owner earnings at 14,402 USD millions (normalized_owner_earnings_ttm_m_v2). Q3 FY2027 TTM below that anchor falsifies the low bridge. Historical replay on Q3 FY2026 (period end 2025-10-31) resolved 12,895 USD millions per sec_companyfacts_ttm preflight. Q3 FY2027 TTM is not observable at registration (blocker ttm_period_inputs_missing). Incremental ROIC and reinvestment rate remain untyped judgment inputs. Routed memory observations verified against primary threshold only. calibration_eligible=false because registered_at is on or after observable_after (2026-12-04).",
     "untestable": false,
     "calibration_eligible": false,
-    "supersedes_spec_id": "crm-operating-business-oe-2026q3-v58"
+    "supersedes_spec_id": null
   },
   "epistemic_input_sha": "4b9ff7ab22e039de6ce61581f7e47153f5bb0f25"
 }
