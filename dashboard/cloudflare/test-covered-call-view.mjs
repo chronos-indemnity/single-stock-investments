@@ -86,6 +86,13 @@ test("the paper record puts the calls sold beside the ones turned down", () => {
   assert.doesNotMatch(html, /undefined|NaN/);
 });
 
+test("the record sets puts beside a plain buy order", () => {
+  assert.match(Viz.paper(paperLog, String), /Puts on followed names\..*None settled yet\./s, "a record from before there were any");
+  const log = { ...paperLog, months: [...paperLog.months, { ...paperLog.months.find((m) => m.status !== "settled"), puts: [{ symbol: "AAA", strike: 85 }] }],
+    record: { ...paperLog.record, puts: { months: 2, mean_bp: 41 }, orders: { months: 2, mean_bp: 59 } } };
+  assert.match(Viz.paper(log, String), /After 2 months with any: \+0\.41% a put and \+0\.59% an order\. Open now: AAA \$85\./);
+});
+
 test("before the first month the page says when it opens, and a missing file changes nothing", async () => {
   const empty = { ...paperLog, months: [], record: { months: 0, suggested: { months: 0 }, gap: { months: 0 } }, next: { opens: "2027-01-15", expiry: "2027-02-19" } };
   assert.match(Viz.paper(empty, String), /No month yet\. The first is written down on 2027-01-15, for the 2027-02-19 expiry\./);

@@ -62,6 +62,9 @@ at the same delta. Thin quotes, calls with a report due and names outside the in
 of it. A month settles only when at least 90% of its stocks have a close. Bids are stored rounded
 to 5 bp of the stock price, never as quoted.
 
+The same file keeps a record of puts on followed names beside plain buy orders. The Puts section of
+[the Compounders page notes](../../../docs/COMPOUNDER_DESK.md) describes both.
+
 ## Followed names
 
 `extra_names.json` lists names outside the S&P 500 that the dashboard follows and that

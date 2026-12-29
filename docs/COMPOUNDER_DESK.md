@@ -1,6 +1,8 @@
-# The Compounders page: states, owner models and calls
+# The Compounders page: states, owner models, puts and calls
 
-`#/research/compounders` answers two questions for each company on the watchlist. Is it cheap enough to buy? If it is owned, is a call on it worth selling?
+`#/research/compounders` answers three questions for each company on the watchlist. Is it cheap enough to buy? If not, is a put at our price worth selling while we wait? If it is owned, is a call on it worth selling?
+
+It is there to notice opportunities, not to measure them. Every figure rests on an estimate, so the page rounds: how sure we are in steps of five percent, prices to buy at to the dollar, likely returns to a whole percent. It sends no orders.
 
 ## States
 
@@ -24,7 +26,7 @@ A fair price returns 9% a year. When a base case says more, part of the gap is r
 - **How sure we are that the stock is cheap:** the chance that its true return is above 9% a year.
 - **The likely return:** 9% plus the part of the gap that counts, with a range that holds the true figure eight times in ten. The list draws it as a bar from 0% to 20% and fills the part above 9%.
 
-Three more settings say how sure is sure enough: `near_sure` for Nearly a buy, `start_sure` for a first purchase and `full_sure` for the full size, `full_size_pct`. The most to hold grows evenly from nothing at the first level to the full size at the last, in half points and rounded down. A holding within a quarter of a point of that size is left alone, because the difference is not worth a trade. A percentage is always rounded down, so nothing seems to reach a level it did not reach.
+Three more settings say how sure is sure enough: `near_sure` for Nearly a buy, `start_sure` for a first purchase and `full_sure` for the full size, `full_size_pct`. The most to hold grows evenly from nothing at the first level to the full size at the last, in half points and rounded down. A holding within a quarter of a point of that size is left alone, because the difference is not worth a trade. The page gives the percentage in steps of five and rounds it down, so nothing seems to reach a level it did not reach.
 
 The levels have to say the same as the owner's return targets. `build` works out the base case that each level needs and refuses a policy where the two are more than a quarter of a point apart. Without a `confidence` block the page compares the base case with the targets and takes the size listed for each return.
 
@@ -99,7 +101,7 @@ A company without cash and sales a share in the measures file cannot be brought 
 
 The age limit still applies to both, counted from the day the model was made, so every model gets a fresh look twice a year.
 
-The line above the list gives the date of everything the list rests on: prices, results, estimates, rates, the call scan and positions. A date older than its schedule allows is marked late. The line also names the next companies to report, as far as the call scan has their dates.
+The line above the list gives the date of everything the list rests on: prices, results, estimates, rates, the option scan and positions. A date older than its schedule allows is marked late. The line also names the next companies to report, as far as the option scan has their dates. It counts the buys, the puts and the calls worth a look, and names the companies.
 
 ## An owner model
 
@@ -176,8 +178,8 @@ Each entry is one letter or call note: who wrote it, its date, what they did, an
 |---|---|
 | The method and the tests | Models, targets, size limits and review flags |
 | `dashboard/data/compounder_measures.json`, read from filings and results | Analyst estimates, rates and credit spreads |
-| `dashboard/data/darwin_cc.json`, the call scan | What outside investors assume, and where each said it |
-| `dashboard/data/covered_call_paper.json`, the call rule's record on paper | Positions, which come from the portfolio service |
+| `dashboard/data/darwin_cc.json`, the option scan. It lists every put strike 5% to 30% below the price and does not say which one we want | What outside investors assume, and where each said it |
+| `dashboard/data/covered_call_paper.json`, the record of the call rule and of puts on paper | Positions, which come from the portfolio service |
 
 The page reads the private file through `/api/compounder-desk`, which answers owners only. Nothing private is written to browser storage. The CSV export leaves out the private columns, and any filter or order that uses them.
 
@@ -213,6 +215,47 @@ The check runs last and lists what it found in the log. It ends with a single er
 
 When the store of business figures lacks a company the page already shows, or holds only older figures for it, the last figures stay up for three days and the log names the company. This covers the night between merging a new reader and the collector's first read. After that the figures come down, and the run fails if too few companies are left.
 
+## Puts
+
+A cash-secured put pays us to wait for our price. The column "What to do" says to look at one when all of these hold:
+
+- the model is one the owner has confirmed, is current, and does not yet say buy;
+- the strike is at or below the price to buy at, and at least 8% below the market;
+- the bid pays at least 4% a year on the cash set aside, after commission. Interest on that cash comes on top;
+- no report is due before the expiry, because results can move the price to buy at;
+- at least 500 contracts are open and the spread is at most 25% of the midpoint;
+- the scan is at most four days old;
+- we do not already hold the size we would want at that price, and no put near our price is already sold.
+
+Of the strikes that pass it names the highest. It also says how much cash one contract sets aside, whether that is more than the size we would hold at that price, and when the size held is not known. There is no limit on the total, because the broker feed shows cash for the whole account and other strategies use it too. The line above the list adds up the puts already sold.
+
+Otherwise the column says one of these:
+
+- **Set a buy order at the buy price:** the price is within 8% of it, or the stock is nearly a buy and no put will do. It is left out when we already hold the size we would want there.
+- **Look again after results:** a put pays enough, but a report comes first.
+- **Nothing now**, or a dash. A put already sold takes the place of a new put or an order when its strike is no more than 10% below our price and it has over a week to run. A short position, or an option we cannot read, also means nothing is suggested.
+
+The scan reads one expiry a stock: the monthly one when it is 30 to 38 days out, or else the nearest to 35 days. The main source lists a single monthly expiry, so a put can have as few as 14 days to run. Under 28 days the page says so.
+
+### What a test of the puts showed
+
+Puts on 314 S&P 500 companies in the months they looked like compounders, January 2016 to August 2026. Each was sold at the bid less $0.65 a contract and held about 35 days, with no report before the expiry. The order is a plain buy order at the same strike. In percent of the stock price, with the 95% range:
+
+| Strike below the price | Puts | A put kept | A put against the order |
+|---|---|---|---|
+| 2% to 5% | 3,079 | +0.44 (-0.12 to +1.00) | -0.37 (-0.76 to +0.02) |
+| 5% to 8% | 2,320 | +0.44 (-0.05 to +0.93) | -0.30 (-0.71 to +0.12) |
+| 8% to 12% | 1,839 | +0.44 (-0.03 to +0.91) | -0.29 (-0.65 to +0.07) |
+| 12% to 18% | 1,053 | +0.24 (-0.24 to +0.73) | -0.03 (-0.27 to +0.21) |
+| 18% to 30% | 289 | +0.66 (+0.46 to +0.86) | +0.09 (-0.43 to +0.62) |
+
+- **A put is not an edge.** It did about as well as the order or slightly worse. It pays when the price never comes down to us, and the order pays when it does.
+- **It can lose a lot at once.** Puts 8% to 30% below the price made money in 87% of months, and those sold in mid-February 2020 lost 25% in five weeks.
+- **A small premium is not worth it.** Puts that paid under 4% a year kept nothing.
+- **It is a rough guide.** The companies were picked by past growth and not by a model, so this tests the option and not the whole idea. The 8% and the 4% are round numbers read off the table. An expiry two or three weeks out was not tested.
+
+The first scan 30 to 35 days before each monthly expiry also writes down one put a followed stock in `covered_call_paper.json`: the highest strike at least 8% below the price that passes the tests above. It settles beside a buy order at the same strike. That strike follows from the market price alone, so the public record says nothing about what we would pay.
+
 ## Calls
 
 The rule and the evidence behind it are in [the covered-call notes](../_system/data/darwin_cc/README.md). The page adds limits of its own. It suggests no call when:
@@ -222,6 +265,7 @@ The rule and the evidence behind it are in [the covered-call notes](../_system/d
 - the broker feed shows a short position, or an option on the stock could not be read;
 - positions are out of date, which means a trading day's statement had not come by the next morning;
 - the scan is more than four days old, its call has expired, or the price has passed the strike;
+- the strike is below a fair price, which is the price at which the base case returns 9% a year. A call there could take a good company away for less than it is worth;
 - the shares trade in a currency other than dollars.
 
 When a stock is nearly a buy, less of it is covered: all that the signal supports at the lower level of confidence, and nothing by the time it is cheap enough to buy. That holds for a position that is already at its size as well.
