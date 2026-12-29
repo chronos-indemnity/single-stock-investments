@@ -211,7 +211,7 @@
     "feed_id": "agent-shard-cmg",
     "generated_at": "2026-10-16T20:26:21Z",
     "as_of": "2026-07-29",
-    "content_sha256": "sha256:78b1541c8f7246c9c9d1f0dc179a1cc64ab9cf8b0120a189dbbad16bb6c0bc35",
+    "content_sha256": "sha256:d8ac548f99769949daf29c717020a3294ced44f1621b6560676502102a201bda",
     "row_count": 13,
     "upstream_inputs": [],
     "health": {
@@ -236,9 +236,9 @@
     "confidence": "high",
     "rank_eligible": true,
     "share_age_days": 64,
-    "price_as_of": "2026-12-26",
-    "price_age_business_days": 2,
-    "price_age_trading_sessions": 2,
+    "price_as_of": "2026-12-29",
+    "price_age_business_days": 0,
+    "price_age_trading_sessions": 0,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -247,10 +247,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 47019120750,
+    "market_value_usd": 46601679000,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 37.17,
+    "price": 36.84,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 1264975000.0,
@@ -349,7 +349,7 @@
         "formula_version": "buyback.v2"
       },
       "gross_cash_ratio": {
-        "value": 4.6933,
+        "value": 4.7353,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -400,8 +400,8 @@
             "url": "https://finance.yahoo.com/quote/CMG",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "CMG",
-            "end": "2026-12-26",
-            "value": 37.17,
+            "end": "2026-12-29",
+            "value": 36.84,
             "unit": "USD_per_share"
           }
         ],
@@ -432,7 +432,7 @@
     "retired_since_peak_pct": null,
     "change_1y_pct": -4.3337,
     "change_5y_pct": null,
-    "buyback_yield_pct": 4.6933,
+    "buyback_yield_pct": 4.7353,
     "yield_period": "TTM",
     "repurchase_fy_usd": 2206730000,
     "repurchase_end": "2026-09-30",
@@ -515,14 +515,14 @@
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
-    "refresh_status": "fetched",
+    "refresh_status": "unchanged",
     "source_cutoff": "2026-10-29",
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
       "as_of": "2026-12-29"
     },
-    "detail_ref": "buyback_snapshots/b32e3ed4b9acd313b353/details/cik_1058090.json",
-    "snapshot_id": "b32e3ed4b9acd313b353"
+    "detail_ref": "buyback_snapshots/a274a2b7edd307d4ddf9/details/cik_1058090.json",
+    "snapshot_id": "a274a2b7edd307d4ddf9"
   }
 }

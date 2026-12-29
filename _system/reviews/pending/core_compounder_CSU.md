@@ -1,7 +1,7 @@
 # Core compounder review: CSU
 
 Research only; pending human review.
-Proposal: `tci-08fa3847e90fb918470c`
+Proposal: `tci-c9ca7fc57111a5159714`
 
 ## Evidence and underwriting gaps
 
@@ -13,4 +13,4 @@ Proposal: `tci-08fa3847e90fb918470c`
 - Typed moat-impairment falsifiers are missing. — CSU/research/valuation_contract.json (as of 2026-07-21; inference)
 - Tracked lens-investor history must be reconciled; existing specialist signals do not establish Hohn coverage. — _system/lenses/personas.json (as of None; inference)
 - The strongest sourced bear argument is not available through latest.json. — CSU/research/latest.json (as of 2026-07-21; opinion)
-- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/CSU.json (as of 2026-12-25T11:55:00Z; inference)
+- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/CSU.json (as of 2026-12-29; inference)

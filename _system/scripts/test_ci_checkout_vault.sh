@@ -30,12 +30,12 @@ assert_token() {
   echo "OK: $name"
 }
 
-assert_url plain "https://github.com/magis-capital-partners/research-vault.git" \
-  "https://github.com/magis-capital-partners/research-vault.git"
-assert_url embedded-user "https://github.com/magis-capital-partners/research-vault.git" \
-  "https://user@github.com/magis-capital-partners/research-vault.git"
-assert_url embedded-token "https://github.com/magis-capital-partners/research-vault.git" \
-  "https://x-access-token:ghp_abc@github.com/magis-capital-partners/research-vault.git"
+assert_url plain "https://github.com/chronos-indemnity/research-vault.git" \
+  "https://github.com/chronos-indemnity/research-vault.git"
+assert_url embedded-user "https://github.com/chronos-indemnity/research-vault.git" \
+  "https://user@github.com/chronos-indemnity/research-vault.git"
+assert_url embedded-token "https://github.com/chronos-indemnity/research-vault.git" \
+  "https://x-access-token:ghp_abc@github.com/chronos-indemnity/research-vault.git"
 assert_token trims-newline "ghp_test" $'ghp_test\n'
 assert_token trims-cr "ghp_test" $'ghp_test\r\n'
 
@@ -54,12 +54,12 @@ assert_auth_url() {
 }
 
 assert_auth_url embeds-token \
-  "https://x-access-token:ghp_abc@github.com/magis-capital-partners/research-vault.git" \
+  "https://x-access-token:ghp_abc@github.com/chronos-indemnity/research-vault.git" \
   "ghp_abc" \
-  "https://github.com/magis-capital-partners/research-vault.git"
+  "https://github.com/chronos-indemnity/research-vault.git"
 assert_auth_url strips-embedded-then-reauths \
-  "https://x-access-token:gho_xyz@github.com/magis-capital-partners/research-vault.git" \
+  "https://x-access-token:gho_xyz@github.com/chronos-indemnity/research-vault.git" \
   "gho_xyz" \
-  "https://x-access-token:old@github.com/magis-capital-partners/research-vault.git"
+  "https://x-access-token:old@github.com/chronos-indemnity/research-vault.git"
 
 echo "All ci_checkout_vault_lib tests passed."

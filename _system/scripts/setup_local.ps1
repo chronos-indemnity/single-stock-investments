@@ -23,7 +23,7 @@ if (-not $VaultRoot -or -not (Test-Path $VaultRoot)) {
     Write-Host "ERROR: Research vault not found." -ForegroundColor Red
     Write-Host ""
     Write-Host "Clone the private vault repo, then set RESEARCH_VAULT_ROOT:"
-    Write-Host '  git clone git@github.com:magis-capital-partners/research-vault.git ..\research-vault'
+    Write-Host '  git clone git@github.com:chronos-indemnity/research-vault.git ..\research-vault'
     Write-Host '  $env:RESEARCH_VAULT_ROOT = "..\research-vault"'
     exit 1
 }

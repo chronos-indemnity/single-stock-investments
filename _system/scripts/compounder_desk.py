@@ -223,11 +223,11 @@ def summary(model, price, policy):
     own = price / fx
     (buy, full), value = targets(policy), policy["sell_review"]["value_return_pct"]
     base = float(model["cash_ps"])
-    at = {name: price_for(model, "base", want) for name, want in (("buy", buy), ("full", full), ("value", value))}
+    at = {name: price_for(model, "base", want) for name, want in (("buy", buy), ("full", full), ("value", value), ("fair", BUYER_RETURN))}
     return {
         "return_pct": {case: outcome(model, case, own) for case in CASES},
         "buy_price": at["buy"] and at["buy"] * fx, "full_price": at["full"] and at["full"] * fx,
-        "value": at["value"] and at["value"] * fx,
+        "value": at["value"] and at["value"] * fx, "fair_price": at["fair"] and at["fair"] * fx,
         "price_to_cash": (own - float(model.get("net_cash_ps") or 0)) / base,
         "growth_in_price_pct": growth_needed(model, own, BUYER_RETURN), "growth_for_buy_pct": growth_needed(model, own, buy),
         "low_exit_pct": low_exit(model, own),

@@ -73,7 +73,7 @@
     ],
     "open_questions": [
       "Contract is **decision_grade** mechanically but **screening_grade** for stock-specific underwriting; committee not eligible until assumptions are filing-grounded.",
-      "Prospective falsifier draft `01d9e3c381ada1ca50dc1fe5` awaits independent review before promotion.",
+      "Falsifier draft `01d9e3c381ada1ca50dc1fe5` (`crm-operating-business-oe-2026q3-v59`) approved 2026-12-29; scheduled promoter appends to `falsifier_specs.json`.",
       "Incremental ROIC and reinvestment-rate legs of the prose falsifier remain untyped.",
       "Debt funded buybacks: reconcile net-debt trajectory with owner-cash bridge."
     ]
@@ -314,9 +314,9 @@
     "confidence": "high",
     "rank_eligible": true,
     "share_age_days": 32,
-    "price_as_of": "2026-12-26",
-    "price_age_business_days": 2,
-    "price_age_trading_sessions": 2,
+    "price_as_of": "2026-12-29",
+    "price_age_business_days": 0,
+    "price_age_trading_sessions": 0,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -325,10 +325,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 124709320000,
+    "market_value_usd": 124199880000,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 156.67,
+    "price": 156.03,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 796000000.0,
@@ -437,7 +437,7 @@
         "formula_version": "buyback.v2"
       },
       "gross_cash_ratio": {
-        "value": 25.0751,
+        "value": 25.178,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -488,8 +488,8 @@
             "url": "https://finance.yahoo.com/quote/CRM",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "CRM",
-            "end": "2026-12-26",
-            "value": 156.67,
+            "end": "2026-12-29",
+            "value": 156.03,
             "unit": "USD_per_share"
           }
         ],
@@ -520,7 +520,7 @@
     "retired_since_peak_pct": null,
     "change_1y_pct": -15.048,
     "change_5y_pct": -19.1878,
-    "buyback_yield_pct": 25.0751,
+    "buyback_yield_pct": 25.178,
     "yield_period": "TTM",
     "repurchase_fy_usd": 31271000000,
     "repurchase_end": "2026-10-31",
@@ -603,15 +603,15 @@
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
-    "refresh_status": "fetched",
+    "refresh_status": "unchanged",
     "source_cutoff": "2026-12-03",
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
       "as_of": "2026-12-29"
     },
-    "detail_ref": "buyback_snapshots/b32e3ed4b9acd313b353/details/cik_1108524.json",
-    "snapshot_id": "b32e3ed4b9acd313b353"
+    "detail_ref": "buyback_snapshots/a274a2b7edd307d4ddf9/details/cik_1108524.json",
+    "snapshot_id": "a274a2b7edd307d4ddf9"
   },
   "generated_at": "2026-12-29T22:43:40Z",
   "_envelope": {

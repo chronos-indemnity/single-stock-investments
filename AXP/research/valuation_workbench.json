@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "ticker": "AXP",
-  "as_of": "2026-12-28",
+  "as_of": "2026-08-21",
   "proof_status": "decision_grade",
   "model_level": "screening_grade",
   "model_level_reason": "The source-locked automated owner-earnings template uses generic assumption bounds; it is useful for triage but is not stock-specific underwriting.",
@@ -15,9 +15,9 @@
     "model_as_of": "2026-08-31",
     "latest_fact_as_of": "2026-07-14",
     "oldest_fact_as_of": "2025-12-31",
-    "price_as_of": "2026-08-28",
+    "price_as_of": "2026-12-28",
     "forecast_as_of": "2026-08-31",
-    "calculation_as_of": "2026-08-28",
+    "calculation_as_of": "2026-12-28",
     "financial_period": "2026-07-14",
     "assumptions_as_of": "2026-08-31",
     "share_basis_as_of": null
@@ -26,9 +26,9 @@
     "actionable": false,
     "status": "audit_only",
     "annualized_return_at_price_pct": {
-      "low": -5.24,
-      "base": 3.1,
-      "high": 13.05
+      "low": -4.12,
+      "base": 4.32,
+      "high": 14.39
     },
     "formula": "((present_value_or_output + undated_distributions) / price) ** (1 / horizon_years) - 1",
     "reason_non_actionable": "This legacy calculation treated a present value as a future payoff and cannot be used as a forward return, hurdle entry price, ranking signal, or capital decision."
@@ -40,8 +40,8 @@
     "model_level_reason": "The source-locked automated owner-earnings template uses generic assumption bounds; it is useful for triage but is not stock-specific underwriting.",
     "return_publishable": false,
     "price_per_share": null,
-    "market_cap_m": 225013.24,
-    "enterprise_value_m": 236787.24,
+    "market_cap_m": 207225.58,
+    "enterprise_value_m": 218999.58,
     "value_per_share": {
       "low": null,
       "base": null,
@@ -77,18 +77,18 @@
     "forward_return_status": "withheld",
     "forward_return_reason": "shared_forecast_incomplete",
     "required_return_pct": 10.0,
-    "downside_to_low_pct": -31.38,
+    "downside_to_low_pct": -25.49,
     "unvalued_component_count": 0,
     "unresolved_evidence_count": 0,
     "proof_complete_pct": 100.0,
-    "model_hash": "79d63f5ef63c5909c3e5a0345d076121e23acac1892fd4bf426853c343368aff",
+    "model_hash": "2060e25b4213a5d858af0fb58a5a7fdecd24aee81e068e5df352a4157406352d",
     "dates": {
       "model_as_of": "2026-08-31",
       "latest_fact_as_of": "2026-07-14",
       "oldest_fact_as_of": "2025-12-31",
-      "price_as_of": "2026-08-28",
+      "price_as_of": "2026-12-28",
       "forecast_as_of": "2026-08-31",
-      "calculation_as_of": "2026-08-28",
+      "calculation_as_of": "2026-12-28",
       "financial_period": "2026-07-14",
       "assumptions_as_of": "2026-08-31",
       "share_basis_as_of": null
@@ -97,9 +97,9 @@
       "actionable": false,
       "status": "audit_only",
       "annualized_return_at_price_pct": {
-        "low": -5.24,
-        "base": 3.1,
-        "high": 13.05
+        "low": -4.12,
+        "base": 4.32,
+        "high": 14.39
       },
       "formula": "((present_value_or_output + undated_distributions) / price) ** (1 / horizon_years) - 1",
       "reason_non_actionable": "This legacy calculation treated a present value as a future payoff and cannot be used as a forward return, hurdle entry price, ranking signal, or capital decision."
@@ -113,11 +113,11 @@
     "primary_power_zone": "High-return compounder",
     "owner_decision": null,
     "next_action": "Freeze the evidence packet and select three method-independent raters.",
-    "forecast_id": "170289e01ef709c165e6d6e208fd269856610a295bddbd6fb632536e88b82c50",
+    "forecast_id": "b5436a84ed2fabfe24e39e72e7ef25e93ae15edeedbf4e6a2acc8c06d650fc64",
     "calculation_status": "sync_gap",
     "economic_review_status": null,
     "research_return_available": false,
-    "calculation_reason": "listing_calendar_or_completed_close_unverified; model_assumptions_expired; corporate_action_history_unverified",
+    "calculation_reason": "listing_calendar_or_completed_close_unverified; corporate_action_history_unverified",
     "market_sync": {
       "status": "updating",
       "valid_until": null
@@ -1617,9 +1617,9 @@
       "model_as_of": "2026-08-31",
       "latest_fact_as_of": "2026-07-14",
       "oldest_fact_as_of": "2025-12-31",
-      "price_as_of": "2026-08-28",
+      "price_as_of": "2026-12-28",
       "forecast_as_of": "2026-08-31",
-      "calculation_as_of": "2026-08-28",
+      "calculation_as_of": "2026-12-28",
       "financial_period": "2026-07-14",
       "assumptions_as_of": "2026-08-31",
       "share_basis_as_of": null
@@ -1628,20 +1628,20 @@
       "actionable": false,
       "status": "audit_only",
       "annualized_return_at_price_pct": {
-        "low": -5.24,
-        "base": 3.1,
-        "high": 13.05
+        "low": -4.12,
+        "base": 4.32,
+        "high": 14.39
       },
       "formula": "((present_value_or_output + undated_distributions) / price) ** (1 / horizon_years) - 1",
       "reason_non_actionable": "This legacy calculation treated a present value as a future payoff and cannot be used as a forward return, hurdle entry price, ranking signal, or capital decision."
     },
     "market": {
-      "price_per_share": 333.2,
+      "price_per_share": 306.86,
       "fully_diluted_shares": 675309833.0,
-      "market_cap_m": 225013.24,
-      "enterprise_value_m": 236787.24,
-      "price_source": "Yahoo AXP close 2026-08-28",
-      "price_as_of": "2026-08-28"
+      "market_cap_m": 207225.58,
+      "enterprise_value_m": 218999.58,
+      "price_source": "Yahoo AXP close 2026-12-28",
+      "price_as_of": "2026-12-28"
     },
     "valuation": {
       "output_basis": "present_value_today",
@@ -1692,17 +1692,17 @@
       "annualized_return_field_status": "compatibility_alias_of_forward_return",
       "required_return_pct": 10.0,
       "margin_of_safety_pct": {
-        "low": -45.72,
-        "base": 19.23,
-        "high": 57.63
+        "low": -34.2,
+        "base": 25.61,
+        "high": 60.98
       },
       "margin_of_safety_definition": "(intrinsic_value_today - market_price) / intrinsic_value_today; positive means the quote is below intrinsic value",
       "upside_to_value_pct": {
-        "low": -31.38,
-        "base": 23.81,
-        "high": 136.02
+        "low": -25.49,
+        "base": 34.43,
+        "high": 156.28
       },
-      "downside_to_low_pct": -31.38,
+      "downside_to_low_pct": -25.49,
       "horizon_years": 7,
       "equity_liability_floor": 0.0,
       "interpretation": "output_basis states what the proof produced. value_per_share and present_value_today_per_share are intrinsic values today and are withheld while any material additive component is unpriced or dated future economics cannot be discounted at an explicit required return. priced_components_per_share is the raw proof-output sum. A present value is never annualized or discounted again."
@@ -3243,7 +3243,7 @@
       }
     ],
     "change_control": {
-      "model_hash": "79d63f5ef63c5909c3e5a0345d076121e23acac1892fd4bf426853c343368aff",
+      "model_hash": "2060e25b4213a5d858af0fb58a5a7fdecd24aee81e068e5df352a4157406352d",
       "method_versions": [
         "owner_earnings_reinvestment_dcf@1.0"
       ],
@@ -3446,32 +3446,30 @@
     }
   },
   "freshness": {
-    "status": "stale",
-    "as_of": "2026-12-28",
+    "status": "current",
+    "as_of": "2026-08-21",
     "dates": {
       "model_as_of": "2026-08-31",
       "latest_fact_as_of": "2026-07-14",
       "oldest_fact_as_of": "2025-12-31",
-      "price_as_of": "2026-08-28",
+      "price_as_of": "2026-12-28",
       "forecast_as_of": "2026-08-31",
-      "calculation_as_of": "2026-08-28",
+      "calculation_as_of": "2026-12-28",
       "financial_period": "2026-07-14",
       "assumptions_as_of": "2026-08-31",
       "share_basis_as_of": null
     },
     "age_days": {
-      "model_as_of": 119,
-      "latest_fact_as_of": 167,
-      "price_as_of": 122
+      "model_as_of": -10,
+      "latest_fact_as_of": 38,
+      "price_as_of": -129
     },
     "review_threshold_days": {
       "model_as_of": 365,
       "latest_fact_as_of": 548,
       "price_as_of": 7
     },
-    "warnings": [
-      "price_as_of is 122 days old (review threshold 7)"
-    ],
+    "warnings": [],
     "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
   }
 }
