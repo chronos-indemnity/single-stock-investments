@@ -10,15 +10,24 @@
   "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52275273975",
   "conclusion": "success",
   "latest": {
-    "run_id": 52725429678,
-    "at": "2026-12-30T10:13:49Z",
+    "run_id": 52748547806,
+    "at": "2026-12-30T13:11:51Z",
     "outcome": "failure",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52725429678",
-    "event": "schedule",
-    "job_id": 163181410885,
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52748547806",
+    "event": "repository_dispatch",
+    "job_id": 163259386248,
     "failed_step": "Gather primary evidence and rebuild valuation authority"
   },
   "failures": [
+    {
+      "run_id": 52748547806,
+      "at": "2026-12-30T13:11:51Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52748547806",
+      "event": "repository_dispatch",
+      "job_id": 163259386248,
+      "failed_step": "Gather primary evidence and rebuild valuation authority"
+    },
     {
       "run_id": 52725429678,
       "at": "2026-12-30T10:13:49Z",
@@ -38,10 +47,10 @@
       "failed_step": "Commit the complete onboarding transaction"
     }
   ],
-  "scanned_through": 52725429678,
+  "scanned_through": 52748547806,
   "scan_low": 35516987478,
   "history_complete": true,
-  "scan_floor_at": "2026-12-26T00:17:50Z",
+  "scan_floor_at": "2026-12-26T06:26:18Z",
   "in_flight": false,
   "workflow_state": "active"
 }
