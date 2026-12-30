@@ -56,12 +56,12 @@ test("a missing or foreign report cannot look like verified live status", async 
   assert.equal((await setup({...report, client_id: 17}).request("owner")).status, 503);
 });
 
-test("the owner can see a $10,000 pilot report and the route rejects a higher cap", async () => {
-  const approved = {...report, target_notional: 10_000};
+test("the owner can see a $100,000 pilot report and the route rejects a higher cap", async () => {
+  const approved = {...report, target_notional: 100_000};
   const response = await setup(approved).request("owner");
   assert.equal(response.status, 200);
-  assert.equal((await response.json()).snapshot.target_notional, 10_000);
-  assert.equal((await setup({...approved, target_notional: 10_001}).request("owner")).status, 503);
+  assert.equal((await response.json()).snapshot.target_notional, 100_000);
+  assert.equal((await setup({...approved, target_notional: 100_001}).request("owner")).status, 503);
 });
 
 test("the owner sees reports for one to four names, and other limits are refused", async () => {
