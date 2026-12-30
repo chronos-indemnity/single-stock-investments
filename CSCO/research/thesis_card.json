@@ -12,13 +12,13 @@
     "investor-documents/sec-edgar/10-Q_20250520_rpt20250426_acc0000858877_25_000033.htm"
   ],
   "filing_digest": "CSCO/research/evidence/filing_digest.md",
-  "generated_at": "2026-12-15T20:31:38+00:00",
+  "generated_at": "2026-12-30T00:30:00+00:00",
   "irr_label": "",
   "key_assumptions": [
     {
       "input": "Price today",
-      "source": "Yahoo CSCO close 2026-10-30",
-      "value": "**$104.51**"
+      "source": "Yahoo CSCO close 2026-12-29",
+      "value": "**$134.95**"
     },
     {
       "input": "Normalized owner earnings",
@@ -63,16 +63,16 @@
   },
   "open_questions": [
     "Upgrade model from screening_grade to stock_specific: refresh reinvestment rate and incremental return on capital from primary-source capital bridge.",
-    "Review epistemic falsifier draft `03df290ce01c5b0678e15d5f.json` before promoting owner-earnings normalization.",
+    "Owner-earnings falsifier `csco-operating-owner-earnings-fy2026-v4` approved 2026-12-30; await scheduled promoter append to falsifier_specs.json.",
     "No approved third-party sources in base case; activist filings are context only.",
     "Stance and sizing require `human_decision.json`."
   ],
   "returns": {
     "base_irr_pct": null,
+    "unit": "percent_per_year",
+    "label": null,
     "display": null,
-    "label": "",
-    "scenarios_pct": {},
-    "unit": "percent_per_year"
+    "scenarios_pct": {}
   },
   "scenarios": {},
   "schema_version": "2.0",
