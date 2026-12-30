@@ -12,13 +12,48 @@
     "DG/research/cross_check_third_party_2026-08-09.md"
   ],
   "filing_digest": "DG/research/evidence/filing_digest.md",
-  "generated_at": "2026-10-17T08:43:15+00:00",
+  "generated_at": "2026-12-30T23:53:59+00:00",
   "irr_label": "",
   "key_assumptions": [
     {
       "input": "Price today",
-      "source": "Yahoo DG close 2026-08-07",
-      "value": "**$126.59**"
+      "source": "Yahoo DG close 2026-12-30",
+      "value": "**$141.92**"
+    },
+    {
+      "input": "Normalized owner earnings",
+      "source": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0001104659-26-032325; form 10-K",
+      "value": "**$2,393M**"
+    },
+    {
+      "input": "Cash",
+      "source": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0001104659-26-069205; form 10-Q",
+      "value": "**$1,353M**"
+    },
+    {
+      "input": "Debt",
+      "source": "us-gaap:LongTermDebtAndCapitalLeaseObligations + LongTermDebtAndCapitalLeaseObligationsCurrent; accession 0001104659-26-069205; form 10-Q",
+      "value": "**$4,576M**"
+    },
+    {
+      "input": "Diluted shares",
+      "source": "dei:EntityCommonStockSharesOutstanding; accession 0001104659-26-069205; form 10-Q",
+      "value": "**220.6M**"
+    },
+    {
+      "input": "Reinvestment rate",
+      "source": "Versioned initial bounds; refresh from the issuer reinvestment ledger.",
+      "value": "**35.0%**"
+    },
+    {
+      "input": "Incremental after-tax ROIC",
+      "source": "Conservative bounded starting cases pending a longer primary-source capital bridge.",
+      "value": "**18.0%**"
+    },
+    {
+      "input": "Discount rate",
+      "source": "Approved risk bounds for the automated first pass.",
+      "value": "**10.0%**"
     }
   ],
   "last_verified": {
@@ -34,10 +69,10 @@
   ],
   "returns": {
     "base_irr_pct": null,
+    "unit": "percent_per_year",
+    "label": null,
     "display": null,
-    "label": "",
-    "scenarios_pct": {},
-    "unit": "percent_per_year"
+    "scenarios_pct": {}
   },
   "scenarios": {},
   "schema_version": "2.0",
