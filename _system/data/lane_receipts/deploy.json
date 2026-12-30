@@ -10,15 +10,24 @@
   "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52672881720",
   "conclusion": "success",
   "latest": {
-    "run_id": 52766278515,
-    "at": "2026-12-30T14:41:24Z",
+    "run_id": 52812739699,
+    "at": "2026-12-30T19:22:35Z",
     "outcome": "failure",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52766278515",
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52812739699",
     "event": "workflow_run",
-    "job_id": 163319849246,
-    "failed_step": "Check valuation coverage before modifying D1 or Pages"
+    "job_id": 163478644896,
+    "failed_step": "Deploy dashboard to Cloudflare Pages and D1"
   },
   "failures": [
+    {
+      "run_id": 52812739699,
+      "at": "2026-12-30T19:22:35Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52812739699",
+      "event": "workflow_run",
+      "job_id": 163478644896,
+      "failed_step": "Deploy dashboard to Cloudflare Pages and D1"
+    },
     {
       "run_id": 52766278515,
       "at": "2026-12-30T14:41:24Z",
@@ -92,10 +101,10 @@
       "failed_step": "Check valuation coverage before modifying D1 or Pages"
     }
   ],
-  "scanned_through": 52812739698,
+  "scanned_through": 52815213888,
   "scan_low": 50274895280,
   "history_complete": true,
-  "scan_floor_at": "2026-12-26T06:26:18Z",
+  "scan_floor_at": "2026-12-26T07:54:28Z",
   "in_flight": true,
   "workflow_state": "active"
 }
