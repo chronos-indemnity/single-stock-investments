@@ -1,9 +1,9 @@
 {
- "run_date": "2026-12-29",
- "git_head": "0870f54c168c68930a3bb1ab7be4f0d17c0f71a2",
- "nodes": 9075,
- "edges": 7878,
- "exit_code": 1,
+ "run_date": "2026-12-30",
+ "git_head": "c21478cd90df7a40f9acff55e5c02d1d1a363dab",
+ "nodes": 9083,
+ "edges": 7889,
+ "exit_code": 0,
  "ratchet": {
   "armed": [
    "L1",
@@ -121,14 +121,12 @@
    "id": "P6",
    "severity": "hard",
    "base_severity": "hard",
-   "count": 1,
+   "count": 0,
    "delta": "-1",
-   "status": "VIOLATIONS",
-   "note": "13/14 feeds fresh (buyback_radar 16h, capitulation_daily 8h, criticality_summary 8h, desk_briefs 1h, market_risk_components_committed 12h, podcast_catalog 294h, reverse_splits 1h, separations 1h, short_alpha 18h, special_situations 1h, spx_surface 8h, technical_summary 8h, vol_metrics 8h, warrant_monitor 1h)",
-   "violations": [
-    "podcast_catalog: stale (window 240h)"
-   ],
-   "violations_total": 1,
+   "status": "OK",
+   "note": "14/14 feeds fresh (buyback_radar 19h, capitulation_daily 8h, criticality_summary 8h, desk_briefs 4h, market_risk_components_committed 14h, podcast_catalog 42h, reverse_splits 21h, separations 25h, short_alpha 41h, special_situations 25h, spx_surface 8h, technical_summary 8h, vol_metrics 8h, warrant_monitor 20h)",
+   "violations": [],
+   "violations_total": 0,
    "waived": []
   },
   {
@@ -147,25 +145,26 @@
    "id": "P8",
    "severity": "report",
    "base_severity": "report",
-   "count": 2,
-   "delta": "-4",
+   "count": 3,
+   "delta": "+1",
    "status": "VIOLATIONS",
-   "note": "45 lanes fresh; stale lanes alert through the repository-health supervisor, never through this gate",
+   "note": "44 lanes fresh; stale lanes alert through the repository-health supervisor, never through this gate",
    "violations": [
-    "darwin-covered-call: no work-done receipt",
-    "dashboard-d1-usage: last work-done receipt 270.2h old (window 7h)"
+    "company-underwriting: last work-done receipt 114.2h old (window 96h)",
+    "dashboard-d1-usage: last work-done receipt 294.0h old (window 7h)",
+    "ls-algo: last work-done receipt 54.3h old (window 54h)"
    ],
-   "violations_total": 2,
+   "violations_total": 3,
    "waived": []
   },
   {
    "id": "E1",
    "severity": "report",
    "base_severity": "report",
-   "count": 366,
-   "delta": "0",
+   "count": 364,
+   "delta": "-2",
    "status": "VIOLATIONS",
-   "note": "typed coverage 21/387 (5.4%) -- net_asset_value 3/93; owner_cash_or_dividend_discount 4/43; owner_earnings_reinvestment_dcf 13/122; reinvestment_return_dcf 1/1; 57 methods 0/128",
+   "note": "typed coverage 23/387 (5.9%) -- net_asset_value 3/93; owner_cash_or_dividend_discount 4/43; owner_earnings_reinvestment_dcf 15/122; reinvestment_return_dcf 1/1; 57 methods 0/128",
    "violations": [
     "0388.HK:core_engine [owner_cash_or_dividend_discount]",
     "0388.HK:downside_reserve [midcycle_capacity_value]",
@@ -188,7 +187,7 @@
     "9984.T:investment_portfolio_uplift [net_asset_value]",
     "AAL:aadvantage_co_brand_option [risk_adjusted_milestone_value]"
    ],
-   "violations_total": 366,
+   "violations_total": 364,
    "waived": []
   },
   {
@@ -198,7 +197,7 @@
    "count": 0,
    "delta": "0",
    "status": "OK",
-   "note": "42 typed, 14 matured",
+   "note": "44 typed, 16 matured",
    "violations": [],
    "violations_total": 0,
    "waived": []
@@ -210,7 +209,7 @@
    "count": 0,
    "delta": "0",
    "status": "OK",
-   "note": "25 outcomes",
+   "note": "28 outcomes",
    "violations": [],
    "violations_total": 0,
    "waived": []
@@ -245,8 +244,8 @@
    "id": "E6",
    "severity": "report",
    "base_severity": "report",
-   "count": 237,
-   "delta": "0",
+   "count": 238,
+   "delta": "+1",
    "status": "VIOLATIONS",
    "note": "",
    "violations": [
@@ -271,7 +270,7 @@
     "2026-05-21 For exchanges, analyze **handled volume** alongside market share ? share loss an",
     "2026-05-21 Invest only in simple, understandable businesses with durable economics and hone"
    ],
-   "violations_total": 237,
+   "violations_total": 238,
    "waived": []
   },
   {
@@ -293,7 +292,7 @@
    "count": 0,
    "delta": "0",
    "status": "OK",
-   "note": "72 v3 forecasts, 7 derived eligible",
+   "note": "74 v3 forecasts, 9 derived eligible",
    "violations": [],
    "violations_total": 0,
    "waived": []
@@ -305,7 +304,7 @@
    "count": 0,
    "delta": "0",
    "status": "OK",
-   "note": "24 outcomes, 6 calibration eligible",
+   "note": "27 outcomes, 8 calibration eligible",
    "violations": [],
    "violations_total": 0,
    "waived": []

@@ -4,35 +4,98 @@
   "workflow_file": "dashboard-pages.yml",
   "job": "build",
   "work_step": "Verify production dashboard snapshot",
-  "last_success_at": "2026-12-29T20:54:15Z",
-  "run_id": 52591526565,
-  "head_sha": "3ef15c55e36fd76e6f528c9e34b6f157100a097f",
-  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52591526565",
+  "last_success_at": "2026-12-30T06:35:24Z",
+  "run_id": 52672881720,
+  "head_sha": "9fad8a90ca9f04346a17af26e101403a44064289",
+  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52672881720",
   "conclusion": "success",
   "latest": {
-    "run_id": 52599434565,
-    "at": "2026-12-29T21:27:51Z",
+    "run_id": 52766278515,
+    "at": "2026-12-30T14:41:24Z",
     "outcome": "failure",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52599434565",
-    "event": "workflow_dispatch",
-    "job_id": 162761308120,
-    "failed_step": "Rebuild and validate dashboard"
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52766278515",
+    "event": "workflow_run",
+    "job_id": 163319849246,
+    "failed_step": "Check valuation coverage before modifying D1 or Pages"
   },
   "failures": [
     {
-      "run_id": 52599434565,
-      "at": "2026-12-29T21:27:51Z",
+      "run_id": 52766278515,
+      "at": "2026-12-30T14:41:24Z",
       "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52599434565",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52766278515",
+      "event": "workflow_run",
+      "job_id": 163319849246,
+      "failed_step": "Check valuation coverage before modifying D1 or Pages"
+    },
+    {
+      "run_id": 52761273918,
+      "at": "2026-12-30T14:08:47Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52761273918",
       "event": "workflow_dispatch",
-      "job_id": 162761308120,
-      "failed_step": "Rebuild and validate dashboard"
+      "job_id": 163302441756,
+      "failed_step": "Check valuation coverage before modifying D1 or Pages"
+    },
+    {
+      "run_id": 52754470946,
+      "at": "2026-12-30T13:29:14Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52754470946",
+      "event": "workflow_run",
+      "job_id": 163279682129,
+      "failed_step": "Check valuation coverage before modifying D1 or Pages"
+    },
+    {
+      "run_id": 52748719804,
+      "at": "2026-12-30T12:51:24Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52748719804",
+      "event": "workflow_run",
+      "job_id": 163260356210,
+      "failed_step": "Check valuation coverage before modifying D1 or Pages"
+    },
+    {
+      "run_id": 52743221099,
+      "at": "2026-12-30T12:18:05Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52743221099",
+      "event": "workflow_run",
+      "job_id": 163241617281,
+      "failed_step": "Check valuation coverage before modifying D1 or Pages"
+    },
+    {
+      "run_id": 52728608606,
+      "at": "2026-12-30T10:52:13Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52728608606",
+      "event": "workflow_run",
+      "job_id": 163192592253,
+      "failed_step": "Check valuation coverage before modifying D1 or Pages"
+    },
+    {
+      "run_id": 52724204354,
+      "at": "2026-12-30T10:19:48Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52724204354",
+      "event": "workflow_run",
+      "job_id": 163177526873,
+      "failed_step": "Check valuation coverage before modifying D1 or Pages"
+    },
+    {
+      "run_id": 52713080416,
+      "at": "2026-12-30T09:08:49Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52713080416",
+      "event": "schedule",
+      "job_id": 163140268590,
+      "failed_step": "Check valuation coverage before modifying D1 or Pages"
     }
   ],
-  "scanned_through": 52615480390,
+  "scanned_through": 52812739698,
   "scan_low": 50274895280,
   "history_complete": true,
-  "scan_floor_at": "2026-12-25T09:34:15Z",
+  "scan_floor_at": "2026-12-26T06:26:18Z",
   "in_flight": true,
   "workflow_state": "active"
 }

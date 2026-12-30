@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "cadence": "weekly",
   "authority": "projection_of_triage_events_jsonl",
   "decisions": {
@@ -15529,21 +15529,21 @@
       "source_ref": "_system/memory-hub/research-equity/daily/2026-11-27.md"
     },
     "1c534f8c6acf": {
-      "decision": "routed",
-      "date": "2026-12-29",
-      "by": "agent",
-      "lens": "COMPANY",
-      "reason": "Epistemic review receipt and approved falsifier draft; observation delivered to ticker research folder.",
-      "first_seen": "2026-12-28",
-      "excerpt": "- CRWD owner-earnings falsifier ties the low-case DCF anchor (FY2026 proof node **1,310.241M**) to prospective Q3 FY2027 TTM via `normalized_owner_earnings_ttm_",
-      "kind": "company_observation",
-      "reason_code": "routed_to_ticker_research",
-      "source_ref": "_system/memory/daily/2026-12-28.md",
-      "destination": "CRWD/research",
+      "applied_ref": "_system/memory/routed_observations.jsonl",
+      "by": "memory-triage-bot",
       "content": "- CRWD owner-earnings falsifier ties the low-case DCF anchor (FY2026 proof node **1,310.241M**) to prospective Q3 FY2027 TTM via `normalized_owner_earnings_ttm_m_v2`; independent review verified Q3 FY2026 replay **1,173.348M** after the 2025-12-03 filing. — `CRWD/research/falsifier_drafts/02ac4e724d95c942f9030caa.json`",
-      "delivery_status": "pending",
-      "delivery_acknowledged_at": null,
-      "applied_ref": null
+      "date": "2026-12-30",
+      "decision": "routed",
+      "delivery_acknowledged_at": "2026-12-30",
+      "delivery_status": "acknowledged",
+      "destination": "CRWD/research",
+      "excerpt": "- CRWD owner-earnings falsifier ties the low-case DCF anchor (FY2026 proof node **1,310.241M**) to prospective Q3 FY2027 TTM via `normalized_owner_earnings_ttm_",
+      "first_seen": "2026-12-28",
+      "kind": "company_observation",
+      "lens": "COMPANY",
+      "reason": "company-specific observation routed to ticker research ownership",
+      "reason_code": "company_observation_routed",
+      "source_ref": "_system/memory/daily/2026-12-28.md"
     }
   }
 }
