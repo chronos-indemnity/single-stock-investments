@@ -4,89 +4,35 @@
   "workflow_file": "dashboard-pages.yml",
   "job": "build",
   "work_step": "Verify production dashboard snapshot",
-  "last_success_at": "2026-12-29T20:54:15Z",
-  "run_id": 52591526565,
-  "head_sha": "3ef15c55e36fd76e6f528c9e34b6f157100a097f",
-  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52591526565",
+  "last_success_at": "2026-12-30T06:35:24Z",
+  "run_id": 52672881720,
+  "head_sha": "9fad8a90ca9f04346a17af26e101403a44064289",
+  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52672881720",
   "conclusion": "success",
   "latest": {
-    "run_id": 52661137003,
-    "at": "2026-12-30T02:46:11Z",
+    "run_id": 52713080416,
+    "at": "2026-12-30T09:08:49Z",
     "outcome": "failure",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52661137003",
-    "event": "workflow_run",
-    "job_id": 162969668740,
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52713080416",
+    "event": "schedule",
+    "job_id": 163140268590,
     "failed_step": "Check valuation coverage before modifying D1 or Pages"
   },
   "failures": [
     {
-      "run_id": 52661137003,
-      "at": "2026-12-30T02:46:11Z",
+      "run_id": 52713080416,
+      "at": "2026-12-30T09:08:49Z",
       "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52661137003",
-      "event": "workflow_run",
-      "job_id": 162969668740,
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52713080416",
+      "event": "schedule",
+      "job_id": 163140268590,
       "failed_step": "Check valuation coverage before modifying D1 or Pages"
-    },
-    {
-      "run_id": 52647783730,
-      "at": "2026-12-30T01:13:45Z",
-      "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52647783730",
-      "event": "workflow_dispatch",
-      "job_id": 162925364516,
-      "failed_step": "Check valuation coverage before modifying D1 or Pages"
-    },
-    {
-      "run_id": 52629766123,
-      "at": "2026-12-30T00:17:19Z",
-      "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52629766123",
-      "event": "workflow_run",
-      "job_id": 162865071628,
-      "failed_step": "Deploy dashboard to Cloudflare Pages and D1"
-    },
-    {
-      "run_id": 52625824988,
-      "at": "2026-12-29T23:09:01Z",
-      "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52625824988",
-      "event": "workflow_run",
-      "job_id": 162851766833,
-      "failed_step": "Check valuation coverage before modifying D1 or Pages"
-    },
-    {
-      "run_id": 52621350185,
-      "at": "2026-12-29T22:33:56Z",
-      "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52621350185",
-      "event": "workflow_run",
-      "job_id": 162836841285,
-      "failed_step": "Check valuation coverage before modifying D1 or Pages"
-    },
-    {
-      "run_id": 52615480391,
-      "at": "2026-12-29T22:00:15Z",
-      "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52615480391",
-      "event": "workflow_run",
-      "job_id": 162816694426,
-      "failed_step": "Check valuation coverage before modifying D1 or Pages"
-    },
-    {
-      "run_id": 52599434565,
-      "at": "2026-12-29T21:27:51Z",
-      "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52599434565",
-      "event": "workflow_dispatch",
-      "job_id": 162761308120,
-      "failed_step": "Rebuild and validate dashboard"
     }
   ],
-  "scanned_through": 52663796094,
+  "scanned_through": 52724168847,
   "scan_low": 50274895280,
   "history_complete": true,
-  "scan_floor_at": "2026-12-25T15:00:09Z",
+  "scan_floor_at": "2026-12-25T21:46:26Z",
   "in_flight": true,
   "workflow_state": "active"
 }
