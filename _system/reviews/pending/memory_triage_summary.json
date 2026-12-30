@@ -1,16 +1,16 @@
 {
   "schema_version": "1.0",
-  "as_of": "2026-12-29",
-  "git_head": "1d895e7f2e705a3bb1b658e434c6b87ba62198da",
+  "as_of": "2026-12-30",
+  "git_head": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7",
   "forecast_loop": {
-    "specs": 128,
-    "v2_specs": 128,
-    "testable": 65,
-    "matured": 26,
-    "calibration_eligible": 7,
+    "specs": 130,
+    "v2_specs": 130,
+    "testable": 67,
+    "matured": 28,
+    "calibration_eligible": 9,
     "diagnostic_only": 58,
-    "resolved": 24,
-    "pending_evidence": 2,
+    "resolved": 27,
+    "pending_evidence": 1,
     "overdue": 0
   },
   "decision_loop": {
@@ -18,41 +18,41 @@
     "resolved_committee_outcomes": 0
   },
   "proposal_loop": {
-    "total_unique": 1232,
-    "undecided": 273,
+    "total_unique": 1235,
+    "undecided": 275,
     "undecided_by_kind": {
-      "durable_belief": 267,
+      "durable_belief": 269,
       "process_learning": 6
     },
     "duplicate_sightings": 17,
     "dispositions": {
       "dropped": 684,
-      "routed": 287
+      "routed": 288
     },
-    "intake_last_7d": 4,
-    "closures_last_7d": 5,
-    "oldest_undecided_days": 222,
+    "intake_last_7d": 7,
+    "closures_last_7d": 6,
+    "oldest_undecided_days": 223,
     "over_30_days": 254,
-    "p90_age_days": 222,
+    "p90_age_days": 223,
     "sla": {
       "deterministic_disposition_days": 7,
       "durable_human_decision_days": 30,
       "target_p90_days": 14
     },
     "routed_delivery_pending": 44,
-    "routed_delivery_acknowledged": 243,
+    "routed_delivery_acknowledged": 244,
     "ledger_authority": "projection_of_triage_events_jsonl"
   },
   "calibration": {
     "falsifier": {
       "schema_version": "3.0",
       "status": "insufficient_outcomes",
-      "resolved_outcomes": 24,
-      "scored_outcomes": 13,
+      "resolved_outcomes": 27,
+      "scored_outcomes": 15,
       "diagnostic_scored_outcomes": 7,
-      "eligible_scored_outcomes": 6,
-      "probabilistic_outcomes": 6,
-      "brier_score": 0.267633,
+      "eligible_scored_outcomes": 8,
+      "probabilistic_outcomes": 8,
+      "brier_score": 0.278975,
       "minimum_outcomes": 20,
       "minimum_effective_outcomes": 20,
       "readiness_policy": {
@@ -204,7 +204,7 @@
           "power_zone": "quality_reinvestment",
           "hit": 0,
           "miss": 1,
-          "unresolvable": 0,
+          "unresolvable": 1,
           "eligible_hit": 0,
           "eligible_miss": 0,
           "eligible_unresolvable": 0,
@@ -263,36 +263,36 @@
         "owner_earnings_reinvestment_dcf|quality_reinvestment": {
           "method_id": "owner_earnings_reinvestment_dcf",
           "power_zone": "quality_reinvestment",
-          "hit": 3,
-          "miss": 6,
+          "hit": 4,
+          "miss": 7,
           "unresolvable": 9,
-          "eligible_hit": 1,
-          "eligible_miss": 3,
+          "eligible_hit": 2,
+          "eligible_miss": 4,
           "eligible_unresolvable": 0,
-          "scored_outcomes": 9,
-          "hit_rate": 0.333333,
+          "scored_outcomes": 11,
+          "hit_rate": 0.363636,
           "hit_rate_wilson_95": [
-            0.120584,
-            0.645798
+            0.151665,
+            0.646199
           ],
           "diagnostic_scored_outcomes": 5,
-          "eligible_scored_outcomes": 4,
-          "effective_outcomes": 4,
-          "probabilistic_outcomes": 4,
-          "distinct_tickers": 4,
-          "distinct_industries": 4,
-          "measurement_periods": 2,
+          "eligible_scored_outcomes": 6,
+          "effective_outcomes": 6,
+          "probabilistic_outcomes": 6,
+          "distinct_tickers": 6,
+          "distinct_industries": 6,
+          "measurement_periods": 3,
           "resolution_yield": 1.0,
-          "maximum_cluster_share": 0.25,
-          "hit_rate_eligible": 0.25,
+          "maximum_cluster_share": 0.166667,
+          "hit_rate_eligible": 0.333333,
           "hit_rate_eligible_wilson_95": [
-            0.045587,
-            0.699358
+            0.096771,
+            0.700007
           ],
-          "brier_score": 0.100825,
-          "brier_skill_vs_climatology": 0.462267,
-          "log_loss": 0.370367,
-          "base_rate": 0.25,
+          "brier_score": 0.17155,
+          "brier_skill_vs_climatology": 0.228025,
+          "log_loss": 0.526174,
+          "base_rate": 0.333333,
           "learning_status": "collecting"
         }
       },

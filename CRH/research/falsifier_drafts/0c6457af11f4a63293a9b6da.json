@@ -5,7 +5,7 @@
   "input_sha": "6eab903cf27db4ebb57254042462a044f60463e8",
   "component_fingerprint": "bec50643c728d39be77d8deeccb51f780006382bbed0c4787ea24ef3ad3e4353",
   "contract_hash": "bd620a53edf5039b9434177e2cbb06669d54209ff49ae136ef27404044ddaa1d",
-  "status": "awaiting_review",
+  "status": "approved",
   "author_receipt": {
     "authored_at": "2026-12-17T22:08:41Z",
     "author": "marvin-cloud-agent",
@@ -47,7 +47,49 @@
     },
     "published_input_sha": "6eab903cf27db4ebb57254042462a044f60463e8"
   },
-  "review_receipt": null,
+  "review_receipt": {
+    "reviewed_at": "2026-12-29T03:30:00Z",
+    "reviewer": "cursor-cloud-agent",
+    "author_independent": true,
+    "decision": "approved",
+    "checks": {
+      "component_fingerprint_matches": true,
+      "target_unobservable_at_registration": true,
+      "threshold_economically_material": true,
+      "historical_replay_present": true,
+      "forward_source_recipe_current": true,
+      "probability_consistent_with_known_trailing_data": true,
+      "correlation_group_acknowledged": true
+    },
+    "evidence": {
+      "threshold_usd_millions": 2912.0,
+      "low_case_per_share": 26.0538,
+      "base_case_per_share": 59.8671,
+      "replay_q3_fy2025_ttm_usd_millions": 2605.0,
+      "known_q1_fy2026_ttm_usd_millions": 2999.0,
+      "known_q2_fy2026_ttm_usd_millions": null,
+      "known_q2_fy2026_blocker": "ttm_period_inputs_missing",
+      "forecast_probability_fires": 0.34,
+      "component_value_impact_pct": 56.5,
+      "total_equity_value_impact_pct": 56.5,
+      "source_ref": "CRH/research/evidence/sec_companyfacts.json",
+      "metric_definition_id": "normalized_owner_earnings_ttm_m_v2",
+      "contract_hash_at_review": "bd620a53edf5039b9434177e2cbb06669d54209ff49ae136ef27404044ddaa1d",
+      "low_case_owner_earnings_verified_m": 2912.0
+    },
+    "review_work_id": "96f5a6ea6532b49da21ce9fd",
+    "calibration_release_hash": null,
+    "route": "quality_reinvestment",
+    "named_challenge": null,
+    "calibration_response": "not_applicable",
+    "calibration_note": "Epistemic loop health_state=COLLECTING; calibration global_status=insufficient_outcomes; owner_earnings_reinvestment_dcf eligible_scored_outcomes below minimum; release_hash null. Calibration cannot change this analysis.",
+    "epistemic_work_receipt": {
+      "work_id": "96f5a6ea6532b49da21ce9fd",
+      "task_type": "review_forecast",
+      "disposition": "success",
+      "published_input_sha": "02c3e838e28a3c35cbee527bb8ce9180e398e50c"
+    }
+  },
   "rejection_reasons": [],
   "spec": {
     "spec_id": "crh-operating-owner-earnings-2026q3-v43",
@@ -111,9 +153,10 @@
       }
     },
     "review": {
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "cursor-cloud-agent",
+      "reviewed_at": "2026-12-29T03:30:00Z",
+      "reason_codes": []
     },
     "probability_fires": 0.34,
     "severity": 4,
@@ -123,9 +166,15 @@
     "rationale": "Prospective calibration cohort ineligible: registration is on or after observable_after (2026-11-06); calibration_eligible remains false. Author did not resolve Q3 FY2026 TTM at the information cutoff (anti-lookahead): sec_companyfacts_ttm returns ttm_period_inputs_missing for measurement end 2026-09-30 on admitted sec_companyfacts at cutoff (adapter-verified 2026-12-17). Types the owner-earnings leg of operating_business_and_net_assets (low 26.05 / base 59.87 / high 128.63 USD per share on owner_earnings_reinvestment_dcf). Low-case proof locks owner_earnings at 2,912 USD millions (valuation_contract traces.low; FY2025 10-K 0001628280-26-009043). Below-threshold TTM at 2026-09-30 would compress bounded per-share value toward the low case. ROIC and reinvestment legs stay judgment-only. Historical adapter replay Q3 FY2025 (2025-09-30) is 2,605 USD millions (adapter-verified). v43 authorized gate rebind (input_sha 6eab903c; evidence_hash 8fda603c; threshold 2912, probability 0.34, severity unchanged from v42). Forecast thresholds and probability were not adapted to post-cutoff evidence.",
     "untestable": false,
     "calibration_eligible": false,
-    "supersedes_spec_id": "crh-operating-owner-earnings-2026q3-v42"
+    "supersedes_spec_id": null
   },
   "reason": "epistemic_author_forecast:0c6457af11f4a63293a9b6da:operating_business_and_net_assets",
   "evidence_hash": "8fda603c1f9c0c519f73da8fa154c003eff247a3730c7b9fac92d50b0fb882f5",
-  "epistemic_input_sha": "6eab903cf27db4ebb57254042462a044f60463e8"
+  "epistemic_input_sha": "6eab903cf27db4ebb57254042462a044f60463e8",
+  "promotion_blockers": {
+    "reasons": [
+      "not calibration eligible: not_declared_eligible"
+    ],
+    "recorded_on": "2026-12-30"
+  }
 }

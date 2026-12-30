@@ -4,35 +4,44 @@
   "workflow_file": "repository-health-supervisor.yml",
   "job": "supervise",
   "work_step": null,
-  "last_success_at": "2026-12-29T13:07:03Z",
-  "run_id": 52526792050,
-  "head_sha": "57d4a40a7da25e4edf79b4ab62b79ffa3d217c16",
-  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52526792050",
+  "last_success_at": "2026-12-30T11:45:06Z",
+  "run_id": 52743071686,
+  "head_sha": "d4043ddaecaa9a1bb2503295fe9e13a578bb94bd",
+  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52743071686",
   "conclusion": "success",
   "latest": {
-    "run_id": 52589041586,
-    "at": "2026-12-29T18:48:46Z",
+    "run_id": 52812739158,
+    "at": "2026-12-30T18:28:48Z",
     "outcome": "failure",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52589041586",
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52812739158",
     "event": "workflow_run",
-    "job_id": 162725397335,
+    "job_id": 163478388962,
     "failed_step": "Verify the current production release against the dashboard inputs"
   },
   "failures": [
     {
-      "run_id": 52589041586,
-      "at": "2026-12-29T18:48:46Z",
+      "run_id": 52812739158,
+      "at": "2026-12-30T18:28:48Z",
       "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52589041586",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52812739158",
       "event": "workflow_run",
-      "job_id": 162725397335,
+      "job_id": 163478388962,
+      "failed_step": "Verify the current production release against the dashboard inputs"
+    },
+    {
+      "run_id": 52748267920,
+      "at": "2026-12-30T12:20:08Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52748267920",
+      "event": "schedule",
+      "job_id": 163258416213,
       "failed_step": "Verify the current production release against the dashboard inputs"
     }
   ],
-  "scanned_through": 52618578803,
+  "scanned_through": 52827976372,
   "scan_low": null,
   "history_complete": true,
-  "scan_floor_at": "2026-12-28T21:34:15Z",
+  "scan_floor_at": "2026-12-29T19:54:28Z",
   "in_flight": true,
   "workflow_state": "active"
 }

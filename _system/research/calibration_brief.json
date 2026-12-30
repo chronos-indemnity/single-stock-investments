@@ -2,7 +2,7 @@
   "schema_version": "2.0",
   "authority": "verified_outcome_calibration_only",
   "source_hashes": {
-    "falsifier_calibration": "d5548c87ea838ce45956684ae59f42e7a107c225eb7f32bd8f83a3dc760799d2",
+    "falsifier_calibration": "1b37be568b607b3799467e1ea43a351312d6820aa0c48e5d9c0d89b190d3290c",
     "committee_calibration": "8a9cd7ed673d96908145fbc6b514cb4b05115a57fec34df6e19dc33d08139bf0"
   },
   "minimum_same-route_outcomes": 20,
@@ -119,7 +119,7 @@
           "effective_outcomes": 0,
           "hit": 0,
           "miss": 1,
-          "unresolvable": 0,
+          "unresolvable": 1,
           "hit_rate": 0.0,
           "hit_rate_wilson_95": [
             0,
@@ -139,28 +139,28 @@
           "named_challenge": null
         },
         "owner_earnings_reinvestment_dcf": {
-          "scored_outcomes": 9,
+          "scored_outcomes": 11,
           "diagnostic_scored_outcomes": 5,
-          "eligible_scored_outcomes": 4,
-          "effective_outcomes": 4,
-          "hit": 3,
-          "miss": 6,
+          "eligible_scored_outcomes": 6,
+          "effective_outcomes": 6,
+          "hit": 4,
+          "miss": 7,
           "unresolvable": 9,
-          "hit_rate": 0.333333,
+          "hit_rate": 0.363636,
           "hit_rate_wilson_95": [
-            0.120584,
-            0.645798
+            0.151665,
+            0.646199
           ],
-          "probabilistic_outcomes": 4,
-          "brier_score": 0.100825,
-          "brier_skill_vs_climatology": 0.462267,
-          "log_loss": 0.370367,
-          "base_rate": 0.25,
-          "distinct_tickers": 4,
-          "distinct_industries": 4,
-          "measurement_periods": 2,
+          "probabilistic_outcomes": 6,
+          "brier_score": 0.17155,
+          "brier_skill_vs_climatology": 0.228025,
+          "log_loss": 0.526174,
+          "base_rate": 0.333333,
+          "distinct_tickers": 6,
+          "distinct_industries": 6,
+          "measurement_periods": 3,
           "resolution_yield": 1.0,
-          "maximum_cluster_share": 0.25,
+          "maximum_cluster_share": 0.166667,
           "learning_status": "collecting",
           "named_challenge": null
         }
@@ -215,6 +215,6 @@
     ],
     "automatic_weight_changes": false
   },
-  "candidate_digest": "f4915a987f27003296b3f12824cc8c240446213873beb4946ee70c3755e3a601",
+  "candidate_digest": "dca9506b6bbdca1148c247e66ed67f5ee27abb53c692c0d4cf88e6f08c1673c1",
   "release_hash": null
 }

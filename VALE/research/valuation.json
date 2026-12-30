@@ -413,7 +413,7 @@
     "validation_errors": []
   },
   "context_overlay": {
-    "as_of": "2026-12-29",
+    "as_of": "2026-12-30",
     "disclaimer": "Context only. Tailwinds inform stance and overlay sizing; they do not auto-inflate Lawrence base IRR. Promotion to base case requires [HUMAN REVIEW].",
     "themes": [
       {
@@ -423,9 +423,9 @@
           {
             "id": "hy_oas",
             "label": "High-yield OAS credit spread (%)",
-            "latest": 0.7,
-            "as_of": "2026-12-29",
-            "yoy_pct": -4.1,
+            "latest": 0.56,
+            "as_of": "2026-12-30",
+            "yoy_pct": -23.3,
             "direction": "down",
             "good_for": "risk_regime",
             "source": "spread:HYG-LQD:21d (HYG-LQD 1m spread proxy, not OAS)",
@@ -435,9 +435,9 @@
           {
             "id": "ust_10y",
             "label": "US Treasury 10Y yield (%)",
-            "latest": 5.064000129699707,
-            "as_of": "2026-12-29",
-            "yoy_pct": 23.0,
+            "latest": 5.061999797821045,
+            "as_of": "2026-12-30",
+            "yoy_pct": 22.6,
             "direction": "up",
             "good_for": "rates_regime",
             "source": "yahoo:^TNX",
@@ -447,9 +447,9 @@
           {
             "id": "ust_2y",
             "label": "US Treasury 2Y yield (%)",
-            "latest": 4.895999908447266,
-            "as_of": "2026-12-29",
-            "yoy_pct": 33.2,
+            "latest": 4.880000114440918,
+            "as_of": "2026-12-30",
+            "yoy_pct": 32.5,
             "direction": "up",
             "good_for": "rates_regime",
             "source": "yahoo:^FVX",
@@ -459,8 +459,8 @@
           {
             "id": "dxy_broad",
             "label": "Trade-weighted USD index (broad)",
-            "latest": 106.80799865722656,
-            "as_of": "2026-12-29",
+            "latest": 106.93699645996094,
+            "as_of": "2026-12-30",
             "yoy_pct": 8.9,
             "direction": "up",
             "good_for": "dollar_regime",
@@ -471,9 +471,9 @@
           {
             "id": "vix_level",
             "label": "VIX index level",
-            "latest": 15.59000015258789,
-            "as_of": "2026-12-29",
-            "yoy_pct": 9.8,
+            "latest": 16.530000686645508,
+            "as_of": "2026-12-30",
+            "yoy_pct": 15.4,
             "direction": "up",
             "good_for": "vol_regime",
             "source": "yahoo:^VIX",
@@ -483,9 +483,9 @@
           {
             "id": "credit_impulse_1m",
             "label": "HYG vs TLT 1-month return spread (%)",
-            "latest": 1.83,
-            "as_of": "2026-12-29",
-            "yoy_pct": -25.0,
+            "latest": 2.09,
+            "as_of": "2026-12-30",
+            "yoy_pct": -7.5,
             "direction": "down",
             "good_for": "credit_impulse",
             "source": "spread:HYG-TLT:21d",
@@ -495,9 +495,9 @@
           {
             "id": "spy_20d_realized_vol",
             "label": "SPY 20-day realized vol (annualized %)",
-            "latest": 19.71,
-            "as_of": "2026-12-29",
-            "yoy_pct": 142.1,
+            "latest": 19.72,
+            "as_of": "2026-12-30",
+            "yoy_pct": 146.8,
             "direction": "up",
             "good_for": "equity_vol",
             "source": "realized_vol:SPY:20d",
