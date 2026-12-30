@@ -4,26 +4,40 @@
     "symbol": "KPG.AX",
     "currency": "AUD",
     "coverage_start": "2017-06-21",
-    "coverage_end": "2026-12-24",
+    "coverage_end": "2026-12-29",
     "first_trade_date": "2017-06-21",
-    "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/KPG.AX?period1=946684800&period2=1798502400&interval=1mo&events=splits",
-    "checked_at": "2026-12-28T17:53:48.289490+00:00",
-    "events": []
+    "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/KPG.AX?period1=946684800&period2=1798675200&interval=1mo&events=splits",
+    "checked_at": "2026-12-30T02:22:05.958045+00:00",
+    "events": [
+      {
+        "date": "2026-12-29",
+        "ratio": 0.3333333333333333,
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/KPG.AX?period1=946684800&period2=1798675200&interval=1mo&events=splits",
+        "numerator": 1.0,
+        "denominator": 3.0
+      }
+    ],
+    "share_evidence": {
+      "action_hash": "5b8e9b1172d347d85a942ed69c53bde43406a9f8fb93157aa65cce1a507bbe3a",
+      "accessions": {},
+      "errors": [],
+      "requires_human_review": false
+    }
   },
   "quote": {
-    "value": 11.520000457763672,
+    "value": 11.5,
     "currency": "AUD",
-    "as_of": "2026-12-24",
+    "as_of": "2026-12-29",
     "symbol": "KPG.AX",
     "company_name": "Kelly Partners Group Holdings Limited",
     "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/KPG.AX?range=1mo&interval=1d",
-    "retrieved_at": "2026-12-28T17:53:48.289490+00:00",
-    "checked_at": "2026-12-28T17:53:48.289490+00:00",
+    "retrieved_at": "2026-12-30T02:22:05.958045+00:00",
+    "checked_at": "2026-12-30T02:22:05.958045+00:00",
     "price_type": "completed_session_close",
     "calendar": "XASX",
     "exchange": "ASX",
     "exchange_timezone": "Australia/Sydney",
-    "expected_close": "2026-12-24",
+    "expected_close": "2026-12-29",
     "claim_type": "provider_observation",
     "close_basis": "daily_bar"
   },
@@ -32,5 +46,11 @@
     "expected_company": "Kelly Partners Group",
     "observed_company": "Kelly Partners Group Holdings Limited",
     "status": "matched_name"
+  },
+  "share_evidence": {
+    "action_hash": "5b8e9b1172d347d85a942ed69c53bde43406a9f8fb93157aa65cce1a507bbe3a",
+    "accessions": {},
+    "errors": [],
+    "requires_human_review": false
   }
 }

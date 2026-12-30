@@ -219,7 +219,7 @@
     "feed_id": "agent-shard-hpq",
     "generated_at": "2026-10-16T20:26:21Z",
     "as_of": "2026-07-29",
-    "content_sha256": "sha256:dc94daaa60242a9bdc699a521e4a8b22bc06abadab13a3803afbf3b879a251c6",
+    "content_sha256": "sha256:eb277651e3a008b545d7e334fe8f59e5e37e35b71b28a907639b6edbb840ad7e",
     "row_count": 14,
     "upstream_inputs": [],
     "health": {
@@ -244,9 +244,9 @@
     "confidence": "high",
     "rank_eligible": true,
     "share_age_days": 28,
-    "price_as_of": "2026-12-26",
-    "price_age_business_days": 2,
-    "price_age_trading_sessions": 2,
+    "price_as_of": "2026-12-29",
+    "price_age_business_days": 0,
+    "price_age_trading_sessions": 0,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -255,10 +255,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 29178699885,
+    "market_value_usd": 28966104622,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 32.94,
+    "price": 32.7,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 885813597.0,
@@ -367,7 +367,7 @@
         "formula_version": "buyback.v2"
       },
       "gross_cash_ratio": {
-        "value": 4.1983,
+        "value": 4.2291,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -398,8 +398,8 @@
             "url": "https://finance.yahoo.com/quote/HPQ",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "HPQ",
-            "end": "2026-12-26",
-            "value": 32.94,
+            "end": "2026-12-29",
+            "value": 32.7,
             "unit": "USD_per_share"
           }
         ],
@@ -430,7 +430,7 @@
     "retired_since_peak_pct": null,
     "change_1y_pct": -3.5045,
     "change_5y_pct": -18.1865,
-    "buyback_yield_pct": 4.1983,
+    "buyback_yield_pct": 4.2291,
     "yield_period": "FY",
     "repurchase_fy_usd": 1225000000,
     "repurchase_end": "2026-10-31",
@@ -493,14 +493,14 @@
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
-    "refresh_status": "fetched",
+    "refresh_status": "unchanged",
     "source_cutoff": "2026-12-04",
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
       "as_of": "2026-12-29"
     },
-    "detail_ref": "buyback_snapshots/b32e3ed4b9acd313b353/details/cik_47217.json",
-    "snapshot_id": "b32e3ed4b9acd313b353"
+    "detail_ref": "buyback_snapshots/a274a2b7edd307d4ddf9/details/cik_47217.json",
+    "snapshot_id": "a274a2b7edd307d4ddf9"
   }
 }

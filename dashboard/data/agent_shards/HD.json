@@ -219,7 +219,7 @@
     "feed_id": "agent-shard-hd",
     "generated_at": "2026-10-16T20:26:21Z",
     "as_of": "2026-07-29",
-    "content_sha256": "sha256:fc05f2c576be7f48d263efa2c08115906aa773ad811c2e651f1bc2ec28ed24a1",
+    "content_sha256": "sha256:18dab0e8f3f328a4650819cdaa1ffc852b303cfdd5216550a792af42a46240e4",
     "row_count": 14,
     "upstream_inputs": [],
     "health": {
@@ -244,9 +244,9 @@
     "confidence": "high",
     "rank_eligible": true,
     "share_age_days": 42,
-    "price_as_of": "2026-12-26",
-    "price_age_business_days": 2,
-    "price_age_trading_sessions": 2,
+    "price_as_of": "2026-12-29",
+    "price_age_business_days": 0,
+    "price_age_trading_sessions": 0,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -255,10 +255,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 331686086903,
+    "market_value_usd": 330837912493,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 332.4,
+    "price": 331.55,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 997852247.0,
@@ -417,8 +417,8 @@
             "url": "https://finance.yahoo.com/quote/HD",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "HD",
-            "end": "2026-12-26",
-            "value": 332.4,
+            "end": "2026-12-29",
+            "value": 331.55,
             "unit": "USD_per_share"
           }
         ],
@@ -512,14 +512,14 @@
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
-    "refresh_status": "fetched",
+    "refresh_status": "unchanged",
     "source_cutoff": "2026-11-20",
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
       "as_of": "2026-12-29"
     },
-    "detail_ref": "buyback_snapshots/b32e3ed4b9acd313b353/details/cik_354950.json",
-    "snapshot_id": "b32e3ed4b9acd313b353"
+    "detail_ref": "buyback_snapshots/a274a2b7edd307d4ddf9/details/cik_354950.json",
+    "snapshot_id": "a274a2b7edd307d4ddf9"
   }
 }

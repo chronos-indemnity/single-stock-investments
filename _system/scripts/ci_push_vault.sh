@@ -11,7 +11,7 @@ MSG="${1:?commit message required}"
 GIT_ADD="${2:--A}"
 MAX_ATTEMPTS="${CI_PUSH_MAX_ATTEMPTS:-5}"
 CLONE_TOKEN="$(trim_clone_token "${RESEARCH_VAULT_CLONE_TOKEN:-}")"
-REPO_URL="${RESEARCH_VAULT_REPO_URL:-https://github.com/magis-capital-partners/research-vault.git}"
+REPO_URL="${RESEARCH_VAULT_REPO_URL:-https://github.com/chronos-indemnity/research-vault.git}"
 AUTH_URL="$(vault_authenticated_url "$REPO_URL")"
 fetch_options=()
 push_options=()
@@ -29,7 +29,7 @@ fi
 
 if [ -z "$CLONE_TOKEN" ]; then
   echo "::error::RESEARCH_VAULT_CLONE_TOKEN is required to push research-vault."
-  echo "::error::Use a token with Contents: Read and write on magis-capital-partners/research-vault."
+  echo "::error::Use a token with Contents: Read and write on chronos-indemnity/research-vault."
   exit 1
 fi
 

@@ -3,22 +3,22 @@
   "draft_id": "02ac4e724d95c942f9030caa",
   "work_id": "02ac4e724d95c942f9030caa",
   "input_sha": "6eab903cf27db4ebb57254042462a044f60463e8",
-  "component_fingerprint": "\u0037\u0061\u0039\u0038\u0031\u0036\u0034\u0066\u0061\u0039\u0062\u0036\u0036\u0032\u0038\u0063\u0037\u0039\u0065\u0030\u0038\u0034\u0061\u0063\u0066\u0036\u0032\u0065\u0036\u0066\u0035\u0033\u0062\u0033\u0032\u0037\u0064\u0062\u0064\u0037\u0065\u0030\u0036\u0033\u0035\u0034\u0037\u0038\u0035\u0037\u0038\u0030\u0037\u0033\u0036\u0037\u0031\u0034\u0034\u0033\u0033\u0039\u0033\u0038",
-  "contract_hash": "\u0033\u0036\u0064\u0033\u0035\u0061\u0061\u0035\u0031\u0033\u0061\u0066\u0034\u0066\u0032\u0065\u0037\u0039\u0033\u0038\u0035\u0062\u0065\u0034\u0039\u0065\u0065\u0066\u0039\u0032\u0033\u0062\u0064\u0036\u0039\u0031\u0061\u0061\u0038\u0031\u0038\u0032\u0033\u0039\u0032\u0032\u0036\u0030\u0034\u0063\u0033\u0033\u0033\u0066\u0065\u0035\u0061\u0036\u0037\u0039\u0031\u0032\u0035\u0064",
-  "status": "awaiting_review",
+  "component_fingerprint": "7a98164fa9b6628c79e084acf62e6f53b327dbd7e06354785780736714433938",
+  "contract_hash": "36d35aa513af4f2e79385be49eef923bd691aa81823922604c333fe5a679125d",
+  "status": "approved",
   "author_receipt": {
     "authored_at": "2026-12-17T20:04:05+00:00",
     "author": "marvin-cloud-agent",
     "model_id": "cursor-grok-4.6-high",
     "prompt_version": "cloud_marvin_runbook_2026-12-17",
     "analysis_run_id": "epistemic_author_forecast:02ac4e724d95c942f9030caa",
-    "evidence_hash": "\u0033\u0034\u0031\u0038\u0061\u0061\u0030\u0035\u0065\u0062\u0036\u0033\u0034\u0064\u0066\u0036\u0035\u0037\u0066\u0031\u0064\u0033\u0030\u0032\u0038\u0033\u0038\u0032\u0037\u0065\u0030\u0032\u0034\u0033\u0031\u0032\u0066\u0032\u0061\u0037\u0034\u0033\u0036\u0037\u0034\u0036\u0034\u0037\u0034\u0032\u0038\u0063\u0038\u0063\u0032\u0030\u0032\u0030\u0065\u0033\u0037\u0061\u0065\u0038",
+    "evidence_hash": "3418aa05eb634df657f1d30283827e024312f2a743674647428c8c2020e37ae8",
     "epistemic_input_sha": "6eab903cf27db4ebb57254042462a044f60463e8",
-    "contract_hash": "\u0033\u0036\u0064\u0033\u0035\u0061\u0061\u0035\u0031\u0033\u0061\u0066\u0034\u0066\u0032\u0065\u0037\u0039\u0033\u0038\u0035\u0062\u0065\u0034\u0039\u0065\u0065\u0066\u0039\u0032\u0033\u0062\u0064\u0036\u0039\u0031\u0061\u0061\u0038\u0031\u0038\u0032\u0033\u0039\u0032\u0032\u0036\u0030\u0034\u0063\u0033\u0033\u0033\u0066\u0065\u0035\u0061\u0036\u0037\u0039\u0031\u0032\u0035\u0064",
-    "component_fingerprint": "\u0037\u0061\u0039\u0038\u0031\u0036\u0034\u0066\u0061\u0039\u0062\u0036\u0036\u0032\u0038\u0063\u0037\u0039\u0065\u0030\u0038\u0034\u0061\u0063\u0066\u0036\u0032\u0065\u0036\u0066\u0035\u0033\u0062\u0033\u0032\u0037\u0064\u0062\u0064\u0037\u0065\u0030\u0036\u0033\u0035\u0034\u0037\u0038\u0035\u0037\u0038\u0030\u0037\u0033\u0036\u0037\u0031\u0034\u0034\u0033\u0033\u0039\u0033\u0038",
+    "contract_hash": "36d35aa513af4f2e79385be49eef923bd691aa81823922604c333fe5a679125d",
+    "component_fingerprint": "7a98164fa9b6628c79e084acf62e6f53b327dbd7e06354785780736714433938",
     "source_preflight": {
       "ok": true,
-      "reason": "\u0073\u006f\u0075\u0072\u0063\u0065\u005f\u0070\u0072\u0065\u0066\u006c\u0069\u0067\u0068\u0074\u005f\u0070\u0061\u0073\u0073\u0065\u0064",
+      "reason": "source_preflight_passed",
       "metric_definition_id": "normalized_owner_earnings_ttm_m_v2",
       "adapter": "sec_companyfacts_ttm"
     },
@@ -46,7 +46,55 @@
       "prior_published_input_sha": "2c9607ef8aa6ca65369a27339159cfd546027813"
     }
   },
-  "review_receipt": null,
+  "review_receipt": {
+    "reviewed_at": "2026-12-29T20:54:33+00:00",
+    "reviewer": "cursor-cloud-agent",
+    "model_id": "grok-4.7",
+    "prompt_version": "cloud_marvin_runbook_2026-12-29",
+    "analysis_run_id": "epistemic_review_forecast:3135609f73a16d8002318c7c",
+    "author_independent": true,
+    "decision": "approved",
+    "checks": {
+      "component_fingerprint_matches": true,
+      "target_unobservable_at_registration": true,
+      "threshold_economically_material": true,
+      "historical_replay_present": true,
+      "forward_source_recipe_current": true,
+      "period_semantics_q3_fy2027": true,
+      "lookahead_controls_respected": true,
+      "probability_consistent_with_known_trailing_data": true
+    },
+    "evidence": {
+      "threshold_usd_millions": 1310.241,
+      "low_case_per_share": 69.0445,
+      "base_case_per_share": 108.9797,
+      "high_case_per_share": 190.1932,
+      "replay_q3_fy2026_ttm_usd_millions": 1173.348,
+      "replay_measurement_end": "2025-10-31",
+      "replay_verified_as_of": "2025-12-15",
+      "forecast_probability_fires": 0.22,
+      "component_value_impact_pct": 36.6,
+      "total_equity_value_impact_pct": 36.6,
+      "source_ref": "CRWD/research/evidence/sec_companyfacts.json",
+      "metric_definition_id": "normalized_owner_earnings_ttm_m_v2",
+      "contract_low_owner_earnings_usd_millions": 1310.241
+    },
+    "review_notes": "Threshold matches valuation_contract low-case owner_earnings node. FY2026 anchor compared to Q3 FY2027 TTM follows the same pattern as peer owner-earnings falsifiers; Q3 FY2026 replay independently verified via resolve_spec after the 2025-12-03 filing (1173.348M). Target Q3 FY2027 TTM correctly blocks until publication after observable_after 2026-12-20. Cleared erroneous supersedes_spec_id (no prior sidecar row) so promotion gate can append revision 50 as first publication. Re-confirmed on 2026-12-29 dispatch packet 1bd3b831\u2026: Q3 FY2026 TTM replay 1173.348M via resolve_spec(as-of 2025-12-15); threshold 1310.241M matches valuation_contract low trace.",
+    "review_work_id": "3135609f73a16d8002318c7c",
+    "evidence_hash": "1bd3b831a16961c497c2eb01584a94dc31dc2cba8e8b52ffff43d1b2a98fcb43",
+    "epistemic_input_sha": "1d895e7f2e705a3bb1b658e434c6b87ba62198da",
+    "calibration_release_hash": null,
+    "route": "quality_reinvestment",
+    "named_challenge": null,
+    "calibration_response": "not_applicable",
+    "calibration_note": "Epistemic loop health_state=COLLECTING; calibration global_status=insufficient_outcomes; release_hash=null; owner_earnings_reinvestment_dcf eligible_scored_outcomes=4 (below minimum 20). Calibration cannot change this analysis. Gate packet evidence_hash 1bd3b831\u2026 at input_sha 1d895e7f\u2026; forecast spec frozen at author registration_commit 6eab903c\u2026 \u2014 economics unchanged.",
+    "epistemic_work_receipt": {
+      "work_id": "3135609f73a16d8002318c7c",
+      "task_type": "review_forecast",
+      "disposition": "success",
+      "published_input_sha": "1d895e7f2e705a3bb1b658e434c6b87ba62198da"
+    }
+  },
   "rejection_reasons": [],
   "spec": {
     "spec_id": "crwd-operating-owner-earnings-2027q3",
@@ -62,8 +110,8 @@
     "author": "marvin-cloud-agent",
     "model_id": "cursor-grok-4.6-high",
     "prompt_version": "cloud_marvin_runbook_2026-12-17",
-    "contract_hash": "\u0033\u0036\u0064\u0033\u0035\u0061\u0061\u0035\u0031\u0033\u0061\u0066\u0034\u0066\u0032\u0065\u0037\u0039\u0033\u0038\u0035\u0062\u0065\u0034\u0039\u0065\u0065\u0066\u0039\u0032\u0033\u0062\u0064\u0036\u0039\u0031\u0061\u0061\u0038\u0031\u0038\u0032\u0033\u0039\u0032\u0032\u0036\u0030\u0034\u0063\u0033\u0033\u0033\u0066\u0065\u0035\u0061\u0036\u0037\u0039\u0031\u0032\u0035\u0064",
-    "component_fingerprint": "\u0037\u0061\u0039\u0038\u0031\u0036\u0034\u0066\u0061\u0039\u0062\u0036\u0036\u0032\u0038\u0063\u0037\u0039\u0065\u0030\u0038\u0034\u0061\u0063\u0066\u0036\u0032\u0065\u0036\u0066\u0035\u0033\u0062\u0033\u0032\u0037\u0064\u0062\u0064\u0037\u0065\u0030\u0036\u0033\u0035\u0034\u0037\u0038\u0035\u0037\u0038\u0030\u0037\u0033\u0036\u0037\u0031\u0034\u0034\u0033\u0033\u0039\u0033\u0038",
+    "contract_hash": "36d35aa513af4f2e79385be49eef923bd691aa81823922604c333fe5a679125d",
+    "component_fingerprint": "7a98164fa9b6628c79e084acf62e6f53b327dbd7e06354785780736714433938",
     "method_id": "owner_earnings_reinvestment_dcf",
     "power_zone": "quality_reinvestment",
     "component_id": "operating_business_and_net_assets",
@@ -110,9 +158,10 @@
       }
     },
     "review": {
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "cursor-cloud-agent",
+      "reviewed_at": "2026-12-29T20:54:33+00:00",
+      "reason_codes": []
     },
     "probability_fires": 0.22,
     "severity": 4,
@@ -122,7 +171,7 @@
     "rationale": "Types the owner-earnings leg of the operating_business_and_net_assets prose falsifier for CrowdStrike (69.04 USD per share low / 108.98 base / 190.19 high per the admitted owner_earnings_reinvestment_dcf proof at epistemic_input_sha 6eab903cf27db4ebb57254042462a044f60463e8). The low-case trace locks normalized owner earnings at 1,310.241 USD millions (FY2026 anchor per normalized_owner_earnings_ttm_m_v2 and the FY2026 10-K). If trailing-twelve-month normalized owner earnings at 2026-10-31 resolve below that anchor, distributable owner cash has fallen below the low-case bridge and bounded per-share value should compress toward the low case. Incremental after-tax ROIC and reinvestment-rate legs remain judgment inputs without a resolvable SEC metric and are not typed here. Historical adapter replay on Q3 FY2026 (measurement end 2025-10-31) resolved 1,173.348 USD millions via sec_companyfacts_ttm per observation_plan.historical_replay. Target Q3 FY2027 TTM is not observable at registration under admitted gate packet 3418aa05\u2026. Observable-after is 2026-12-20 so registration precedes earliest expected Q3 FY2027 publication. A 22% fire probability weights post-incident recovery and subscription durability against the prior-year Q3 replay below the anchor. Thresholds and economics were not adapted to post-cutoff market price or evidence beyond the admission boundary.",
     "untestable": false,
     "calibration_eligible": true,
-    "supersedes_spec_id": "crwd-operating-owner-earnings-2027q3"
+    "supersedes_spec_id": null
   },
-  "evidence_hash": "\u0033\u0034\u0031\u0038\u0061\u0061\u0030\u0035\u0065\u0062\u0036\u0033\u0034\u0064\u0066\u0036\u0035\u0037\u0066\u0031\u0064\u0033\u0030\u0032\u0038\u0033\u0038\u0032\u0037\u0065\u0030\u0032\u0034\u0033\u0031\u0032\u0066\u0032\u0061\u0037\u0034\u0033\u0036\u0037\u0034\u0036\u0034\u0037\u0034\u0032\u0038\u0063\u0038\u0063\u0032\u0030\u0032\u0030\u0065\u0033\u0037\u0061\u0065\u0038"
+  "evidence_hash": "3418aa05eb634df657f1d30283827e024312f2a743674647428c8c2020e37ae8"
 }

@@ -11,6 +11,11 @@ What counts is the gap to the calls it turned down in the same month at the same
 thin quotes and calls with a report due. A year of this can show the rule failing. It cannot prove
 that the rule works.
 
+The same day it writes down one put on each followed stock: the highest strike at least 8% below the price
+that pays 4% a year, with no report before the expiry. It settles beside a plain buy order at the same
+strike, because that is what the put stands in for. The strike follows from the price alone, so the record
+says nothing about what we would pay.
+
     python _system/scripts/covered_call_paper.py --reference FILE    (after a scan; FILE from its --reference)
     python _system/scripts/covered_call_paper.py                     (settle only)
 """
@@ -39,6 +44,7 @@ DELTAS = (0.1, 0.2)
 MIN_COVERAGE = .80          # of index stocks scanned, before a month is opened
 MIN_SETTLED = .90           # of stocks with a close, before a month is settled
 COMMISSION = 0.0065         # dollars a share
+PUT_BELOW, PUT_PAYS = 8, 4   # percent under the price, percent a year. The same as in dashboard/compounder-desk.js
 KEEP = ("symbol", "delta", "strike", "stock", "bid_bp", "value_bp", "cover_pct", "score", "why")
 
 
@@ -81,6 +87,16 @@ def last_chance(today, expiry):
     return not any(is_session(day) and expiry_to_open(day) == expiry for day in later)
 
 
+def puts_to_open(reference, expiry):
+    """One put a stock, and the bid rounded like every other figure here."""
+    best = {}
+    for p in reference.get("puts") or []:
+        if (p["expiry"] == expiry.isoformat() and p["strike"] <= p["stock"] * (1 - PUT_BELOW / 100) and p["pays_pct"] >= PUT_PAYS
+                and p["liquid"] and not p["report"] and p["strike"] > best.get(p["symbol"], {"strike": 0})["strike"]):
+            best[p["symbol"]] = p
+    return [{"symbol": s, "strike": p["strike"], "stock": round(p["stock"], 2), "bid_bp": round(p["bid"] / p["stock"] * 1e4 / 5) * 5} for s, p in sorted(best.items())]
+
+
 def open_month(log, reference, followed):
     """Write down this month's calls from the first good scan in the window. None when there is nothing to open.
 
@@ -104,18 +120,41 @@ def open_month(log, reference, followed):
             "followed": norm(r["symbol"]) in followed, "index": not r["outside"]})
     if not rows:
         return None
-    month = {"expiry": expiry.isoformat(), "entered": today.isoformat(), "scan": reference["generated_at"], "status": "open", "rows": rows}
+    month = {"expiry": expiry.isoformat(), "entered": today.isoformat(), "scan": reference["generated_at"], "status": "open", "rows": rows,
+             "puts": puts_to_open(reference, expiry)}
     log["months"].append(month)
     log["months"].sort(key=lambda m: m["expiry"])
     return month
+
+
+def by_day(result, field):
+    """One field of a price chart by New York date, without the days that have none."""
+    return {datetime.fromtimestamp(t, timezone.utc).astimezone(NEW_YORK).date().isoformat(): v
+            for t, v in zip(result["timestamp"], result["indicators"]["quote"][0].get(field) or []) if v}
+
+
+def order_result(chart, entered, expiry, strike, stock):
+    """What a buy order at the strike had made by the expiry, a share. Zero when it was never filled, None without lows.
+
+    It fills on the first later day that trades at the strike, at the open if the stock opened below it."""
+    close = close_on(chart, entered, expiry, stock)
+    if close is None:
+        return None
+    result = chart["chart"]["result"][0]
+    lows, opens, basis = by_day(result, "low"), by_day(result, "open"), close / by_day(result, "close")[expiry]
+    if expiry not in lows:
+        return None
+    for day in sorted(d for d in lows if entered < d <= expiry):
+        if lows[day] * basis <= strike:
+            return close - min(strike, opens.get(day, strike / basis) * basis)
+    return 0.0
 
 
 def close_on(chart, entered, expiry, stock):
     """The close on the expiry, on the share basis of the entry day. None when it cannot be matched."""
     try:
         result = chart["chart"]["result"][0]
-        closes = {datetime.fromtimestamp(t, timezone.utc).astimezone(NEW_YORK).date().isoformat(): c
-                  for t, c in zip(result["timestamp"], result["indicators"]["quote"][0]["close"]) if c}
+        closes = by_day(result, "close")
         # Yahoo restates closes for later splits. The strike was set before them.
         basis = 1.0
         for split in ((result.get("events") or {}).get("splits") or {}).values():
@@ -180,6 +219,21 @@ def settle(month, closes):
     return month
 
 
+def settle_puts(month, closes, orders):
+    """The puts beside a buy order at the same strike. A stock without prices is left out and named as missing."""
+    done, missing = [], []
+    for p in month.get("puts") or []:
+        close, order = closes.get(p["symbol"]), orders.get(p["symbol"])
+        if close and order is not None:
+            kept = p["bid_bp"] - (COMMISSION + max(0.0, p["strike"] - close)) / p["stock"] * 1e4
+            done.append({**p, "close": round(close, 2), "assigned": close < p["strike"], "result_bp": round(kept, 1), "order_bp": round(order / p["stock"] * 1e4, 1)})
+        else:
+            missing.append(p["symbol"])
+    month["puts"] = done
+    mean = {k: round(statistics.mean(p[k] for p in done), 1) if done else None for k in ("result_bp", "order_bp")}
+    month["put_summary"] = {"puts": len(done), "mean_bp": mean["result_bp"], "order_bp": mean["order_bp"], "assigned": sum(p["assigned"] for p in done), "missing": missing}
+
+
 def record(months):
     """The running score, one observation a month."""
     done = [m for m in months if m["status"] == "settled"]
@@ -189,7 +243,8 @@ def record(months):
         spread = statistics.stdev(values) if len(values) > 2 else 0
         return {"months": len(values), "mean_bp": round(statistics.mean(values), 1) if values else None,
                 "t": round(statistics.mean(values) / (spread / len(values) ** .5), 1) if spread else None}
-    return {"months": len(done), "suggested": line([m["suggested"]["per_share_covered_bp"] for m in done]), "gap": line([m["gap_bp"] for m in done])}
+    return {"months": len(done), "suggested": line([m["suggested"]["per_share_covered_bp"] for m in done]), "gap": line([m["gap_bp"] for m in done]),
+            "puts": line([(m.get("put_summary") or {}).get("mean_bp") for m in done]), "orders": line([(m.get("put_summary") or {}).get("order_bp") for m in done])}
 
 
 def update(log, reference, followed, now, read=read_chart, workers=6):
@@ -198,15 +253,18 @@ def update(log, reference, followed, now, read=read_chart, workers=6):
     session = completed_session(now)
     for month in log["months"]:
         if month["status"] == "open" and month["expiry"] <= session:
-            stocks = {r["symbol"]: r["stock"] for r in month["rows"]}
+            puts = month.get("puts") or []
+            stocks = {r["symbol"]: r["stock"] for r in [*puts, *month["rows"]]}
             with ThreadPoolExecutor(workers) as pool:
                 charts = dict(zip(stocks, pool.map(lambda s: read(s, month["entered"]), stocks)))
-            settle(month, {s: close_on(charts[s], month["entered"], month["expiry"], stock) for s, stock in stocks.items()})
+            closes = {s: close_on(charts[s], month["entered"], month["expiry"], stock) for s, stock in stocks.items()}
+            settle(month, closes)
+            settle_puts(month, closes, {p["symbol"]: order_result(charts[p["symbol"]], month["entered"], month["expiry"], p["strike"], p["stock"]) for p in puts})
             news.append(f"settled {month['expiry']}")
     if reference:
         opened = open_month(log, reference, followed)
         if opened:
-            news.append(f"opened {opened['expiry']} with {len(opened['rows'])} calls")
+            news.append(f"opened {opened['expiry']} with {len(opened['rows'])} calls and {len(opened['puts'])} puts")
     log["record"] = record(log["months"])
     log["next"] = next_month(now.astimezone(NEW_YORK).date(), log["months"])
     return news

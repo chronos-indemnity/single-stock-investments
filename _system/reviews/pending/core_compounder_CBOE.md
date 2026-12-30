@@ -1,7 +1,7 @@
 # Core compounder review: CBOE
 
 Research only; pending human review.
-Proposal: `tci-a5a5f4872ce592fee925`
+Proposal: `tci-f55a45544d6e239fb6d0`
 
 ## Evidence and underwriting gaps
 
@@ -14,4 +14,4 @@ Proposal: `tci-a5a5f4872ce592fee925`
 - Typed moat-impairment falsifiers are missing. — CBOE/research/valuation_contract.json (as of 2026-06-03; inference)
 - Tracked lens-investor history must be reconciled; existing specialist signals do not establish Hohn coverage. — _system/lenses/personas.json (as of None; inference)
 - The strongest sourced bear argument is not available through latest.json. — CBOE/research/latest.json (as of 2026-06-03; opinion)
-- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/CBOE.json (as of 2026-12-25; inference)
+- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/CBOE.json (as of 2026-12-29; inference)

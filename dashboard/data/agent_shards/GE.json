@@ -237,7 +237,7 @@
     "feed_id": "agent-shard-ge",
     "generated_at": "2026-10-16T20:26:21Z",
     "as_of": "2026-07-29",
-    "content_sha256": "sha256:5ddf0f009516b9397499c22feb8758d2c1f4820fd3ba230222800f0eff2a5ac0",
+    "content_sha256": "sha256:1d4c80a4800e31b5a66b3ea4abdb77f4145ef8b9ecf651c192a356bef8af38cd",
     "row_count": 17,
     "upstream_inputs": [],
     "health": {
@@ -262,9 +262,9 @@
     "confidence": "high",
     "rank_eligible": true,
     "share_age_days": 90,
-    "price_as_of": "2026-12-26",
-    "price_age_business_days": 2,
-    "price_age_trading_sessions": 2,
+    "price_as_of": "2026-12-29",
+    "price_age_business_days": 0,
+    "price_age_trading_sessions": 0,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -273,10 +273,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 372130693791,
+    "market_value_usd": 371211010581,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 360.12,
+    "price": 359.23,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 1033351921.0,
@@ -364,7 +364,7 @@
         "formula_version": "buyback.v2"
       },
       "gross_cash_ratio": {
-        "value": 2.2849,
+        "value": 2.2906,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -415,8 +415,8 @@
             "url": "https://finance.yahoo.com/quote/GE",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "GE",
-            "end": "2026-12-26",
-            "value": 360.12,
+            "end": "2026-12-29",
+            "value": 359.23,
             "unit": "USD_per_share"
           }
         ],
@@ -496,7 +496,7 @@
     "retired_since_peak_pct": null,
     "change_1y_pct": -2.0347,
     "change_5y_pct": null,
-    "buyback_yield_pct": 2.2849,
+    "buyback_yield_pct": 2.2906,
     "yield_period": "TTM",
     "repurchase_fy_usd": 8503000000,
     "repurchase_end": "2026-09-30",
@@ -580,14 +580,14 @@
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
-    "refresh_status": "fetched",
+    "refresh_status": "unchanged",
     "source_cutoff": "2026-10-20",
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
       "as_of": "2026-12-29"
     },
-    "detail_ref": "buyback_snapshots/b32e3ed4b9acd313b353/details/cik_40545.json",
-    "snapshot_id": "b32e3ed4b9acd313b353"
+    "detail_ref": "buyback_snapshots/a274a2b7edd307d4ddf9/details/cik_40545.json",
+    "snapshot_id": "a274a2b7edd307d4ddf9"
   }
 }

@@ -1,5 +1,5 @@
 name: Checkout research vault
-description: Clone private magis-capital-partners/research-vault into RESEARCH_VAULT_ROOT
+description: Clone private chronos-indemnity/research-vault into RESEARCH_VAULT_ROOT
 
 inputs:
   vault_ref:
@@ -52,14 +52,14 @@ runs:
         if [ -z "${{ env.RESEARCH_VAULT_CLONE_TOKEN }}" ]; then
           echo "::error::RESEARCH_VAULT_CLONE_TOKEN is required."
           echo "::error::Public single-stock-investments cannot use GITHUB_TOKEN to read private research-vault."
-          echo "::error::Add a fine-grained PAT with Contents: Read and write on magis-capital-partners/research-vault."
+          echo "::error::Add a fine-grained PAT with Contents: Read and write on chronos-indemnity/research-vault."
           exit 1
         fi
 
     - name: Clone research vault
       uses: actions/checkout@v4
       with:
-        repository: magis-capital-partners/research-vault
+        repository: chronos-indemnity/research-vault
         ref: ${{ inputs.vault_ref }}
         path: _external/research-vault
         token: ${{ env.RESEARCH_VAULT_CLONE_TOKEN }}
