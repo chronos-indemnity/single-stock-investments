@@ -177,6 +177,66 @@ def compact_row_for_shard_budget(row: dict) -> dict:
             for k in ("as_of", "valuation_blend", "consensus")
             if k in lenses
         }
+    return _enforce_ticker_shard_budget_bytes(out)
+
+
+def _shard_byte_length(row: dict) -> int:
+    return len(_dump(row).encode("utf-8"))
+
+
+# Largest detail blobs first; hydrated private vault rows can still exceed 2 MB
+# after the usual slimming (AXP workbench traces, full one_pager, and dossier).
+_BUDGET_STRIP_ORDER = (
+    "valuation_workbench",
+    "one_pager",
+    "dossier",
+    "transcripts",
+    "developments",
+    "research_memory",
+    "valuation_evidence",
+    "shared_forecast",
+    "pricing_analysis",
+    "compounder_monitor",
+    "ssi_report",
+    "kpi_trends",
+    "component_valuation",
+    "insights",
+    "insight_events",
+    "lenses",
+)
+
+
+def _enforce_ticker_shard_budget_bytes(row: dict) -> dict:
+    out = row
+    if _shard_byte_length(out) <= TICKER_SHARD_MAX_BYTES:
+        return out
+    stripped: set[str] = set()
+    for field in _BUDGET_STRIP_ORDER:
+        if field in out:
+            del out[field]
+            stripped.add(field)
+            if _shard_byte_length(out) <= TICKER_SHARD_MAX_BYTES:
+                return out
+    for field in DETAIL_ONLY_FIELDS:
+        if field not in stripped and field in out:
+            del out[field]
+            if _shard_byte_length(out) <= TICKER_SHARD_MAX_BYTES:
+                return out
+    if _shard_byte_length(out) > TICKER_SHARD_MAX_BYTES:
+        ticker = out.get("ticker")
+        keep = (
+            "ticker",
+            "valuation_decision",
+            "classification",
+            "component_valuation",
+            "human_review",
+            "decision_summary",
+        )
+        out = {k: out[k] for k in keep if k in out}
+        if ticker is not None:
+            out["ticker"] = ticker
+        if _shard_byte_length(out) > TICKER_SHARD_MAX_BYTES:
+            out = {"ticker": ticker, "shard_budget_trimmed": True}
     return out
 
 
