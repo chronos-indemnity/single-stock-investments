@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "as_of": "2026-12-28",
+  "as_of": "2026-09-12",
   "policy_id": "valuation_universe_tiers_v1",
   "policy_ref": "_system/portfolio/valuation_universe_policy.json",
   "tier_manifest_ref": "_system/data/valuation_universe_tiers.json",
@@ -56,21 +56,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-28",
-          "age_days": 153,
+          "age_days": 46,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-07-25",
-          "age_days": 156,
+          "age_days": 49,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-10-02",
-          "age_days": 87,
+          "age_days": -20,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -102,11 +102,6 @@
           "code": "stock_specific_model_required",
           "severity": "high",
           "value": "evidence_blocked"
-        },
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 87 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Complete the source-linked contract proof and resolve every failed model check before committee work.",
@@ -133,19 +128,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-28",
-          "age_days": 153,
+          "age_days": 46,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-07-17",
-          "age_days": 164,
+          "age_days": 57,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -185,7 +180,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Complete the source-linked contract proof and resolve every failed model check before committee work.",
@@ -212,21 +207,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-28",
-          "age_days": 153,
+          "age_days": 46,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-10-08",
-          "age_days": 81,
+          "age_days": -26,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-10-08",
-          "age_days": 81,
+          "age_days": -26,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -260,11 +255,6 @@
           "code": "stock_specific_model_required",
           "severity": "high",
           "value": "evidence_blocked"
-        },
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 81 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Complete the source-linked contract proof and resolve every failed model check before committee work.",
@@ -293,21 +283,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-10-28",
-          "age_days": 61,
+          "age_days": -46,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 272,
+          "age_days": 165,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-09-17",
-          "age_days": 102,
+          "age_days": -5,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -341,11 +331,6 @@
           "code": "stock_specific_model_required",
           "severity": "high",
           "value": "evidence_blocked"
-        },
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 102 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Complete the source-linked contract proof and resolve every failed model check before committee work.",
@@ -373,13 +358,13 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-11-16",
-          "age_days": 42,
+          "age_days": -65,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-10-19",
-          "age_days": 70,
+          "age_days": -37,
           "maximum_age_days": 548,
           "status": "current"
         },
@@ -458,19 +443,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-08-04",
-          "age_days": 146,
+          "age_days": 39,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 272,
+          "age_days": 165,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-09-01",
-          "age_days": 118,
+          "age_days": 11,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -498,7 +483,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 118 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 11 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -525,19 +510,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-22",
-          "age_days": 159,
+          "age_days": 52,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-11-28",
-          "age_days": 395,
+          "age_days": 288,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -567,7 +552,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -594,19 +579,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-24",
-          "age_days": 157,
+          "age_days": 50,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 272,
+          "age_days": 165,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -636,7 +621,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -663,19 +648,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 160,
+          "age_days": 53,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 272,
+          "age_days": 165,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -705,7 +690,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -732,19 +717,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-24",
-          "age_days": 157,
+          "age_days": 50,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-12-27",
-          "age_days": 366,
+          "age_days": 259,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -774,7 +759,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -802,19 +787,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-08-04",
-          "age_days": 146,
+          "age_days": 39,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-05-20",
-          "age_days": 222,
+          "age_days": 115,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -844,7 +829,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -871,19 +856,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 160,
+          "age_days": 53,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-12-31",
-          "age_days": 362,
+          "age_days": 255,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -913,7 +898,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -940,19 +925,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-23",
-          "age_days": 158,
+          "age_days": 51,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-05-14",
-          "age_days": 228,
+          "age_days": 121,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -982,7 +967,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -1009,19 +994,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 160,
+          "age_days": 53,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-05-31",
-          "age_days": 211,
+          "age_days": 104,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -1051,7 +1036,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -1078,19 +1063,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-08-13",
-          "age_days": 137,
+          "age_days": 30,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-12-31",
-          "age_days": 362,
+          "age_days": 255,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -1120,7 +1105,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -1147,19 +1132,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-29",
-          "age_days": 152,
+          "age_days": 45,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-07-24",
-          "age_days": 157,
+          "age_days": 50,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -1189,7 +1174,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -1216,19 +1201,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-23",
-          "age_days": 158,
+          "age_days": 51,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-06-30",
-          "age_days": 546,
+          "age_days": 439,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -1258,7 +1243,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -1287,19 +1272,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 160,
+          "age_days": 53,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 272,
+          "age_days": 165,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -1329,7 +1314,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -1358,19 +1343,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-20",
-          "age_days": 161,
+          "age_days": 54,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-04-16",
-          "age_days": 256,
+          "age_days": 149,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -1400,7 +1385,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -1427,19 +1412,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-30",
-          "age_days": 151,
+          "age_days": 44,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-04-24",
-          "age_days": 248,
+          "age_days": 141,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -1469,7 +1454,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -1496,19 +1481,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-29",
-          "age_days": 152,
+          "age_days": 45,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 272,
+          "age_days": 165,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -1538,7 +1523,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -1565,19 +1550,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-29",
-          "age_days": 152,
+          "age_days": 45,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-05-01",
-          "age_days": 241,
+          "age_days": 134,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -1607,7 +1592,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -1634,19 +1619,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-30",
-          "age_days": 151,
+          "age_days": 44,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 272,
+          "age_days": 165,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -1676,7 +1661,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -1703,19 +1688,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-30",
-          "age_days": 151,
+          "age_days": 44,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 272,
+          "age_days": 165,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -1745,7 +1730,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -1774,19 +1759,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 160,
+          "age_days": 53,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-02-28",
-          "age_days": 303,
+          "age_days": 196,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -1816,7 +1801,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -1843,19 +1828,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-24",
-          "age_days": 157,
+          "age_days": 50,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-12-31",
-          "age_days": 362,
+          "age_days": 255,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -1885,7 +1870,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -1912,19 +1897,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 160,
+          "age_days": 53,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 272,
+          "age_days": 165,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -1954,7 +1939,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -1983,19 +1968,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-20",
-          "age_days": 161,
+          "age_days": 54,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-07-27",
-          "age_days": 154,
+          "age_days": 47,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -2025,7 +2010,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -2052,19 +2037,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-23",
-          "age_days": 158,
+          "age_days": 51,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 272,
+          "age_days": 165,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -2094,7 +2079,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -2122,19 +2107,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-09-01",
-          "age_days": 118,
+          "age_days": 11,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-12-31",
-          "age_days": 362,
+          "age_days": 255,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-28",
-          "age_days": 122,
+          "age_days": 15,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -2164,7 +2149,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 122 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 15 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -2191,19 +2176,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 160,
+          "age_days": 53,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-04-30",
-          "age_days": 242,
+          "age_days": 135,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -2233,7 +2218,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -2260,19 +2245,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 160,
+          "age_days": 53,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-12-31",
-          "age_days": 362,
+          "age_days": 255,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -2302,7 +2287,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -2329,19 +2314,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 160,
+          "age_days": 53,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-12-31",
-          "age_days": 362,
+          "age_days": 255,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -2371,7 +2356,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -2400,19 +2385,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 160,
+          "age_days": 53,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-29",
-          "age_days": 274,
+          "age_days": 167,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -2442,7 +2427,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -2471,19 +2456,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-20",
-          "age_days": 161,
+          "age_days": 54,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-04-24",
-          "age_days": 248,
+          "age_days": 141,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -2513,7 +2498,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -2542,19 +2527,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-06-30",
-          "age_days": 181,
+          "age_days": 74,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -2584,7 +2569,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -2611,19 +2596,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-15",
-          "age_days": 166,
+          "age_days": 59,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 272,
+          "age_days": 165,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -2653,7 +2638,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -2681,19 +2666,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-09-01",
-          "age_days": 118,
+          "age_days": 11,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 272,
+          "age_days": 165,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -2723,7 +2708,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -2751,19 +2736,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-24",
-          "age_days": 157,
+          "age_days": 50,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 272,
+          "age_days": 165,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -2793,7 +2778,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
@@ -2820,19 +2805,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-08-11",
-          "age_days": 139,
+          "age_days": 32,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-06-09",
-          "age_days": 202,
+          "age_days": 95,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 119,
+          "age_days": 12,
           "maximum_age_days": 7,
           "status": "stale"
         }
@@ -2862,7 +2847,7 @@
         {
           "code": "price_as_of_stale",
           "severity": "high",
-          "detail": "price_as_of is 119 days old; Tier 1 maximum is 7"
+          "detail": "price_as_of is 12 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
