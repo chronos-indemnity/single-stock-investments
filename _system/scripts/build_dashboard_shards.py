@@ -105,7 +105,7 @@ def _dump(obj) -> str:
     return json.dumps(obj, separators=(",", ":"), ensure_ascii=False)
 
 
-def ticker_for_storage(row: dict) -> dict:
+def _archive_workbench_traces(row: dict) -> dict:
     """Store large proof traces once per ticker, after all model checks."""
     workbench = row.get("valuation_workbench")
     if not isinstance(workbench, dict) or "trace_archive" in workbench:
@@ -123,7 +123,7 @@ def ticker_for_storage(row: dict) -> dict:
             if not isinstance(proof, dict) or not proof.get("traces"):
                 continue
             raw = _dump(proof["traces"]).encode("utf-8")
-            if len(raw) < 128 * 1024:
+            if len(raw) < 32 * 1024:
                 continue
             if raw not in indexes:
                 indexes[raw] = len(archive)
@@ -138,9 +138,55 @@ def ticker_for_storage(row: dict) -> dict:
     return {**row, "valuation_workbench": {**result, "trace_archive": archive}}
 
 
+def compact_row_for_shard_budget(row: dict) -> dict:
+    """Shrink a full ticker shard row to the lazy-load budget (validation + export)."""
+    out = _archive_workbench_traces(row)
+    kpi = out.get("kpi_trends")
+    if isinstance(kpi, dict):
+        out["kpi_trends"] = {
+            "summary": {"confirmed": (kpi.get("summary") or {}).get("confirmed", 0)},
+            "business_momentum": kpi.get("business_momentum"),
+            "leadership_risk": {
+                k: v for k, v in (kpi.get("leadership_risk") or {}).items() if k != "factors"
+            },
+            "data_tier": kpi.get("data_tier"),
+            "has_trend_data": kpi.get("has_trend_data"),
+        }
+    component_valuation = out.get("component_valuation")
+    if isinstance(component_valuation, dict):
+        out["component_valuation"] = _slim_component_valuation(component_valuation)
+    essential = out.get("essential_insights")
+    if isinstance(essential, dict):
+        out["essential_insights"] = _slim_essential_insights(essential)
+    insights = out.get("insights")
+    if isinstance(insights, list) and len(insights) > 12:
+        out["insights"] = [
+            item
+            for item in (
+                _compact_insight_item(entry) for entry in insights[:12]
+            )
+            if item
+        ]
+    events = out.get("insight_events")
+    if isinstance(events, list) and len(events) > 24:
+        out["insight_events"] = events[:24]
+    lenses = out.get("lenses")
+    if isinstance(lenses, dict):
+        out["lenses"] = {
+            k: lenses[k]
+            for k in ("as_of", "valuation_blend", "consensus")
+            if k in lenses
+        }
+    return out
+
+
+def ticker_for_storage(row: dict) -> dict:
+    return compact_row_for_shard_budget(row)
+
+
 def compact_ticker_shard(path: Path) -> bytes:
     """Encode a verified ticker snapshot in the normal shard format."""
-    return _dump(ticker_for_storage(json.loads(path.read_bytes()))).encode("utf-8")
+    return _dump(compact_row_for_shard_budget(json.loads(path.read_bytes()))).encode("utf-8")
 
 
 def _compact_insight_item(item) -> dict | None:
