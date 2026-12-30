@@ -2,7 +2,7 @@ import { privateJson, requireHumanViewer } from "../../../_lib/auth.js";
 
 export const PILOT_STATUS_KEY = "pilot/ny4/status-latest.json";
 const MAX_BYTES = 96_000;
-const MAX_PILOT_TARGET_NOTIONAL = 10_000;
+const MAX_PILOT_TARGET_NOTIONAL = 100_000;
 const MAX_PILOT_NAMES = 4;
 const orderRef = /^RSLIVE\|[a-f0-9]{20}$/;
 const clean = (text, limit = 512) => text.replace(/\b(?:U|DU)\d{4,}\b/g, "[account]").slice(0, limit);

@@ -1,20 +1,26 @@
 {
   "quote": {
-    "value": 104.2699966430664,
+    "value": 104.27,
     "currency": "INR",
     "as_of": "2026-12-30",
     "symbol": "IEX.NS",
     "company_name": "Indian Energy Exchange Limited",
     "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/IEX.NS?range=1mo&interval=1d",
-    "retrieved_at": "2026-12-30T15:23:13.188667+00:00",
-    "checked_at": "2026-12-30T15:23:13.188667+00:00",
+    "retrieved_at": "2026-12-30T21:42:34.519312+00:00",
+    "checked_at": "2026-12-30T21:42:34.519312+00:00",
     "price_type": "completed_session_close",
     "calendar": "XBOM",
     "exchange": "NSI",
     "exchange_timezone": "Asia/Kolkata",
     "expected_close": "2026-12-30",
     "claim_type": "provider_observation",
-    "close_basis": "daily_bar"
+    "close_basis": "provider_regular_closing_tick",
+    "closing_tick_evidence": {
+      "regular_market_time": 1798624804,
+      "session_close": 1798624800.0,
+      "price_field": "meta.regularMarketPrice",
+      "time_field": "meta.regularMarketTime"
+    }
   },
   "error": null,
   "identity": {
@@ -30,7 +36,7 @@
     "coverage_end": "2026-12-30",
     "first_trade_date": "2017-10-23",
     "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/IEX.NS?period1=946684800&period2=1798675200&interval=1mo&events=splits",
-    "checked_at": "2026-12-30T15:23:13.188667+00:00",
+    "checked_at": "2026-12-30T21:42:34.519312+00:00",
     "events": [
       {
         "date": "2018-10-19",

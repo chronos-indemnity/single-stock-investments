@@ -5,7 +5,7 @@
   "input_sha": "4b9ff7ab22e039de6ce61581f7e47153f5bb0f25",
   "component_fingerprint": "fa4138ee5767973d83a77e9c447898995514163bc8f91f59b4e0e8e6e709e86e",
   "contract_hash": "67040fb2402568f411494192ce23ac052219ae4f86a510f7dda593d0d6fb00d5",
-  "status": "awaiting_review",
+  "status": "approved",
   "author_receipt": {
     "authored_at": "2026-12-18T19:57:21+00:00",
     "author": "marvin-cloud-agent",
@@ -46,7 +46,57 @@
     },
     "published_input_sha": "4b9ff7ab22e039de6ce61581f7e47153f5bb0f25"
   },
-  "review_receipt": null,
+  "review_receipt": {
+    "reviewed_at": "2026-12-30T18:55:00+00:00",
+    "reviewer": "cursor-cloud-agent",
+    "author_independent": true,
+    "decision": "approved",
+    "checks": {
+      "component_fingerprint_matches_work_item": true,
+      "contract_hash_drift_noted": true,
+      "target_unobservable_at_registration": true,
+      "threshold_economically_material": true,
+      "historical_replay_independently_verified": true,
+      "forward_source_recipe_current": true,
+      "period_semantics_ttm_vs_fy_anchor": true,
+      "look_ahead_guard_at_replay": true,
+      "probability_consistent_with_known_trailing_data": true
+    },
+    "evidence": {
+      "threshold_m": 14402.0,
+      "low_case_per_share": 145.5617,
+      "base_case_per_share": 282.0017,
+      "replay_q3_fy2026_ttm_m": 12895.0,
+      "forward_q3_fy2027_resolution": "ttm_period_inputs_missing",
+      "forecast_probability_fires": 0.32,
+      "draft_contract_hash": "67040fb2402568f411494192ce23ac052219ae4f86a510f7dda593d0d6fb00d5",
+      "live_contract_hash": "775244389d543306d73f6931c59155e0524797cfc61d98a3e222b9a53262a7cf",
+      "draft_component_fingerprint": "fa4138ee5767973d83a77e9c447898995514163bc8f91f59b4e0e8e6e709e86e",
+      "live_component_fingerprint": "93665aa3b21a50c5c445d6a9693e4d9ff9f6829e843ee6a920f8e85f2784f5a7",
+      "source_ref": "CRM/research/evidence/sec_companyfacts.json",
+      "metric_definition_id": "normalized_owner_earnings_ttm_m_v2"
+    },
+    "review_work_id": "383e6900d15bb0d5294a13d0",
+    "calibration_release_hash": null,
+    "route": "quality_reinvestment",
+    "named_challenge": null,
+    "calibration_response": "not_applicable",
+    "calibration_note": "Epistemic loop health_state=COLLECTING; global_status=insufficient_outcomes (minimum 20 same-route outcomes); quality_reinvestment / owner_earnings_reinvestment_dcf has learning_status=collecting with 4 eligible scored outcomes. Calibration cannot change this analysis.",
+    "epistemic_work_receipt": {
+      "work_id": "383e6900d15bb0d5294a13d0",
+      "task_type": "review_forecast",
+      "disposition": "success",
+      "published_input_sha": "c21478cd90df7a40f9acff55e5c02d1d1a363dab",
+      "evidence_hash": "e823b99a8df6e1b3ef5b9e1d611a07b2668239537763aeb67bb3e1f7a9bdf4d7"
+    },
+    "notes": [
+      "2026-12-30 re-confirmation under gate packet input_sha c21478cd (prior review used 1d895e7f); author registration frozen.",
+      "Review frozen draft v59; did not rebind author epistemic_input_sha 4b9ff7ab or evidence_hash 98eebcad.",
+      "Live valuation_contract regen changed contract_hash and component_fingerprint; low-case owner_earnings proof node still 14402.0 USD millions.",
+      "Q3 FY2026 TTM replay 12895M is already below threshold; 32% fire probability assumes material chance TTM recovers above 14402M by Q3 FY2027.",
+      "Promotion gate: cleared supersedes_spec_id because CRM has no rows in falsifier_specs.json on main (v58 was draft-only)."
+    ]
+  },
   "rejection_reasons": [],
   "spec": {
     "spec_id": "crm-operating-business-oe-2026q3-v59",
@@ -110,9 +160,10 @@
       }
     },
     "review": {
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "cursor-cloud-agent",
+      "reviewed_at": "2026-12-30T18:55:00+00:00",
+      "reason_codes": []
     },
     "probability_fires": 0.32,
     "severity": 4,
@@ -122,7 +173,7 @@
     "rationale": "Rebinds work item 01d9e3c381ada1ca50dc1fe5 to admitted evidence packet 98eebcad50e6 (DOWNLOAD_MANIFEST.json only; input_sha 4b9ff7ab). Types the owner-earnings leg of operating_business_and_net_assets for the quality_reinvestment DCF (145.56 / 282.00 / 559.47 USD per share). Low-case proof locks normalized owner earnings at 14,402 USD millions (normalized_owner_earnings_ttm_m_v2). Q3 FY2027 TTM below that anchor falsifies the low bridge. Historical replay on Q3 FY2026 (period end 2025-10-31) resolved 12,895 USD millions per sec_companyfacts_ttm preflight. Q3 FY2027 TTM is not observable at registration (blocker ttm_period_inputs_missing). Incremental ROIC and reinvestment rate remain untyped judgment inputs. Routed memory observations verified against primary threshold only. calibration_eligible=false because registered_at is on or after observable_after (2026-12-04).",
     "untestable": false,
     "calibration_eligible": false,
-    "supersedes_spec_id": "crm-operating-business-oe-2026q3-v58"
+    "supersedes_spec_id": null
   },
   "epistemic_input_sha": "4b9ff7ab22e039de6ce61581f7e47153f5bb0f25"
 }

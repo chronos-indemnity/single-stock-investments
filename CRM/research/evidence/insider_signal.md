@@ -1,8 +1,8 @@
-# CRM — Insider conviction (2026-12-15)
+# CRM — Insider conviction (2026-12-23)
 
 > Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].
 
-**ICS:** 9.05 (exceptional) · **Bull case support:** moderate
+**ICS:** 9.03 (exceptional) · **Bull case support:** moderate
 
 | Scenario | Prior weight | Tilted weight |
 |----------|--------------|---------------|
