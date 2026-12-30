@@ -3,9 +3,9 @@
 **Work ID:** `79ee54014f46402052137dc4`  
 **Task:** `review_forecast` for `operating_business_and_net_assets`  
 **Draft:** `CSCO/research/falsifier_drafts/03df290ce01c5b0678e15d5f.json`  
-**Evidence hash:** `2e29b79d2d17a575a76249aa21a3363c4ef28d0e05668d8cf2773caf6bc3476e`  
+**Evidence hash:** `016a12331155ec09d346e281713161e1476dd86f5d4b153971c119a60bd88ff4`  
 **Input SHA:** `1d895e7f2e705a3bb1b658e434c6b87ba62198da`  
-**Reviewer run:** `bc-4ad4c525-bbe0-48c3-9a0a-1cc02a1982b2`
+**Reviewer runs:** `bc-4ad4c525-bbe0-48c3-9a0a-1cc02a1982b2` (initial review); `bc-81417fb7-b9c2-4ced-838e-23fa8a693c3d` (confirmed adapter replay + mandated refresh provenance)
 
 ## Epistemic loop status
 
@@ -31,7 +31,7 @@
 | Materiality | passed | Fires if TTM normalized owner earnings fall below **13,288 USD millions**; spec ties **45.1%** total equity value impact and low-case per share **31.89** vs base **58.05** |
 | Period semantics | passed_with_note | Threshold is FY2025 normalized owner earnings in the low-case proof; test metric is **TTM** at FY2026 year-end **2026-07-25**. Accepted as deliberate stress bridge. |
 | Look-ahead | passed | Information cutoff **2026-10-17**; FY2026 TTM still returns `ttm_period_inputs_missing` at cutoff and at **2026-12-30** (adapter observability, not silent use of filed 10-K outcomes). |
-| Source replay | passed_with_note | Independent `resolve_spec` cannot reproduce TTM on current `sec_companyfacts.json`; author frozen Q3 FY2025 replay **12,803M** retained in observation_plan with `status: passed`. |
+| Source replay | passed_with_note | Independent `resolve_spec` cannot reproduce TTM on current `sec_companyfacts.json` (including **2026-12-30** rerun: `ttm_period_inputs_missing` for 2025-04-26, 2026-07-25); author frozen Q3 FY2025 replay **12,803M** retained in observation_plan with `status: passed`. |
 | Contract drift | passed_with_note | Frozen `contract_hash` at author time; live contract still locks low-case `owner_earnings` **13,288** in proof trace. |
 | Probability | passed | **0.34** ex-ante fire probability is author judgment; not re-derived at review |
 
