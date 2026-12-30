@@ -3793,8 +3793,10 @@ function loadTickerDetail(ticker) {
         data.tickers[idx] = ResearchData.merge(data.tickers[idx], full);
       }
     }),
+    loadLazyFile('kpi_trends').catch(() => {}),
     loadLazyFile('technical_signals').catch(() => {}),
     loadLazyFile('licensed_sources').catch(() => {}),
+    loadLazyFile('index_membership').catch(() => {}),
   ]).then(() => {
     const idx = data.tickers.findIndex((x) => x.ticker === ticker);
     if (idx >= 0) {
@@ -3802,6 +3804,22 @@ function loadTickerDetail(ticker) {
       if (fullTechnical) data.tickers[idx].technicals = fullTechnical;
       const licensed = data.licensed_sources?.by_ticker?.[ticker];
       if (licensed) data.tickers[idx].licensed_sources = licensed;
+      const kpi = data.kpi_trends?.by_ticker?.[ticker];
+      if (kpi) data.tickers[idx].kpi_trends = { ...(data.tickers[idx].kpi_trends || {}), ...kpi };
+      const indexEntry = data.index_membership?.by_ticker?.[ticker];
+      if (indexEntry) {
+        data.tickers[idx].index_membership = {
+          badge_status: indexEntry.badge_status,
+          current_memberships: indexEntry.current_memberships || [],
+          priority_score: indexEntry.impact_proxy?.priority_score,
+          demand_shock_pct_of_adv: indexEntry.impact_proxy?.demand_shock_pct_of_adv,
+          inclusion_probability_band: indexEntry.prediction?.inclusion_probability_band,
+          next_calendar_event: indexEntry.prediction?.next_calendar_event,
+          confirmed_events: (indexEntry.confirmed_events || []).slice(0, 5),
+          scorecards: (indexEntry.scorecards || []).slice(0, 12),
+          inputs_missing: indexEntry.inputs_missing || [],
+        };
+      }
       const owned = data.owned_holdings?.by_ticker?.[ticker];
       if (owned) data.tickers[idx].owned = owned;
       applyBuyback(data.tickers[idx]);
