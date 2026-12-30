@@ -1,0 +1,57 @@
+{
+  "schema_version": "desk_briefs.v2",
+  "desk": "activism",
+  "as_of": "2026-12-30",
+  "author": "grok-drew-activism",
+  "owner": "drew",
+  "inputs_read": [
+    {
+      "path": "dashboard/data/activist_feed.json",
+      "generated_at": "2026-12-29T16:05:49Z"
+    },
+    {
+      "path": "_system/portfolio/registry.json",
+      "generated_at": "2026-12-29T20:41:22Z"
+    },
+    {
+      "path": "dashboard/data/agent_shards/PCYO.json",
+      "generated_at": "private_snapshot stub"
+    },
+    {
+      "path": "PCYO/research/latest.json",
+      "generated_at": "as_of 2026-06-03"
+    }
+  ],
+  "items": [
+    {
+      "ticker": "PCYO",
+      "headline": "Maran Capital filed a DFAN14A urging the GOLD card for five nominees at Pure Cycle's 2027-02-10 annual meeting",
+      "one_number": ">$100M capital unlock over 2-3 years, majority returned (Maran plan)",
+      "lane": "campaign",
+      "evidence": [
+        {
+          "kind": "filing",
+          "ref": "DFAN14A 0001104659-26-141244 filed 2026-12-29. Maran Capital Management, LLC (CIK 1829240) and affiliates; 14.7%; GOLD card for 5 nominees plus 3 unopposed company nominees.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1829240/000110465926141244/tm2631794-5_dfan14a.htm",
+          "claim_type": "fact",
+          "as_of": "2026-12-29"
+        },
+        {
+          "kind": "filing",
+          "ref": "SCHEDULE 13D/A No.3 0001999371-26-017231: Maran 3,549,000 shares, 14.7 percent of Pure Cycle.",
+          "url": "https://www.sec.gov/Archives/edgar/data/276720/000199937126017231/primary_doc.xml",
+          "claim_type": "fact",
+          "as_of": "2026-08-06"
+        }
+      ],
+      "confidence": "filing",
+      "next": "Meeting 2027-02-10. Follow-on to 2026-12-11 and 2026-12-21. Letter alleges >$10M related-party payments (>$13M to Nelson Pipeline, Beirne), G&A $1.85M FY2016 to $7.9M FY2026, net cash $19.1M to net debt $2.2M, company contest spend >$1M. No Maran activist_records file.",
+      "handoff": null
+    }
+  ],
+  "screens_empty": [],
+  "notes": "Dropped: MNRO GAMCO 13D/A 0000807249-26-000110; CODI ADW DFAN14A 0000921895-26-003404; Saba DFAN14A Bluerock plus LEO and DSM 13D/As; HCAT Palogic 13D/A 0001104659-26-141384 and First Light 0000929638-26-004899; XPOF Fund 1 13D/A 0000921895-26-003408; other Dec 29-30 13D/As none in registry. MW newest still NVDA Nov 2026; X commentary only. Feed last_scan 2026-12-29T15:12:37Z, newest row 2026-12-28, fresh. Follow-on to 2026-12-11 and 2026-12-21. Pending claim 0001104659-26-141244. Maran has no activist_records file.",
+  "research_only": true,
+  "in_base_irr": false,
+  "authority": "none"
+}
