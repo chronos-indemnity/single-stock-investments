@@ -4,10 +4,10 @@
     "symbol": "2884.T",
     "currency": "JPY",
     "coverage_start": "2016-03-04",
-    "coverage_end": "2026-12-29",
+    "coverage_end": "2026-12-30",
     "first_trade_date": "2016-03-04",
     "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/2884.T?period1=946684800&period2=1798675200&interval=1mo&events=splits",
-    "checked_at": "2026-12-30T02:21:05.672276+00:00",
+    "checked_at": "2026-12-30T15:22:18.660118+00:00",
     "events": [
       {
         "date": "2018-01-29",
@@ -25,21 +25,27 @@
     }
   },
   "quote": {
-    "value": 543.0,
+    "value": 539.0,
     "currency": "JPY",
-    "as_of": "2026-12-29",
+    "as_of": "2026-12-30",
     "symbol": "2884.T",
     "company_name": "Yoshimura Food Holdings K.K.",
     "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/2884.T?range=1mo&interval=1d",
-    "retrieved_at": "2026-12-30T02:21:05.672276+00:00",
-    "checked_at": "2026-12-30T02:21:05.672276+00:00",
+    "retrieved_at": "2026-12-30T15:22:18.660118+00:00",
+    "checked_at": "2026-12-30T15:22:18.660118+00:00",
     "price_type": "completed_session_close",
     "calendar": "XTKS",
     "exchange": "JPX",
     "exchange_timezone": "Asia/Tokyo",
-    "expected_close": "2026-12-29",
+    "expected_close": "2026-12-30",
     "claim_type": "provider_observation",
-    "close_basis": "daily_bar"
+    "close_basis": "provider_regular_closing_tick",
+    "closing_tick_evidence": {
+      "regular_market_time": 1798612200,
+      "session_close": 1798612200.0,
+      "price_field": "meta.regularMarketPrice",
+      "time_field": "meta.regularMarketTime"
+    }
   },
   "error": null,
   "identity": {
