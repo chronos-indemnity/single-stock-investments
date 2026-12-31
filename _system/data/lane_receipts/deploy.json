@@ -4,25 +4,44 @@
   "workflow_file": "dashboard-pages.yml",
   "job": "build",
   "work_step": "Verify production dashboard snapshot",
-  "last_success_at": "2026-12-31T17:13:34Z",
-  "run_id": 52982197704,
-  "head_sha": "df711f48668e72d6fa57d7b7b3b68d349e04644d",
-  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52982197704",
+  "last_success_at": "2026-12-31T21:02:44Z",
+  "run_id": 53018728908,
+  "head_sha": "06e61befc5e26d07437bfabc107094e819b49d1a",
+  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53018728908",
   "conclusion": "success",
   "latest": {
-    "run_id": 52982197704,
-    "at": "2026-12-31T17:13:34Z",
-    "outcome": "success",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52982197704",
-    "event": "workflow_dispatch",
-    "job_id": 164043945494,
-    "failed_step": null
+    "run_id": 53040341387,
+    "at": "2026-12-31T22:17:48Z",
+    "outcome": "failure",
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53040341387",
+    "event": "workflow_run",
+    "job_id": 164238210298,
+    "failed_step": "Check valuation coverage before modifying D1 or Pages"
   },
-  "failures": [],
-  "scanned_through": 52982607148,
+  "failures": [
+    {
+      "run_id": 53040341387,
+      "at": "2026-12-31T22:17:48Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53040341387",
+      "event": "workflow_run",
+      "job_id": 164238210298,
+      "failed_step": "Check valuation coverage before modifying D1 or Pages"
+    },
+    {
+      "run_id": 53037158725,
+      "at": "2026-12-31T21:40:30Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53037158725",
+      "event": "workflow_run",
+      "job_id": 164227716586,
+      "failed_step": "Check valuation coverage before modifying D1 or Pages"
+    }
+  ],
+  "scanned_through": 53048663299,
   "scan_low": 50274895280,
   "history_complete": true,
-  "scan_floor_at": "2026-12-27T06:13:14Z",
+  "scan_floor_at": "2026-12-27T10:29:46Z",
   "in_flight": true,
   "workflow_state": "active"
 }
