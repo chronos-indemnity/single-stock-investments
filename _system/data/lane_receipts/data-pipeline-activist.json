@@ -10,15 +10,24 @@
   "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52546267697",
   "conclusion": "success",
   "latest": {
-    "run_id": 52766690074,
-    "at": "2026-12-30T15:20:12Z",
+    "run_id": 52813111111,
+    "at": "2026-12-30T21:39:11Z",
     "outcome": "failure",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52766690074",
-    "event": "schedule",
-    "job_id": 163320837586,
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52813111111",
+    "event": "repository_dispatch",
+    "job_id": 163479759296,
     "failed_step": "Rebuild activist dashboard slice"
   },
   "failures": [
+    {
+      "run_id": 52813111111,
+      "at": "2026-12-30T21:39:11Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52813111111",
+      "event": "repository_dispatch",
+      "job_id": 163479759296,
+      "failed_step": "Rebuild activist dashboard slice"
+    },
     {
       "run_id": 52766690074,
       "at": "2026-12-30T15:20:12Z",
@@ -29,10 +38,10 @@
       "failed_step": "Rebuild activist dashboard slice"
     }
   ],
-  "scanned_through": 52813110987,
+  "scanned_through": 52837777386,
   "scan_low": 35512715120,
   "history_complete": true,
-  "scan_floor_at": "2026-12-26T07:54:28Z",
-  "in_flight": true,
+  "scan_floor_at": "2026-12-26T13:19:35Z",
+  "in_flight": false,
   "workflow_state": "active"
 }
