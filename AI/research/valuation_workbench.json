@@ -12,23 +12,23 @@
     "reason": "Close prospective falsifier coverage before committee review."
   },
   "dates": {
-    "model_as_of": "2026-07-28",
+    "model_as_of": "2026-12-31",
     "latest_fact_as_of": "2026-10-08",
-    "oldest_fact_as_of": "2025-12-31",
-    "price_as_of": "2026-10-08",
-    "forecast_as_of": "2026-07-28",
-    "calculation_as_of": "2026-10-08",
+    "oldest_fact_as_of": "2026-04-30",
+    "price_as_of": "2026-12-30",
+    "forecast_as_of": "2026-12-31",
+    "calculation_as_of": "2026-12-30",
     "financial_period": "2026-10-08",
-    "assumptions_as_of": "2026-07-28",
+    "assumptions_as_of": "2026-12-31",
     "share_basis_as_of": null
   },
   "legacy_audit": {
     "actionable": false,
     "status": "audit_only",
     "annualized_return_at_price_pct": {
-      "low": -9.82,
-      "base": 9.18,
-      "high": 23.92
+      "low": 9.0,
+      "base": 26.11,
+      "high": 41.47
     },
     "formula": "((present_value_or_output + undated_distributions) / price) ** (1 / horizon_years) - 1",
     "reason_non_actionable": "This legacy calculation treated a present value as a future payoff and cannot be used as a forward return, hurdle entry price, ranking signal, or capital decision."
@@ -40,8 +40,8 @@
     "model_level_reason": "Prospective falsifier coverage is incomplete.",
     "return_publishable": false,
     "price_per_share": null,
-    "market_cap_m": 1559.25,
-    "enterprise_value_m": 1493.05,
+    "market_cap_m": 741.49,
+    "enterprise_value_m": 675.3,
     "value_per_share": {
       "low": null,
       "base": null,
@@ -77,29 +77,29 @@
     "forward_return_status": "withheld",
     "forward_return_reason": "shared_forecast_incomplete",
     "required_return_pct": 12.0,
-    "downside_to_low_pct": -51.48,
+    "downside_to_low_pct": 82.86,
     "unvalued_component_count": 0,
     "unresolved_evidence_count": 0,
     "proof_complete_pct": 100.0,
-    "model_hash": "cc529e9526b5c4aa63411f25a1ba62768c0c7e9f73488166dd4746b86285ea6c",
+    "model_hash": "f27f4460429a94c1d1a12c0a0e14f3754e27b790d4c9192e5e85ce457b384983",
     "dates": {
-      "model_as_of": "2026-07-28",
+      "model_as_of": "2026-12-31",
       "latest_fact_as_of": "2026-10-08",
-      "oldest_fact_as_of": "2025-12-31",
-      "price_as_of": "2026-10-08",
-      "forecast_as_of": "2026-07-28",
-      "calculation_as_of": "2026-10-08",
+      "oldest_fact_as_of": "2026-04-30",
+      "price_as_of": "2026-12-30",
+      "forecast_as_of": "2026-12-31",
+      "calculation_as_of": "2026-12-30",
       "financial_period": "2026-10-08",
-      "assumptions_as_of": "2026-07-28",
+      "assumptions_as_of": "2026-12-31",
       "share_basis_as_of": null
     },
     "legacy_audit": {
       "actionable": false,
       "status": "audit_only",
       "annualized_return_at_price_pct": {
-        "low": -9.82,
-        "base": 9.18,
-        "high": 23.92
+        "low": 9.0,
+        "base": 26.11,
+        "high": 41.47
       },
       "formula": "((present_value_or_output + undated_distributions) / price) ** (1 / horizon_years) - 1",
       "reason_non_actionable": "This legacy calculation treated a present value as a future payoff and cannot be used as a forward return, hurdle entry price, ranking signal, or capital decision."
@@ -113,11 +113,11 @@
     "primary_power_zone": "High-return compounder",
     "owner_decision": null,
     "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
-    "forecast_id": "6e6a9f9ae69db1f134d162044b25b811d130eff66e8b098f27770a7c851b24cd",
+    "forecast_id": "5c9b63d34710ca4dd284d3f9ad7677fb7ae1a92da4e00d74942f2b788bf1c5da",
     "calculation_status": "sync_gap",
     "economic_review_status": null,
     "research_return_available": false,
-    "calculation_reason": "listing_calendar_or_completed_close_unverified; corporate_action_history_unverified",
+    "calculation_reason": "listing_calendar_or_completed_close_unverified; model_assumptions_expired; corporate_action_history_unverified",
     "market_sync": {
       "status": "updating",
       "valid_until": null
@@ -200,9 +200,10 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-                  "as_of": "2025-12-31",
-                  "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
                 "rationale": null
               },
@@ -446,9 +447,10 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-                  "as_of": "2025-12-31",
-                  "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
                 "rationale": null
               },
@@ -692,9 +694,10 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-                  "as_of": "2025-12-31",
-                  "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
                 "rationale": null
               },
@@ -934,16 +937,17 @@
             {
               "node_id": "normalized_owner_cash",
               "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-              "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-              "as_of": "2025-12-31",
-              "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+              "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+              "as_of": "2026-04-30",
+              "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+              "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "0feff9a0fcd13d4c0a97277b73f3d048cbcc33d10e8694980027b5cf51efa5db"
+          "proof_hash": "7c180d513001743bcb4ab48ab7661367aaddd6719c5ff1b1d4684e5eaf25fa1a"
         },
         "evidence_tier": "primary_derived",
         "evidence_level": "primary_derived",
@@ -1014,13 +1018,14 @@
                 "id": "shares_m",
                 "label": "Diluted shares (millions)",
                 "kind": "fact",
-                "value": 137.5,
+                "value": 155.449277,
                 "unit": "million_shares",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-                  "as_of": "2025-12-31",
-                  "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+                  "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+                  "as_of": "2026-06-10",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
                 },
                 "rationale": null
               },
@@ -1039,13 +1044,14 @@
                 "id": "shares_m",
                 "label": "Diluted shares (millions)",
                 "kind": "fact",
-                "value": 137.5,
+                "value": 155.449277,
                 "unit": "million_shares",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-                  "as_of": "2025-12-31",
-                  "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+                  "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+                  "as_of": "2026-06-10",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
                 },
                 "rationale": null
               },
@@ -1064,13 +1070,14 @@
                 "id": "shares_m",
                 "label": "Diluted shares (millions)",
                 "kind": "fact",
-                "value": 137.5,
+                "value": 155.449277,
                 "unit": "million_shares",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-                  "as_of": "2025-12-31",
-                  "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+                  "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+                  "as_of": "2026-06-10",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
                 },
                 "rationale": null
               },
@@ -1089,16 +1096,17 @@
             {
               "node_id": "shares_m",
               "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-              "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-              "as_of": "2025-12-31",
-              "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+              "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+              "as_of": "2026-06-10",
+              "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+              "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "b14782dea7fe7fb5b519406e236284a70e975d4bd8a191c8c3ca269536bd5dd9"
+          "proof_hash": "29670bbc48a9aa1ec2846e980e64cdc8ef1352fbf8c1d53a95e5abe60c30f340"
         },
         "evidence_tier": "primary_derived",
         "evidence_level": "primary_derived",
@@ -1144,15 +1152,15 @@
         },
         "comparable_ids": [],
         "range_per_share": {
-          "low": 0.4815,
-          "base": 0.4815,
-          "high": 0.4815
+          "low": 3.7018,
+          "base": 3.7018,
+          "high": 3.7018
         },
         "output_basis": "present_value_today",
         "legacy_range_per_share": {
-          "low": 0.48,
-          "base": 0.48,
-          "high": 0.48
+          "low": 3.7,
+          "base": 3.7,
+          "high": 3.7
         },
         "valuation_status": "bounded_estimate",
         "calculation_proof": {
@@ -1160,9 +1168,9 @@
           "method_id": "net_asset_value",
           "method_version": "1.0",
           "outputs": {
-            "low": 0.4815,
-            "base": 0.4815,
-            "high": 0.4815
+            "low": 3.7018,
+            "base": 3.7018,
+            "high": 3.7018
           },
           "output_unit": "USD_per_share",
           "traces": {
@@ -1171,13 +1179,14 @@
                 "id": "cash_m",
                 "label": "Cash and cash equivalents",
                 "kind": "fact",
-                "value": 66.2,
+                "value": 66.197,
                 "unit": "USD_m",
                 "source": {
-                  "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-                  "locator": "CashAndCashEquivalents",
-                  "as_of": "2025-12-31",
-                  "source_id": "48c9e6d2f774cc4ecf6d36efaaabce1236dad70287e7c38e9dac7670dbd06d69"
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "CashAndCashEquivalentsAtCarryingValue scale thousands = $66.197 million",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "1268e8c851ad5fd0c34aa6197565343fa064bfbc75b1662a23695c366e725732"
                 },
                 "rationale": null
               },
@@ -1188,10 +1197,11 @@
                 "value": 0.0,
                 "unit": "USD_m",
                 "source": {
-                  "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-                  "locator": "LongTermDebt",
-                  "as_of": "2025-12-31",
-                  "source_id": "014cb20ebf5f03afd607a0631613ca193a2f0e45a3a06efc204b72091fe7fac0"
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "No LongTermDebt / LongTermDebtNoncurrent tagged; liabilities are operating and deferred revenue, not term debt",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "ebc45cba1b3fe45bb1bdd272a44ccd2ff7010761f9884c75042c3c98d20f8987"
                 },
                 "rationale": null
               },
@@ -1199,34 +1209,50 @@
                 "id": "shares_m",
                 "label": "Diluted shares (millions)",
                 "kind": "fact",
-                "value": 137.5,
+                "value": 155.449277,
                 "unit": "million_shares",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-                  "as_of": "2025-12-31",
-                  "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+                  "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+                  "as_of": "2026-06-10",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
+                },
+                "rationale": null
+              },
+              {
+                "id": "marketable_securities_m",
+                "label": "Marketable securities, current",
+                "kind": "fact",
+                "value": 509.252,
+                "unit": "USD_m",
+                "source": {
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "MarketableSecuritiesCurrent $509.252 million at 2026-04-30; 10-K states securities are available for use in current operations",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "56365a9a0f49334149828792528bddfe804b264acecce3ab6816ba71deb88d1c"
                 },
                 "rationale": null
               },
               {
                 "id": "net_claim_m",
-                "label": "Cash minus long-term debt (debt-mark stress)",
+                "label": "Cash plus marketable securities minus long-term debt",
                 "kind": "judgment",
-                "value": 66.2,
+                "value": 575.449,
                 "unit": "USD_m",
                 "source": null,
-                "rationale": "Base cash less LTD; \u00b15% debt mark stress in low/high."
+                "rationale": "FY2026 10-K liquid assets $575.4 million (cash $66.2 million + marketable securities $509.3 million) less zero tagged term debt. Cash-only $66.2 million omitted securities available for operations."
               },
               {
                 "id": "value_per_share",
                 "label": "value_per_share",
                 "kind": "calculation",
-                "value": 0.48145455,
+                "value": 3.70184417,
                 "unit": "USD_per_share",
                 "operation": "divide",
                 "formula": "net_claim_m \u00f7 shares_m",
-                "substituted_formula": "66.2 \u00f7 137.5",
+                "substituted_formula": "575.449 \u00f7 155.44928",
                 "dependencies": [
                   "net_claim_m",
                   "shares_m"
@@ -1238,13 +1264,14 @@
                 "id": "cash_m",
                 "label": "Cash and cash equivalents",
                 "kind": "fact",
-                "value": 66.2,
+                "value": 66.197,
                 "unit": "USD_m",
                 "source": {
-                  "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-                  "locator": "CashAndCashEquivalents",
-                  "as_of": "2025-12-31",
-                  "source_id": "48c9e6d2f774cc4ecf6d36efaaabce1236dad70287e7c38e9dac7670dbd06d69"
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "CashAndCashEquivalentsAtCarryingValue scale thousands = $66.197 million",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "1268e8c851ad5fd0c34aa6197565343fa064bfbc75b1662a23695c366e725732"
                 },
                 "rationale": null
               },
@@ -1255,10 +1282,11 @@
                 "value": 0.0,
                 "unit": "USD_m",
                 "source": {
-                  "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-                  "locator": "LongTermDebt",
-                  "as_of": "2025-12-31",
-                  "source_id": "014cb20ebf5f03afd607a0631613ca193a2f0e45a3a06efc204b72091fe7fac0"
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "No LongTermDebt / LongTermDebtNoncurrent tagged; liabilities are operating and deferred revenue, not term debt",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "ebc45cba1b3fe45bb1bdd272a44ccd2ff7010761f9884c75042c3c98d20f8987"
                 },
                 "rationale": null
               },
@@ -1266,34 +1294,50 @@
                 "id": "shares_m",
                 "label": "Diluted shares (millions)",
                 "kind": "fact",
-                "value": 137.5,
+                "value": 155.449277,
                 "unit": "million_shares",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-                  "as_of": "2025-12-31",
-                  "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+                  "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+                  "as_of": "2026-06-10",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
+                },
+                "rationale": null
+              },
+              {
+                "id": "marketable_securities_m",
+                "label": "Marketable securities, current",
+                "kind": "fact",
+                "value": 509.252,
+                "unit": "USD_m",
+                "source": {
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "MarketableSecuritiesCurrent $509.252 million at 2026-04-30; 10-K states securities are available for use in current operations",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "56365a9a0f49334149828792528bddfe804b264acecce3ab6816ba71deb88d1c"
                 },
                 "rationale": null
               },
               {
                 "id": "net_claim_m",
-                "label": "Cash minus long-term debt (debt-mark stress)",
+                "label": "Cash plus marketable securities minus long-term debt",
                 "kind": "judgment",
-                "value": 66.2,
+                "value": 575.449,
                 "unit": "USD_m",
                 "source": null,
-                "rationale": "Base cash less LTD; \u00b15% debt mark stress in low/high."
+                "rationale": "FY2026 10-K liquid assets $575.4 million (cash $66.2 million + marketable securities $509.3 million) less zero tagged term debt. Cash-only $66.2 million omitted securities available for operations."
               },
               {
                 "id": "value_per_share",
                 "label": "value_per_share",
                 "kind": "calculation",
-                "value": 0.48145455,
+                "value": 3.70184417,
                 "unit": "USD_per_share",
                 "operation": "divide",
                 "formula": "net_claim_m \u00f7 shares_m",
-                "substituted_formula": "66.2 \u00f7 137.5",
+                "substituted_formula": "575.449 \u00f7 155.44928",
                 "dependencies": [
                   "net_claim_m",
                   "shares_m"
@@ -1305,13 +1349,14 @@
                 "id": "cash_m",
                 "label": "Cash and cash equivalents",
                 "kind": "fact",
-                "value": 66.2,
+                "value": 66.197,
                 "unit": "USD_m",
                 "source": {
-                  "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-                  "locator": "CashAndCashEquivalents",
-                  "as_of": "2025-12-31",
-                  "source_id": "48c9e6d2f774cc4ecf6d36efaaabce1236dad70287e7c38e9dac7670dbd06d69"
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "CashAndCashEquivalentsAtCarryingValue scale thousands = $66.197 million",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "1268e8c851ad5fd0c34aa6197565343fa064bfbc75b1662a23695c366e725732"
                 },
                 "rationale": null
               },
@@ -1322,10 +1367,11 @@
                 "value": 0.0,
                 "unit": "USD_m",
                 "source": {
-                  "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-                  "locator": "LongTermDebt",
-                  "as_of": "2025-12-31",
-                  "source_id": "014cb20ebf5f03afd607a0631613ca193a2f0e45a3a06efc204b72091fe7fac0"
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "No LongTermDebt / LongTermDebtNoncurrent tagged; liabilities are operating and deferred revenue, not term debt",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "ebc45cba1b3fe45bb1bdd272a44ccd2ff7010761f9884c75042c3c98d20f8987"
                 },
                 "rationale": null
               },
@@ -1333,34 +1379,50 @@
                 "id": "shares_m",
                 "label": "Diluted shares (millions)",
                 "kind": "fact",
-                "value": 137.5,
+                "value": 155.449277,
                 "unit": "million_shares",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-                  "as_of": "2025-12-31",
-                  "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+                  "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+                  "as_of": "2026-06-10",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
+                },
+                "rationale": null
+              },
+              {
+                "id": "marketable_securities_m",
+                "label": "Marketable securities, current",
+                "kind": "fact",
+                "value": 509.252,
+                "unit": "USD_m",
+                "source": {
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "MarketableSecuritiesCurrent $509.252 million at 2026-04-30; 10-K states securities are available for use in current operations",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "56365a9a0f49334149828792528bddfe804b264acecce3ab6816ba71deb88d1c"
                 },
                 "rationale": null
               },
               {
                 "id": "net_claim_m",
-                "label": "Cash minus long-term debt (debt-mark stress)",
+                "label": "Cash plus marketable securities minus long-term debt",
                 "kind": "judgment",
-                "value": 66.2,
+                "value": 575.449,
                 "unit": "USD_m",
                 "source": null,
-                "rationale": "Base cash less LTD; \u00b15% debt mark stress in low/high."
+                "rationale": "FY2026 10-K liquid assets $575.4 million (cash $66.2 million + marketable securities $509.3 million) less zero tagged term debt. Cash-only $66.2 million omitted securities available for operations."
               },
               {
                 "id": "value_per_share",
                 "label": "value_per_share",
                 "kind": "calculation",
-                "value": 0.48145455,
+                "value": 3.70184417,
                 "unit": "USD_per_share",
                 "operation": "divide",
                 "formula": "net_claim_m \u00f7 shares_m",
-                "substituted_formula": "66.2 \u00f7 137.5",
+                "substituted_formula": "575.449 \u00f7 155.44928",
                 "dependencies": [
                   "net_claim_m",
                   "shares_m"
@@ -1371,35 +1433,46 @@
           "source_lineage": [
             {
               "node_id": "cash_m",
-              "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-              "locator": "CashAndCashEquivalents",
-              "as_of": "2025-12-31",
-              "source_id": "48c9e6d2f774cc4ecf6d36efaaabce1236dad70287e7c38e9dac7670dbd06d69"
+              "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+              "locator": "CashAndCashEquivalentsAtCarryingValue scale thousands = $66.197 million",
+              "as_of": "2026-04-30",
+              "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+              "source_id": "1268e8c851ad5fd0c34aa6197565343fa064bfbc75b1662a23695c366e725732"
             },
             {
               "node_id": "long_term_debt_m",
-              "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-              "locator": "LongTermDebt",
-              "as_of": "2025-12-31",
-              "source_id": "014cb20ebf5f03afd607a0631613ca193a2f0e45a3a06efc204b72091fe7fac0"
+              "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+              "locator": "No LongTermDebt / LongTermDebtNoncurrent tagged; liabilities are operating and deferred revenue, not term debt",
+              "as_of": "2026-04-30",
+              "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+              "source_id": "ebc45cba1b3fe45bb1bdd272a44ccd2ff7010761f9884c75042c3c98d20f8987"
             },
             {
               "node_id": "shares_m",
               "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-              "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-              "as_of": "2025-12-31",
-              "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+              "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+              "as_of": "2026-06-10",
+              "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+              "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
+            },
+            {
+              "node_id": "marketable_securities_m",
+              "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+              "locator": "MarketableSecuritiesCurrent $509.252 million at 2026-04-30; 10-K states securities are available for use in current operations",
+              "as_of": "2026-04-30",
+              "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+              "source_id": "56365a9a0f49334149828792528bddfe804b264acecce3ab6816ba71deb88d1c"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "fa05705d5e02ecce6a10d8de01d3e32d871282b917217ce69dc947425f28cd31"
+          "proof_hash": "e626be0117650575c4d1960ede2fc583af1833de91d8c635687da83cb45107e9"
         },
         "evidence_tier": "primary_derived",
         "evidence_level": "primary_derived",
-        "evidence": "Primary bridge from AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm; component schedule reconciled 2026-07-25.",
+        "evidence": "FY2026 10-K: cash $66.197 million + marketable securities $509.252 million = $575.449 million; divided by cover shares 155.449277 million = $3.7018 per share. No tagged term debt.",
         "scenario_assumptions": "Filing-grounded schedule 2026-07-25",
         "probability_and_timing": null,
         "tax_and_realization_adjustments": "Non-overlapping overlap key.",
@@ -1472,8 +1545,8 @@
                   "ref": "AI/research/valuation.json",
                   "locator": "inputs.price",
                   "as_of": "2026-10-08",
-                  "content_sha256": "7cfb4947391658f5f52123dab15ee8294ce13155f1d89acb1c30ac6f18c88de6",
-                  "source_id": "22f4ec6aa8fff67659906c2aca4e5669b8db71dbb30afe7260ab899db7e7ffb2"
+                  "content_sha256": "ff9db981f5aa4cf155b5782f4e8ac91fc9dca2281437238b914002748c541aaf",
+                  "source_id": "0e1b16b37edc33adb88dd55bf850ee96aa543c224981ac3b9f081a5760ff18a2"
                 },
                 "rationale": null
               },
@@ -1485,9 +1558,10 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-                  "as_of": "2025-12-31",
-                  "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
                 "rationale": null
               },
@@ -1512,8 +1586,8 @@
                   "ref": "AI/research/valuation.json",
                   "locator": "inputs.price",
                   "as_of": "2026-10-08",
-                  "content_sha256": "7cfb4947391658f5f52123dab15ee8294ce13155f1d89acb1c30ac6f18c88de6",
-                  "source_id": "22f4ec6aa8fff67659906c2aca4e5669b8db71dbb30afe7260ab899db7e7ffb2"
+                  "content_sha256": "ff9db981f5aa4cf155b5782f4e8ac91fc9dca2281437238b914002748c541aaf",
+                  "source_id": "0e1b16b37edc33adb88dd55bf850ee96aa543c224981ac3b9f081a5760ff18a2"
                 },
                 "rationale": null
               },
@@ -1525,9 +1599,10 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-                  "as_of": "2025-12-31",
-                  "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
                 "rationale": null
               },
@@ -1552,8 +1627,8 @@
                   "ref": "AI/research/valuation.json",
                   "locator": "inputs.price",
                   "as_of": "2026-10-08",
-                  "content_sha256": "7cfb4947391658f5f52123dab15ee8294ce13155f1d89acb1c30ac6f18c88de6",
-                  "source_id": "22f4ec6aa8fff67659906c2aca4e5669b8db71dbb30afe7260ab899db7e7ffb2"
+                  "content_sha256": "ff9db981f5aa4cf155b5782f4e8ac91fc9dca2281437238b914002748c541aaf",
+                  "source_id": "0e1b16b37edc33adb88dd55bf850ee96aa543c224981ac3b9f081a5760ff18a2"
                 },
                 "rationale": null
               },
@@ -1565,9 +1640,10 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-                  "as_of": "2025-12-31",
-                  "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
                 "rationale": null
               },
@@ -1588,22 +1664,23 @@
               "ref": "AI/research/valuation.json",
               "locator": "inputs.price",
               "as_of": "2026-10-08",
-              "content_sha256": "7cfb4947391658f5f52123dab15ee8294ce13155f1d89acb1c30ac6f18c88de6",
-              "source_id": "22f4ec6aa8fff67659906c2aca4e5669b8db71dbb30afe7260ab899db7e7ffb2"
+              "content_sha256": "ff9db981f5aa4cf155b5782f4e8ac91fc9dca2281437238b914002748c541aaf",
+              "source_id": "0e1b16b37edc33adb88dd55bf850ee96aa543c224981ac3b9f081a5760ff18a2"
             },
             {
               "node_id": "normalized_owner_cash",
               "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-              "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-              "as_of": "2025-12-31",
-              "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+              "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+              "as_of": "2026-04-30",
+              "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+              "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "906af006e308b7e53617481783a3592fc9a1b2c21af14acdc7d8e7f9d45bd560"
+          "proof_hash": "6bad411b2d85e5677146ce5f4458d6bd1e575c8de32a7d3b32dc18589520d709"
         },
         "evidence_tier": "primary_derived",
         "evidence_level": "primary_derived",
@@ -1650,7 +1727,7 @@
         "label": "Net cash claims",
         "kind": "judgment",
         "evidence_tier": "primary_derived",
-        "evidence": "Primary bridge from AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm; component schedule reconciled 2026-07-25.",
+        "evidence": "FY2026 10-K: cash $66.197 million + marketable securities $509.252 million = $575.449 million; divided by cover shares 155.449277 million = $3.7018 per share. No tagged term debt.",
         "method": "net_asset_value",
         "valuation_status": "bounded_estimate"
       },
@@ -1677,52 +1754,52 @@
       "reason": "Close prospective falsifier coverage before committee review."
     },
     "dates": {
-      "model_as_of": "2026-07-28",
+      "model_as_of": "2026-12-31",
       "latest_fact_as_of": "2026-10-08",
-      "oldest_fact_as_of": "2025-12-31",
-      "price_as_of": "2026-10-08",
-      "forecast_as_of": "2026-07-28",
-      "calculation_as_of": "2026-10-08",
+      "oldest_fact_as_of": "2026-04-30",
+      "price_as_of": "2026-12-30",
+      "forecast_as_of": "2026-12-31",
+      "calculation_as_of": "2026-12-30",
       "financial_period": "2026-10-08",
-      "assumptions_as_of": "2026-07-28",
+      "assumptions_as_of": "2026-12-31",
       "share_basis_as_of": null
     },
     "legacy_audit": {
       "actionable": false,
       "status": "audit_only",
       "annualized_return_at_price_pct": {
-        "low": -9.82,
-        "base": 9.18,
-        "high": 23.92
+        "low": 9.0,
+        "base": 26.11,
+        "high": 41.47
       },
       "formula": "((present_value_or_output + undated_distributions) / price) ** (1 / horizon_years) - 1",
       "reason_non_actionable": "This legacy calculation treated a present value as a future payoff and cannot be used as a forward return, hurdle entry price, ranking signal, or capital decision."
     },
     "market": {
-      "price_per_share": 11.34,
-      "fully_diluted_shares": 137500000,
-      "market_cap_m": 1559.25,
-      "enterprise_value_m": 1493.05,
-      "price_source": "Yahoo AI close 2026-10-08",
-      "price_as_of": "2026-10-08"
+      "price_per_share": 4.77,
+      "fully_diluted_shares": 155449277,
+      "market_cap_m": 741.49,
+      "enterprise_value_m": 675.3,
+      "price_source": "Yahoo AI close 2026-12-30",
+      "price_as_of": "2026-12-30"
     },
     "valuation": {
       "output_basis": "present_value_today",
       "output_basis_status": "method_declared",
       "output_range_per_share": {
-        "low": 5.5019,
-        "base": 20.9768,
-        "high": 50.8797
+        "low": 8.7222,
+        "base": 24.1971,
+        "high": 54.1
       },
       "value_per_share": {
-        "low": 5.5019,
-        "base": 20.9768,
-        "high": 50.8797
+        "low": 8.7222,
+        "base": 24.1971,
+        "high": 54.1
       },
       "present_value_today_per_share": {
-        "low": 5.5019,
-        "base": 20.9768,
-        "high": 50.8797
+        "low": 8.7222,
+        "base": 24.1971,
+        "high": 54.1
       },
       "future_payoff_per_share": {
         "low": null,
@@ -1733,16 +1810,16 @@
       "future_payoff_horizon_years": null,
       "forward_cashflow_schedule": null,
       "priced_components_per_share": {
-        "low": 5.5019,
-        "base": 20.9768,
-        "high": 50.8797
+        "low": 8.7222,
+        "base": 24.1971,
+        "high": 54.1
       },
       "legacy_value_per_share": {
-        "low": 5.5,
-        "base": 20.98,
-        "high": 50.88
+        "low": 8.72,
+        "base": 24.2,
+        "high": 54.1
       },
-      "probability_weighted_value_per_share": 20.9768,
+      "probability_weighted_value_per_share": 24.1971,
       "expected_distributions_per_share": 0.0,
       "forward_return_at_price_pct": {
         "low": null,
@@ -1759,17 +1836,17 @@
       "annualized_return_field_status": "compatibility_alias_of_forward_return",
       "required_return_pct": 12.0,
       "margin_of_safety_pct": {
-        "low": -106.11,
-        "base": 45.94,
-        "high": 77.71
+        "low": 45.31,
+        "base": 80.29,
+        "high": 91.18
       },
       "margin_of_safety_definition": "(intrinsic_value_today - market_price) / intrinsic_value_today; positive means the quote is below intrinsic value",
       "upside_to_value_pct": {
-        "low": -51.48,
-        "base": 84.98,
-        "high": 348.67
+        "low": 82.86,
+        "base": 407.28,
+        "high": 1034.17
       },
-      "downside_to_low_pct": -51.48,
+      "downside_to_low_pct": 82.86,
       "horizon_years": 7,
       "equity_liability_floor": 0.0,
       "interpretation": "output_basis states what the proof produced. value_per_share and present_value_today_per_share are intrinsic values today and are withheld while any material additive component is unpriced or dated future economics cannot be discounted at an explicit required return. priced_components_per_share is the raw proof-output sum. A present value is never annualized or discounted again."
@@ -1838,9 +1915,10 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-                  "as_of": "2025-12-31",
-                  "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
                 "rationale": null
               },
@@ -2084,9 +2162,10 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-                  "as_of": "2025-12-31",
-                  "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
                 "rationale": null
               },
@@ -2330,9 +2409,10 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-                  "as_of": "2025-12-31",
-                  "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
                 "rationale": null
               },
@@ -2572,16 +2652,17 @@
             {
               "node_id": "normalized_owner_cash",
               "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-              "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-              "as_of": "2025-12-31",
-              "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+              "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+              "as_of": "2026-04-30",
+              "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+              "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "0feff9a0fcd13d4c0a97277b73f3d048cbcc33d10e8694980027b5cf51efa5db"
+          "proof_hash": "7c180d513001743bcb4ab48ab7661367aaddd6719c5ff1b1d4684e5eaf25fa1a"
         },
         "evidence_tier": "primary_derived",
         "evidence_level": "primary_derived",
@@ -2652,13 +2733,14 @@
                 "id": "shares_m",
                 "label": "Diluted shares (millions)",
                 "kind": "fact",
-                "value": 137.5,
+                "value": 155.449277,
                 "unit": "million_shares",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-                  "as_of": "2025-12-31",
-                  "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+                  "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+                  "as_of": "2026-06-10",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
                 },
                 "rationale": null
               },
@@ -2677,13 +2759,14 @@
                 "id": "shares_m",
                 "label": "Diluted shares (millions)",
                 "kind": "fact",
-                "value": 137.5,
+                "value": 155.449277,
                 "unit": "million_shares",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-                  "as_of": "2025-12-31",
-                  "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+                  "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+                  "as_of": "2026-06-10",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
                 },
                 "rationale": null
               },
@@ -2702,13 +2785,14 @@
                 "id": "shares_m",
                 "label": "Diluted shares (millions)",
                 "kind": "fact",
-                "value": 137.5,
+                "value": 155.449277,
                 "unit": "million_shares",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-                  "as_of": "2025-12-31",
-                  "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+                  "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+                  "as_of": "2026-06-10",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
                 },
                 "rationale": null
               },
@@ -2727,16 +2811,17 @@
             {
               "node_id": "shares_m",
               "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-              "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-              "as_of": "2025-12-31",
-              "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+              "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+              "as_of": "2026-06-10",
+              "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+              "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "b14782dea7fe7fb5b519406e236284a70e975d4bd8a191c8c3ca269536bd5dd9"
+          "proof_hash": "29670bbc48a9aa1ec2846e980e64cdc8ef1352fbf8c1d53a95e5abe60c30f340"
         },
         "evidence_tier": "primary_derived",
         "evidence_level": "primary_derived",
@@ -2782,15 +2867,15 @@
         },
         "comparable_ids": [],
         "range_per_share": {
-          "low": 0.4815,
-          "base": 0.4815,
-          "high": 0.4815
+          "low": 3.7018,
+          "base": 3.7018,
+          "high": 3.7018
         },
         "output_basis": "present_value_today",
         "legacy_range_per_share": {
-          "low": 0.48,
-          "base": 0.48,
-          "high": 0.48
+          "low": 3.7,
+          "base": 3.7,
+          "high": 3.7
         },
         "valuation_status": "bounded_estimate",
         "calculation_proof": {
@@ -2798,9 +2883,9 @@
           "method_id": "net_asset_value",
           "method_version": "1.0",
           "outputs": {
-            "low": 0.4815,
-            "base": 0.4815,
-            "high": 0.4815
+            "low": 3.7018,
+            "base": 3.7018,
+            "high": 3.7018
           },
           "output_unit": "USD_per_share",
           "traces": {
@@ -2809,13 +2894,14 @@
                 "id": "cash_m",
                 "label": "Cash and cash equivalents",
                 "kind": "fact",
-                "value": 66.2,
+                "value": 66.197,
                 "unit": "USD_m",
                 "source": {
-                  "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-                  "locator": "CashAndCashEquivalents",
-                  "as_of": "2025-12-31",
-                  "source_id": "48c9e6d2f774cc4ecf6d36efaaabce1236dad70287e7c38e9dac7670dbd06d69"
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "CashAndCashEquivalentsAtCarryingValue scale thousands = $66.197 million",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "1268e8c851ad5fd0c34aa6197565343fa064bfbc75b1662a23695c366e725732"
                 },
                 "rationale": null
               },
@@ -2826,10 +2912,11 @@
                 "value": 0.0,
                 "unit": "USD_m",
                 "source": {
-                  "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-                  "locator": "LongTermDebt",
-                  "as_of": "2025-12-31",
-                  "source_id": "014cb20ebf5f03afd607a0631613ca193a2f0e45a3a06efc204b72091fe7fac0"
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "No LongTermDebt / LongTermDebtNoncurrent tagged; liabilities are operating and deferred revenue, not term debt",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "ebc45cba1b3fe45bb1bdd272a44ccd2ff7010761f9884c75042c3c98d20f8987"
                 },
                 "rationale": null
               },
@@ -2837,34 +2924,50 @@
                 "id": "shares_m",
                 "label": "Diluted shares (millions)",
                 "kind": "fact",
-                "value": 137.5,
+                "value": 155.449277,
                 "unit": "million_shares",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-                  "as_of": "2025-12-31",
-                  "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+                  "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+                  "as_of": "2026-06-10",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
+                },
+                "rationale": null
+              },
+              {
+                "id": "marketable_securities_m",
+                "label": "Marketable securities, current",
+                "kind": "fact",
+                "value": 509.252,
+                "unit": "USD_m",
+                "source": {
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "MarketableSecuritiesCurrent $509.252 million at 2026-04-30; 10-K states securities are available for use in current operations",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "56365a9a0f49334149828792528bddfe804b264acecce3ab6816ba71deb88d1c"
                 },
                 "rationale": null
               },
               {
                 "id": "net_claim_m",
-                "label": "Cash minus long-term debt (debt-mark stress)",
+                "label": "Cash plus marketable securities minus long-term debt",
                 "kind": "judgment",
-                "value": 66.2,
+                "value": 575.449,
                 "unit": "USD_m",
                 "source": null,
-                "rationale": "Base cash less LTD; \u00b15% debt mark stress in low/high."
+                "rationale": "FY2026 10-K liquid assets $575.4 million (cash $66.2 million + marketable securities $509.3 million) less zero tagged term debt. Cash-only $66.2 million omitted securities available for operations."
               },
               {
                 "id": "value_per_share",
                 "label": "value_per_share",
                 "kind": "calculation",
-                "value": 0.48145455,
+                "value": 3.70184417,
                 "unit": "USD_per_share",
                 "operation": "divide",
                 "formula": "net_claim_m \u00f7 shares_m",
-                "substituted_formula": "66.2 \u00f7 137.5",
+                "substituted_formula": "575.449 \u00f7 155.44928",
                 "dependencies": [
                   "net_claim_m",
                   "shares_m"
@@ -2876,13 +2979,14 @@
                 "id": "cash_m",
                 "label": "Cash and cash equivalents",
                 "kind": "fact",
-                "value": 66.2,
+                "value": 66.197,
                 "unit": "USD_m",
                 "source": {
-                  "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-                  "locator": "CashAndCashEquivalents",
-                  "as_of": "2025-12-31",
-                  "source_id": "48c9e6d2f774cc4ecf6d36efaaabce1236dad70287e7c38e9dac7670dbd06d69"
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "CashAndCashEquivalentsAtCarryingValue scale thousands = $66.197 million",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "1268e8c851ad5fd0c34aa6197565343fa064bfbc75b1662a23695c366e725732"
                 },
                 "rationale": null
               },
@@ -2893,10 +2997,11 @@
                 "value": 0.0,
                 "unit": "USD_m",
                 "source": {
-                  "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-                  "locator": "LongTermDebt",
-                  "as_of": "2025-12-31",
-                  "source_id": "014cb20ebf5f03afd607a0631613ca193a2f0e45a3a06efc204b72091fe7fac0"
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "No LongTermDebt / LongTermDebtNoncurrent tagged; liabilities are operating and deferred revenue, not term debt",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "ebc45cba1b3fe45bb1bdd272a44ccd2ff7010761f9884c75042c3c98d20f8987"
                 },
                 "rationale": null
               },
@@ -2904,34 +3009,50 @@
                 "id": "shares_m",
                 "label": "Diluted shares (millions)",
                 "kind": "fact",
-                "value": 137.5,
+                "value": 155.449277,
                 "unit": "million_shares",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-                  "as_of": "2025-12-31",
-                  "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+                  "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+                  "as_of": "2026-06-10",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
+                },
+                "rationale": null
+              },
+              {
+                "id": "marketable_securities_m",
+                "label": "Marketable securities, current",
+                "kind": "fact",
+                "value": 509.252,
+                "unit": "USD_m",
+                "source": {
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "MarketableSecuritiesCurrent $509.252 million at 2026-04-30; 10-K states securities are available for use in current operations",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "56365a9a0f49334149828792528bddfe804b264acecce3ab6816ba71deb88d1c"
                 },
                 "rationale": null
               },
               {
                 "id": "net_claim_m",
-                "label": "Cash minus long-term debt (debt-mark stress)",
+                "label": "Cash plus marketable securities minus long-term debt",
                 "kind": "judgment",
-                "value": 66.2,
+                "value": 575.449,
                 "unit": "USD_m",
                 "source": null,
-                "rationale": "Base cash less LTD; \u00b15% debt mark stress in low/high."
+                "rationale": "FY2026 10-K liquid assets $575.4 million (cash $66.2 million + marketable securities $509.3 million) less zero tagged term debt. Cash-only $66.2 million omitted securities available for operations."
               },
               {
                 "id": "value_per_share",
                 "label": "value_per_share",
                 "kind": "calculation",
-                "value": 0.48145455,
+                "value": 3.70184417,
                 "unit": "USD_per_share",
                 "operation": "divide",
                 "formula": "net_claim_m \u00f7 shares_m",
-                "substituted_formula": "66.2 \u00f7 137.5",
+                "substituted_formula": "575.449 \u00f7 155.44928",
                 "dependencies": [
                   "net_claim_m",
                   "shares_m"
@@ -2943,13 +3064,14 @@
                 "id": "cash_m",
                 "label": "Cash and cash equivalents",
                 "kind": "fact",
-                "value": 66.2,
+                "value": 66.197,
                 "unit": "USD_m",
                 "source": {
-                  "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-                  "locator": "CashAndCashEquivalents",
-                  "as_of": "2025-12-31",
-                  "source_id": "48c9e6d2f774cc4ecf6d36efaaabce1236dad70287e7c38e9dac7670dbd06d69"
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "CashAndCashEquivalentsAtCarryingValue scale thousands = $66.197 million",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "1268e8c851ad5fd0c34aa6197565343fa064bfbc75b1662a23695c366e725732"
                 },
                 "rationale": null
               },
@@ -2960,10 +3082,11 @@
                 "value": 0.0,
                 "unit": "USD_m",
                 "source": {
-                  "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-                  "locator": "LongTermDebt",
-                  "as_of": "2025-12-31",
-                  "source_id": "014cb20ebf5f03afd607a0631613ca193a2f0e45a3a06efc204b72091fe7fac0"
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "No LongTermDebt / LongTermDebtNoncurrent tagged; liabilities are operating and deferred revenue, not term debt",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "ebc45cba1b3fe45bb1bdd272a44ccd2ff7010761f9884c75042c3c98d20f8987"
                 },
                 "rationale": null
               },
@@ -2971,34 +3094,50 @@
                 "id": "shares_m",
                 "label": "Diluted shares (millions)",
                 "kind": "fact",
-                "value": 137.5,
+                "value": 155.449277,
                 "unit": "million_shares",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-                  "as_of": "2025-12-31",
-                  "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+                  "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+                  "as_of": "2026-06-10",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
+                },
+                "rationale": null
+              },
+              {
+                "id": "marketable_securities_m",
+                "label": "Marketable securities, current",
+                "kind": "fact",
+                "value": 509.252,
+                "unit": "USD_m",
+                "source": {
+                  "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+                  "locator": "MarketableSecuritiesCurrent $509.252 million at 2026-04-30; 10-K states securities are available for use in current operations",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "56365a9a0f49334149828792528bddfe804b264acecce3ab6816ba71deb88d1c"
                 },
                 "rationale": null
               },
               {
                 "id": "net_claim_m",
-                "label": "Cash minus long-term debt (debt-mark stress)",
+                "label": "Cash plus marketable securities minus long-term debt",
                 "kind": "judgment",
-                "value": 66.2,
+                "value": 575.449,
                 "unit": "USD_m",
                 "source": null,
-                "rationale": "Base cash less LTD; \u00b15% debt mark stress in low/high."
+                "rationale": "FY2026 10-K liquid assets $575.4 million (cash $66.2 million + marketable securities $509.3 million) less zero tagged term debt. Cash-only $66.2 million omitted securities available for operations."
               },
               {
                 "id": "value_per_share",
                 "label": "value_per_share",
                 "kind": "calculation",
-                "value": 0.48145455,
+                "value": 3.70184417,
                 "unit": "USD_per_share",
                 "operation": "divide",
                 "formula": "net_claim_m \u00f7 shares_m",
-                "substituted_formula": "66.2 \u00f7 137.5",
+                "substituted_formula": "575.449 \u00f7 155.44928",
                 "dependencies": [
                   "net_claim_m",
                   "shares_m"
@@ -3009,35 +3148,46 @@
           "source_lineage": [
             {
               "node_id": "cash_m",
-              "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-              "locator": "CashAndCashEquivalents",
-              "as_of": "2025-12-31",
-              "source_id": "48c9e6d2f774cc4ecf6d36efaaabce1236dad70287e7c38e9dac7670dbd06d69"
+              "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+              "locator": "CashAndCashEquivalentsAtCarryingValue scale thousands = $66.197 million",
+              "as_of": "2026-04-30",
+              "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+              "source_id": "1268e8c851ad5fd0c34aa6197565343fa064bfbc75b1662a23695c366e725732"
             },
             {
               "node_id": "long_term_debt_m",
-              "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-              "locator": "LongTermDebt",
-              "as_of": "2025-12-31",
-              "source_id": "014cb20ebf5f03afd607a0631613ca193a2f0e45a3a06efc204b72091fe7fac0"
+              "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+              "locator": "No LongTermDebt / LongTermDebtNoncurrent tagged; liabilities are operating and deferred revenue, not term debt",
+              "as_of": "2026-04-30",
+              "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+              "source_id": "ebc45cba1b3fe45bb1bdd272a44ccd2ff7010761f9884c75042c3c98d20f8987"
             },
             {
               "node_id": "shares_m",
               "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-              "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-              "as_of": "2025-12-31",
-              "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+              "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+              "as_of": "2026-06-10",
+              "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+              "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
+            },
+            {
+              "node_id": "marketable_securities_m",
+              "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+              "locator": "MarketableSecuritiesCurrent $509.252 million at 2026-04-30; 10-K states securities are available for use in current operations",
+              "as_of": "2026-04-30",
+              "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+              "source_id": "56365a9a0f49334149828792528bddfe804b264acecce3ab6816ba71deb88d1c"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "fa05705d5e02ecce6a10d8de01d3e32d871282b917217ce69dc947425f28cd31"
+          "proof_hash": "e626be0117650575c4d1960ede2fc583af1833de91d8c635687da83cb45107e9"
         },
         "evidence_tier": "primary_derived",
         "evidence_level": "primary_derived",
-        "evidence": "Primary bridge from AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm; component schedule reconciled 2026-07-25.",
+        "evidence": "FY2026 10-K: cash $66.197 million + marketable securities $509.252 million = $575.449 million; divided by cover shares 155.449277 million = $3.7018 per share. No tagged term debt.",
         "scenario_assumptions": "Filing-grounded schedule 2026-07-25",
         "probability_and_timing": null,
         "tax_and_realization_adjustments": "Non-overlapping overlap key.",
@@ -3110,8 +3260,8 @@
                   "ref": "AI/research/valuation.json",
                   "locator": "inputs.price",
                   "as_of": "2026-10-08",
-                  "content_sha256": "7cfb4947391658f5f52123dab15ee8294ce13155f1d89acb1c30ac6f18c88de6",
-                  "source_id": "22f4ec6aa8fff67659906c2aca4e5669b8db71dbb30afe7260ab899db7e7ffb2"
+                  "content_sha256": "ff9db981f5aa4cf155b5782f4e8ac91fc9dca2281437238b914002748c541aaf",
+                  "source_id": "0e1b16b37edc33adb88dd55bf850ee96aa543c224981ac3b9f081a5760ff18a2"
                 },
                 "rationale": null
               },
@@ -3123,9 +3273,10 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-                  "as_of": "2025-12-31",
-                  "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
                 "rationale": null
               },
@@ -3150,8 +3301,8 @@
                   "ref": "AI/research/valuation.json",
                   "locator": "inputs.price",
                   "as_of": "2026-10-08",
-                  "content_sha256": "7cfb4947391658f5f52123dab15ee8294ce13155f1d89acb1c30ac6f18c88de6",
-                  "source_id": "22f4ec6aa8fff67659906c2aca4e5669b8db71dbb30afe7260ab899db7e7ffb2"
+                  "content_sha256": "ff9db981f5aa4cf155b5782f4e8ac91fc9dca2281437238b914002748c541aaf",
+                  "source_id": "0e1b16b37edc33adb88dd55bf850ee96aa543c224981ac3b9f081a5760ff18a2"
                 },
                 "rationale": null
               },
@@ -3163,9 +3314,10 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-                  "as_of": "2025-12-31",
-                  "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
                 "rationale": null
               },
@@ -3190,8 +3342,8 @@
                   "ref": "AI/research/valuation.json",
                   "locator": "inputs.price",
                   "as_of": "2026-10-08",
-                  "content_sha256": "7cfb4947391658f5f52123dab15ee8294ce13155f1d89acb1c30ac6f18c88de6",
-                  "source_id": "22f4ec6aa8fff67659906c2aca4e5669b8db71dbb30afe7260ab899db7e7ffb2"
+                  "content_sha256": "ff9db981f5aa4cf155b5782f4e8ac91fc9dca2281437238b914002748c541aaf",
+                  "source_id": "0e1b16b37edc33adb88dd55bf850ee96aa543c224981ac3b9f081a5760ff18a2"
                 },
                 "rationale": null
               },
@@ -3203,9 +3355,10 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-                  "as_of": "2025-12-31",
-                  "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+                  "as_of": "2026-04-30",
+                  "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+                  "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
                 "rationale": null
               },
@@ -3226,22 +3379,23 @@
               "ref": "AI/research/valuation.json",
               "locator": "inputs.price",
               "as_of": "2026-10-08",
-              "content_sha256": "7cfb4947391658f5f52123dab15ee8294ce13155f1d89acb1c30ac6f18c88de6",
-              "source_id": "22f4ec6aa8fff67659906c2aca4e5669b8db71dbb30afe7260ab899db7e7ffb2"
+              "content_sha256": "ff9db981f5aa4cf155b5782f4e8ac91fc9dca2281437238b914002748c541aaf",
+              "source_id": "0e1b16b37edc33adb88dd55bf850ee96aa543c224981ac3b9f081a5760ff18a2"
             },
             {
               "node_id": "normalized_owner_cash",
               "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-              "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-              "as_of": "2025-12-31",
-              "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+              "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+              "as_of": "2026-04-30",
+              "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+              "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "906af006e308b7e53617481783a3592fc9a1b2c21af14acdc7d8e7f9d45bd560"
+          "proof_hash": "6bad411b2d85e5677146ce5f4458d6bd1e575c8de32a7d3b32dc18589520d709"
         },
         "evidence_tier": "primary_derived",
         "evidence_level": "primary_derived",
@@ -3288,8 +3442,8 @@
           "component_id": "net_financial_claims",
           "label": "Net cash claims",
           "valuation_status": "bounded_estimate",
-          "base_per_share": 0.4815,
-          "legacy_base_per_share": 0.48,
+          "base_per_share": 3.7018,
+          "legacy_base_per_share": 3.7,
           "range_width_per_share": 0.0,
           "scenario_assumptions": "Filing-grounded schedule 2026-07-25"
         }
@@ -3308,7 +3462,7 @@
       },
       "all_material_components_priced": true,
       "calculation_errors": [],
-      "aggregate_proof_hash": "85425308678cb1ec1015cd0f75c69ad075e050ed057e084e4eff2bba5e0df328"
+      "aggregate_proof_hash": "d629a6673ce06ec1b58afb68c6e834f7125daadae1399b90dae0ac177da6a8d2"
     },
     "model_checks": {
       "calculation_graphs_valid": true,
@@ -3342,41 +3496,55 @@
         "component_id": "core_engine",
         "node_id": "normalized_owner_cash",
         "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-        "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-        "as_of": "2025-12-31",
-        "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+        "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+        "as_of": "2026-04-30",
+        "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+        "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
       },
       {
         "component_id": "reinvestment_runway",
         "node_id": "shares_m",
         "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-        "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-        "as_of": "2025-12-31",
-        "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+        "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+        "as_of": "2026-06-10",
+        "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+        "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
       },
       {
         "component_id": "net_financial_claims",
         "node_id": "cash_m",
-        "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-        "locator": "CashAndCashEquivalents",
-        "as_of": "2025-12-31",
-        "source_id": "48c9e6d2f774cc4ecf6d36efaaabce1236dad70287e7c38e9dac7670dbd06d69"
+        "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+        "locator": "CashAndCashEquivalentsAtCarryingValue scale thousands = $66.197 million",
+        "as_of": "2026-04-30",
+        "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+        "source_id": "1268e8c851ad5fd0c34aa6197565343fa064bfbc75b1662a23695c366e725732"
       },
       {
         "component_id": "net_financial_claims",
         "node_id": "long_term_debt_m",
-        "ref": "AI/research/evidence/filing_facts_2026-07-25.json",
-        "locator": "LongTermDebt",
-        "as_of": "2025-12-31",
-        "source_id": "014cb20ebf5f03afd607a0631613ca193a2f0e45a3a06efc204b72091fe7fac0"
+        "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+        "locator": "No LongTermDebt / LongTermDebtNoncurrent tagged; liabilities are operating and deferred revenue, not term debt",
+        "as_of": "2026-04-30",
+        "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+        "source_id": "ebc45cba1b3fe45bb1bdd272a44ccd2ff7010761f9884c75042c3c98d20f8987"
       },
       {
         "component_id": "net_financial_claims",
         "node_id": "shares_m",
         "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-        "locator": "Approx diluted shares from FY2026 equity/EPS bridge [Assumption ~137.5M]",
-        "as_of": "2025-12-31",
-        "source_id": "fdcb074839f84bd82e7ff291df7c57339658355701dda9ce662d5c29cb9f44e1"
+        "locator": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
+        "as_of": "2026-06-10",
+        "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+        "source_id": "b220c9e07a4fade1ea7b4262bacad15f006a86bb148de5cb6d04011fbf797a94"
+      },
+      {
+        "component_id": "net_financial_claims",
+        "node_id": "marketable_securities_m",
+        "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+        "locator": "MarketableSecuritiesCurrent $509.252 million at 2026-04-30; 10-K states securities are available for use in current operations",
+        "as_of": "2026-04-30",
+        "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+        "source_id": "56365a9a0f49334149828792528bddfe804b264acecce3ab6816ba71deb88d1c"
       },
       {
         "component_id": "cycle_reserve",
@@ -3384,20 +3552,21 @@
         "ref": "AI/research/valuation.json",
         "locator": "inputs.price",
         "as_of": "2026-10-08",
-        "content_sha256": "7cfb4947391658f5f52123dab15ee8294ce13155f1d89acb1c30ac6f18c88de6",
-        "source_id": "22f4ec6aa8fff67659906c2aca4e5669b8db71dbb30afe7260ab899db7e7ffb2"
+        "content_sha256": "ff9db981f5aa4cf155b5782f4e8ac91fc9dca2281437238b914002748c541aaf",
+        "source_id": "0e1b16b37edc33adb88dd55bf850ee96aa543c224981ac3b9f081a5760ff18a2"
       },
       {
         "component_id": "cycle_reserve",
         "node_id": "normalized_owner_cash",
         "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-        "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
-        "as_of": "2025-12-31",
-        "source_id": "f9d579f94ceca0db42d53a514b9f0faee4ac0eed28ecc4bc91061c393f269040"
+        "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
+        "as_of": "2026-04-30",
+        "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
+        "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
       }
     ],
     "change_control": {
-      "model_hash": "cc529e9526b5c4aa63411f25a1ba62768c0c7e9f73488166dd4746b86285ea6c",
+      "model_hash": "f27f4460429a94c1d1a12c0a0e14f3754e27b790d4c9192e5e85ce457b384983",
       "method_versions": [
         "midcycle_capacity_value@1.0",
         "net_asset_value@1.0",
@@ -3599,62 +3768,73 @@
   "attribution": {
     "status": "complete",
     "current": {
-      "as_of": "2026-07-28",
-      "low": 5.5019,
-      "base": 20.9768,
-      "high": 50.8797
+      "as_of": "2026-12-31",
+      "low": 8.7222,
+      "base": 24.1971,
+      "high": 54.1
     },
     "prior": {
-      "as_of": "2026-07-25",
+      "as_of": "2026-07-28",
       "base": 20.98,
-      "ref": "AI/research/valuation_history/valuation_2026-07-25.json"
+      "ref": "AI/research/valuation_history/valuation_2026-07-28.json"
     },
-    "base_change_per_share": -0.0,
-    "base_change_pct": -0.0,
-    "drivers": [],
-    "category_totals_per_share": {},
-    "unexplained_per_share": -0.0,
+    "base_change_per_share": 3.22,
+    "base_change_pct": 15.35,
+    "drivers": [
+      {
+        "component_id": "net_financial_claims",
+        "label": "Net cash claims",
+        "prior_base_per_share": 0.48,
+        "current_base_per_share": 3.7,
+        "change_per_share": 3.22,
+        "causes": [
+          "assumption_or_unclassified"
+        ]
+      }
+    ],
+    "category_totals_per_share": {
+      "assumption_or_unclassified": 3.22
+    },
+    "unexplained_per_share": 0.0,
     "explanation": "Component changes are classified from observable differences in quantity, comparable method, probability, timing, capital, evidence, and schedule scope.",
     "tci_irr": {
       "status": "available",
       "method": "price_then_fcf_then_growth_then_multiple",
       "unit": "percentage_points_per_year",
-      "total_delta_pp": -6.168373880938027,
-      "price_pp": -6.168373880938027,
+      "total_delta_pp": 21.513460702375294,
+      "price_pp": 21.513460702375294,
       "fcf_pp": 0.0,
       "growth_pp": 0.0,
       "multiple_pp": 0.0,
       "residual_pp": 0.0,
-      "prior_snapshot": "valuation_history/valuation_2026-07-25.json"
+      "prior_snapshot": "valuation_history/valuation_2026-07-28.json"
     }
   },
   "freshness": {
-    "status": "stale",
+    "status": "current",
     "as_of": "2026-12-31",
     "dates": {
-      "model_as_of": "2026-07-28",
+      "model_as_of": "2026-12-31",
       "latest_fact_as_of": "2026-10-08",
-      "oldest_fact_as_of": "2025-12-31",
-      "price_as_of": "2026-10-08",
-      "forecast_as_of": "2026-07-28",
-      "calculation_as_of": "2026-10-08",
+      "oldest_fact_as_of": "2026-04-30",
+      "price_as_of": "2026-12-30",
+      "forecast_as_of": "2026-12-31",
+      "calculation_as_of": "2026-12-30",
       "financial_period": "2026-10-08",
-      "assumptions_as_of": "2026-07-28",
+      "assumptions_as_of": "2026-12-31",
       "share_basis_as_of": null
     },
     "age_days": {
-      "model_as_of": 156,
+      "model_as_of": 0,
       "latest_fact_as_of": 84,
-      "price_as_of": 84
+      "price_as_of": 1
     },
     "review_threshold_days": {
       "model_as_of": 365,
       "latest_fact_as_of": 548,
       "price_as_of": 7
     },
-    "warnings": [
-      "price_as_of is 84 days old (review threshold 7)"
-    ],
+    "warnings": [],
     "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
   }
 }

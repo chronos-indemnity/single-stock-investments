@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "cadence": "weekly",
   "authority": "projection_of_triage_events_jsonl",
   "decisions": {
@@ -15544,6 +15544,23 @@
       "reason": "company-specific observation routed to ticker research ownership",
       "reason_code": "company_observation_routed",
       "source_ref": "_system/memory/daily/2026-12-28.md"
+    },
+    "52a579c80e3f": {
+      "decision": "routed",
+      "date": "2026-12-31",
+      "by": "agent",
+      "lens": "COMPANY",
+      "reason": "company-specific observation routed to ticker research ownership",
+      "first_seen": "2026-12-31",
+      "excerpt": "- C3.ai net financial claims should use cash plus marketable securities available for operations, not cash alone. FY2026 10-K liquid assets were **$575.4 millio",
+      "kind": "company_observation",
+      "reason_code": "company_observation_routed",
+      "source_ref": "_system/memory/daily/2026-12-31.md",
+      "destination": "AI/research",
+      "content": "- C3.ai net financial claims should use cash plus marketable securities available for operations, not cash alone. FY2026 10-K liquid assets were **$575.4 million**. — `AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm`\n- C3.ai universal contract should stay **evidence_blocked** until reviewed v3 forecasts or approved untestable dispositions cover `core_engine`, `reinvestment_runway`, `net_financial_claims`, and `cycle_reserve`.",
+      "delivery_status": "pending",
+      "delivery_acknowledged_at": null,
+      "applied_ref": null
     }
   }
 }
