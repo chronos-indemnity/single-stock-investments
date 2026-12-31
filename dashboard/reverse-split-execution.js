@@ -613,17 +613,59 @@
     return state === "fail" ? failed : state === "pass" || state === "later" ? passed : missing;
   }
 
+  // A failed identity check returns no usable contract. The two empty
+  // borrow checks downstream do not establish that inventory was zero.
+  function listingHold(checks = []) {
+    return checks.some(c => c.name === "contract" && ["fail", "missing"].includes(c.state));
+  }
+
+  function dependentCheck(check, checks) {
+    if (check.state !== "missing") return false;
+    if (listingHold(checks)) {
+      if (check.name === "borrow_fee" && check.detail === "IBKR's file shows no borrow fee") return true;
+      if (check.name === "shares_available" && check.detail === "IBKR's file shows no shares to borrow") return true;
+    }
+    const terms = checks.find(c => c.name === "terms" && ["fail", "missing"].includes(c.state));
+    return Boolean(terms && ((check.name === "release_time" && check.detail === "Waiting for the terms") ||
+      (check.name === "announcement" && /conditions remain open/i.test(check.detail) && /still open/i.test(terms.detail))));
+  }
+
+  function borrowCell(row, view) {
+    const checks = row.checks || [];
+    if (!row.borrow) {
+      if (listingHold(checks)) return strong("Listing unresolved") + small("Borrow cannot be verified");
+      const fee = checks.find(c => c.name === "borrow_fee");
+      return fee?.state === "later" ? "Due at the open" : strong("No usable fee") + small("Availability unconfirmed");
+    }
+    const {apr, shares, at} = row.borrow;
+    const previous = checks.some(c => c.name === "borrow_fee" && /old contract|before the split/i.test(c.detail));
+    return aged(Number.isFinite(apr) ? yearly.format(apr) + " a year" : "No fee", at, BORROW_LIMIT, view,
+      Number.isFinite(shares) ? plural(shares, "share") : "No share count") +
+      (previous ? small("Pre-split figures") : "");
+  }
+
   function checkList({state, checks = []}) {
     const place = ({name}) => checkOrder.includes(name) ? checkOrder.indexOf(name) : checkOrder.length;
     const sorted = [...checks].sort((a, b) => place(a) - place(b));
     const passed = sorted.filter(check => check.state === "pass"), later = sorted.filter(check => check.state === "later");
-    const stops = sorted.filter(check => !passed.includes(check) && !later.includes(check));
+    const linked = sorted.filter(c => dependentCheck(c, checks));
+    const stops = sorted.filter(check => !passed.includes(check) && !later.includes(check) && !linked.includes(check));
+    const needs = stops.filter(check => check.state === "missing");
+    const failed = stops.filter(check => check.state === "fail");
     const list = rows => rows.map(checkText).join(", ");
     const head = {ready: ["good", "Ready"], waiting: ["wait", "Waiting"],
       blocked: ["bad", stops.length ? "Blocked by " + plural(stops.length, "check") : "Blocked, no reason given"]}[state] || ["missing", sentence(state)];
+    // Keep the program's decision, including a refusal on incomplete evidence.
+    const summary = needs.length && failed.length
+      ? plural(failed.length, "failed check") + "\u0020\u00b7 " + plural(needs.length, "data gap") : "";
     return value(mark(head[0], strong(head[1])))
       + (stops.length ? `<ul class="rse-stops">${stops.map(check =>
         `<li>${mark(check.state === "fail" ? "bad" : "missing", strong(checkText(check)))} ${small(esc(check.detail || ""))}</li>`).join("")}</ul>` : "")
+      + (summary ? small(summary) : "")
+      + (linked.length ? '<details data-key="linked"><summary>' + esc(plural(linked.length, "dependent check"))
+        + '</summary><ul>' + linked.map(c => '<li>' + strong(esc(checkNames[c.name][0])) +
+          ' ' + (["borrow_fee", "shares_available"].includes(c.name) ? "Requires a verified listing" : "Requires confirmed terms") +
+          '</li>').join("") + '</ul></details>' : "")
       + (later.length ? small(mark("wait", "Known at the open: " + list(later))) : "")
       + (passed.length ? `<details data-key="passed"><summary>${mark("good", "Passed: " + list(passed))}</summary><ul>${[...passed, ...later].map(check =>
         `<li>${strong(checkText(check))} ${esc(check.detail || "No detail given")}</li>`).join("")}</ul></details>` : "");
@@ -638,8 +680,14 @@
     const rules = [...new Set(rows.map(row => row.order?.rule).filter(Boolean))];
     const about = row => joined([row.split_number > 0 ? ordinal(row.split_number) + " split" : "", row.ratio > 0 ? "1 for " + row.ratio : ""]);
     const near = {[today]: "Today", [addDays(today, 1)]: "Tomorrow"};
-    const borrow = ({apr, shares, at}) => aged(Number.isFinite(apr) ? yearly.format(apr) + " a year" : "No fee", at, BORROW_LIMIT, view,
-      Number.isFinite(shares) ? plural(shares, "share") : "No share count");
+    const groups = rows.map(row => (row.checks || []).filter(c => !dependentCheck(c, row.checks)));
+    const failed = groups.filter(checks => checks.some(c => c.state === "fail")).length;
+    const gaps = groups.filter(checks => !checks.some(c => c.state === "fail") && checks.some(c => c.state === "missing")).length;
+    const ready = rows.filter(row => row.state === "ready").length;
+    const overview = rows.length ? '<div class="rse-coverage" data-key="coverage">' +
+      mark("good", ready + " ready") + mark("bad", failed + " failed a rule") +
+      mark("missing", gaps + " waiting on data only") +
+      '<small>Opening checks are scheduled. Borrow figures are estimates from the IBKR file.</small></div>' : "";
     const order = ({state, order: {shares, price_basis: basis, rule}}) => value(plural(shares, "share"))
       + small(joined([basis > 0 ? `about ${wholeDollars.format(shares * basis)} at ${price.format(basis)}` : "", state === "blocked" ? "if it clears" : ""]))
       + (rules.length > 1 ? small(esc(rule || "")) : "");
@@ -647,11 +695,11 @@
       .map(check => checkText(check) + (check.detail ? ": " + esc(check.detail) : "")).join(". ") || "No reason given";
     const note = joined([days.length ? `${dayText(days[0])} to ${dayText(days.at(-1))}` : "", "list made " + when(made, now)]);
     return panel(title, nyDay(made) < view.day ? `<span class="rse-old">${note}</span>` : note,
-      (rows.length ? grid("plan", title, ["Split day", "Stock", "Checks", "Score", "Borrow", "Order"], rows.map(row => [row.candidate_id ?? row.ticker,
+      overview + (rows.length ? grid("plan", title, ["Split day", "Stock", "Checks", "Score", "Borrow", "Order"], rows.map(row => [row.candidate_id ?? row.ticker,
         strong(dayText(row.trading_date)) + small(near[row.trading_date]) + (row.entry_day && row.entry_day !== row.trading_date ? small("Sells " + dayText(row.entry_day)) : ""),
         strong(esc(row.ticker || "No ticker")) + small(esc(row.company || "")) + small(about(row)),
-        checkList(row), Number.isFinite(row.score) ? value(row.score.toFixed(1)) : "None",
-        row.borrow ? borrow(row.borrow) : "None", row.order ? order(row) : "None"])) : empty("No split the program could trade in these sessions."))
+        checkList(row), Number.isFinite(row.score) ? value(row.score.toFixed(1)) : "Unscored",
+        borrowCell(row, view), row.order ? order(row) : "No estimate"])) : empty("No split the program could trade in these sessions."))
       + (rules.length === 1 ? `<p class="rse-foot">How it sells: ${esc(rules[0])}.</p>` : "")
       + (never.length ? `<details class="rse-foot" data-key="never"><summary>${plural(never.length, "more split")} the program will not trade</summary><ul>${never.map(row =>
         `<li>${strong(esc(row.ticker || row.company))} ${joined([dayText(row.trading_date), about(row)])}. ${reasons(row)}.</li>`).join("")}</ul></details>` : "")
