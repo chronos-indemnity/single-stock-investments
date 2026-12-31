@@ -49,6 +49,34 @@ test('reported round trips require a complete journal, same-session matching and
   }
 });
 
+// The lists hold only the newest rows of a large day, so the day is judged by NY4's own totals.
+function large(sides = ['SELL', 'BUY']) {
+  const report = sample(), total = {
+    SELL:{ticker:'TEST', conid:99, side:'SELL', orders:1, fills:310, shares:33_000, dollars:100_650, commission:41.5, commission_source:'broker'},
+    BUY:{ticker:'TEST', conid:99, side:'BUY', orders:214, fills:420, shares:33_000, dollars:85_800, commission:60.25, commission_source:'broker'},
+  };
+  const totals = sides.map(side => total[side]), sum = key => totals.reduce((n, row) => n + row[key], 0);
+  Object.assign(report.ticket, {totals, orders_count:sum('orders'), fills_count:sum('fills'), orders_open:0,
+    orders:Array.from({length:40}, (_, i) => ({...report.ticket.orders[1], ref:'RSLIVE|' + String(i).padStart(20, '0')})),
+    fills:Array.from({length:100}, () => ({...report.ticket.fills[2], ref:'RSLIVE|' + '0'.repeat(20)}))});
+  return report;
+}
+
+test('a day with more orders than the lists hold is judged by its totals', () => {
+  const row = sessionResult(large(), day);
+  assert.deepEqual([row.state, row.symbol, row.orders, row.fills, row.shares], ['closed', 'TEST', 215, 730, 33_000]);
+  assert.ok(Math.abs(row.pnl - (100_650 - 85_800 - 101.75)) < 1e-6);
+  const back = {...large(['BUY']), entry_method:'repeat_open'};
+  assert.equal(sessionResult(back, day).state, 'bought_back');
+  const state = change => { const report = large(); change(report.ticket, report); return sessionResult(report, day).state; };
+  assert.equal(state(t => { t.totals[1].commission_source = 'estimate'; }), 'fees_pending');
+  for (const change of [
+    t => { t.orders_open = 1; }, t => { t.orders_count = 214; }, t => { t.fills_count = 731; }, t => { t.totals[1].shares = 32_999; },
+    t => { t.totals[1].conid = 100; }, t => { t.totals[1].side = 'SELL'; }, t => { t.totals[0].dollars = 0; },
+    t => { t.totals = null; }, t => { delete t.totals; }, t => { t.broker_confirmed_flat = false; }, t => { t.shares_short = 5; },
+  ]) assert.equal(state(change), 'unreconciled');
+});
+
 test('a short held for several sessions reads as held, then overdue or bought back, never as unmatched fills', () => {
   const program = JSON.parse(fs.readFileSync(new URL('./fixtures/rs-program-reports.json', import.meta.url)));
   const state = (name, change=()=>{}) => {

@@ -163,10 +163,11 @@
 
   function renderPilot(snapshot) {
     const {feed, ticket} = snapshot;
-    const working = ticket.orders.filter(row => !terminal.has(row.state));
-    const shortFills = ticket.fills.filter(fill => ticket.orders.some(order => order.ref === fill.ref && order.side === "SELL"));
-    const covers = ticket.fills.filter(fill => ticket.orders.some(order => order.ref === fill.ref && order.side === "BUY"));
     const sum = (rows, field) => rows.reduce((total, row) => total + (Number.isFinite(row[field]) ? row[field] : 0), 0);
+    const sent = ticket.orders_count ?? ticket.orders.length, filled = ticket.fills_count ?? ticket.fills.length;
+    const working = ticket.orders_open ?? ticket.orders.filter(row => !terminal.has(row.state)).length;
+    const newest = (rows, all) => rows.length < all ? `, the newest ${count(rows.length)} of ${count(all)}` : "";
+    const today = side => sum(traded(ticket).filter(row => row.side === side), "shares");
     const five = fiveSessions(snapshot), repeats = repeatOpen(snapshot);
     const holding = five && snapshot.watchdog_current && snapshot.watchdog_state === "holding" && ticket.shares_short > 0;
     const most = snapshot.max_names, held = most === 1 ? "one name" : Number.isInteger(most) ? most + " names" : "names";
@@ -185,7 +186,7 @@
     return `<p class="rse-note">${note}${pricing}</p><dl class="rse-metrics">
       ${metric("Pilot ceiling", valueText(price, snapshot.target_notional), repeats ? `For each name · ${held} · five sessions` : snapshot.entry_method === "portfolio_open" ? `Score tiers · ${held} · five sessions` : five ? "Score tiers · one name · five sessions" : snapshot.sizing_mode === "score_bands" ? "Score tiers · one name · same day" : "One name · same-day round trip")}
       ${metric("Ready or waiting", count(feed.recent_count), `${count(feed.catalog_count)} retained research records`)}
-      ${metric("Live orders", count(ticket.orders.length), `${count(working.length)} pending · ${count(ticket.fills.length)} recorded fills`)}
+      ${metric("Live orders", count(sent), `${count(working)} pending · ${count(filled)} recorded fills`)}
       ${metric("Shares short", count(ticket.shares_short), holding ? "Target cover " + date(snapshot.planned_cover_at) : ticket.broker_confirmed_flat === true ? "Broker confirmed flat" : "Awaiting broker reconciliation")}
     </dl>
     <p class="rse-note">NY4 · ${esc(snapshot.account)} · Client ${count(snapshot.client_id)} · Session ${esc(snapshot.session_day)}</p>
@@ -217,14 +218,14 @@
     ${table("Live ticket timeline", ["Time (ET)", "Event", "Detail"],
       ticket.events.map(e => `<tr><td>${date(e.at)}</td><td>${esc(e.label)}</td><td>${esc(e.detail || "—")}</td></tr>`),
       "Awaiting a live ticket.")}
-    ${table("Live orders", ["Submitted (ET)", "Symbol", "Side", "Status", "Filled / requested", "Limit", "Reference"],
+    ${table("Live orders" + newest(ticket.orders, sent), ["Submitted (ET)", "Symbol", "Side", "Status", "Filled / requested", "Limit", "Reference"],
       ticket.orders.map(row => `<tr><td>${date(row.at)}</td><td>${esc(row.ticker)}</td>
         <td>${row.side === "SELL" ? "Short" : "Cover"}</td><td>${esc(states[row.state] || row.state)}</td>
         <td>${count(row.filled)} / ${count(row.shares)}</td><td>${valueText(price, row.limit_price)}</td><td><code>${esc(row.ref)}</code></td></tr>`),
       "Awaiting broker orders.")}
-    ${ticket.fills.length ? `<p class="rse-note">Short filled ${count(sum(shortFills, "shares"))} shares
-      · covered ${count(sum(covers, "shares"))} · recorded commissions ${valueText(price, sum(ticket.fills, "commission"))}</p>
-      ${table("Live fills", ["Time (ET)", "Shares", "Price", "Commission", "Reference"],
+    ${ticket.fills.length ? `<p class="rse-note">Short filled ${count(today("SELL"))} shares
+      · covered ${count(today("BUY"))} · recorded commissions ${valueText(price, sum(ticket.totals || ticket.fills, "commission"))}</p>
+      ${table("Live fills" + newest(ticket.fills, filled), ["Time (ET)", "Shares", "Price", "Commission", "Reference"],
         ticket.fills.map(row => `<tr><td>${date(row.at)}</td><td>${count(row.shares)}</td><td>${valueText(price, row.price)}</td>
           <td>${valueText(price, row.commission)}${row.commission_source === "broker" ? "" : "<small>Estimate</small>"}</td>
           <td><code>${esc(row.ref)}</code></td></tr>`), "Awaiting broker fills.")}` : ""}`;
@@ -345,15 +346,18 @@
 
   const sameStock = (a, b) => a.conid && b.conid ? a.conid === b.conid : a.ticker === b.ticker;
 
+  // Shares traded today, by stock and side. The program counts them itself, because its list of orders can be cut.
+  const traded = ({totals, orders = []}) => totals || orders.map(order => ({...order, shares: order.filled}));
+
   // What is open, checked three ways: the list, the recorded share count, and what today's orders sold.
   // `count` stays null when they disagree or the report cannot say, so doubt never reads as "nothing open".
   function openShorts(snapshot) {
     const {positions, ticket = {}, unreadable_sections: unreadable = [], positions_omitted: omitted = 0} = snapshot;
     const rows = (positions || []).filter(row => row.shares > 0), listed = rows.reduce((sum, row) => sum + row.shares, 0);
     const sold = new Map();
-    for (const order of (ticket.orders || []).filter(order => order.filled > 0 && !rows.some(row => sameStock(row, order)))) {
-      const key = order.conid ?? order.ticker;
-      sold.set(key, (sold.get(key) || 0) + (order.side === "BUY" ? -order.filled : order.filled));
+    for (const trade of traded(ticket).filter(trade => trade.shares > 0 && !rows.some(row => sameStock(row, trade)))) {
+      const key = trade.conid ?? trade.ticker;
+      sold.set(key, (sold.get(key) || 0) + (trade.side === "BUY" ? -trade.shares : trade.shares));
     }
     const loose = [...sold.values()].reduce((sum, shares) => sum + Math.max(0, shares), 0);
     const unlisted = omitted ? 0 : Math.max(listed + loose, ticket.shares_short || 0) - listed;
@@ -542,11 +546,11 @@
       ${view.detailed ? "" : `<p class="rse-note">This report is from the older program. Prices, coming splits, decisions and the scoreboard appear here after its next update.</p>`}`;
   }
 
-  const boughtBack = (row, orders) => orders.filter(order => order.side === "BUY" && order.filled > 0 && sameStock(row, order))
-    .reduce((sum, order) => sum + order.filled, 0);
+  const boughtBack = (row, trades) => trades.filter(trade => trade.side === "BUY" && trade.shares > 0 && sameStock(row, trade))
+    .reduce((sum, trade) => sum + trade.shares, 0);
 
   function buyBack(row, view) {
-    const {now, orders} = view, exit = row.exit || {}, at = stage(row, now), bought = boughtBack(row, orders);
+    const {now, snapshot} = view, exit = row.exit || {}, at = stage(row, now), bought = boughtBack(row, traded(snapshot.ticket || {}));
     const opens = Date.parse(exit.window_opens_at), due = Date.parse(row.due_at), last = Date.parse(exit.last_attempt_at);
     const start = Number.isFinite(opens) ? opens : due;
     const headline = {
