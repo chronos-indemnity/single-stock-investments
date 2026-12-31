@@ -1,5 +1,5 @@
 {
-  "base_irr_pct": 30.1,
+  "base_irr_pct": 52.49,
   "base_irr_unit": "percent_per_year",
   "classification": {
     "archetype": "compounder",
@@ -10,23 +10,23 @@
   },
   "evidence_citations": [
     "AI/third-party-analyses/source_inventory.md",
-    "investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-    "investor-documents/sec-edgar/10-Q_20260311_rpt20260131_acc0001577526_26_000024.htm",
-    "investor-documents/sec-edgar/DEF 14A_20250821_rpt20251003_acc0001577526_25_000012.htm",
-    "AI/research/deep_dive_2026-10-18.md"
+    "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
+    "AI/investor-documents/sec-edgar/10-Q_20260311_rpt20260131_acc0001577526_26_000024.htm",
+    "AI/investor-documents/sec-edgar/10-K_20250623_rpt20250430_acc0001628280_25_032604.htm",
+    "AI/investor-documents/sec-edgar/10-K_20230622_rpt20230430_acc0001628280_23_022983.htm"
   ],
   "filing_digest": "AI/research/evidence/filing_digest.md",
-  "generated_at": "2026-12-15T20:31:38+00:00",
+  "generated_at": "2026-12-31T12:07:49+00:00",
   "irr_label": "7yr IRR (total synthesis)",
   "key_assumptions": [
     {
       "input": "Price today",
-      "source": "Yahoo AI close 2026-10-26",
-      "value": "**$12.79**"
+      "source": "Yahoo AI close 2026-12-30",
+      "value": "**$4.77**"
     },
     {
       "input": "Starting free cash flow per share",
-      "source": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] ÷ ~137.5M shares ≈ .80/sh; XBRL tags in thousands",
+      "source": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
       "value": "**$0.8**"
     },
     {
@@ -51,36 +51,37 @@
     }
   ],
   "last_verified": {
-    "deep_dive": "2026-10-27",
+    "deep_dive": "2026-12-31",
     "human_approved": null,
-    "valuation_as_of": "2026-07-28"
+    "valuation_as_of": "2026-12-31"
   },
   "open_questions": [
-    "Confirm live price vs **$10.82** stub (`human_review.live_price_confirmed: false`).",
-    "Reconcile normalized owner cash **$0.80/sh** to FY2027 filing OCF and SBC schedule; mechanical net income tags flagged inconsistent.",
-    "Siebel insider activity is mixed; do not promote insider tilt to base IRR without discussion.",
-    "Clear prospective falsifier gate for all four components (`core_engine`, `reinvestment_runway`, `net_financial_claims`, `cycle_reserve`) via reviewed v3 specs or approved untestable dispositions.",
-    "No approved third-party sources in base IRR; SC-13G filings are context only."
+    "Confirm live price versus the Yahoo close **$4.77** on 2026-12-30 (`human_review.live_price_confirmed: false`).",
+    "Replace starting owner cash **$0.80 per share** **[Assumption]** only after FY2027 cash-flow and stock-based compensation schedules are in the folder.",
+    "Cover shares **155.4 million** versus period-end **148.0 million**: confirm the post-balance-sheet issuance bridge.",
+    "Whether interest income on the securities pile is excluded from operating owner cash so securities are not counted twice.",
+    "Clear prospective falsifier gate for all four components via reviewed v3 specs or approved untestable dispositions. This packet had no `author_forecast` work item.",
+    "No approved third-party sources in base owner cash; SC-13G filings and the Spruce Point note are context only."
   ],
   "returns": {
-    "base_irr_pct": 30.1,
-    "display": "30.1% (total synthesis)",
+    "base_irr_pct": 52.49,
+    "display": "52.49% (total synthesis)",
     "label": "7yr IRR (total synthesis)",
     "scenarios_pct": {
-      "base": 24.5,
-      "bear": 9.9,
-      "bull": 38.8
+      "base": 46.0,
+      "bear": 29.4,
+      "bull": 62.4
     },
     "unit": "percent_per_year"
   },
   "scenarios": {
-    "base": 24.5,
-    "bear": 9.9,
-    "bull": 38.8
+    "base": 46.0,
+    "bear": 29.4,
+    "bull": 62.4
   },
   "schema_version": "2.0",
   "stance": null,
-  "thesis": "C3.ai, Inc. (NYSE: AI) sells enterprise application software for artificial intelligence: a model-driven platform used to build, deploy, and operate predictive and generative AI applications for large organizations. **[Fact]** The company reports as a single operating segment. **[Fact]** FY2026 revenue (year ended April 30, 2026) was **$227.1 million**, down from **$327.6 million** in FY2025 per XBRL-tagged filing extracts in `filing_facts_2026-08-06.json`. **[Fact]** Cash and cash equivalents were **$66.2 million** with **no reported long-term debt** at the April 30, 2026 balance sheet date on the FY2026 10-K. **[Inference]** C3.ai is an application-layer enterprise AI vendor competing with hyperscaler platforms and specialized software peers; owner economics today depend on converting large-deal pipeline into durable subscription revenue without further dilution.",
+  "thesis": "C3.ai, Inc. (NYSE: AI) sells enterprise application software that helps large organizations build and run predictive and generative artificial-intelligence applications. **[Fact]** The FY2026 Form 10-K reports one operating segment and total revenue of **$250.3 million** for the year ended April 30, 2026, down from **$389.1 million** the year before (`AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm`). **[Fact]** Subscription revenue was **$227.1 million** and professional services **$23.2 million**. **[Fact]** At April 30, 2026 the company held **$66.2 million** of cash and **$509.3 million** of marketable securities, which the 10-K says are available for current operations, for combined liquid assets of **$575.4 million**, with no tagged long-term debt. **[Inference]** Owner economics now depend on whether contracted backlog and new deals can stop cash burn and dilution faster than hyperscaler platforms absorb the same workloads.",
   "ticker": "AI",
-  "why_market_wrong": "The market may overweight **CEO Thomas Siebel's return**, **Federal and Shell partnership headlines**, and **episodic insider purchases** while underweighting a **31% revenue decline**, an **unproven switching-cost moat** against hyperscalers, and **stock-based compensation dilution**. **[Inference]** At about **$12.79** (Yahoo close 2026-10-26 in `valuation.json`), the stock still embeds recovery in normalized owner cash that filings have not confirmed: our base case uses **$0.80 per share** starting owner cash **[Assumption]**, not spot GAAP earnings (mechanical net income tags in the filing extract conflict with loss-making history and are not used as the cash anchor). **[Inference]** The universal contract sums four non-overlapping components to roughly **$21 per share** base intrinsic value at the prior price stub; at a higher spot price, implied contract returns compress even if pipeline optionality is real. Moat durability remains the binding gate."
+  "why_market_wrong": "The market may still treat C3.ai as a cash-light software trough story because cash on the balance sheet fell from **$164.4 million** to **$66.2 million**, while the larger securities pile of **$509.3 million** is easy to miss if a screen stops at cash. **[Fact]** The same 10-K reports remaining performance obligations of **$203.1 million**. **[Inference]** The offsetting facts are a **36%** total-revenue decline, an operating loss of **$498.5 million**, cash used in operations of **$190.2 million**, and stock-based compensation of **$263.7 million**. Liquidity is real. Durable owner cash is not yet demonstrated. Moat durability remains the binding gate."
 }
