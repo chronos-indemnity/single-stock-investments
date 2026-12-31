@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T12:36:36Z",
+  "generated": "2026-12-31T15:31:53Z",
   "rules_as_of": "2026-07-09",
   "as_of": "2026-12-31",
   "caption": "The average large-cap S&P 500 index effect has fallen to near zero since 2010; treat these as research triggers, weighted by demand-shock size, not mechanical trades. Migrations across the Russell 1000/2000 breakpoint are typically net-negative for the promoted stock (Horizon Kinetics 2013).",
@@ -2357,12 +2357,12 @@
               "pass": false,
               "value": "cvr",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -8433,10 +8433,10 @@
               "reason": null
             },
             "earnings_positive": {
-              "pass": true,
-              "value": true,
+              "pass": false,
+              "value": false,
               "threshold": true,
-              "reason": "filing_facts net_income current=470369.0 prior=288702.0"
+              "reason": "filing_facts net_income current=-470369000.0 prior=-288702000.0"
             },
             "exchange": {
               "pass": false,
@@ -8482,10 +8482,10 @@
               "reason": null
             },
             "earnings_positive": {
-              "pass": true,
-              "value": true,
+              "pass": false,
+              "value": false,
               "threshold": true,
-              "reason": "filing_facts net_income current=470369.0 prior=288702.0"
+              "reason": "filing_facts net_income current=-470369000.0 prior=-288702000.0"
             },
             "exchange": {
               "pass": false,
@@ -8531,10 +8531,10 @@
               "reason": null
             },
             "earnings_positive": {
-              "pass": true,
-              "value": true,
+              "pass": false,
+              "value": false,
               "threshold": true,
-              "reason": "filing_facts net_income current=470369.0 prior=288702.0"
+              "reason": "filing_facts net_income current=-470369000.0 prior=-288702000.0"
             },
             "exchange": {
               "pass": false,
@@ -23394,12 +23394,12 @@
               "pass": false,
               "value": "otc_pink",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -35094,12 +35094,12 @@
               "pass": false,
               "value": "otc_pink",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -35161,12 +35161,12 @@
               "pass": false,
               "value": "otc_pink",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -38663,12 +38663,12 @@
               "pass": false,
               "value": "private",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -41919,7 +41919,7 @@
         "recon_statuses": [],
         "report_tier": null,
         "recon_watch": [],
-        "mcap_source": "yahoo_quoteSummary+chart"
+        "mcap_source": null
       },
       "inputs_missing": [
         "market_cap",
@@ -55874,12 +55874,12 @@
               "pass": false,
               "value": "debenture",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -74243,12 +74243,12 @@
               "pass": false,
               "value": "private",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -86925,12 +86925,12 @@
               "pass": false,
               "value": "preferred",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -86992,12 +86992,12 @@
               "pass": false,
               "value": "preferred",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -87365,12 +87365,12 @@
               "pass": false,
               "value": "preferred",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -87432,12 +87432,12 @@
               "pass": false,
               "value": "preferred",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -92498,12 +92498,12 @@
               "pass": false,
               "value": "otc_pink",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -95881,12 +95881,12 @@
               "pass": false,
               "value": "preferred",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -95954,12 +95954,12 @@
               "pass": false,
               "value": "preferred",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -96027,12 +96027,12 @@
               "pass": false,
               "value": "preferred",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -106570,12 +106570,12 @@
               "pass": false,
               "value": "otc_pink",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -115812,12 +115812,12 @@
               "pass": false,
               "value": "rights",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -121774,12 +121774,12 @@
               "pass": false,
               "value": "otc_pink",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -146807,12 +146807,12 @@
               "pass": false,
               "value": "cvr",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -167677,12 +167677,12 @@
               "pass": false,
               "value": "otc_pink",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -174405,12 +174405,12 @@
               "pass": false,
               "value": "cvr",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }
@@ -238699,12 +238699,12 @@
               "pass": false,
               "value": "otc_pink",
               "threshold": [
-                "private",
+                "rights",
                 "otc_pink",
                 "debenture",
-                "rights",
+                "cvr",
                 "preferred",
-                "cvr"
+                "private"
               ],
               "reason": "excluded security type"
             }

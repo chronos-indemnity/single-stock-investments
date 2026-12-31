@@ -1,7 +1,7 @@
 # FRMI — Third-party source inventory
 
 **Date:** 2026-12-31
-**Sources:** 94 total (0 approved, 0 pending, 94 context)
+**Sources:** 95 total (0 approved, 0 pending, 95 context)
 
 | ID | Title | Path | Status | Use |
 |----|-------|------|--------|-----|
@@ -99,5 +99,6 @@
 | activist_long | acc0001213900 26 127303 | `FRMI/third-party-analyses/activist_reports/long/8-K_20261207_acc0001213900_26_127303.htm` | context | activist/long — local |
 | activist_long | acc0001213900 26 133083 | `FRMI/third-party-analyses/activist_reports/long/8-K_20261228_acc0001213900_26_133083.htm` | context | activist/long — local |
 | activist_long | acc0001213900 26 133866 | `FRMI/third-party-analyses/activist_reports/long/8-K_20261230_acc0001213900_26_133866.htm` | context | activist/long — local |
+| activist_long | acc0001213900 26 134036 | `FRMI/third-party-analyses/activist_reports/long/8-K_20261230_acc0001213900_26_134036.htm` | context | activist/long — local |
 
 Cross-check required: `FRMI/research/cross_check_third_party_2026-12-31.md`

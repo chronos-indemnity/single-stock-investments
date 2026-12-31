@@ -81,7 +81,7 @@
 | APG | 10 | 0 | 2026-05-06 | 10 indexed |
 | APH | 0 | 0 | — | no hits |
 | APLD | 152 | 1 | 2026-12-14 | 153 indexed |
-| APO | 128 | 0 | 2026-12-09 | 128 indexed |
+| APO | 137 | 0 | 2026-12-30 | 137 indexed |
 | APP | 0 | 0 | — | no hits |
 | APTV | 0 | 0 | — | no hits |
 | ARE | 0 | 0 | — | no hits |
@@ -363,7 +363,7 @@
 | FITB | 0 | 0 | — | no hits |
 | FIX | 0 | 0 | — | no hits |
 | FLEX | 1 | 0 | 2023-07-11 | 1 indexed |
-| FLUX | 2 | 0 | 2026-12-23 | 2 indexed |
+| FLUX | 3 | 0 | 2026-12-31 | 3 indexed |
 | FLY | 0 | 0 | — | no hits |
 | FMCCK | 0 | 0 | — | no hits |
 | FMCCL | 0 | 0 | — | no hits |
@@ -376,7 +376,7 @@
 | FOXA | 85 | 0 | 2026-12-16 | 85 indexed |
 | FPS | 0 | 0 | — | no hits |
 | FRAN.L | 0 | 0 | — | no hits |
-| FRMI | 90 | 1 | 2026-12-30 | 91 indexed |
+| FRMI | 91 | 1 | 2026-12-30 | 92 indexed |
 | FRMO | 0 | 0 | — | no hits |
 | FRP.L | 0 | 0 | — | no hits |
 | FRT | 0 | 0 | — | no hits |
@@ -562,7 +562,7 @@
 | LRCX | 0 | 0 | — | no hits |
 | LRN | 5 | 0 | 2026-12-14 | 5 indexed |
 | LSEG | 0 | 0 | — | no hits |
-| LULU | 130 | 0 | 2026-12-08 | 130 indexed |
+| LULU | 129 | 0 | 2026-12-08 | 129 indexed |
 | LUNR | 75 | 0 | 2026-12-23 | 75 indexed |
 | LUV | 185 | 0 | 2026-11-02 | 185 indexed |
 | LVS | 146 | 0 | 2026-12-17 | 146 indexed |
@@ -589,7 +589,7 @@
 | META | 1 | 0 | 2025-05-07 | 1 indexed |
 | MFBP | 0 | 0 | — | no hits |
 | MGM | 114 | 0 | 2026-10-28 | 114 indexed |
-| MIAX | 25 | 0 | 2026-10-29 | 25 indexed |
+| MIAX | 26 | 0 | 2026-12-30 | 26 indexed |
 | MKC | 72 | 0 | 2026-12-28 | 72 indexed |
 | MKL | 83 | 0 | 2026-11-18 | 83 indexed |
 | MLM | 116 | 0 | 2026-11-04 | 116 indexed |

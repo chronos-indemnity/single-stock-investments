@@ -86,7 +86,7 @@
 | APG | indexed | L15/S0 | 2026-05-06 | 15 long, 0 short indexed; 0 short feed-eligible |
 | APH | no_hit | — | — | No activist index hits |
 | APLD | indexed | L18/S1 | 2026-07-08 | 18 long, 1 short indexed; 1 short feed-eligible; 1 MD cache |
-| APO | indexed | L50/S0 | 2026-08-14 | 50 long, 0 short indexed; 0 short feed-eligible |
+| APO | indexed | L58/S0 | 2026-12-30 | 58 long, 0 short indexed; 0 short feed-eligible |
 | APP | no_hit | — | — | No activist index hits |
 | APTV | no_hit | — | — | No activist index hits |
 | ARE | indexed | L4/S0 | 2024-04-01 | 4 long, 0 short indexed; 0 short feed-eligible |
