@@ -690,9 +690,11 @@ test("one cause per blocker, genuine zeros and independent failures stay visible
   const example = (checks, borrow=null) => show("quiet", {change:report => {
     report.upcoming.rows=[{...report.upcoming.rows[0],state:"blocked",checks,borrow}];
   }}).upcoming;
-  const listing=example([check("contract","fail","Our Bond, Inc. - Common Stock"),
+  const listing=example([check("contract","fail","OBAI isn't a common share: Our Bond, Inc. - Common Stock"),
     check("borrow_fee","missing","IBKR's file shows no borrow fee"),
     check("shares_available","missing","IBKR's file shows no shares to borrow")]);
+  has(listing,"1 listing conflict","0 failed a rule","Check the listing software.","Trading stays blocked.");
+  assert.doesNotMatch(example([check("contract","fail","Not a common share: Test Inc. - Warrant")]),/listing conflict|Check the listing software/);
   has(listing,"Blocked by 1 check","2 dependent checks","Listing unresolved","Borrow cannot be verified");
   assert.doesNotMatch(listing,/Borrow fee missing|Shares to borrow missing|\b0 shares/);
   const terms=example([check("terms","missing","Something is still open"),

@@ -619,6 +619,13 @@
     return checks.some(c => c.name === "contract" && ["fail", "missing"].includes(c.state));
   }
 
+  // A contradictory label warrants a review of the software. It is never
+  // evidence that the instrument is safe to trade. Keep the original refusal.
+  function listingConflict(check) {
+    return check.name === "contract" && check.state === "fail"
+      && /\b(?:isn't|is not) a common share:\s*.+\s[-\u2013]\s(?:class [A-Z] )?common (?:stock|shares?)\b/i.test(check.detail || "");
+  }
+
   function dependentCheck(check, checks) {
     if (check.state !== "missing") return false;
     if (listingHold(checks)) {
@@ -650,6 +657,7 @@
     const passed = sorted.filter(check => check.state === "pass"), later = sorted.filter(check => check.state === "later");
     const linked = sorted.filter(c => dependentCheck(c, checks));
     const stops = sorted.filter(check => !passed.includes(check) && !later.includes(check) && !linked.includes(check));
+    const conflict = stops.some(listingConflict);
     const needs = stops.filter(check => check.state === "missing");
     const failed = stops.filter(check => check.state === "fail");
     const list = rows => rows.map(checkText).join(", ");
@@ -659,6 +667,7 @@
     const summary = needs.length && failed.length
       ? plural(failed.length, "failed check") + "\u0020\u00b7 " + plural(needs.length, "data gap") : "";
     return value(mark(head[0], strong(head[1])))
+      + (conflict ? small("Check the listing software. It rejected a security labeled as common stock. Trading stays blocked.") : "")
       + (stops.length ? `<ul class="rse-stops">${stops.map(check =>
         `<li>${mark(check.state === "fail" ? "bad" : "missing", strong(checkText(check)))} ${small(esc(check.detail || ""))}</li>`).join("")}</ul>` : "")
       + (summary ? small(summary) : "")
@@ -681,11 +690,13 @@
     const about = row => joined([row.split_number > 0 ? ordinal(row.split_number) + " split" : "", row.ratio > 0 ? "1 for " + row.ratio : ""]);
     const near = {[today]: "Today", [addDays(today, 1)]: "Tomorrow"};
     const groups = rows.map(row => (row.checks || []).filter(c => !dependentCheck(c, row.checks)));
-    const failed = groups.filter(checks => checks.some(c => c.state === "fail")).length;
+    const conflicts = groups.filter(checks => checks.some(listingConflict)).length;
+    const failed = groups.filter(checks => !checks.some(listingConflict) && checks.some(c => c.state === "fail")).length;
     const gaps = groups.filter(checks => !checks.some(c => c.state === "fail") && checks.some(c => c.state === "missing")).length;
     const ready = rows.filter(row => row.state === "ready").length;
     const overview = rows.length ? '<div class="rse-coverage" data-key="coverage">' +
       mark("good", ready + " ready") + mark("bad", failed + " failed a rule") +
+      (conflicts ? mark("missing", plural(conflicts, "listing conflict")) : "") +
       mark("missing", gaps + " waiting on data only") +
       '<small>Opening checks are scheduled. Borrow figures are estimates from the IBKR file.</small></div>' : "";
     const order = ({state, order: {shares, price_basis: basis, rule}}) => value(plural(shares, "share"))
