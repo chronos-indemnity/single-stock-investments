@@ -5,7 +5,7 @@
   "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7",
   "component_fingerprint": "58298d0e14d3c6a66e77884c56daa934c37a77a004d23cee948d87611d9ba243",
   "contract_hash": "ee314fca9e7ec2df9e31f2b84cc63227b01ac9e4da110fab6515b4e65925bba3",
-  "status": "awaiting_review",
+  "status": "approved",
   "author_receipt": {
     "authored_at": "2026-12-31T00:05:00Z",
     "author": "marvin-cloud-agent",
@@ -45,7 +45,56 @@
       "published_input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
     }
   },
-  "review_receipt": null,
+  "review_receipt": {
+    "reviewed_at": "2026-12-31T19:15:00+00:00",
+    "reviewer": "cursor-cloud-agent",
+    "model_id": "grok-4.7",
+    "prompt_version": "cloud_marvin_runbook_2026-12-31",
+    "analysis_run_id": "epistemic_review_forecast:0c541678e25f0c8e27071c42",
+    "author_independent": true,
+    "decision": "approved",
+    "checks": {
+      "component_fingerprint_matches": true,
+      "target_unobservable_at_registration": true,
+      "threshold_economically_material": true,
+      "historical_replay_present": true,
+      "forward_source_recipe_current": true,
+      "period_semantics_q3_fy2027": true,
+      "lookahead_controls_respected": true,
+      "probability_consistent_with_known_trailing_data": true
+    },
+    "evidence": {
+      "threshold_usd_millions": 2393.338,
+      "low_case_per_share": 98.06,
+      "base_case_per_share": 182.2437,
+      "high_case_per_share": 353.4422,
+      "replay_q3_fy2026_ttm_usd_millions": 2339.477,
+      "interim_q2_fy2027_ttm_usd_millions": 2010.656,
+      "replay_measurement_end": "2025-10-31",
+      "replay_verified_as_of": "2026-12-31",
+      "forecast_probability_fires": 0.68,
+      "component_value_impact_pct": 46.2,
+      "total_equity_value_impact_pct": 46.2,
+      "source_ref": "DG/research/evidence/sec_companyfacts.json",
+      "metric_definition_id": "normalized_owner_earnings_ttm_m_v2",
+      "contract_low_owner_earnings_usd_millions": 2393.338
+    },
+    "review_notes": "Threshold matches valuation_contract low-case owner_earnings node (2393.338 USD millions). Q3 FY2026 TTM replay 2339.477M and interim Q2 FY2027 TTM 2010.656M independently reproduced via _resolve_owner_earnings_ttm / normalized_owner_earnings_ttm_m_v2 on admitted sec_companyfacts.json. Q3 FY2027 TTM (period end 2026-10-31) remains adapter-blocked (ttm_period_inputs_missing) at review date, consistent with outcome_unavailable_at_registration. Author registration_commit f8de33b6… frozen; gate packet input_sha bed479d5… and evidence_hash a9ecc08a… do not change spec economics. calibration_eligible=false on draft is appropriate (registration after observable_after).",
+    "review_work_id": "0c541678e25f0c8e27071c42",
+    "evidence_hash": "a9ecc08a4b0644f2ba785f1e658f4a30fd21eab460d16b9feccdc99e4ff4c624",
+    "epistemic_input_sha": "bed479d5c01513b3ea3a4ec52a71bb4c133bad60",
+    "calibration_release_hash": null,
+    "route": "quality_reinvestment",
+    "named_challenge": null,
+    "calibration_response": "not_applicable",
+    "calibration_note": "Epistemic loop health_state=COLLECTING; calibration global_status=insufficient_outcomes; release_hash=null; route quality_reinvestment / owner_earnings_reinvestment_dcf eligible_scored_outcomes=6 (below minimum 20); named_challenge=null. Calibration cannot change this analysis.",
+    "epistemic_work_receipt": {
+      "work_id": "0c541678e25f0c8e27071c42",
+      "task_type": "review_forecast",
+      "disposition": "success",
+      "published_input_sha": "bed479d5c01513b3ea3a4ec52a71bb4c133bad60"
+    }
+  },
   "rejection_reasons": [],
   "spec": {
     "spec_id": "dg-operating-owner-earnings-2026q3-v2",
@@ -109,9 +158,10 @@
       }
     },
     "review": {
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "cursor-cloud-agent",
+      "reviewed_at": "2026-12-31T19:15:00+00:00",
+      "reason_codes": []
     },
     "probability_fires": 0.68,
     "severity": 4,
