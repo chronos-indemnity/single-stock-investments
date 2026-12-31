@@ -10,12 +10,9 @@
     "shares_millions": 155.449277,
     "shares_source": "Cover shares as of 2026-06-10: Class A 151,949,285 + Class B 3,499,992 = 155,449,277. Period-end CommonStockSharesOutstanding 148,008 thousand at 2026-04-30. Subsequent Events note records CEO return on 2026-05-08 and no share-count bridge; cover count used as current claim denominator.",
     "fcf_per_share": 0.8,
-    "fcf_source": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-    "cash_m": 66.197,
-    "total_debt_m": 0.0,
-    "marketable_securities_m": 509.252,
-    "liquid_assets_m": 575.449,
-    "cash_source": "CashAndCashEquivalentsAtCarryingValue $66.197 million at 2026-04-30; marketable securities current $509.252 million available for current operations; combined liquid assets $575.4 million per 10-K liquidity discussion."
+    "fcf_source": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
+    "cash_m": 66.2,
+    "total_debt_m": 0.0
   },
   "notes": "FY2026 10-K reconciled 2026-12-31: total revenue $250.268 million (not subscription-only $227.090 million); cash from operations use $190.228 million; cash $66.197 million plus marketable securities $509.252 million = $575.4 million liquid assets; no long-term debt tagged. Starting owner cash $0.80/share remains [Assumption]. Live price confirmation still open.",
   "human_review": {
@@ -308,8 +305,8 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-                  "as_of": "2026-04-30"
+                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
+                  "as_of": "2025-12-31"
                 },
                 "locked": true
               }
@@ -672,7 +669,7 @@
                   "high": 575.449
                 },
                 "unit": "USD_m",
-                "rationale": "FY2026 10-K liquid assets $575.4 million (cash $66.2 million + marketable securities $509.3 million) less zero tagged term debt. Cash-only $66.2 million omitted securities available for operations.",
+                "rationale": "Base cash less LTD; \u00b15% debt mark stress in low/high.",
                 "allowed_range": {
                   "min": -50000,
                   "max": 20000
@@ -743,8 +740,8 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-                  "as_of": "2026-04-30"
+                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
+                  "as_of": "2025-12-31"
                 },
                 "locked": true
               }
@@ -1123,8 +1120,8 @@
               "unit": "USD_per_share",
               "source": {
                 "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-                "as_of": "2026-04-30"
+                "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
+                "as_of": "2025-12-31"
               },
               "locked": true
             }
@@ -1489,7 +1486,7 @@
                 "high": 575.449
               },
               "unit": "USD_m",
-              "rationale": "FY2026 10-K liquid assets $575.4 million (cash $66.2 million + marketable securities $509.3 million) less zero tagged term debt. Cash-only $66.2 million omitted securities available for operations.",
+              "rationale": "Base cash less LTD; \u00b15% debt mark stress in low/high.",
               "allowed_range": {
                 "min": -50000,
                 "max": 20000
@@ -1561,8 +1558,8 @@
               "unit": "USD_per_share",
               "source": {
                 "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-                "as_of": "2026-04-30"
+                "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
+                "as_of": "2025-12-31"
               },
               "locked": true
             }
@@ -1938,8 +1935,8 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-                  "as_of": "2026-04-30",
+                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
+                  "as_of": "2025-12-31",
                   "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
                   "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
@@ -2185,8 +2182,8 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-                  "as_of": "2026-04-30",
+                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
+                  "as_of": "2025-12-31",
                   "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
                   "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
@@ -2432,8 +2429,8 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-                  "as_of": "2026-04-30",
+                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
+                  "as_of": "2025-12-31",
                   "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
                   "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
@@ -2675,8 +2672,8 @@
             {
               "node_id": "normalized_owner_cash",
               "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-              "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-              "as_of": "2026-04-30",
+              "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
+              "as_of": "2025-12-31",
               "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
               "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
             }
@@ -2980,7 +2977,7 @@
                 "value": 575.449,
                 "unit": "USD_m",
                 "source": null,
-                "rationale": "FY2026 10-K liquid assets $575.4 million (cash $66.2 million + marketable securities $509.3 million) less zero tagged term debt. Cash-only $66.2 million omitted securities available for operations."
+                "rationale": "Base cash less LTD; \u00b15% debt mark stress in low/high."
               },
               {
                 "id": "value_per_share",
@@ -2990,7 +2987,7 @@
                 "unit": "USD_per_share",
                 "operation": "divide",
                 "formula": "net_claim_m \u00f7 shares_m",
-                "substituted_formula": "575.449 \u00f7 155.44928",
+                "substituted_formula": "66.2 \u00f7 137.5",
                 "dependencies": [
                   "net_claim_m",
                   "shares_m"
@@ -3065,7 +3062,7 @@
                 "value": 575.449,
                 "unit": "USD_m",
                 "source": null,
-                "rationale": "FY2026 10-K liquid assets $575.4 million (cash $66.2 million + marketable securities $509.3 million) less zero tagged term debt. Cash-only $66.2 million omitted securities available for operations."
+                "rationale": "Base cash less LTD; \u00b15% debt mark stress in low/high."
               },
               {
                 "id": "value_per_share",
@@ -3075,7 +3072,7 @@
                 "unit": "USD_per_share",
                 "operation": "divide",
                 "formula": "net_claim_m \u00f7 shares_m",
-                "substituted_formula": "575.449 \u00f7 155.44928",
+                "substituted_formula": "66.2 \u00f7 137.5",
                 "dependencies": [
                   "net_claim_m",
                   "shares_m"
@@ -3150,7 +3147,7 @@
                 "value": 575.449,
                 "unit": "USD_m",
                 "source": null,
-                "rationale": "FY2026 10-K liquid assets $575.4 million (cash $66.2 million + marketable securities $509.3 million) less zero tagged term debt. Cash-only $66.2 million omitted securities available for operations."
+                "rationale": "Base cash less LTD; \u00b15% debt mark stress in low/high."
               },
               {
                 "id": "value_per_share",
@@ -3160,7 +3157,7 @@
                 "unit": "USD_per_share",
                 "operation": "divide",
                 "formula": "net_claim_m \u00f7 shares_m",
-                "substituted_formula": "575.449 \u00f7 155.44928",
+                "substituted_formula": "66.2 \u00f7 137.5",
                 "dependencies": [
                   "net_claim_m",
                   "shares_m"
@@ -3296,8 +3293,8 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-                  "as_of": "2026-04-30",
+                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
+                  "as_of": "2025-12-31",
                   "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
                   "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
@@ -3337,8 +3334,8 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-                  "as_of": "2026-04-30",
+                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
+                  "as_of": "2025-12-31",
                   "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
                   "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
@@ -3378,8 +3375,8 @@
                 "unit": "USD_per_share",
                 "source": {
                   "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-                  "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-                  "as_of": "2026-04-30",
+                  "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
+                  "as_of": "2025-12-31",
                   "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
                   "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
                 },
@@ -3408,8 +3405,8 @@
             {
               "node_id": "normalized_owner_cash",
               "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-              "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-              "as_of": "2026-04-30",
+              "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
+              "as_of": "2025-12-31",
               "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
               "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
             }
@@ -3730,8 +3727,8 @@
         "component_id": "core_engine",
         "node_id": "normalized_owner_cash",
         "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-        "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-        "as_of": "2026-04-30",
+        "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
+        "as_of": "2025-12-31",
         "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
         "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
       },
@@ -3793,8 +3790,8 @@
         "component_id": "cycle_reserve",
         "node_id": "normalized_owner_cash",
         "ref": "AI/investor-documents/sec-edgar/10-K_20260624_rpt20260430_acc0001577526_26_000078.htm",
-        "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-        "as_of": "2026-04-30",
+        "locator": "FY2026 (ended 2026-04-30) OCF .2M less ~ growth/SBC-adjusted reinvestment [Assumption] \u00f7 ~137.5M shares \u2248 .80/sh; XBRL tags in thousands",
+        "as_of": "2025-12-31",
         "content_sha256": "8c738c7c7f24f10b06ad0becdd23a2906600388624a915a382580db09bbf0825",
         "source_id": "9477f693c99e34d0f45c72d90b45b59b1c99a70cb7848698abbb0ca4564628ba"
       }
@@ -11970,7 +11967,7 @@
     }
   },
   "biotech_overlay": {
-    "as_of": "2026-12-29",
+    "as_of": "2026-12-31",
     "source": "biotech_quant",
     "factor_spec_version": 2,
     "ticker": "AI",
@@ -11987,268 +11984,5 @@
     "issuer_size_bucket": "unknown",
     "position_size_bucket": "mid",
     "notes": "Context overlay only \u2014 does not replace Lawrence IRR."
-  },
-  "tci_return_bridge": {
-    "schema_version": "1.0",
-    "unit": "percent_per_year",
-    "method": "dated_forward_cashflow_schedule_per_share@1.0",
-    "status": "diagnostic",
-    "research_only": true,
-    "capital_actionable": false,
-    "horizon_years": 7,
-    "persona_horizon_note": "Hohn's 4-year lens scores business fit; the contract uses the existing 7-year cash-flow horizon, with a separate 10-year sensitivity.",
-    "model_as_of": "2026-12-31",
-    "price": 4.77,
-    "price_as_of": "2026-12-30",
-    "sources": [
-      {
-        "ref": "AI/research/valuation.json#inputs.price",
-        "locator": "Yahoo AI close 2026-12-30",
-        "as_of": "2026-12-31",
-        "claim_type": "inference",
-        "status": "assumption"
-      },
-      {
-        "ref": "AI/research/valuation.json#inputs.fcf_per_share",
-        "locator": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-        "as_of": "2026-12-31",
-        "claim_type": "inference",
-        "status": "assumption"
-      }
-    ],
-    "normalization_note": null,
-    "claim_type": "inference",
-    "scenarios": {
-      "bear": {
-        "fcf_yield_pct": 16.771488469601678,
-        "per_share_fcf_growth_pct": 4.424641294240117,
-        "multiple_change_pct": 10.507884437101955,
-        "approximate_return_pct": 31.704014200943753,
-        "exact_irr_pct": 29.419857403808248,
-        "reconciliation_gap_pp": -2.2841567971355055,
-        "reconciliation_reason": "Compounding, growing interim cash distributions and terminal timing.",
-        "growth_components": {
-          "organic_growth_pct": null,
-          "reinvestment_rate_pct": null,
-          "incremental_roic_pct": null,
-          "dilution_pct": null,
-          "buyback_accretion_pct": null
-        },
-        "growth_component_gap_pp": null,
-        "growth_components_status": "gap",
-        "mechanism": null,
-        "claim_type": "inference",
-        "legacy_reported_return_pct": 29.4
-      },
-      "base": {
-        "fcf_yield_pct": 16.771488469601678,
-        "per_share_fcf_growth_pct": 12.954944021135795,
-        "multiple_change_pct": 17.097914122511646,
-        "approximate_return_pct": 46.82434661324912,
-        "exact_irr_pct": 45.994857916445454,
-        "reconciliation_gap_pp": -0.829488696803665,
-        "reconciliation_reason": "Compounding, growing interim cash distributions and terminal timing.",
-        "growth_components": {
-          "organic_growth_pct": null,
-          "reinvestment_rate_pct": null,
-          "incremental_roic_pct": null,
-          "dilution_pct": null,
-          "buyback_accretion_pct": null
-        },
-        "growth_component_gap_pp": null,
-        "growth_components_status": "gap",
-        "mechanism": null,
-        "claim_type": "inference",
-        "legacy_reported_return_pct": 46.0
-      },
-      "bull": {
-        "fcf_yield_pct": 16.771488469601678,
-        "per_share_fcf_growth_pct": 21.13892909653854,
-        "multiple_change_pct": 22.724205988676903,
-        "approximate_return_pct": 60.634623554817125,
-        "exact_irr_pct": 62.421125533164,
-        "reconciliation_gap_pp": 1.7865019783468767,
-        "reconciliation_reason": "Compounding, growing interim cash distributions and terminal timing.",
-        "growth_components": {
-          "organic_growth_pct": null,
-          "reinvestment_rate_pct": null,
-          "incremental_roic_pct": null,
-          "dilution_pct": null,
-          "buyback_accretion_pct": null
-        },
-        "growth_component_gap_pp": null,
-        "growth_components_status": "gap",
-        "mechanism": null,
-        "claim_type": "inference",
-        "legacy_reported_return_pct": 62.4
-      }
-    },
-    "sensitivity_10yr": {
-      "bear": {
-        "fcf_yield_pct": 16.771488469601678,
-        "per_share_fcf_growth_pct": 3.995192196562636,
-        "multiple_change_pct": 7.244563371176693,
-        "approximate_return_pct": 28.011244037341005,
-        "exact_irr_pct": 25.74890784492435,
-        "reconciliation_gap_pp": -2.2623361924166545,
-        "reconciliation_reason": "Compounding, growing interim cash distributions and terminal timing.",
-        "growth_components": {
-          "organic_growth_pct": null,
-          "reinvestment_rate_pct": null,
-          "incremental_roic_pct": null,
-          "dilution_pct": null,
-          "buyback_accretion_pct": null
-        },
-        "growth_component_gap_pp": null,
-        "growth_components_status": "gap",
-        "mechanism": null,
-        "claim_type": "inference",
-        "legacy_reported_return_pct": 29.4
-      },
-      "base": {
-        "fcf_yield_pct": 16.771488469601678,
-        "per_share_fcf_growth_pct": 11.445053726040278,
-        "multiple_change_pct": 11.682315948053844,
-        "approximate_return_pct": 39.898858143695804,
-        "exact_irr_pct": 38.66581954551814,
-        "reconciliation_gap_pp": -1.2330385981776644,
-        "reconciliation_reason": "Compounding, growing interim cash distributions and terminal timing.",
-        "growth_components": {
-          "organic_growth_pct": null,
-          "reinvestment_rate_pct": null,
-          "incremental_roic_pct": null,
-          "dilution_pct": null,
-          "buyback_accretion_pct": null
-        },
-        "growth_component_gap_pp": null,
-        "growth_components_status": "gap",
-        "mechanism": null,
-        "claim_type": "inference",
-        "legacy_reported_return_pct": 46.0
-      },
-      "bull": {
-        "fcf_yield_pct": 16.771488469601678,
-        "per_share_fcf_growth_pct": 18.32159566199234,
-        "multiple_change_pct": 15.412051710412156,
-        "approximate_return_pct": 50.505135842006176,
-        "exact_irr_pct": 51.10011445174612,
-        "reconciliation_gap_pp": 0.5949786097399468,
-        "reconciliation_reason": "Compounding, growing interim cash distributions and terminal timing.",
-        "growth_components": {
-          "organic_growth_pct": null,
-          "reinvestment_rate_pct": null,
-          "incremental_roic_pct": null,
-          "dilution_pct": null,
-          "buyback_accretion_pct": null
-        },
-        "growth_component_gap_pp": null,
-        "growth_components_status": "gap",
-        "mechanism": null,
-        "claim_type": "inference",
-        "legacy_reported_return_pct": 62.4
-      }
-    },
-    "forward_cashflow_schedule": {
-      "low": [
-        {
-          "year": 1,
-          "amount_per_share": 0.8400000000000001
-        },
-        {
-          "year": 2,
-          "amount_per_share": 0.8820000000000001
-        },
-        {
-          "year": 3,
-          "amount_per_share": 0.9261000000000001
-        },
-        {
-          "year": 4,
-          "amount_per_share": 0.9724050000000002
-        },
-        {
-          "year": 5,
-          "amount_per_share": 1.0210252500000003
-        },
-        {
-          "year": 6,
-          "amount_per_share": 1.0516560075000003
-        },
-        {
-          "year": 7,
-          "amount_per_share": 14.081673940425004
-        }
-      ],
-      "base": [
-        {
-          "year": 1,
-          "amount_per_share": 0.9199999999999999
-        },
-        {
-          "year": 2,
-          "amount_per_share": 1.0579999999999998
-        },
-        {
-          "year": 3,
-          "amount_per_share": 1.2166999999999997
-        },
-        {
-          "year": 4,
-          "amount_per_share": 1.3992049999999996
-        },
-        {
-          "year": 5,
-          "amount_per_share": 1.6090857499999993
-        },
-        {
-          "year": 6,
-          "amount_per_share": 1.7378126099999993
-        },
-        {
-          "year": 7,
-          "amount_per_share": 35.659914757199985
-        }
-      ],
-      "high": [
-        {
-          "year": 1,
-          "amount_per_share": 1.0
-        },
-        {
-          "year": 2,
-          "amount_per_share": 1.25
-        },
-        {
-          "year": 3,
-          "amount_per_share": 1.5625
-        },
-        {
-          "year": 4,
-          "amount_per_share": 1.953125
-        },
-        {
-          "year": 5,
-          "amount_per_share": 2.44140625
-        },
-        {
-          "year": 6,
-          "amount_per_share": 2.7343750000000004
-        },
-        {
-          "year": 7,
-          "amount_per_share": 79.62500000000003
-        }
-      ]
-    },
-    "gaps": [
-      "GAP: the full-model sensitivity distributes all modeled FCF and adds terminal equity value; explicitly reconcile reinvestment, buybacks and net-asset timing before publishing it as shareholder IRR.",
-      "GAP: bear cited causal drivers require underwriting; scenario notes alone are insufficient.",
-      "GAP: bear growth attribution missing organic_growth_pct, reinvestment_rate_pct, incremental_roic_pct, dilution_pct, buyback_accretion_pct; do not add buybacks twice to per-share growth.",
-      "GAP: base cited causal drivers require underwriting; scenario notes alone are insufficient.",
-      "GAP: base growth attribution missing organic_growth_pct, reinvestment_rate_pct, incremental_roic_pct, dilution_pct, buyback_accretion_pct; do not add buybacks twice to per-share growth.",
-      "GAP: bull cited causal drivers require underwriting; scenario notes alone are insufficient.",
-      "GAP: bull growth attribution missing organic_growth_pct, reinvestment_rate_pct, incremental_roic_pct, dilution_pct, buyback_accretion_pct; do not add buybacks twice to per-share growth."
-    ],
-    "distribution_assumption": "Sensitivity assumes all modeled FCF is distributable after reinvestment and cash/debt are already reflected in terminal equity proceeds. Not established without an explicit reconciled policy."
   }
 }

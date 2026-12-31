@@ -2,18 +2,10 @@
  "ticker": "ARES",
  "cik": "0001176948",
  "source": "sec_companyfacts",
- "fetched_at": "2026-10-09T03:23:14Z",
+ "taxonomy": "us-gaap",
+ "fetched_at": "2026-12-31T12:16:53Z",
  "metrics": {
   "revenues": [
-   {
-    "period": "2020-09-30",
-    "value": 428307000.0,
-    "fy": 2021,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2021-11-05",
-    "tag": "Revenues"
-   },
    {
     "period": "2020-12-31",
     "value": 569567000.0,
@@ -213,10 +205,10 @@
    {
     "period": "2025-09-30",
     "value": 1152538000.0,
-    "fy": 2025,
+    "fy": 2026,
     "fp": "Q3",
     "form": "10-Q",
-    "filed": "2025-11-06",
+    "filed": "2026-11-06",
     "tag": "Revenues"
    },
    {
@@ -225,7 +217,7 @@
     "fy": 2025,
     "fp": "FY",
     "form": "10-K",
-    "filed": "2026-02-25",
+    "filed": "2026-11-06",
     "tag": "Revenues",
     "derived": "ytd_difference",
     "from_periods": [
@@ -250,18 +242,18 @@
     "form": "10-Q",
     "filed": "2026-08-07",
     "tag": "Revenues"
+   },
+   {
+    "period": "2026-09-30",
+    "value": 1257968000.0,
+    "fy": 2026,
+    "fp": "Q3",
+    "form": "10-Q",
+    "filed": "2026-11-06",
+    "tag": "Revenues"
    }
   ],
   "net_income": [
-   {
-    "period": "2019-09-30",
-    "value": 33331000.0,
-    "fy": 2020,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2020-11-06",
-    "tag": "NetIncomeLoss"
-   },
    {
     "period": "2019-12-31",
     "value": 38465000.0,
@@ -456,10 +448,10 @@
    {
     "period": "2025-09-30",
     "value": 288882000.0,
-    "fy": 2025,
+    "fy": 2026,
     "fp": "Q3",
     "form": "10-Q",
-    "filed": "2025-11-06",
+    "filed": "2026-11-06",
     "tag": "NetIncomeLoss"
    },
    {
@@ -468,7 +460,7 @@
     "fy": 2025,
     "fp": "FY",
     "form": "10-K",
-    "filed": "2026-02-25",
+    "filed": "2026-11-06",
     "tag": "NetIncomeLoss",
     "derived": "ytd_difference",
     "from_periods": [
@@ -493,23 +485,18 @@
     "form": "10-Q",
     "filed": "2026-08-07",
     "tag": "NetIncomeLoss"
+   },
+   {
+    "period": "2026-09-30",
+    "value": 85330000.0,
+    "fy": 2026,
+    "fp": "Q3",
+    "form": "10-Q",
+    "filed": "2026-11-06",
+    "tag": "NetIncomeLoss"
    }
   ],
   "cfo": [
-   {
-    "period": "2020-09-30",
-    "value": 163301000.0,
-    "fy": 2021,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2021-11-05",
-    "tag": "NetCashProvidedByUsedInOperatingActivities",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2020-06-30",
-     "2020-09-30"
-    ]
-   },
    {
     "period": "2020-12-31",
     "value": -438121000.0,
@@ -754,10 +741,10 @@
    {
     "period": "2025-09-30",
     "value": 1340743000.0,
-    "fy": 2025,
+    "fy": 2026,
     "fp": "Q3",
     "form": "10-Q",
-    "filed": "2026-08-07",
+    "filed": "2026-11-06",
     "tag": "NetCashProvidedByUsedInOperatingActivities",
     "derived": "ytd_difference",
     "from_periods": [
@@ -771,7 +758,7 @@
     "fy": 2025,
     "fp": "FY",
     "form": "10-K",
-    "filed": "2026-02-25",
+    "filed": "2026-11-06",
     "tag": "NetCashProvidedByUsedInOperatingActivities",
     "derived": "ytd_difference",
     "from_periods": [
@@ -801,74 +788,23 @@
      "2026-03-31",
      "2026-06-30"
     ]
-   }
-  ],
-  "cash": [
-   {
-    "period": "2013-12-31",
-    "value": 89802000.0,
-    "fy": 2014,
-    "fp": "Q2",
-    "form": "10-Q",
-    "filed": "2014-08-13",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
    },
    {
-    "period": "2014-06-30",
-    "value": 87445000.0,
-    "fy": 2014,
-    "fp": "Q2",
-    "form": "10-Q",
-    "filed": "2014-08-13",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2017-12-31",
-    "value": 118929000.0,
-    "fy": 2019,
+    "period": "2026-09-30",
+    "value": -86258000.0,
+    "fy": 2026,
     "fp": "Q3",
     "form": "10-Q",
-    "filed": "2019-11-06",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2018-09-30",
-    "value": 122192000.0,
-    "fy": 2019,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2019-11-06",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2018-12-31",
-    "value": 110247000.0,
-    "fy": 2019,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2019-11-06",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2019-09-30",
-    "value": 152203000.0,
-    "fy": 2019,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2019-11-06",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
+    "filed": "2026-11-06",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "derived": "ytd_difference",
+    "from_periods": [
+     "2026-06-30",
+     "2026-09-30"
+    ]
    }
   ],
   "total_assets": [
-   {
-    "period": "2020-09-30",
-    "value": 14928993000.0,
-    "fy": 2020,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2020-11-06",
-    "tag": "Assets"
-   },
    {
     "period": "2020-12-31",
     "value": 15168992000.0,
@@ -1053,9 +989,9 @@
     "period": "2025-12-31",
     "value": 28633369000.0,
     "fy": 2026,
-    "fp": "Q2",
+    "fp": "Q3",
     "form": "10-Q",
-    "filed": "2026-08-07",
+    "filed": "2026-11-06",
     "tag": "Assets"
    },
    {
@@ -1075,18 +1011,18 @@
     "form": "10-Q",
     "filed": "2026-08-07",
     "tag": "Assets"
+   },
+   {
+    "period": "2026-09-30",
+    "value": 30287348000.0,
+    "fy": 2026,
+    "fp": "Q3",
+    "form": "10-Q",
+    "filed": "2026-11-06",
+    "tag": "Assets"
    }
   ],
   "stockholders_equity": [
-   {
-    "period": "2020-09-30",
-    "value": 2370881000.0,
-    "fy": 2021,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2021-11-05",
-    "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
-   },
    {
     "period": "2020-12-31",
     "value": 2471774000.0,
@@ -1235,84 +1171,73 @@
     "period": "2024-12-31",
     "value": 6824190000.0,
     "fy": 2026,
-    "fp": "Q2",
+    "fp": "Q3",
     "form": "10-Q",
-    "filed": "2026-08-07",
+    "filed": "2026-11-06",
     "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
    },
    {
     "period": "2025-03-31",
     "value": 8211839000.0,
     "fy": 2026,
-    "fp": "Q2",
+    "fp": "Q3",
     "form": "10-Q",
-    "filed": "2026-08-07",
+    "filed": "2026-11-06",
     "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
    },
    {
     "period": "2025-06-30",
     "value": 8257198000.0,
     "fy": 2026,
-    "fp": "Q2",
+    "fp": "Q3",
     "form": "10-Q",
-    "filed": "2026-08-07",
+    "filed": "2026-11-06",
     "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
    },
    {
     "period": "2025-09-30",
     "value": 8606280000.0,
     "fy": 2026,
-    "fp": "Q2",
+    "fp": "Q3",
     "form": "10-Q",
-    "filed": "2026-08-07",
+    "filed": "2026-11-06",
     "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
    },
    {
     "period": "2025-12-31",
     "value": 8676092000.0,
     "fy": 2026,
-    "fp": "Q2",
+    "fp": "Q3",
     "form": "10-Q",
-    "filed": "2026-08-07",
+    "filed": "2026-11-06",
     "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
    },
    {
     "period": "2026-03-31",
     "value": 8359400000.0,
     "fy": 2026,
-    "fp": "Q2",
+    "fp": "Q3",
     "form": "10-Q",
-    "filed": "2026-08-07",
+    "filed": "2026-11-06",
     "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
    },
    {
     "period": "2026-06-30",
     "value": 8602265000.0,
     "fy": 2026,
-    "fp": "Q2",
+    "fp": "Q3",
     "form": "10-Q",
-    "filed": "2026-08-07",
+    "filed": "2026-11-06",
     "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
-   }
-  ],
-  "long_term_debt": [
-   {
-    "period": "2013-12-31",
-    "value": 153119000.0,
-    "fy": 2014,
-    "fp": "Q2",
-    "form": "10-Q",
-    "filed": "2014-08-13",
-    "tag": "LongTermDebt"
    },
    {
-    "period": "2014-06-30",
-    "value": 202869000.0,
-    "fy": 2014,
-    "fp": "Q2",
+    "period": "2026-09-30",
+    "value": 8474715000.0,
+    "fy": 2026,
+    "fp": "Q3",
     "form": "10-Q",
-    "filed": "2014-08-13",
-    "tag": "LongTermDebt"
+    "filed": "2026-11-06",
+    "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
    }
   ]
  }

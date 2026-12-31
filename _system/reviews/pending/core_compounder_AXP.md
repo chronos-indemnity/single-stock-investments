@@ -1,7 +1,7 @@
 # Core compounder review: AXP
 
 Research only; pending human review.
-Proposal: `tci-1a33b4e37e9c8c234f70`
+Proposal: `tci-7263dfd0841a66e7626d`
 
 ## Evidence and underwriting gaps
 
@@ -9,7 +9,6 @@ Proposal: `tci-1a33b4e37e9c8c234f70`
 - Reinvestment rate and incremental return on capital are versioned bounds, not filing-derived — AXP/research/thesis_card.json (as of 2026-08-31; inference)
 - Promote any third-party American Express research before base annual return use — AXP/research/thesis_card.json (as of 2026-08-31; inference)
 - Confirm stance versus **~15%** hurdle at current price — AXP/research/thesis_card.json (as of 2026-08-31; inference)
-- Typed moat-impairment falsifiers are missing. — AXP/research/valuation_contract.json (as of 2026-08-31; inference)
 - Tracked lens-investor history must be reconciled; existing specialist signals do not establish Hohn coverage. — _system/lenses/personas.json (as of None; inference)
 - ---
 filing: pass
@@ -42,4 +41,4 @@ re_pass: false
 | Internal consistency | pass | lint_adversarial |
 | Disclosure scan | pass | no 8-K scan this batch |
 | Short activist scan | no_hit | No Tier-1 forensic short in `short_scan_2026-05-28 — AXP/research/adversarial_2026-08-21.md (as of 2026-08-21; opinion)
-- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/AXP.json (as of 2026-12-29; inference)
+- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/AXP.json (as of 2026-12-31; inference)

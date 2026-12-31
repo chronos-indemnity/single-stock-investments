@@ -1,49 +1,46 @@
 # Event triage — human review queue
 
-**Date:** 2026-12-28
-**Rows:** 6171
+**Date:** 2026-12-31
+**Rows:** 6146
 
 | Date | Ticker | Source | Tier | Materiality | Rules | Title |
 |------|--------|--------|------|-------------|-------|-------|
-| 2026-12-28 | MSFT | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Microsoft (MSFT) CEO Doubts AI Will Truly Improve Lives - Gu |
-| 2026-12-28 | VZ | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Verizon Among 15 Dividend Growth Companies To Announce Annua |
-| 2026-12-28 | O | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Realty Income's 5 Dividend Hikes This Year Added Up to Only  |
-| 2026-12-27 | DASH | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | DoorDash Is Back Up After Sunday Afternoon Outage - SammyGur |
-| 2026-12-27 | RF | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | A $600,000 Portfolio in Regions Financial, Atlantic Union Ba |
-| 2026-12-27 | MSFT | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Microsoft Is Down 1.3% in 2026 Despite 48% Azure Growth. Jan |
-| 2026-12-27 | GOOGL | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | I Own Alphabet Stock. Do I Really Need to Buy SpaceX and Ant |
-| 2026-12-27 | SYK | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Stryker Corporation (SYK) Faces Securities Class Action Amid |
-| 2026-12-26 | CTAS | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Is Cintas (CTAS) Fully Priced As Raised Guidance Lifts Expec |
-| 2026-12-26 | GTX | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Garrett Motion (GTX) Stock Looks Undervalued Against Its Ear |
-| 2026-12-26 | WMT | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Here's How Many Shares of Walmart You'd Need for $1,000 in Y |
-| 2026-12-26 | GOOGL | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Alphabet Stock Is Down About 27% From Its Record. Here's Whe |
-| 2026-12-26 | SYK | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Kaplan Fox Encourages Investors of Stryker Corporation (NYSE |
-| 2026-12-25 | CTVA | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | CTVA Class Notice: Corteva Investors are Notified of the Pen |
-| 2026-12-25 | DIS | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Disney Stock: Buy, Sell, or Hold in 2027? |
-| 2026-12-25 | SYK | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Stryker Corporation (NYSE: SYK) Investors: Class Action Laws |
-| 2026-12-25 | SYK | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Stryker (SYK) Detracted Following Integration Noise at Recen |
-| 2026-12-25 | CTVA | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | What Corteva's Q3 Call Revealed About Brazil |
-| 2026-12-25 | GE | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Safran Signs $570 Million Aquisition For Engine-Parts Maker |
-| 2026-12-25 | UNP | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Is Union Pacific (UNP) Priced Right For Its Cash Flow? - Sim |
-| 2026-12-25 | MPWR | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Monolithic Power Systems (MPWR) Stock Could Be Overvalued On |
-| 2026-12-25 | UNP | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Union Pacific (UNP) Jumps 0.4%, GF Score 94/100 - GuruFocus |
-| 2026-12-25 | SOC | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Sable Offshore (SOC) Lands $102 Million Raise With Insider B |
-| 2026-12-25 | GOOGL | news | context | 8 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | NIQ Q3: Google Partnership and a New Buyback |
-| 2026-12-24 | MTD | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Mettler-Toledo (MTD) CEO Succession: Kaltenbach to Retire, R |
-| 2026-12-23 | SOC | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | James C. Flores — SC 13D/A |
-| 2026-12-23 | SOC | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Christopher B. Sarofim — SC 13D/A |
-| 2026-12-23 | SOC | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Saba Capital Management — SC 13G/A |
-| 2026-12-21 | CORZ | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Two Seas Capital — DEFC14A (proxy solicitation) |
-| 2026-12-21 | CORZ | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Two Seas Capital — DFAN14A (proxy solicitation) |
-| 2026-12-19 | CRM | third_party | context | 21 | rule_conflict, activist_cross_link, neutral_low_impact | PX14A6G · CRM · 2024-03-28 |
-| 2026-12-19 | CRM | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | ValueAct Capital — DEFA14A |
-| 2026-12-19 | CRM | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Elliott Management — PX14A6G |
-| 2026-12-19 | CRM | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Teleios Capital — PX14A6G |
+| 2026-12-31 | SBUX | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Starbucks (SBUX) Declares $0.63 Quarterly Dividend - GuruFoc |
+| 2026-12-31 | UNP | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Union Pacific (UNP) Faces Merger Scrutiny, Is The Stock Chea |
+| 2026-12-31 | SBUX | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | When Will Starbucks (NASDAQ:SBUX) Pay Its Latest US$0.63 Qua |
+| 2026-12-31 | CTVA | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Corteva Shareholder Alert: ClaimsFiler Reminds Investors Wit |
+| 2026-12-31 | FRMI | vic_research | context | 33 | rule_conflict, activist_cross_link, neutral_low_impact | VIC PDF intake - FRMI - FRMI.pdf |
+| 2026-12-31 | FRMI | vic_research | context | 33 | rule_conflict, activist_cross_link, neutral_low_impact | VIC PDF intake - FRMI - FRMI VIC PDF |
+| 2026-12-31 | CRM | third_party | context | 25 | rule_conflict, activist_cross_link, neutral_low_impact | PX14A6G · CRM · 2024-03-28 |
+| 2026-12-31 | FRMI | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Vicksburg Investments Management — DEFC14A (proxy solicitati |
+| 2026-12-31 | FRMI | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Vicksburg Investments Management — DFAN14A (proxy solicitati |
+| 2026-12-31 | CRM | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | ValueAct Capital — DEFA14A |
+| 2026-12-31 | CRM | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Elliott Management — PX14A6G |
+| 2026-12-31 | CRM | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Teleios Capital — PX14A6G |
+| 2026-12-30 | SBUX | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Starbucks (SBUX) Declares $0.63 Quarterly Dividend; 2.3% Yie |
+| 2026-12-30 | SBUX | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Starbucks (SBUX) CEO’s $6M Award Needs $800M in Savings - Fo |
+| 2026-12-30 | SBUX | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Starbucks Corporation (SBUX) Declares $0.63 Quarterly Divide |
+| 2026-12-30 | CTVA | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | CTVA Class Action Notice: Robbins LLP Reminds Investors of t |
+| 2026-12-30 | UNP | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Union Pacific (UNP) Stock Could Be 11% Overvalued After Merg |
+| 2026-12-30 | GOOGL | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Billionaire Investor Stanley Druckenmiller Eliminated His Fu |
+| 2026-12-30 | PSX | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Phillips 66 (PSX) Gained as Global Refining Capacity Constra |
+| 2026-12-30 | PPL | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Can ONE Gas' Expanded Investment Plan Accelerate Long-Term G |
+| 2026-12-30 | HD | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Is Home Depot (HD) Still Undervalued On Its Dividend Update  |
+| 2026-12-29 | GOOGL | vic_research | context | 33 | rule_conflict, activist_cross_link, neutral_low_impact | VIC PDF intake - GOOGL - GOOGL VIC PDF |
+| 2026-12-29 | GOOGL | third_party | context | 25 | rule_conflict, activist_cross_link, neutral_low_impact | PX14A6G · GOOGL · 2026-04-28 |
+| 2026-12-29 | GOOG | third_party | context | 25 | rule_conflict, activist_cross_link, neutral_low_impact | PX14A6G · GOOG · 2026-04-28 |
+| 2026-12-29 | GOOG | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Teleios Capital — PX14A6G |
+| 2026-12-29 | BB | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | HoldCo Asset Management — SC 13D/A |
+| 2026-12-29 | GOOGL | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Teleios Capital — PX14A6G |
+| 2026-12-23 | SOC | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | James C. Flores — SC 13D/A |
+| 2026-12-23 | SOC | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Christopher B. Sarofim — SC 13D/A |
+| 2026-12-23 | SOC | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Saba Capital Management — SC 13G/A |
+| 2026-12-21 | CORZ | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Two Seas Capital — DEFC14A (proxy solicitation) |
+| 2026-12-21 | CORZ | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Two Seas Capital — DFAN14A (proxy solicitation) |
 | 2026-12-18 | CTAS | third_party | context | 21 | rule_conflict, activist_cross_link, neutral_low_impact | Cintas Corp. |
 | 2026-12-18 | CTAS | third_party | context | 21 | rule_conflict, activist_cross_link, neutral_low_impact | DFAN14A (proxy solicitation) · CTAS · 2025-12-22 |
 | 2026-12-18 | CTAS | third_party | context | 21 | rule_conflict, activist_cross_link, neutral_low_impact | Cintas Corp — SC 13D |
 | 2026-12-18 | CTAS | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Summer Hill Partners, LLLP – 27-0228576 — SC 13D/A |
-| 2026-12-18 | BB | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | HoldCo Asset Management — SC 13D/A |
 | 2026-12-18 | MP | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | JHL Capital Group — SC 13D/A |
 | 2026-12-18 | MP | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | QVT (+4) — SC 13D/A |
 | 2026-12-18 | RKLB | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Bessemer Venture Partners VIII Institutional ... — SC 13D/A |
@@ -56,8 +53,6 @@
 | 2026-12-17 | FOXA | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | HoldCo Asset Management — SC 13D/A |
 | 2026-12-17 | FOXA | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | HoldCo Asset Management — DEFA14A |
 | 2026-12-17 | FOXA | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | MFT SH Family Trust — SC 13D |
-| 2026-12-16 | FRMI | vic_research | context | 27 | rule_conflict, activist_cross_link, neutral_low_impact | VIC PDF intake - FRMI - FRMI.pdf |
-| 2026-12-16 | FRMI | vic_research | context | 27 | rule_conflict, activist_cross_link, neutral_low_impact | VIC PDF intake - FRMI - FRMI VIC PDF |
 | 2026-12-16 | MSFT | vic_research | context | 27 | rule_conflict, activist_cross_link, neutral_low_impact | MSFT - 06-tencent-holdings |
 | 2026-12-16 | APLD | vic_research | context | 27 | rule_conflict, activist_cross_link, neutral_low_impact | VIC PDF intake - APLD - APLD VIC PDF |
 | 2026-12-16 | CHTR | vic_research | context | 27 | rule_conflict, activist_cross_link, neutral_low_impact | 07-Charter-Communications |
@@ -69,7 +64,6 @@
 | 2026-12-16 | CVNA | vic_research | context | 27 | rule_conflict, activist_cross_link, neutral_low_impact | 04-Carvana-CVNA-3997733949_3268 |
 | 2026-12-16 | GPGI | vic_research | context | 27 | rule_conflict, activist_cross_link, neutral_low_impact | GPGI - 09-GPGI |
 | 2026-12-16 | TSLA | vic_research | context | 27 | rule_conflict, activist_cross_link, neutral_low_impact | VIC PDF intake - TSLA - TSLA VIC PDF |
-| 2026-12-16 | GOOGL | vic_research | context | 27 | rule_conflict, activist_cross_link, neutral_low_impact | VIC PDF intake - GOOGL - GOOGL VIC PDF |
 | 2026-12-16 | AMZN | vic_research | context | 27 | rule_conflict, activist_cross_link, neutral_low_impact | VIC PDF intake - AMZN - AMZN VIC PDF |
 | 2026-12-16 | EOSE | third_party | context | 21 | rule_conflict, activist_cross_link, neutral_low_impact | AltEnergy LLC — SC 13D/A |
 | 2026-12-16 | GTX | third_party | context | 21 | rule_conflict, activist_cross_link, neutral_low_impact | SC 13D/A · GTX · 2020-10-16 |
@@ -118,11 +112,9 @@
 | 2026-12-16 | GNRC | third_party | context | 21 | rule_conflict, activist_cross_link, neutral_low_impact | Generac Power Systems, Inc. — SC 13D |
 | 2026-12-16 | TSN | third_party | context | 21 | rule_conflict, activist_cross_link, neutral_low_impact | TYSON LIMITED PARTNERSHIP — SC 13D/A |
 | 2026-12-16 | TSN | third_party | context | 21 | rule_conflict, activist_cross_link, neutral_low_impact | Tyson Limited Partnership (IRS I.D. #71-0692500) — SC 13D/A |
-| 2026-12-16 | GOOG | third_party | context | 21 | rule_conflict, activist_cross_link, neutral_low_impact | PX14A6G · GOOG · 2026-04-28 |
 | 2026-12-16 | WBD | third_party | context | 21 | rule_conflict, activist_cross_link, neutral_low_impact | DFAN14A (proxy solicitation) · WBD · 2026-03-30 |
 | 2026-12-16 | UEC | third_party | context | 21 | rule_conflict, activist_cross_link, neutral_low_impact | URANIUM ENERGY CORP. — SC 13D/A |
 | 2026-12-16 | GME | third_party | context | 21 | rule_conflict, activist_cross_link, neutral_low_impact | DFAN14A (proxy solicitation) · GME · 2019-03-14 |
-| 2026-12-16 | GOOGL | third_party | context | 21 | rule_conflict, activist_cross_link, neutral_low_impact | PX14A6G · GOOGL · 2026-04-28 |
 | 2026-12-16 | ARES | third_party | context | 21 | rule_conflict, activist_cross_link, neutral_low_impact | HoldCo Asset Management — SC 13G/A |
 | 2026-12-16 | APLD | third_party | context | 21 | rule_conflict, activist_cross_link, neutral_low_impact | Applied Digital / Marvin shop summary (PF3 PR) |
 | 2026-12-16 | ACHR | vic_research | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | 01_Archer_4955058434_000e |
@@ -143,7 +135,6 @@
 | 2026-12-16 | ARES | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | R. Kipp deVeer — SC 13G/A |
 | 2026-12-16 | ARES | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Michael R. McFerran — SC 13G/A |
 | 2026-12-16 | GTX | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Sessa Capital — SC 13D/A |
-| 2026-12-16 | GOOG | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Teleios Capital — PX14A6G |
 | 2026-12-16 | LYB | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | HoldCo Asset Management — SC 13D/A |
 | 2026-12-16 | ACHR | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Hight Drive Growth LLC — SC 13D/A |
 | 2026-12-16 | ACHR | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Capri Growth LLC — SC 13D/A |
@@ -154,8 +145,6 @@
 | 2026-12-16 | NWS | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Starboard (+2) — DFAN14A (proxy solicitation) |
 | 2026-12-16 | QXO | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Jacobs Private Equity II, LLC — SC 13D/A |
 | 2026-12-16 | QXO | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Affinity Partners Fund I LP — SC 13D/A |
-| 2026-12-16 | FRMI | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Vicksburg Investments Management — DEFC14A (proxy solicitati |
-| 2026-12-16 | FRMI | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Vicksburg Investments Management — DFAN14A (proxy solicitati |
 | 2026-12-16 | KHC | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Link Co — SC 13D |
 | 2026-12-16 | KHC | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Quintessential Capital — PX14A6G |
 | 2026-12-16 | KHC | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | acc0001193125 18 027608 |
@@ -205,3 +194,14 @@
 | 2026-12-16 | NVTS | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Capricorn-Libra Investment Group, L.P. — SC 13D |
 | 2026-12-16 | NVTS | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | HoldCo Asset Management — SC 13G/A |
 | 2026-12-16 | NVTS | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Singh Ranbir — SC 13D/A |
+| 2026-12-16 | TFPM | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Elliott Management — SC 13D/A |
+| 2026-12-16 | CVNA | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Verde Investments, Inc. — SC 13D/A |
+| 2026-12-16 | PSX | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Link Co — SC 13D |
+| 2026-12-16 | PSX | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Elliott Management — DFAN14A (proxy solicitation) |
+| 2026-12-16 | PSX | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Elliott Management — DEFA14A |
+| 2026-12-16 | TKO | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | HoldCo Asset Management — SC 13D/A |
+| 2026-12-16 | TKO | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Silver (+1) — SC 13D/A |
+| 2026-12-16 | XOM | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Engine (+7) — DEFC14A (proxy solicitation) |
+| 2026-12-16 | XOM | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Engine (+7) — DFAN14A (proxy solicitation) |
+| 2026-12-16 | GPGI | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Roman DBDR Tech Sponsor LLC — SC 13D/A |
+| 2026-12-16 | CIFR | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | HoldCo Asset Management — SC 13D/A |
