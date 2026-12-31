@@ -417,9 +417,9 @@
           {
             "id": "hy_oas",
             "label": "High-yield OAS credit spread (%)",
-            "latest": 0.51,
+            "latest": 0.45,
             "as_of": "2026-12-31",
-            "yoy_pct": -35.4,
+            "yoy_pct": -43.0,
             "direction": "down",
             "good_for": "risk_regime",
             "source": "spread:HYG-LQD:21d (HYG-LQD 1m spread proxy, not OAS)",
@@ -429,9 +429,9 @@
           {
             "id": "ust_10y",
             "label": "US Treasury 10Y yield (%)",
-            "latest": 5.206000328063965,
+            "latest": 5.199999809265137,
             "as_of": "2026-12-31",
-            "yoy_pct": 25.1,
+            "yoy_pct": 24.9,
             "direction": "up",
             "good_for": "rates_regime",
             "source": "yahoo:^TNX",
@@ -441,9 +441,9 @@
           {
             "id": "ust_2y",
             "label": "US Treasury 2Y yield (%)",
-            "latest": 5.038000106811523,
+            "latest": 5.031000137329102,
             "as_of": "2026-12-31",
-            "yoy_pct": 35.4,
+            "yoy_pct": 35.2,
             "direction": "up",
             "good_for": "rates_regime",
             "source": "yahoo:^FVX",
@@ -453,7 +453,7 @@
           {
             "id": "dxy_broad",
             "label": "Trade-weighted USD index (broad)",
-            "latest": 107.41500091552734,
+            "latest": 107.44999694824219,
             "as_of": "2026-12-31",
             "yoy_pct": 9.3,
             "direction": "up",
@@ -465,9 +465,9 @@
           {
             "id": "vix_level",
             "label": "VIX index level",
-            "latest": 18.729999542236328,
+            "latest": 18.139999389648438,
             "as_of": "2026-12-31",
-            "yoy_pct": 25.3,
+            "yoy_pct": 21.3,
             "direction": "up",
             "good_for": "vol_regime",
             "source": "yahoo:^VIX",
@@ -477,9 +477,9 @@
           {
             "id": "credit_impulse_1m",
             "label": "HYG vs TLT 1-month return spread (%)",
-            "latest": 1.71,
+            "latest": 1.72,
             "as_of": "2026-12-31",
-            "yoy_pct": -14.9,
+            "yoy_pct": -14.4,
             "direction": "down",
             "good_for": "credit_impulse",
             "source": "spread:HYG-TLT:21d",
@@ -489,9 +489,9 @@
           {
             "id": "spy_20d_realized_vol",
             "label": "SPY 20-day realized vol (annualized %)",
-            "latest": 20.19,
+            "latest": 20.05,
             "as_of": "2026-12-31",
-            "yoy_pct": 140.6,
+            "yoy_pct": 139.0,
             "direction": "up",
             "good_for": "equity_vol",
             "source": "realized_vol:SPY:20d",
@@ -617,7 +617,7 @@
       "question": "Material options after scan?",
       "answer": "No",
       "treatment": "n/a",
-      "evidence": "Operating compounder / croupier \u2014 Lawrence full cash-flow path sufficient"
+      "evidence": "Operating compounder / croupier — Lawrence full cash-flow path sufficient"
     }
   ],
   "human_review": {
