@@ -4,6 +4,7 @@
   "company": "Crown Castle",
   "book": "holdings",
   "shard_status": "built",
+  "compounder_monitor": null,
   "as_of": "2026-07-29",
   "registry": {
     "market": "US",
@@ -21,28 +22,73 @@
     "scenarios_pct": {}
   },
   "thesis_summary": {
-    "thesis": "",
-    "why_market_wrong": "",
+    "thesis": "Crown Castle owns, operates, and leases shared wireless communications infrastructure across the United States, mainly macro towers and related site rentals, plus a fiber and small-cell solutions segment. **[Fact]** The company reports two operating segments, Towers and Fiber, and site rental revenue represented about 97% of consolidated net revenues for the six months ended June 30, 2024, per `CCI/investor-documents/sec-edgar/424B5_20240801_rpt_acc0001193125_24_190758.htm`. **[Fact]** T-Mobile, AT&T, and Verizon Wireless collectively accounted for roughly three-fourths of consolidated site rental revenues over that period. Crown Castle is structured as a REIT and returns a large share of cash as dividends, while carrying substantial secured and unsecured debt against tower cash flows.",
+    "why_market_wrong": "The market may be treating Crown Castle like a stable, pure-play tower compounder while the portfolio and capital structure are in transition. **[Inference]** Fiber divestiture and strategic review (disclosed in 2024 offering materials in `CCI/investor-documents/sec-edgar/424B5_20240801_rpt_acc0001193125_24_190758.htm`) change reinvestment needs and segment risk, but headline multiples still embed pre-transition growth. **[Inference]** Trailing normalized owner earnings can sit well below the latest annual anchor when capital spending and working-capital timing move (see Q3 FY2025 trailing-twelve-month replay at 1,843 million USD in admitted `sec_companyfacts` extracts), yet equity value is highly sensitive to owner-cash disappointments because long-term debt near 24.3 billion USD (FY2025 10-K) leaves a thin equity stub. Activist and governance pressure (ValueAct and Elliott filings under `CCI/third-party-analyses/activist_reports/`) may accelerate capital allocation fixes that the base automated model does not yet credit.",
     "stance": "watch",
     "archetype": "compounder",
     "base_irr_pct": null,
     "base_irr_unit": "percent_per_year",
     "scenarios": {},
-    "key_assumptions": [],
-    "open_questions": []
+    "key_assumptions": [
+      {
+        "input": "Price today",
+        "source": "Yahoo CCI close 2026-12-29",
+        "value": "**$90.98**"
+      },
+      {
+        "input": "Normalized owner earnings",
+        "source": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0001051470-26-000016; form 10-K",
+        "value": "**$2,875M**"
+      },
+      {
+        "input": "Cash",
+        "source": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0001051470-26-000059; form 10-Q",
+        "value": "**$325M**"
+      },
+      {
+        "input": "Debt",
+        "source": "us-gaap:LongTermDebt; accession 0001051470-26-000016; form 10-K",
+        "value": "**$24,337M**"
+      },
+      {
+        "input": "Diluted shares",
+        "source": "dei:EntityCommonStockSharesOutstanding; accession 0001051470-26-000059; form 10-Q",
+        "value": "**436.5M**"
+      },
+      {
+        "input": "Reinvestment rate",
+        "source": "Versioned initial bounds; refresh from the issuer reinvestment ledger.",
+        "value": "**35.0%**"
+      },
+      {
+        "input": "Incremental after-tax ROIC",
+        "source": "Conservative bounded starting cases pending a longer primary-source capital bridge.",
+        "value": "**18.0%**"
+      },
+      {
+        "input": "Discount rate",
+        "source": "Approved risk bounds for the automated first pass.",
+        "value": "**10.0%**"
+      }
+    ],
+    "open_questions": [
+      "Promote screening-grade `owner_earnings_reinvestment_dcf` to stock-specific reinvestment ledger tied to FY2025 10-K capital allocation narrative.",
+      "Independent review of falsifier draft `24b7b7c2b5207b5a6cdad639.json` before publication.",
+      "Activist materials remain **[PENDING APPROVAL]** for base IRR."
+    ]
   },
   "truncation": {
     "key_assumptions": {
-      "shown": 0,
-      "total": 0
+      "shown": 8,
+      "total": 8
     },
     "open_questions": {
-      "shown": 0,
-      "total": 0
+      "shown": 3,
+      "total": 3
     },
     "kpi_series": {
       "shown": 12,
-      "total": 14
+      "total": 16
     },
     "documents": {
       "shown": 0,
@@ -53,46 +99,46 @@
     {
       "metric": "cash",
       "label": "Cash",
-      "direction": "accelerating",
-      "signal_tier": "confirmed",
-      "latest": 55000000.0,
-      "growth_latest": -0.0833,
-      "strength": 3.215,
-      "period": "2026-06-30",
-      "human_summary": "Cash growth sped up: -1.0% → -8.3% YoY (two quarters) Trailing-twelve-month growth agrees."
+      "direction": "steady",
+      "signal_tier": "steady",
+      "latest": 133000000.0,
+      "growth_latest": 1.3333,
+      "strength": 0.76,
+      "period": "2026-09-30",
+      "human_summary": "Cash growth is steady around +133% YoY (recent periods)"
     },
     {
       "metric": "cfo",
       "label": "Operating cash flow",
       "direction": "decelerating",
       "signal_tier": "confirmed",
-      "latest": 531000000.0,
-      "growth_latest": -0.3618,
-      "strength": 3.343,
-      "period": "2026-06-30",
-      "human_summary": "Cash from operations growth slowed: -21% → -36% YoY (two quarters) Trailing-twelve-month growth agrees."
+      "latest": 56000000.0,
+      "growth_latest": -0.9216,
+      "strength": 2.633,
+      "period": "2026-09-30",
+      "human_summary": "Cash from operations growth slowed: -36% → -92% YoY (two quarters) Trailing-twelve-month growth agrees."
     },
     {
       "metric": "cfo_margin",
       "label": "Cash conversion (CFO/revenue)",
       "direction": "decelerating",
-      "signal_tier": "emerging",
-      "latest": 0.5267857142857143,
-      "growth_latest": -0.3289,
-      "strength": 1.875,
-      "period": "2026-06-30",
-      "human_summary": "Cash conversion growth slowed: -17% → -33% YoY (one quarter so far — not confirmed)"
+      "signal_tier": "confirmed",
+      "latest": 0.05628140703517588,
+      "growth_latest": -0.9155,
+      "strength": 1.511,
+      "period": "2026-09-30",
+      "human_summary": "Cash conversion growth slowed: -33% → -92% YoY (two quarters) Trailing-twelve-month growth agrees."
     },
     {
       "metric": "eps_basic",
       "label": "EPS (basic)",
       "direction": "decelerating",
       "signal_tier": "emerging",
-      "latest": 0.22,
-      "growth_latest": -0.6716,
-      "strength": 1.063,
-      "period": "2026-06-30",
-      "human_summary": "EPS growth slowed: +132% → -67% YoY (one quarter so far — not confirmed) Trailing-twelve-month growth does not yet confirm."
+      "latest": 0.67,
+      "growth_latest": -0.0946,
+      "strength": 1.24,
+      "period": "2026-09-30",
+      "human_summary": "EPS growth slowed: -67% → -9.5% YoY (one quarter so far — not confirmed) Trailing-twelve-month growth does not yet confirm."
     },
     {
       "metric": "long_term_debt",
@@ -108,88 +154,88 @@
     {
       "metric": "net_income",
       "label": "Net income",
-      "direction": "steady",
-      "signal_tier": "steady",
-      "latest": 94000000.0,
-      "growth_latest": -0.677,
-      "strength": null,
-      "period": "2026-06-30",
-      "human_summary": "Net income growth is steady around -68% YoY (recent periods)"
+      "direction": "decelerating",
+      "signal_tier": "emerging",
+      "latest": 283000000.0,
+      "growth_latest": -0.1238,
+      "strength": 5.84,
+      "period": "2026-09-30",
+      "human_summary": "Net income growth slowed: -68% → -12% YoY (one quarter so far — not confirmed)"
     },
     {
       "metric": "op_margin",
       "label": "Operating margin",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 0.4662698412698413,
-      "growth_latest": -0.0232,
-      "strength": null,
-      "period": "2026-06-30",
-      "human_summary": "Operating margin growth is steady around -2.3% YoY (recent periods)"
+      "latest": 0.46733668341708545,
+      "growth_latest": -0.0457,
+      "strength": 0.107,
+      "period": "2026-09-30",
+      "human_summary": "Operating margin growth is steady around -4.6% YoY (recent periods)"
     },
     {
       "metric": "operating_income",
       "label": "Operating income",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 470000000.0,
-      "growth_latest": -0.0711,
-      "strength": null,
-      "period": "2026-06-30",
-      "human_summary": "Operating income growth is steady around -7.1% YoY (recent periods)"
+      "latest": 465000000.0,
+      "growth_latest": -0.1143,
+      "strength": 0.5,
+      "period": "2026-09-30",
+      "human_summary": "Operating income growth is steady around -11% YoY (recent periods)"
     },
     {
       "metric": "revenues",
       "label": "Revenue",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 1008000000.0,
-      "growth_latest": -0.0491,
-      "strength": 0.173,
-      "period": "2026-06-30",
-      "human_summary": "Revenue growth is steady around -4.9% YoY (recent periods)"
+      "latest": 995000000.0,
+      "growth_latest": -0.0718,
+      "strength": 0.029,
+      "period": "2026-09-30",
+      "human_summary": "Revenue growth is steady around -7.2% YoY (recent periods)"
     },
     {
       "metric": "stockholders_equity",
       "label": "Stockholders' equity",
-      "direction": "decelerating",
-      "signal_tier": "confirmed",
-      "latest": -3270000000.0,
-      "growth_latest": -1.3661,
-      "strength": 1.247,
-      "period": "2026-06-30",
-      "human_summary": "Stockholders' equity growth slowed: -53% → -137% YoY (two quarters) Trailing-twelve-month growth agrees."
+      "direction": "steady",
+      "signal_tier": "steady",
+      "latest": -3424000000.0,
+      "growth_latest": -1.2934,
+      "strength": 0.383,
+      "period": "2026-09-30",
+      "human_summary": "Stockholders' equity growth is steady around -129% YoY (recent periods)"
     },
     {
       "metric": "total_assets",
       "label": "Total assets",
-      "direction": "steady",
-      "signal_tier": "steady",
-      "latest": 21512000000.0,
-      "growth_latest": -0.32,
-      "strength": null,
-      "period": "2026-06-30",
-      "human_summary": "Total assets growth is steady around -32% YoY (recent periods)"
+      "direction": "decelerating",
+      "signal_tier": "emerging",
+      "latest": 20610000000.0,
+      "growth_latest": -0.3457,
+      "strength": 9.427,
+      "period": "2026-09-30",
+      "human_summary": "Total assets growth slowed: -32% → -35% YoY (one quarter so far — not confirmed)"
     },
     {
       "metric": "growth_regime.cfo",
       "label": "Growth regime downshift",
       "direction": "downshift",
       "signal_tier": "confirmed",
-      "latest": 531000000.0,
-      "growth_latest": -0.3618,
-      "strength": 2.209,
-      "period": "2026-06-30",
-      "human_summary": "Cash from operations growth has stayed below this company's normal ~+2.3% YoY (latest -36%). Two quarters."
+      "latest": 56000000.0,
+      "growth_latest": -0.9216,
+      "strength": 5.0,
+      "period": "2026-09-30",
+      "human_summary": "Cash from operations growth has stayed below this company's normal ~+1.6% YoY (latest -92%). Two quarters."
     }
   ],
   "recent_news": [
     {
-      "title": "Crown Castle (CCI) On Tower Focus And Margin Goals Looks Undervalued - Simply Wall Street",
-      "published_utc": "2026-10-08T17:46:32+00:00",
-      "category": "ai_material",
+      "title": "Crown Castle (CCI): Muted Earnings Outlook and Fading Conviction Prompt Position Exit - Yahoo Finance",
+      "published_utc": "2026-12-03T08:00:00+00:00",
+      "category": "guidance",
       "confidence": 0.88,
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNUGdTaS10OEdOWk1weFNVYzlsc0g0ak10aWpqZERPWkxKSDhsTURnc3VOZEZsNVhPaU5lTmNIWXhhMDVjWVJ3Vlg5aXBlQ0VNbXJpRU1Jcl9SMk9adG52d0s5SFcxR2lPYldUQUtqTEZvTkdqX2Jmdkxqd2JGMmQ3aDc0N0o5MXJKRHdwQ2lGZEdscWEtd015MXFRcHh6TkVGaV9MRm9rNXlFVDFZZExjc2s4ZENJX3NzY05ZRmpmcDRRc2JhZEFoc3JDNNIB0AFBVV95cUxOQ05BTTRkdDNYN3ZoSXdTLXRQTTMtSUgxSjFBWU9oVlNZNllXNFRtMXZib24wa1FZTFI4VkpMcE9HUEFIcHl2SFppZ0FlWGQtdmFscmx3bnZRQU5GWkdSanNDc2M0d3lES29hTXliSlN5RzQyMlN5OC1JTXNjVUZXMlloT2IyOXhDckRKMDU3cl96WVJBNDNBbnZrQW94OERtdDNaV1BvclNoU2s4MkVNV0Q3VVVKQ1ZnVkhGRnl6Vk1vMmVNZF9kSGptQkx2UlpX?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTGtqUFVBa0tQM2Z6eEI3Wmh3aElwbU5QME5XQXQ5cDhteHNLdG52U0VTbEo5QmF1X2dGVnpYYVNjeGpUNEFrM3BTd0FfcjBDRTJpS2c3X013RkxsYVVVSXJiaVhrby1WSEdQWXd1alRVLXJzNlNkSmtOMDB2WWV4RzNud3doeF9XSmo5UzZTRG9vSXpSSl9WcWR4ZGI?oc=5",
       "linked_filing": null
     }
   ],
@@ -204,20 +250,6 @@
     "full_ui_shard_json": "dashboard/data/tickers/CCI.json",
     "latest_json": "CCI/research/latest.json",
     "context_pack_md": "dashboard/data/context_packs/CCI.md"
-  },
-  "generated_at": "2026-10-16T20:26:21Z",
-  "_envelope": {
-    "schema_version": "magis.feed.v2",
-    "feed_id": "agent-shard-cci",
-    "generated_at": "2026-10-16T20:26:21Z",
-    "as_of": "2026-07-29",
-    "content_sha256": "sha256:36cd0ca67ff0980854e4522efcb9849265b4f93b41317263ff3db1ec92643a60",
-    "row_count": 13,
-    "upstream_inputs": [],
-    "health": {
-      "status": "healthy",
-      "structural_errors": 0
-    }
   },
   "buyback": {
     "schema_version": "buyback.v2",
@@ -584,5 +616,19 @@
     },
     "detail_ref": "buyback_snapshots/fe73a7ab592c6e7d1b9f/details/cik_1051470.json",
     "snapshot_id": "fe73a7ab592c6e7d1b9f"
+  },
+  "generated_at": "2026-12-31T01:31:49Z",
+  "_envelope": {
+    "schema_version": "magis.feed.v2",
+    "feed_id": "agent-shard-cci",
+    "generated_at": "2026-12-31T01:31:49Z",
+    "as_of": "2026-07-29",
+    "content_sha256": "sha256:a671d183e75290375a172847b9c4b627907444a6ba4da995e27fb1cc0b14f0f6",
+    "row_count": 13,
+    "upstream_inputs": [],
+    "health": {
+      "status": "healthy",
+      "structural_errors": 0
+    }
   }
 }
