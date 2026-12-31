@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "as_of": "2026-12-30",
-  "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7",
+  "as_of": "2026-12-31",
+  "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d",
   "items": [
     {
       "work_id": "23686e130ba0ae9e781b9cba",
@@ -22,7 +22,25 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
+    },
+    {
+      "work_id": "b3db12b159b90bad966046e6",
+      "task_type": "publish_forecast",
+      "ticker": "CRM",
+      "component_id": "operating_business_and_net_assets",
+      "component_fingerprint": "fa4138ee5767973d83a77e9c447898995514163bc8f91f59b4e0e8e6e709e86e",
+      "draft_ref": "CRM/research/falsifier_drafts/01d9e3c381ada1ca50dc1fe5.json",
+      "priority": 90,
+      "reason": "forecast_draft_approved",
+      "acceptance_tests": [
+        "approved draft promotes without editing prior revisions"
+      ],
+      "state": "needs_semantic_review",
+      "attempts": 0,
+      "lease_owner": null,
+      "lease_expires_at": null,
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "f092e299e110f037d02c8339",
@@ -40,15 +58,15 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
-      "work_id": "383e6900d15bb0d5294a13d0",
+      "work_id": "0c541678e25f0c8e27071c42",
       "task_type": "review_forecast",
-      "ticker": "CRM",
+      "ticker": "DG",
       "component_id": "operating_business_and_net_assets",
-      "component_fingerprint": "fa4138ee5767973d83a77e9c447898995514163bc8f91f59b4e0e8e6e709e86e",
-      "draft_ref": "CRM/research/falsifier_drafts/01d9e3c381ada1ca50dc1fe5.json",
+      "component_fingerprint": "58298d0e14d3c6a66e77884c56daa934c37a77a004d23cee948d87611d9ba243",
+      "draft_ref": "DG/research/falsifier_drafts/0bc8f23db9b492a9698c1ea3.json",
       "priority": 85,
       "reason": "forecast_draft_awaiting_review",
       "acceptance_tests": [
@@ -60,7 +78,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "79ee54014f46402052137dc4",
@@ -80,1495 +98,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
-    },
-    {
-      "work_id": "ae5d5ae4cb7428a561f19560",
-      "task_type": "review_forecast",
-      "ticker": "ASML",
-      "component_id": "operating_business_and_net_assets",
-      "component_fingerprint": "4080c692e2d41ed5e8c8bb19cc5abb21e04b5d945b4f3f58c4832093f0829480",
-      "draft_ref": "ASML/research/falsifier_drafts/290e1242482eb2878775b1a4.json",
-      "priority": 85,
-      "reason": "forecast_draft_awaiting_review",
-      "acceptance_tests": [
-        "reviewer differs from author and authoring run",
-        "threshold materiality and source replay are challenged",
-        "approve or reject with a typed reason"
-      ],
-      "state": "queued",
-      "attempts": 0,
-      "lease_owner": null,
-      "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
-    },
-    {
-      "work_id": "0bc8f23db9b492a9698c1ea3",
-      "task_type": "author_forecast",
-      "ticker": "DG",
-      "component_id": "operating_business_and_net_assets",
-      "component_fingerprint": "58298d0e14d3c6a66e77884c56daa934c37a77a004d23cee948d87611d9ba243",
-      "contract_hash": "ee314fca9e7ec2df9e31f2b84cc63227b01ac9e4da110fab6515b4e65925bba3",
-      "method_id": "owner_earnings_reinvestment_dcf",
-      "power_zone": "quality_reinvestment",
-      "metric_definition_id": "normalized_owner_earnings_ttm_m_v2",
-      "priority": 75,
-      "source_preflight_candidate": true,
-      "reason": "first_route_cohort_deficit",
-      "source_ref": "DG/research/valuation_contract.json",
-      "frozen_component": {
-        "component_id": "operating_business_and_net_assets",
-        "label": "Operating business and net financial assets",
-        "category": "operating_business",
-        "treatment": "additive",
-        "included_in_component_id": null,
-        "ownership_claim": "Operating business and net financial assets",
-        "ownership_percentage": 1.0,
-        "quantity": null,
-        "method": "owner_earnings_reinvestment_dcf",
-        "method_version": "1.0",
-        "method_provenance": {
-          "method_id": "owner_earnings_reinvestment_dcf",
-          "version": "1.0",
-          "label": "Owner earnings and reinvestment-return DCF",
-          "output_basis": "present_value_today",
-          "power_zones": [
-            "quality_reinvestment"
-          ],
-          "equation": "cash_t = cash_(t-1)*(1+reinvestment*incremental_ROIC); value = PV(distributable cash + terminal owner earnings)",
-          "sources": [
-            {
-              "ref": "_system/frameworks/segment_cashflow_valuation.md",
-              "locator": "Owner cash, reinvestment and reverse expectations"
-            }
-          ]
-        },
-        "comparable_ids": [],
-        "range_per_share": {
-          "low": 98.06,
-          "base": 182.2437,
-          "high": 353.4422
-        },
-        "output_basis": "present_value_today",
-        "legacy_range_per_share": null,
-        "valuation_status": "bounded_estimate",
-        "calculation_proof": {
-          "status": "valid",
-          "method_id": "owner_earnings_reinvestment_dcf",
-          "method_version": "1.0",
-          "outputs": {
-            "low": 98.06,
-            "base": 182.2437,
-            "high": 353.4422
-          },
-          "output_unit": "USD per share",
-          "traces": {
-            "low": [
-              {
-                "id": "owner_earnings",
-                "label": "Normalized owner earnings",
-                "kind": "fact",
-                "value": 2393.338,
-                "unit": "USD millions",
-                "source": {
-                  "ref": "DG/research/evidence/sec_companyfacts.json",
-                  "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0001104659-26-032325; form 10-K",
-                  "as_of": "2026-01-30",
-                  "content_sha256": "16157a14c6c91f04a8b3e89ccedfc91ee0d5ea6978f8c6ed1d25d8cfe73541cf",
-                  "source_id": "ef02cdb0250a0a7884f84ee5c2f1fde289d28dfae0a0b7cd7036e8f21fa2b70d"
-                },
-                "rationale": null
-              },
-              {
-                "id": "cash",
-                "label": "Cash",
-                "kind": "fact",
-                "value": 1353.113,
-                "unit": "USD millions",
-                "source": {
-                  "ref": "DG/research/evidence/sec_companyfacts.json",
-                  "locator": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0001104659-26-069205; form 10-Q",
-                  "as_of": "2026-05-01",
-                  "content_sha256": "16157a14c6c91f04a8b3e89ccedfc91ee0d5ea6978f8c6ed1d25d8cfe73541cf",
-                  "source_id": "778f92fe71a0c1d6991432e7370ed48be3e701c4d322a56729506c3bd84dcce3"
-                },
-                "rationale": null
-              },
-              {
-                "id": "debt",
-                "label": "Debt",
-                "kind": "fact",
-                "value": 4576.408,
-                "unit": "USD millions",
-                "source": {
-                  "ref": "DG/research/evidence/sec_companyfacts.json",
-                  "locator": "us-gaap:LongTermDebtAndCapitalLeaseObligations + LongTermDebtAndCapitalLeaseObligationsCurrent; accession 0001104659-26-069205; form 10-Q",
-                  "as_of": "2026-05-01",
-                  "content_sha256": "16157a14c6c91f04a8b3e89ccedfc91ee0d5ea6978f8c6ed1d25d8cfe73541cf",
-                  "source_id": "2986ce2abf94d0f58674920e400a2e6e9f934623c7588a66f6edb4b10ca5971f"
-                },
-                "rationale": null
-              },
-              {
-                "id": "shares_m",
-                "label": "Diluted shares",
-                "kind": "fact",
-                "value": 220.586647,
-                "unit": "million shares",
-                "source": {
-                  "ref": "DG/research/evidence/sec_companyfacts.json",
-                  "locator": "dei:EntityCommonStockSharesOutstanding; accession 0001104659-26-069205; form 10-Q",
-                  "as_of": "2026-05-29",
-                  "content_sha256": "16157a14c6c91f04a8b3e89ccedfc91ee0d5ea6978f8c6ed1d25d8cfe73541cf",
-                  "source_id": "7e251a8ee66fd731c24fb35935b305d08d3e79a2ee29b2a7eed6ca228238311e"
-                },
-                "rationale": null
-              },
-              {
-                "id": "reinvestment",
-                "label": "Reinvestment rate",
-                "kind": "judgment",
-                "value": 0.2,
-                "unit": "ratio",
-                "source": null,
-                "rationale": "Versioned initial bounds; refresh from the issuer reinvestment ledger."
-              },
-              {
-                "id": "incremental_roic",
-                "label": "Incremental after-tax ROIC",
-                "kind": "judgment",
-                "value": 0.12,
-                "unit": "ratio",
-                "source": null,
-                "rationale": "Conservative bounded starting cases pending a longer primary-source capital bridge."
-              },
-              {
-                "id": "discount_rate",
-                "label": "Discount rate",
-                "kind": "judgment",
-                "value": 0.12,
-                "unit": "ratio",
-                "source": null,
-                "rationale": "Approved risk bounds for the automated first pass."
-              },
-              {
-                "id": "terminal_multiple",
-                "label": "Terminal owner-earnings multiple",
-                "kind": "judgment",
-                "value": 12.0,
-                "unit": "multiple",
-                "source": null,
-                "rationale": "Bounded terminal economics; high case remains below a perpetual high-growth assumption."
-              },
-              {
-                "id": "growth",
-                "label": "Growth from reinvestment",
-                "kind": "calculation",
-                "value": 0.024,
-                "unit": "ratio",
-                "operation": "multiply",
-                "formula": "reinvestment × incremental_roic",
-                "substituted_formula": "0.2 × 0.12",
-                "dependencies": [
-                  "reinvestment",
-                  "incremental_roic"
-                ]
-              },
-              {
-                "id": "growth_factor",
-                "label": "growth_factor",
-                "kind": "calculation",
-                "value": 1.024,
-                "unit": "ratio",
-                "operation": "add",
-                "formula": "1 + growth",
-                "substituted_formula": "1 + 0.024",
-                "dependencies": [
-                  1,
-                  "growth"
-                ]
-              },
-              {
-                "id": "distribution_rate",
-                "label": "distribution_rate",
-                "kind": "calculation",
-                "value": 0.8,
-                "unit": "ratio",
-                "operation": "subtract",
-                "formula": "1 - reinvestment",
-                "substituted_formula": "1 - 0.2",
-                "dependencies": [
-                  1,
-                  "reinvestment"
-                ]
-              },
-              {
-                "id": "owner_earnings_y1",
-                "label": "owner_earnings_y1",
-                "kind": "calculation",
-                "value": 2450.778112,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings × growth_factor",
-                "substituted_formula": "2393.338 × 1.024",
-                "dependencies": [
-                  "owner_earnings",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y1",
-                "label": "owner_cash_y1",
-                "kind": "calculation",
-                "value": 1960.6224896,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y1 × distribution_rate",
-                "substituted_formula": "2450.7781 × 0.8",
-                "dependencies": [
-                  "owner_earnings_y1",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y2",
-                "label": "owner_earnings_y2",
-                "kind": "calculation",
-                "value": 2509.59678669,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y1 × growth_factor",
-                "substituted_formula": "2450.7781 × 1.024",
-                "dependencies": [
-                  "owner_earnings_y1",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y2",
-                "label": "owner_cash_y2",
-                "kind": "calculation",
-                "value": 2007.67742935,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y2 × distribution_rate",
-                "substituted_formula": "2509.5968 × 0.8",
-                "dependencies": [
-                  "owner_earnings_y2",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y3",
-                "label": "owner_earnings_y3",
-                "kind": "calculation",
-                "value": 2569.82710957,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y2 × growth_factor",
-                "substituted_formula": "2509.5968 × 1.024",
-                "dependencies": [
-                  "owner_earnings_y2",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y3",
-                "label": "owner_cash_y3",
-                "kind": "calculation",
-                "value": 2055.86168765,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y3 × distribution_rate",
-                "substituted_formula": "2569.8271 × 0.8",
-                "dependencies": [
-                  "owner_earnings_y3",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y4",
-                "label": "owner_earnings_y4",
-                "kind": "calculation",
-                "value": 2631.5029602,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y3 × growth_factor",
-                "substituted_formula": "2569.8271 × 1.024",
-                "dependencies": [
-                  "owner_earnings_y3",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y4",
-                "label": "owner_cash_y4",
-                "kind": "calculation",
-                "value": 2105.20236816,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y4 × distribution_rate",
-                "substituted_formula": "2631.503 × 0.8",
-                "dependencies": [
-                  "owner_earnings_y4",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y5",
-                "label": "owner_earnings_y5",
-                "kind": "calculation",
-                "value": 2694.65903124,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y4 × growth_factor",
-                "substituted_formula": "2631.503 × 1.024",
-                "dependencies": [
-                  "owner_earnings_y4",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y5",
-                "label": "owner_cash_y5",
-                "kind": "calculation",
-                "value": 2155.72722499,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y5 × distribution_rate",
-                "substituted_formula": "2694.659 × 0.8",
-                "dependencies": [
-                  "owner_earnings_y5",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y6",
-                "label": "owner_earnings_y6",
-                "kind": "calculation",
-                "value": 2759.33084799,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y5 × growth_factor",
-                "substituted_formula": "2694.659 × 1.024",
-                "dependencies": [
-                  "owner_earnings_y5",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y6",
-                "label": "owner_cash_y6",
-                "kind": "calculation",
-                "value": 2207.46467839,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y6 × distribution_rate",
-                "substituted_formula": "2759.3308 × 0.8",
-                "dependencies": [
-                  "owner_earnings_y6",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y7",
-                "label": "owner_earnings_y7",
-                "kind": "calculation",
-                "value": 2825.55478834,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y6 × growth_factor",
-                "substituted_formula": "2759.3308 × 1.024",
-                "dependencies": [
-                  "owner_earnings_y6",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y7",
-                "label": "owner_cash_y7",
-                "kind": "calculation",
-                "value": 2260.44383068,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y7 × distribution_rate",
-                "substituted_formula": "2825.5548 × 0.8",
-                "dependencies": [
-                  "owner_earnings_y7",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "cash_pv",
-                "label": "cash_pv",
-                "kind": "calculation",
-                "value": 9516.37767339,
-                "unit": "USD millions",
-                "operation": "present_value",
-                "formula": "present_value(owner_cash_y1, 1, owner_cash_y2, 2, owner_cash_y3, 3, owner_cash_y4, 4, owner_cash_y5, 5, owner_cash_y6, 6, owner_cash_y7, 7, discount_rate)",
-                "substituted_formula": "present_value(1960.6225, 1, 2007.6774, 2, 2055.8617, 3, 2105.2024, 4, 2155.7272, 5, 2207.4647, 6, 2260.4438, 7, 0.12)",
-                "dependencies": [
-                  "owner_cash_y1",
-                  1,
-                  "owner_cash_y2",
-                  2,
-                  "owner_cash_y3",
-                  3,
-                  "owner_cash_y4",
-                  4,
-                  "owner_cash_y5",
-                  5,
-                  "owner_cash_y6",
-                  6,
-                  "owner_cash_y7",
-                  7,
-                  "discount_rate"
-                ]
-              },
-              {
-                "id": "terminal_value",
-                "label": "terminal_value",
-                "kind": "calculation",
-                "value": 33906.65746013,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y7 × terminal_multiple",
-                "substituted_formula": "2825.5548 × 12",
-                "dependencies": [
-                  "owner_earnings_y7",
-                  "terminal_multiple"
-                ]
-              },
-              {
-                "id": "terminal_pv",
-                "label": "terminal_pv",
-                "kind": "calculation",
-                "value": 15337.64989679,
-                "unit": "USD millions",
-                "operation": "discount",
-                "formula": "discount(terminal_value, discount_rate, 7)",
-                "substituted_formula": "discount(33906.657, 0.12, 7)",
-                "dependencies": [
-                  "terminal_value",
-                  "discount_rate",
-                  7
-                ]
-              },
-              {
-                "id": "enterprise_value",
-                "label": "enterprise_value",
-                "kind": "calculation",
-                "value": 24854.02757018,
-                "unit": "USD millions",
-                "operation": "add",
-                "formula": "cash_pv + terminal_pv",
-                "substituted_formula": "9516.3777 + 15337.65",
-                "dependencies": [
-                  "cash_pv",
-                  "terminal_pv"
-                ]
-              },
-              {
-                "id": "plus_cash",
-                "label": "plus_cash",
-                "kind": "calculation",
-                "value": 26207.14057018,
-                "unit": "USD millions",
-                "operation": "add",
-                "formula": "enterprise_value + cash",
-                "substituted_formula": "24854.028 + 1353.113",
-                "dependencies": [
-                  "enterprise_value",
-                  "cash"
-                ]
-              },
-              {
-                "id": "equity_value",
-                "label": "equity_value",
-                "kind": "calculation",
-                "value": 21630.73257018,
-                "unit": "USD millions",
-                "operation": "subtract",
-                "formula": "plus_cash - debt",
-                "substituted_formula": "26207.141 - 4576.408",
-                "dependencies": [
-                  "plus_cash",
-                  "debt"
-                ]
-              },
-              {
-                "id": "value_per_share",
-                "label": "value_per_share",
-                "kind": "calculation",
-                "value": 98.06002704,
-                "unit": "USD per share",
-                "operation": "divide",
-                "formula": "equity_value ÷ shares_m",
-                "substituted_formula": "21630.733 ÷ 220.58665",
-                "dependencies": [
-                  "equity_value",
-                  "shares_m"
-                ]
-              }
-            ],
-            "base": [
-              {
-                "id": "owner_earnings",
-                "label": "Normalized owner earnings",
-                "kind": "fact",
-                "value": 2393.338,
-                "unit": "USD millions",
-                "source": {
-                  "ref": "DG/research/evidence/sec_companyfacts.json",
-                  "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0001104659-26-032325; form 10-K",
-                  "as_of": "2026-01-30",
-                  "content_sha256": "16157a14c6c91f04a8b3e89ccedfc91ee0d5ea6978f8c6ed1d25d8cfe73541cf",
-                  "source_id": "ef02cdb0250a0a7884f84ee5c2f1fde289d28dfae0a0b7cd7036e8f21fa2b70d"
-                },
-                "rationale": null
-              },
-              {
-                "id": "cash",
-                "label": "Cash",
-                "kind": "fact",
-                "value": 1353.113,
-                "unit": "USD millions",
-                "source": {
-                  "ref": "DG/research/evidence/sec_companyfacts.json",
-                  "locator": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0001104659-26-069205; form 10-Q",
-                  "as_of": "2026-05-01",
-                  "content_sha256": "16157a14c6c91f04a8b3e89ccedfc91ee0d5ea6978f8c6ed1d25d8cfe73541cf",
-                  "source_id": "778f92fe71a0c1d6991432e7370ed48be3e701c4d322a56729506c3bd84dcce3"
-                },
-                "rationale": null
-              },
-              {
-                "id": "debt",
-                "label": "Debt",
-                "kind": "fact",
-                "value": 4576.408,
-                "unit": "USD millions",
-                "source": {
-                  "ref": "DG/research/evidence/sec_companyfacts.json",
-                  "locator": "us-gaap:LongTermDebtAndCapitalLeaseObligations + LongTermDebtAndCapitalLeaseObligationsCurrent; accession 0001104659-26-069205; form 10-Q",
-                  "as_of": "2026-05-01",
-                  "content_sha256": "16157a14c6c91f04a8b3e89ccedfc91ee0d5ea6978f8c6ed1d25d8cfe73541cf",
-                  "source_id": "2986ce2abf94d0f58674920e400a2e6e9f934623c7588a66f6edb4b10ca5971f"
-                },
-                "rationale": null
-              },
-              {
-                "id": "shares_m",
-                "label": "Diluted shares",
-                "kind": "fact",
-                "value": 220.586647,
-                "unit": "million shares",
-                "source": {
-                  "ref": "DG/research/evidence/sec_companyfacts.json",
-                  "locator": "dei:EntityCommonStockSharesOutstanding; accession 0001104659-26-069205; form 10-Q",
-                  "as_of": "2026-05-29",
-                  "content_sha256": "16157a14c6c91f04a8b3e89ccedfc91ee0d5ea6978f8c6ed1d25d8cfe73541cf",
-                  "source_id": "7e251a8ee66fd731c24fb35935b305d08d3e79a2ee29b2a7eed6ca228238311e"
-                },
-                "rationale": null
-              },
-              {
-                "id": "reinvestment",
-                "label": "Reinvestment rate",
-                "kind": "judgment",
-                "value": 0.35,
-                "unit": "ratio",
-                "source": null,
-                "rationale": "Versioned initial bounds; refresh from the issuer reinvestment ledger."
-              },
-              {
-                "id": "incremental_roic",
-                "label": "Incremental after-tax ROIC",
-                "kind": "judgment",
-                "value": 0.18,
-                "unit": "ratio",
-                "source": null,
-                "rationale": "Conservative bounded starting cases pending a longer primary-source capital bridge."
-              },
-              {
-                "id": "discount_rate",
-                "label": "Discount rate",
-                "kind": "judgment",
-                "value": 0.1,
-                "unit": "ratio",
-                "source": null,
-                "rationale": "Approved risk bounds for the automated first pass."
-              },
-              {
-                "id": "terminal_multiple",
-                "label": "Terminal owner-earnings multiple",
-                "kind": "judgment",
-                "value": 18.0,
-                "unit": "multiple",
-                "source": null,
-                "rationale": "Bounded terminal economics; high case remains below a perpetual high-growth assumption."
-              },
-              {
-                "id": "growth",
-                "label": "Growth from reinvestment",
-                "kind": "calculation",
-                "value": 0.063,
-                "unit": "ratio",
-                "operation": "multiply",
-                "formula": "reinvestment × incremental_roic",
-                "substituted_formula": "0.35 × 0.18",
-                "dependencies": [
-                  "reinvestment",
-                  "incremental_roic"
-                ]
-              },
-              {
-                "id": "growth_factor",
-                "label": "growth_factor",
-                "kind": "calculation",
-                "value": 1.063,
-                "unit": "ratio",
-                "operation": "add",
-                "formula": "1 + growth",
-                "substituted_formula": "1 + 0.063",
-                "dependencies": [
-                  1,
-                  "growth"
-                ]
-              },
-              {
-                "id": "distribution_rate",
-                "label": "distribution_rate",
-                "kind": "calculation",
-                "value": 0.65,
-                "unit": "ratio",
-                "operation": "subtract",
-                "formula": "1 - reinvestment",
-                "substituted_formula": "1 - 0.35",
-                "dependencies": [
-                  1,
-                  "reinvestment"
-                ]
-              },
-              {
-                "id": "owner_earnings_y1",
-                "label": "owner_earnings_y1",
-                "kind": "calculation",
-                "value": 2544.118294,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings × growth_factor",
-                "substituted_formula": "2393.338 × 1.063",
-                "dependencies": [
-                  "owner_earnings",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y1",
-                "label": "owner_cash_y1",
-                "kind": "calculation",
-                "value": 1653.6768911,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y1 × distribution_rate",
-                "substituted_formula": "2544.1183 × 0.65",
-                "dependencies": [
-                  "owner_earnings_y1",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y2",
-                "label": "owner_earnings_y2",
-                "kind": "calculation",
-                "value": 2704.39774652,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y1 × growth_factor",
-                "substituted_formula": "2544.1183 × 1.063",
-                "dependencies": [
-                  "owner_earnings_y1",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y2",
-                "label": "owner_cash_y2",
-                "kind": "calculation",
-                "value": 1757.85853524,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y2 × distribution_rate",
-                "substituted_formula": "2704.3977 × 0.65",
-                "dependencies": [
-                  "owner_earnings_y2",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y3",
-                "label": "owner_earnings_y3",
-                "kind": "calculation",
-                "value": 2874.77480455,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y2 × growth_factor",
-                "substituted_formula": "2704.3977 × 1.063",
-                "dependencies": [
-                  "owner_earnings_y2",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y3",
-                "label": "owner_cash_y3",
-                "kind": "calculation",
-                "value": 1868.60362296,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y3 × distribution_rate",
-                "substituted_formula": "2874.7748 × 0.65",
-                "dependencies": [
-                  "owner_earnings_y3",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y4",
-                "label": "owner_earnings_y4",
-                "kind": "calculation",
-                "value": 3055.88561724,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y3 × growth_factor",
-                "substituted_formula": "2874.7748 × 1.063",
-                "dependencies": [
-                  "owner_earnings_y3",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y4",
-                "label": "owner_cash_y4",
-                "kind": "calculation",
-                "value": 1986.32565121,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y4 × distribution_rate",
-                "substituted_formula": "3055.8856 × 0.65",
-                "dependencies": [
-                  "owner_earnings_y4",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y5",
-                "label": "owner_earnings_y5",
-                "kind": "calculation",
-                "value": 3248.40641113,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y4 × growth_factor",
-                "substituted_formula": "3055.8856 × 1.063",
-                "dependencies": [
-                  "owner_earnings_y4",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y5",
-                "label": "owner_cash_y5",
-                "kind": "calculation",
-                "value": 2111.46416723,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y5 × distribution_rate",
-                "substituted_formula": "3248.4064 × 0.65",
-                "dependencies": [
-                  "owner_earnings_y5",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y6",
-                "label": "owner_earnings_y6",
-                "kind": "calculation",
-                "value": 3453.05601503,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y5 × growth_factor",
-                "substituted_formula": "3248.4064 × 1.063",
-                "dependencies": [
-                  "owner_earnings_y5",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y6",
-                "label": "owner_cash_y6",
-                "kind": "calculation",
-                "value": 2244.48640977,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y6 × distribution_rate",
-                "substituted_formula": "3453.056 × 0.65",
-                "dependencies": [
-                  "owner_earnings_y6",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y7",
-                "label": "owner_earnings_y7",
-                "kind": "calculation",
-                "value": 3670.59854397,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y6 × growth_factor",
-                "substituted_formula": "3453.056 × 1.063",
-                "dependencies": [
-                  "owner_earnings_y6",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y7",
-                "label": "owner_cash_y7",
-                "kind": "calculation",
-                "value": 2385.88905358,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y7 × distribution_rate",
-                "substituted_formula": "3670.5985 × 0.65",
-                "dependencies": [
-                  "owner_earnings_y7",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "cash_pv",
-                "label": "cash_pv",
-                "kind": "calculation",
-                "value": 9519.06050872,
-                "unit": "USD millions",
-                "operation": "present_value",
-                "formula": "present_value(owner_cash_y1, 1, owner_cash_y2, 2, owner_cash_y3, 3, owner_cash_y4, 4, owner_cash_y5, 5, owner_cash_y6, 6, owner_cash_y7, 7, discount_rate)",
-                "substituted_formula": "present_value(1653.6769, 1, 1757.8585, 2, 1868.6036, 3, 1986.3257, 4, 2111.4642, 5, 2244.4864, 6, 2385.8891, 7, 0.1)",
-                "dependencies": [
-                  "owner_cash_y1",
-                  1,
-                  "owner_cash_y2",
-                  2,
-                  "owner_cash_y3",
-                  3,
-                  "owner_cash_y4",
-                  4,
-                  "owner_cash_y5",
-                  5,
-                  "owner_cash_y6",
-                  6,
-                  "owner_cash_y7",
-                  7,
-                  "discount_rate"
-                ]
-              },
-              {
-                "id": "terminal_value",
-                "label": "terminal_value",
-                "kind": "calculation",
-                "value": 66070.77379152,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y7 × terminal_multiple",
-                "substituted_formula": "3670.5985 × 18",
-                "dependencies": [
-                  "owner_earnings_y7",
-                  "terminal_multiple"
-                ]
-              },
-              {
-                "id": "terminal_pv",
-                "label": "terminal_pv",
-                "kind": "calculation",
-                "value": 33904.7539489,
-                "unit": "USD millions",
-                "operation": "discount",
-                "formula": "discount(terminal_value, discount_rate, 7)",
-                "substituted_formula": "discount(66070.774, 0.1, 7)",
-                "dependencies": [
-                  "terminal_value",
-                  "discount_rate",
-                  7
-                ]
-              },
-              {
-                "id": "enterprise_value",
-                "label": "enterprise_value",
-                "kind": "calculation",
-                "value": 43423.81445762,
-                "unit": "USD millions",
-                "operation": "add",
-                "formula": "cash_pv + terminal_pv",
-                "substituted_formula": "9519.0605 + 33904.754",
-                "dependencies": [
-                  "cash_pv",
-                  "terminal_pv"
-                ]
-              },
-              {
-                "id": "plus_cash",
-                "label": "plus_cash",
-                "kind": "calculation",
-                "value": 44776.92745762,
-                "unit": "USD millions",
-                "operation": "add",
-                "formula": "enterprise_value + cash",
-                "substituted_formula": "43423.814 + 1353.113",
-                "dependencies": [
-                  "enterprise_value",
-                  "cash"
-                ]
-              },
-              {
-                "id": "equity_value",
-                "label": "equity_value",
-                "kind": "calculation",
-                "value": 40200.51945762,
-                "unit": "USD millions",
-                "operation": "subtract",
-                "formula": "plus_cash - debt",
-                "substituted_formula": "44776.927 - 4576.408",
-                "dependencies": [
-                  "plus_cash",
-                  "debt"
-                ]
-              },
-              {
-                "id": "value_per_share",
-                "label": "value_per_share",
-                "kind": "calculation",
-                "value": 182.24366708,
-                "unit": "USD per share",
-                "operation": "divide",
-                "formula": "equity_value ÷ shares_m",
-                "substituted_formula": "40200.519 ÷ 220.58665",
-                "dependencies": [
-                  "equity_value",
-                  "shares_m"
-                ]
-              }
-            ],
-            "high": [
-              {
-                "id": "owner_earnings",
-                "label": "Normalized owner earnings",
-                "kind": "fact",
-                "value": 2393.338,
-                "unit": "USD millions",
-                "source": {
-                  "ref": "DG/research/evidence/sec_companyfacts.json",
-                  "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0001104659-26-032325; form 10-K",
-                  "as_of": "2026-01-30",
-                  "content_sha256": "16157a14c6c91f04a8b3e89ccedfc91ee0d5ea6978f8c6ed1d25d8cfe73541cf",
-                  "source_id": "ef02cdb0250a0a7884f84ee5c2f1fde289d28dfae0a0b7cd7036e8f21fa2b70d"
-                },
-                "rationale": null
-              },
-              {
-                "id": "cash",
-                "label": "Cash",
-                "kind": "fact",
-                "value": 1353.113,
-                "unit": "USD millions",
-                "source": {
-                  "ref": "DG/research/evidence/sec_companyfacts.json",
-                  "locator": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0001104659-26-069205; form 10-Q",
-                  "as_of": "2026-05-01",
-                  "content_sha256": "16157a14c6c91f04a8b3e89ccedfc91ee0d5ea6978f8c6ed1d25d8cfe73541cf",
-                  "source_id": "778f92fe71a0c1d6991432e7370ed48be3e701c4d322a56729506c3bd84dcce3"
-                },
-                "rationale": null
-              },
-              {
-                "id": "debt",
-                "label": "Debt",
-                "kind": "fact",
-                "value": 4576.408,
-                "unit": "USD millions",
-                "source": {
-                  "ref": "DG/research/evidence/sec_companyfacts.json",
-                  "locator": "us-gaap:LongTermDebtAndCapitalLeaseObligations + LongTermDebtAndCapitalLeaseObligationsCurrent; accession 0001104659-26-069205; form 10-Q",
-                  "as_of": "2026-05-01",
-                  "content_sha256": "16157a14c6c91f04a8b3e89ccedfc91ee0d5ea6978f8c6ed1d25d8cfe73541cf",
-                  "source_id": "2986ce2abf94d0f58674920e400a2e6e9f934623c7588a66f6edb4b10ca5971f"
-                },
-                "rationale": null
-              },
-              {
-                "id": "shares_m",
-                "label": "Diluted shares",
-                "kind": "fact",
-                "value": 220.586647,
-                "unit": "million shares",
-                "source": {
-                  "ref": "DG/research/evidence/sec_companyfacts.json",
-                  "locator": "dei:EntityCommonStockSharesOutstanding; accession 0001104659-26-069205; form 10-Q",
-                  "as_of": "2026-05-29",
-                  "content_sha256": "16157a14c6c91f04a8b3e89ccedfc91ee0d5ea6978f8c6ed1d25d8cfe73541cf",
-                  "source_id": "7e251a8ee66fd731c24fb35935b305d08d3e79a2ee29b2a7eed6ca228238311e"
-                },
-                "rationale": null
-              },
-              {
-                "id": "reinvestment",
-                "label": "Reinvestment rate",
-                "kind": "judgment",
-                "value": 0.5,
-                "unit": "ratio",
-                "source": null,
-                "rationale": "Versioned initial bounds; refresh from the issuer reinvestment ledger."
-              },
-              {
-                "id": "incremental_roic",
-                "label": "Incremental after-tax ROIC",
-                "kind": "judgment",
-                "value": 0.25,
-                "unit": "ratio",
-                "source": null,
-                "rationale": "Conservative bounded starting cases pending a longer primary-source capital bridge."
-              },
-              {
-                "id": "discount_rate",
-                "label": "Discount rate",
-                "kind": "judgment",
-                "value": 0.09,
-                "unit": "ratio",
-                "source": null,
-                "rationale": "Approved risk bounds for the automated first pass."
-              },
-              {
-                "id": "terminal_multiple",
-                "label": "Terminal owner-earnings multiple",
-                "kind": "judgment",
-                "value": 24.0,
-                "unit": "multiple",
-                "source": null,
-                "rationale": "Bounded terminal economics; high case remains below a perpetual high-growth assumption."
-              },
-              {
-                "id": "growth",
-                "label": "Growth from reinvestment",
-                "kind": "calculation",
-                "value": 0.125,
-                "unit": "ratio",
-                "operation": "multiply",
-                "formula": "reinvestment × incremental_roic",
-                "substituted_formula": "0.5 × 0.25",
-                "dependencies": [
-                  "reinvestment",
-                  "incremental_roic"
-                ]
-              },
-              {
-                "id": "growth_factor",
-                "label": "growth_factor",
-                "kind": "calculation",
-                "value": 1.125,
-                "unit": "ratio",
-                "operation": "add",
-                "formula": "1 + growth",
-                "substituted_formula": "1 + 0.125",
-                "dependencies": [
-                  1,
-                  "growth"
-                ]
-              },
-              {
-                "id": "distribution_rate",
-                "label": "distribution_rate",
-                "kind": "calculation",
-                "value": 0.5,
-                "unit": "ratio",
-                "operation": "subtract",
-                "formula": "1 - reinvestment",
-                "substituted_formula": "1 - 0.5",
-                "dependencies": [
-                  1,
-                  "reinvestment"
-                ]
-              },
-              {
-                "id": "owner_earnings_y1",
-                "label": "owner_earnings_y1",
-                "kind": "calculation",
-                "value": 2692.50525,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings × growth_factor",
-                "substituted_formula": "2393.338 × 1.125",
-                "dependencies": [
-                  "owner_earnings",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y1",
-                "label": "owner_cash_y1",
-                "kind": "calculation",
-                "value": 1346.252625,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y1 × distribution_rate",
-                "substituted_formula": "2692.5052 × 0.5",
-                "dependencies": [
-                  "owner_earnings_y1",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y2",
-                "label": "owner_earnings_y2",
-                "kind": "calculation",
-                "value": 3029.06840625,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y1 × growth_factor",
-                "substituted_formula": "2692.5052 × 1.125",
-                "dependencies": [
-                  "owner_earnings_y1",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y2",
-                "label": "owner_cash_y2",
-                "kind": "calculation",
-                "value": 1514.53420312,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y2 × distribution_rate",
-                "substituted_formula": "3029.0684 × 0.5",
-                "dependencies": [
-                  "owner_earnings_y2",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y3",
-                "label": "owner_earnings_y3",
-                "kind": "calculation",
-                "value": 3407.70195703,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y2 × growth_factor",
-                "substituted_formula": "3029.0684 × 1.125",
-                "dependencies": [
-                  "owner_earnings_y2",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y3",
-                "label": "owner_cash_y3",
-                "kind": "calculation",
-                "value": 1703.85097852,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y3 × distribution_rate",
-                "substituted_formula": "3407.702 × 0.5",
-                "dependencies": [
-                  "owner_earnings_y3",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y4",
-                "label": "owner_earnings_y4",
-                "kind": "calculation",
-                "value": 3833.66470166,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y3 × growth_factor",
-                "substituted_formula": "3407.702 × 1.125",
-                "dependencies": [
-                  "owner_earnings_y3",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y4",
-                "label": "owner_cash_y4",
-                "kind": "calculation",
-                "value": 1916.83235083,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y4 × distribution_rate",
-                "substituted_formula": "3833.6647 × 0.5",
-                "dependencies": [
-                  "owner_earnings_y4",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y5",
-                "label": "owner_earnings_y5",
-                "kind": "calculation",
-                "value": 4312.87278937,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y4 × growth_factor",
-                "substituted_formula": "3833.6647 × 1.125",
-                "dependencies": [
-                  "owner_earnings_y4",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y5",
-                "label": "owner_cash_y5",
-                "kind": "calculation",
-                "value": 2156.43639468,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y5 × distribution_rate",
-                "substituted_formula": "4312.8728 × 0.5",
-                "dependencies": [
-                  "owner_earnings_y5",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y6",
-                "label": "owner_earnings_y6",
-                "kind": "calculation",
-                "value": 4851.98188804,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y5 × growth_factor",
-                "substituted_formula": "4312.8728 × 1.125",
-                "dependencies": [
-                  "owner_earnings_y5",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y6",
-                "label": "owner_cash_y6",
-                "kind": "calculation",
-                "value": 2425.99094402,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y6 × distribution_rate",
-                "substituted_formula": "4851.9819 × 0.5",
-                "dependencies": [
-                  "owner_earnings_y6",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "owner_earnings_y7",
-                "label": "owner_earnings_y7",
-                "kind": "calculation",
-                "value": 5458.47962404,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y6 × growth_factor",
-                "substituted_formula": "4851.9819 × 1.125",
-                "dependencies": [
-                  "owner_earnings_y6",
-                  "growth_factor"
-                ]
-              },
-              {
-                "id": "owner_cash_y7",
-                "label": "owner_cash_y7",
-                "kind": "calculation",
-                "value": 2729.23981202,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y7 × distribution_rate",
-                "substituted_formula": "5458.4796 × 0.5",
-                "dependencies": [
-                  "owner_earnings_y7",
-                  "distribution_rate"
-                ]
-              },
-              {
-                "id": "cash_pv",
-                "label": "cash_pv",
-                "kind": "calculation",
-                "value": 9524.52770032,
-                "unit": "USD millions",
-                "operation": "present_value",
-                "formula": "present_value(owner_cash_y1, 1, owner_cash_y2, 2, owner_cash_y3, 3, owner_cash_y4, 4, owner_cash_y5, 5, owner_cash_y6, 6, owner_cash_y7, 7, discount_rate)",
-                "substituted_formula": "present_value(1346.2526, 1, 1514.5342, 2, 1703.851, 3, 1916.8324, 4, 2156.4364, 5, 2425.9909, 6, 2729.2398, 7, 0.09)",
-                "dependencies": [
-                  "owner_cash_y1",
-                  1,
-                  "owner_cash_y2",
-                  2,
-                  "owner_cash_y3",
-                  3,
-                  "owner_cash_y4",
-                  4,
-                  "owner_cash_y5",
-                  5,
-                  "owner_cash_y6",
-                  6,
-                  "owner_cash_y7",
-                  7,
-                  "discount_rate"
-                ]
-              },
-              {
-                "id": "terminal_value",
-                "label": "terminal_value",
-                "kind": "calculation",
-                "value": 131003.51097704,
-                "unit": "USD millions",
-                "operation": "multiply",
-                "formula": "owner_earnings_y7 × terminal_multiple",
-                "substituted_formula": "5458.4796 × 24",
-                "dependencies": [
-                  "owner_earnings_y7",
-                  "terminal_multiple"
-                ]
-              },
-              {
-                "id": "terminal_pv",
-                "label": "terminal_pv",
-                "kind": "calculation",
-                "value": 71663.40669915,
-                "unit": "USD millions",
-                "operation": "discount",
-                "formula": "discount(terminal_value, discount_rate, 7)",
-                "substituted_formula": "discount(131003.51, 0.09, 7)",
-                "dependencies": [
-                  "terminal_value",
-                  "discount_rate",
-                  7
-                ]
-              },
-              {
-                "id": "enterprise_value",
-                "label": "enterprise_value",
-                "kind": "calculation",
-                "value": 81187.93439947,
-                "unit": "USD millions",
-                "operation": "add",
-                "formula": "cash_pv + terminal_pv",
-                "substituted_formula": "9524.5277 + 71663.407",
-                "dependencies": [
-                  "cash_pv",
-                  "terminal_pv"
-                ]
-              },
-              {
-                "id": "plus_cash",
-                "label": "plus_cash",
-                "kind": "calculation",
-                "value": 82541.04739947,
-                "unit": "USD millions",
-                "operation": "add",
-                "formula": "enterprise_value + cash",
-                "substituted_formula": "81187.934 + 1353.113",
-                "dependencies": [
-                  "enterprise_value",
-                  "cash"
-                ]
-              },
-              {
-                "id": "equity_value",
-                "label": "equity_value",
-                "kind": "calculation",
-                "value": 77964.63939947,
-                "unit": "USD millions",
-                "operation": "subtract",
-                "formula": "plus_cash - debt",
-                "substituted_formula": "82541.047 - 4576.408",
-                "dependencies": [
-                  "plus_cash",
-                  "debt"
-                ]
-              },
-              {
-                "id": "value_per_share",
-                "label": "value_per_share",
-                "kind": "calculation",
-                "value": 353.44224349,
-                "unit": "USD per share",
-                "operation": "divide",
-                "formula": "equity_value ÷ shares_m",
-                "substituted_formula": "77964.639 ÷ 220.58665",
-                "dependencies": [
-                  "equity_value",
-                  "shares_m"
-                ]
-              }
-            ]
-          },
-          "source_lineage": [
-            {
-              "node_id": "owner_earnings",
-              "ref": "DG/research/evidence/sec_companyfacts.json",
-              "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0001104659-26-032325; form 10-K",
-              "as_of": "2026-01-30",
-              "content_sha256": "16157a14c6c91f04a8b3e89ccedfc91ee0d5ea6978f8c6ed1d25d8cfe73541cf",
-              "source_id": "ef02cdb0250a0a7884f84ee5c2f1fde289d28dfae0a0b7cd7036e8f21fa2b70d"
-            },
-            {
-              "node_id": "cash",
-              "ref": "DG/research/evidence/sec_companyfacts.json",
-              "locator": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0001104659-26-069205; form 10-Q",
-              "as_of": "2026-05-01",
-              "content_sha256": "16157a14c6c91f04a8b3e89ccedfc91ee0d5ea6978f8c6ed1d25d8cfe73541cf",
-              "source_id": "778f92fe71a0c1d6991432e7370ed48be3e701c4d322a56729506c3bd84dcce3"
-            },
-            {
-              "node_id": "debt",
-              "ref": "DG/research/evidence/sec_companyfacts.json",
-              "locator": "us-gaap:LongTermDebtAndCapitalLeaseObligations + LongTermDebtAndCapitalLeaseObligationsCurrent; accession 0001104659-26-069205; form 10-Q",
-              "as_of": "2026-05-01",
-              "content_sha256": "16157a14c6c91f04a8b3e89ccedfc91ee0d5ea6978f8c6ed1d25d8cfe73541cf",
-              "source_id": "2986ce2abf94d0f58674920e400a2e6e9f934623c7588a66f6edb4b10ca5971f"
-            },
-            {
-              "node_id": "shares_m",
-              "ref": "DG/research/evidence/sec_companyfacts.json",
-              "locator": "dei:EntityCommonStockSharesOutstanding; accession 0001104659-26-069205; form 10-Q",
-              "as_of": "2026-05-29",
-              "content_sha256": "16157a14c6c91f04a8b3e89ccedfc91ee0d5ea6978f8c6ed1d25d8cfe73541cf",
-              "source_id": "7e251a8ee66fd731c24fb35935b305d08d3e79a2ee29b2a7eed6ca228238311e"
-            }
-          ],
-          "checks": {
-            "passed": true,
-            "errors": []
-          },
-          "proof_hash": "79cfe993dce7cc472afb99dc08aaea531f59a77f33b8bfdef57ed06257d0b458"
-        },
-        "evidence_tier": "primary_derived",
-        "evidence_level": "primary_derived",
-        "evidence": "Source-locked filing facts plus explicitly bounded versioned judgments.",
-        "scenario_assumptions": null,
-        "probability_and_timing": null,
-        "tax_and_realization_adjustments": null,
-        "falsifier": "Owner earnings, incremental returns, or reinvestment runway fall below the low-case bridge.",
-        "overlap_key": "entire_security",
-        "assumption_type": "judgment"
-      },
-      "acceptance_tests": [
-        "target period is not observable at registration",
-        "historical adapter replay passes",
-        "threshold is economically material",
-        "independent reviewer approves"
-      ],
-      "state": "queued",
-      "attempts": 0,
-      "lease_owner": null,
-      "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "24b7b7c2b5207b5a6cdad639",
@@ -3036,7 +1566,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "36237711e516db592accf8da",
@@ -4504,7 +3034,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "3c1b37e86a147fd95fd65a70",
@@ -5972,7 +4502,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "3f1734216b1f87e2002cf709",
@@ -7440,7 +5970,241 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
+    },
+    {
+      "work_id": "3f4fc5b96d409d5746932d4d",
+      "task_type": "author_forecast",
+      "ticker": "AMZN",
+      "component_id": "cycle_reserve",
+      "component_fingerprint": "f28ff758d6e6186b376f81c78ab2474552b814134ebbc7e56d1ddd73f5a0c180",
+      "contract_hash": "301cf8386d41c4ed8aa9f3e77e7fcd9fbbb7e095ea3944f77078cc8fb1bbd2fb",
+      "method_id": "midcycle_capacity_value",
+      "power_zone": "capital_cycle",
+      "metric_definition_id": "normalized_owner_earnings_ttm_m_v2",
+      "priority": 75,
+      "source_preflight_candidate": true,
+      "reason": "first_route_cohort_deficit",
+      "source_ref": "AMZN/research/valuation_contract.json",
+      "frozen_component": {
+        "component_id": "cycle_reserve",
+        "label": "Capex intensity and competition reserve",
+        "category": "liability_or_reserve",
+        "treatment": "additive",
+        "included_in_component_id": null,
+        "ownership_claim": "Capex intensity and competition reserve",
+        "ownership_percentage": 1.0,
+        "quantity": {
+          "value": 1,
+          "unit": "per-share economic claim"
+        },
+        "method": "midcycle_capacity_value",
+        "method_version": "1.0",
+        "method_provenance": {
+          "method_id": "midcycle_capacity_value",
+          "version": "1.0",
+          "label": "Capital-cycle normalized capacity value",
+          "output_basis": "present_value_today",
+          "power_zones": [
+            "capital_cycle"
+          ],
+          "equation": "equity = ((capacity*utilization*revenue_per_unit*margin - maintenance_capex)*(1-tax))*multiple - net_debt - downcycle_reserve",
+          "sources": [
+            {
+              "ref": "_system/frameworks/power_zones.json",
+              "locator": "capital_cycle profile"
+            }
+          ]
+        },
+        "comparable_ids": [],
+        "range_per_share": {
+          "low": -60.0,
+          "base": -20.0,
+          "high": -5.0
+        },
+        "output_basis": "present_value_today",
+        "legacy_range_per_share": {
+          "low": -60.0,
+          "base": -20.0,
+          "high": -5.0
+        },
+        "valuation_status": "bounded_estimate",
+        "calculation_proof": {
+          "status": "valid",
+          "method_id": "midcycle_capacity_value",
+          "method_version": "1.0",
+          "outputs": {
+            "low": -60.0,
+            "base": -20.0,
+            "high": -5.0
+          },
+          "output_unit": "USD_per_share",
+          "traces": {
+            "low": [
+              {
+                "id": "price_per_share",
+                "label": "Market price per share",
+                "kind": "fact",
+                "value": 249.99,
+                "unit": "USD_per_share",
+                "source": {
+                  "ref": "AMZN/research/valuation.json",
+                  "locator": "inputs.price",
+                  "as_of": "2026-07-25",
+                  "content_sha256": "b5f3c0f383235e35ef3f0f3cd6400e5b072d56e7e26fa3c34e654a8440724c4e",
+                  "source_id": "421cacd42b893aad0ddc5aa7dbc9b9401b0f5c2506a9d0c370ed521737317db2"
+                },
+                "rationale": null
+              },
+              {
+                "id": "normalized_owner_cash",
+                "label": "Normalized owner cash per share",
+                "kind": "fact",
+                "value": 5.35,
+                "unit": "USD_per_share",
+                "source": {
+                  "ref": "AMZN/investor-documents/sec-edgar/10-K_20260206_rpt20251231_acc0001018724_26_000004.htm",
+                  "locator": "Q1-26 TTM OCF \\.5B less normalized capex ~\\ / ~10.95B diluted shares (valuation.json)",
+                  "as_of": "2025-12-31",
+                  "source_id": "3f3f261719defbb23392f677704105e6f6cc4b06380c9f5eaf99ed55cf6342af"
+                },
+                "rationale": null
+              },
+              {
+                "id": "cycle_reserve_per_share",
+                "label": "Capex intensity and competition reserve per share",
+                "kind": "judgment",
+                "value": -60.0,
+                "unit": "USD_per_share",
+                "source": null,
+                "rationale": "Negative reserve for prolonged AI capex and retail competition."
+              }
+            ],
+            "base": [
+              {
+                "id": "price_per_share",
+                "label": "Market price per share",
+                "kind": "fact",
+                "value": 249.99,
+                "unit": "USD_per_share",
+                "source": {
+                  "ref": "AMZN/research/valuation.json",
+                  "locator": "inputs.price",
+                  "as_of": "2026-07-25",
+                  "content_sha256": "b5f3c0f383235e35ef3f0f3cd6400e5b072d56e7e26fa3c34e654a8440724c4e",
+                  "source_id": "421cacd42b893aad0ddc5aa7dbc9b9401b0f5c2506a9d0c370ed521737317db2"
+                },
+                "rationale": null
+              },
+              {
+                "id": "normalized_owner_cash",
+                "label": "Normalized owner cash per share",
+                "kind": "fact",
+                "value": 5.35,
+                "unit": "USD_per_share",
+                "source": {
+                  "ref": "AMZN/investor-documents/sec-edgar/10-K_20260206_rpt20251231_acc0001018724_26_000004.htm",
+                  "locator": "Q1-26 TTM OCF \\.5B less normalized capex ~\\ / ~10.95B diluted shares (valuation.json)",
+                  "as_of": "2025-12-31",
+                  "source_id": "3f3f261719defbb23392f677704105e6f6cc4b06380c9f5eaf99ed55cf6342af"
+                },
+                "rationale": null
+              },
+              {
+                "id": "cycle_reserve_per_share",
+                "label": "Capex intensity and competition reserve per share",
+                "kind": "judgment",
+                "value": -20.0,
+                "unit": "USD_per_share",
+                "source": null,
+                "rationale": "Negative reserve for prolonged AI capex and retail competition."
+              }
+            ],
+            "high": [
+              {
+                "id": "price_per_share",
+                "label": "Market price per share",
+                "kind": "fact",
+                "value": 249.99,
+                "unit": "USD_per_share",
+                "source": {
+                  "ref": "AMZN/research/valuation.json",
+                  "locator": "inputs.price",
+                  "as_of": "2026-07-25",
+                  "content_sha256": "b5f3c0f383235e35ef3f0f3cd6400e5b072d56e7e26fa3c34e654a8440724c4e",
+                  "source_id": "421cacd42b893aad0ddc5aa7dbc9b9401b0f5c2506a9d0c370ed521737317db2"
+                },
+                "rationale": null
+              },
+              {
+                "id": "normalized_owner_cash",
+                "label": "Normalized owner cash per share",
+                "kind": "fact",
+                "value": 5.35,
+                "unit": "USD_per_share",
+                "source": {
+                  "ref": "AMZN/investor-documents/sec-edgar/10-K_20260206_rpt20251231_acc0001018724_26_000004.htm",
+                  "locator": "Q1-26 TTM OCF \\.5B less normalized capex ~\\ / ~10.95B diluted shares (valuation.json)",
+                  "as_of": "2025-12-31",
+                  "source_id": "3f3f261719defbb23392f677704105e6f6cc4b06380c9f5eaf99ed55cf6342af"
+                },
+                "rationale": null
+              },
+              {
+                "id": "cycle_reserve_per_share",
+                "label": "Capex intensity and competition reserve per share",
+                "kind": "judgment",
+                "value": -5.0,
+                "unit": "USD_per_share",
+                "source": null,
+                "rationale": "Negative reserve for prolonged AI capex and retail competition."
+              }
+            ]
+          },
+          "source_lineage": [
+            {
+              "node_id": "price_per_share",
+              "ref": "AMZN/research/valuation.json",
+              "locator": "inputs.price",
+              "as_of": "2026-07-25",
+              "content_sha256": "b5f3c0f383235e35ef3f0f3cd6400e5b072d56e7e26fa3c34e654a8440724c4e",
+              "source_id": "421cacd42b893aad0ddc5aa7dbc9b9401b0f5c2506a9d0c370ed521737317db2"
+            },
+            {
+              "node_id": "normalized_owner_cash",
+              "ref": "AMZN/investor-documents/sec-edgar/10-K_20260206_rpt20251231_acc0001018724_26_000004.htm",
+              "locator": "Q1-26 TTM OCF \\.5B less normalized capex ~\\ / ~10.95B diluted shares (valuation.json)",
+              "as_of": "2025-12-31",
+              "source_id": "3f3f261719defbb23392f677704105e6f6cc4b06380c9f5eaf99ed55cf6342af"
+            }
+          ],
+          "checks": {
+            "passed": true,
+            "errors": []
+          },
+          "proof_hash": "2730b67b2092f0984fad5b6736028a0bb2c869bc72f6f2e0f16a16b124dedf6a"
+        },
+        "evidence_tier": "primary_derived",
+        "evidence_level": "primary_derived",
+        "evidence": "Primary bridge from AMZN/investor-documents/sec-edgar/10-K_20260206_rpt20251231_acc0001018724_26_000004.htm; component schedule reconciled 2026-07-25.",
+        "scenario_assumptions": "Filing-grounded schedule 2026-07-25",
+        "probability_and_timing": null,
+        "tax_and_realization_adjustments": "Non-overlapping overlap key.",
+        "falsifier": "Primary evidence shows owner cash or capital structure materially worse than low case.",
+        "overlap_key": "cycle_reserve",
+        "assumption_type": "judgment"
+      },
+      "acceptance_tests": [
+        "target period is not observable at registration",
+        "historical adapter replay passes",
+        "threshold is economically material",
+        "independent reviewer approves"
+      ],
+      "state": "queued",
+      "attempts": 0,
+      "lease_owner": null,
+      "lease_expires_at": null,
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "400db24fb89a61d194e16b12",
@@ -8908,7 +7672,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "445169c2fce29c39186ff32f",
@@ -10376,7 +9140,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "54143767b4d17d5b8da17f86",
@@ -11798,7 +10562,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "5924ed7d5e7639f73de7c95c",
@@ -11806,7 +10570,7 @@
       "ticker": "DGX",
       "component_id": "operating_business_and_net_assets",
       "component_fingerprint": "e23154de4fb61910384d93918b646179157b352dabce949021f6f265e2689161",
-      "contract_hash": "7ed5f2f16177707b0134eadd4b74c59e052a3fb8582bb38bd9eecd5b33004647",
+      "contract_hash": "0f29339f40f814b443df94f8d10a6ead533e405d368f0c3037c4f28111956c90",
       "method_id": "owner_earnings_reinvestment_dcf",
       "power_zone": "quality_reinvestment",
       "metric_definition_id": "normalized_owner_earnings_ttm_m_v2",
@@ -13266,7 +12030,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "6139cdd8d74e5b8fac2941be",
@@ -14734,7 +13498,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "64c76c0fee2ded06165d288c",
@@ -16205,7 +14969,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "67ffb12cb0d944b8211485f9",
@@ -17673,7 +16437,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "6ee369ead51f788215dadaab",
@@ -19141,7 +17905,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "7cfc6d992bd7837a6a5d94a8",
@@ -20609,7 +19373,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "83321f0cdb2bbc607d3e13bc",
@@ -22077,7 +20841,1475 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
+    },
+    {
+      "work_id": "8a4640fb22384d203237b508",
+      "task_type": "author_forecast",
+      "ticker": "DHR",
+      "component_id": "operating_business_and_net_assets",
+      "component_fingerprint": "94abc589a8e931c4871735babb9cfed859166f896a455ee4ad26751a77d1ee9f",
+      "contract_hash": "7cbffa9a3deb1b77d82dc989ad0f441ce8e0ef209356e7a718905d6c1a1477f9",
+      "method_id": "owner_earnings_reinvestment_dcf",
+      "power_zone": "quality_reinvestment",
+      "metric_definition_id": "normalized_owner_earnings_ttm_m_v2",
+      "priority": 75,
+      "source_preflight_candidate": true,
+      "reason": "first_route_cohort_deficit",
+      "source_ref": "DHR/research/valuation_contract.json",
+      "frozen_component": {
+        "component_id": "operating_business_and_net_assets",
+        "label": "Danaher installed-base, consumables, and diagnostics owner earnings",
+        "category": "operating_business",
+        "treatment": "additive",
+        "included_in_component_id": null,
+        "ownership_claim": "Danaher installed-base, consumables, and diagnostics owner earnings",
+        "ownership_percentage": 1.0,
+        "quantity": null,
+        "method": "owner_earnings_reinvestment_dcf",
+        "method_version": "1.0",
+        "method_provenance": {
+          "method_id": "owner_earnings_reinvestment_dcf",
+          "version": "1.0",
+          "label": "Owner earnings and reinvestment-return DCF",
+          "output_basis": "present_value_today",
+          "power_zones": [
+            "quality_reinvestment"
+          ],
+          "equation": "cash_t = cash_(t-1)*(1+reinvestment*incremental_ROIC); value = PV(distributable cash + terminal owner earnings)",
+          "sources": [
+            {
+              "ref": "_system/frameworks/segment_cashflow_valuation.md",
+              "locator": "Owner cash, reinvestment and reverse expectations"
+            }
+          ]
+        },
+        "comparable_ids": [],
+        "range_per_share": {
+          "low": 79.2235,
+          "base": 141.3939,
+          "high": 228.0802
+        },
+        "output_basis": "present_value_today",
+        "legacy_range_per_share": null,
+        "valuation_status": "bounded_estimate",
+        "calculation_proof": {
+          "status": "valid",
+          "method_id": "owner_earnings_reinvestment_dcf",
+          "method_version": "1.0",
+          "outputs": {
+            "low": 79.2235,
+            "base": 141.3939,
+            "high": 228.0802
+          },
+          "output_unit": "USD per share",
+          "traces": {
+            "low": [
+              {
+                "id": "owner_earnings",
+                "label": "Normalized owner earnings",
+                "kind": "fact",
+                "value": 5260.0,
+                "unit": "USD millions",
+                "source": {
+                  "ref": "DHR/research/evidence/sec_companyfacts.json",
+                  "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0000313616-26-000062; form 10-K",
+                  "as_of": "2025-12-31",
+                  "content_sha256": "94bf3a17cb97d7647cce691323364831f04ff0803fa37cf529d057e8903207ee",
+                  "source_id": "6a352970ea259e2830fe7bcbc8d611b3f35a74610fd4470896d8407da7cda28f"
+                },
+                "rationale": null
+              },
+              {
+                "id": "cash",
+                "label": "Cash",
+                "kind": "fact",
+                "value": 5701.0,
+                "unit": "USD millions",
+                "source": {
+                  "ref": "DHR/research/evidence/sec_companyfacts.json",
+                  "locator": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0000313616-26-000107; form 10-Q",
+                  "as_of": "2026-03-27",
+                  "content_sha256": "94bf3a17cb97d7647cce691323364831f04ff0803fa37cf529d057e8903207ee",
+                  "source_id": "b8df55e623e2f8d4455274e6e21480997a748b8e569e3c8df9cb860b673ced78"
+                },
+                "rationale": null
+              },
+              {
+                "id": "debt",
+                "label": "Debt",
+                "kind": "fact",
+                "value": 19407.0,
+                "unit": "USD millions",
+                "source": {
+                  "ref": "DHR/research/evidence/sec_companyfacts.json",
+                  "locator": "us-gaap:LongTermDebt; accession 0000313616-26-000107; form 10-Q + us-gaap:DebtCurrent; accession 0000313616-26-000107; form 10-Q",
+                  "as_of": "2026-03-27",
+                  "content_sha256": "94bf3a17cb97d7647cce691323364831f04ff0803fa37cf529d057e8903207ee",
+                  "source_id": "8b11016785a3be5ca44ddd40b4bc0f351c2176baae573d19d150e729254ccfcb"
+                },
+                "rationale": null
+              },
+              {
+                "id": "shares_m",
+                "label": "Diluted shares",
+                "kind": "fact",
+                "value": 707.770627,
+                "unit": "million shares",
+                "source": {
+                  "ref": "DHR/research/evidence/sec_companyfacts.json",
+                  "locator": "dei:EntityCommonStockSharesOutstanding; accession 0000313616-26-000107; form 10-Q",
+                  "as_of": "2026-04-16",
+                  "content_sha256": "94bf3a17cb97d7647cce691323364831f04ff0803fa37cf529d057e8903207ee",
+                  "source_id": "87a1e7127377a68fdc5bd044f0b51687a7b1d3c1f6b0b3c8756330d1975c8164"
+                },
+                "rationale": null
+              },
+              {
+                "id": "reinvestment",
+                "label": "Reinvestment rate",
+                "kind": "judgment",
+                "value": 0.25,
+                "unit": "ratio",
+                "source": null,
+                "rationale": "Issuer-specific review as of 2026-09-01: Recurring consumables and the Danaher Business System support reinvestment, but bioprocessing, China diagnostics, and instrument demand require a mid-cycle rather than peak-growth base case. Primary evidence: DHR/investor-documents/sec-edgar/10-K_20260224_rpt20251231_acc0000313616_26_000062.htm; DHR/investor-documents/sec-edgar/10-Q_20260421_rpt20260327_acc0000313616_26_000107.htm."
+              },
+              {
+                "id": "incremental_roic",
+                "label": "Incremental after-tax ROIC",
+                "kind": "judgment",
+                "value": 0.12,
+                "unit": "ratio",
+                "source": null,
+                "rationale": "Issuer-specific review as of 2026-09-01: Recurring consumables and the Danaher Business System support reinvestment, but bioprocessing, China diagnostics, and instrument demand require a mid-cycle rather than peak-growth base case. Primary evidence: DHR/investor-documents/sec-edgar/10-K_20260224_rpt20251231_acc0000313616_26_000062.htm; DHR/investor-documents/sec-edgar/10-Q_20260421_rpt20260327_acc0000313616_26_000107.htm."
+              },
+              {
+                "id": "discount_rate",
+                "label": "Discount rate",
+                "kind": "judgment",
+                "value": 0.12,
+                "unit": "ratio",
+                "source": null,
+                "rationale": "Issuer-specific review as of 2026-09-01: Recurring consumables and the Danaher Business System support reinvestment, but bioprocessing, China diagnostics, and instrument demand require a mid-cycle rather than peak-growth base case. Primary evidence: DHR/investor-documents/sec-edgar/10-K_20260224_rpt20251231_acc0000313616_26_000062.htm; DHR/investor-documents/sec-edgar/10-Q_20260421_rpt20260327_acc0000313616_26_000107.htm."
+              },
+              {
+                "id": "terminal_multiple",
+                "label": "Terminal owner-earnings multiple",
+                "kind": "judgment",
+                "value": 17.0,
+                "unit": "multiple",
+                "source": null,
+                "rationale": "Issuer-specific review as of 2026-09-01: Recurring consumables and the Danaher Business System support reinvestment, but bioprocessing, China diagnostics, and instrument demand require a mid-cycle rather than peak-growth base case. Primary evidence: DHR/investor-documents/sec-edgar/10-K_20260224_rpt20251231_acc0000313616_26_000062.htm; DHR/investor-documents/sec-edgar/10-Q_20260421_rpt20260327_acc0000313616_26_000107.htm."
+              },
+              {
+                "id": "growth",
+                "label": "Growth from reinvestment",
+                "kind": "calculation",
+                "value": 0.03,
+                "unit": "ratio",
+                "operation": "multiply",
+                "formula": "reinvestment × incremental_roic",
+                "substituted_formula": "0.25 × 0.12",
+                "dependencies": [
+                  "reinvestment",
+                  "incremental_roic"
+                ]
+              },
+              {
+                "id": "growth_factor",
+                "label": "growth_factor",
+                "kind": "calculation",
+                "value": 1.03,
+                "unit": "ratio",
+                "operation": "add",
+                "formula": "1 + growth",
+                "substituted_formula": "1 + 0.03",
+                "dependencies": [
+                  1,
+                  "growth"
+                ]
+              },
+              {
+                "id": "distribution_rate",
+                "label": "distribution_rate",
+                "kind": "calculation",
+                "value": 0.75,
+                "unit": "ratio",
+                "operation": "subtract",
+                "formula": "1 - reinvestment",
+                "substituted_formula": "1 - 0.25",
+                "dependencies": [
+                  1,
+                  "reinvestment"
+                ]
+              },
+              {
+                "id": "owner_earnings_y1",
+                "label": "owner_earnings_y1",
+                "kind": "calculation",
+                "value": 5417.8,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings × growth_factor",
+                "substituted_formula": "5260 × 1.03",
+                "dependencies": [
+                  "owner_earnings",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y1",
+                "label": "owner_cash_y1",
+                "kind": "calculation",
+                "value": 4063.35,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y1 × distribution_rate",
+                "substituted_formula": "5417.8 × 0.75",
+                "dependencies": [
+                  "owner_earnings_y1",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y2",
+                "label": "owner_earnings_y2",
+                "kind": "calculation",
+                "value": 5580.334,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y1 × growth_factor",
+                "substituted_formula": "5417.8 × 1.03",
+                "dependencies": [
+                  "owner_earnings_y1",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y2",
+                "label": "owner_cash_y2",
+                "kind": "calculation",
+                "value": 4185.2505,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y2 × distribution_rate",
+                "substituted_formula": "5580.334 × 0.75",
+                "dependencies": [
+                  "owner_earnings_y2",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y3",
+                "label": "owner_earnings_y3",
+                "kind": "calculation",
+                "value": 5747.74402,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y2 × growth_factor",
+                "substituted_formula": "5580.334 × 1.03",
+                "dependencies": [
+                  "owner_earnings_y2",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y3",
+                "label": "owner_cash_y3",
+                "kind": "calculation",
+                "value": 4310.808015,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y3 × distribution_rate",
+                "substituted_formula": "5747.744 × 0.75",
+                "dependencies": [
+                  "owner_earnings_y3",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y4",
+                "label": "owner_earnings_y4",
+                "kind": "calculation",
+                "value": 5920.1763406,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y3 × growth_factor",
+                "substituted_formula": "5747.744 × 1.03",
+                "dependencies": [
+                  "owner_earnings_y3",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y4",
+                "label": "owner_cash_y4",
+                "kind": "calculation",
+                "value": 4440.13225545,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y4 × distribution_rate",
+                "substituted_formula": "5920.1763 × 0.75",
+                "dependencies": [
+                  "owner_earnings_y4",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y5",
+                "label": "owner_earnings_y5",
+                "kind": "calculation",
+                "value": 6097.78163082,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y4 × growth_factor",
+                "substituted_formula": "5920.1763 × 1.03",
+                "dependencies": [
+                  "owner_earnings_y4",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y5",
+                "label": "owner_cash_y5",
+                "kind": "calculation",
+                "value": 4573.33622311,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y5 × distribution_rate",
+                "substituted_formula": "6097.7816 × 0.75",
+                "dependencies": [
+                  "owner_earnings_y5",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y6",
+                "label": "owner_earnings_y6",
+                "kind": "calculation",
+                "value": 6280.71507974,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y5 × growth_factor",
+                "substituted_formula": "6097.7816 × 1.03",
+                "dependencies": [
+                  "owner_earnings_y5",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y6",
+                "label": "owner_cash_y6",
+                "kind": "calculation",
+                "value": 4710.53630981,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y6 × distribution_rate",
+                "substituted_formula": "6280.7151 × 0.75",
+                "dependencies": [
+                  "owner_earnings_y6",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y7",
+                "label": "owner_earnings_y7",
+                "kind": "calculation",
+                "value": 6469.13653213,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y6 × growth_factor",
+                "substituted_formula": "6280.7151 × 1.03",
+                "dependencies": [
+                  "owner_earnings_y6",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y7",
+                "label": "owner_cash_y7",
+                "kind": "calculation",
+                "value": 4851.8523991,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y7 × distribution_rate",
+                "substituted_formula": "6469.1365 × 0.75",
+                "dependencies": [
+                  "owner_earnings_y7",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "cash_pv",
+                "label": "cash_pv",
+                "kind": "calculation",
+                "value": 20030.84917296,
+                "unit": "USD millions",
+                "operation": "present_value",
+                "formula": "present_value(owner_cash_y1, 1, owner_cash_y2, 2, owner_cash_y3, 3, owner_cash_y4, 4, owner_cash_y5, 5, owner_cash_y6, 6, owner_cash_y7, 7, discount_rate)",
+                "substituted_formula": "present_value(4063.35, 1, 4185.2505, 2, 4310.808, 3, 4440.1323, 4, 4573.3362, 5, 4710.5363, 6, 4851.8524, 7, 0.12)",
+                "dependencies": [
+                  "owner_cash_y1",
+                  1,
+                  "owner_cash_y2",
+                  2,
+                  "owner_cash_y3",
+                  3,
+                  "owner_cash_y4",
+                  4,
+                  "owner_cash_y5",
+                  5,
+                  "owner_cash_y6",
+                  6,
+                  "owner_cash_y7",
+                  7,
+                  "discount_rate"
+                ]
+              },
+              {
+                "id": "terminal_value",
+                "label": "terminal_value",
+                "kind": "calculation",
+                "value": 109975.32104629,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y7 × terminal_multiple",
+                "substituted_formula": "6469.1365 × 17",
+                "dependencies": [
+                  "owner_earnings_y7",
+                  "terminal_multiple"
+                ]
+              },
+              {
+                "id": "terminal_pv",
+                "label": "terminal_pv",
+                "kind": "calculation",
+                "value": 49747.25018171,
+                "unit": "USD millions",
+                "operation": "discount",
+                "formula": "discount(terminal_value, discount_rate, 7)",
+                "substituted_formula": "discount(109975.32, 0.12, 7)",
+                "dependencies": [
+                  "terminal_value",
+                  "discount_rate",
+                  7
+                ]
+              },
+              {
+                "id": "enterprise_value",
+                "label": "enterprise_value",
+                "kind": "calculation",
+                "value": 69778.09935467,
+                "unit": "USD millions",
+                "operation": "add",
+                "formula": "cash_pv + terminal_pv",
+                "substituted_formula": "20030.849 + 49747.25",
+                "dependencies": [
+                  "cash_pv",
+                  "terminal_pv"
+                ]
+              },
+              {
+                "id": "plus_cash",
+                "label": "plus_cash",
+                "kind": "calculation",
+                "value": 75479.09935467,
+                "unit": "USD millions",
+                "operation": "add",
+                "formula": "enterprise_value + cash",
+                "substituted_formula": "69778.099 + 5701",
+                "dependencies": [
+                  "enterprise_value",
+                  "cash"
+                ]
+              },
+              {
+                "id": "equity_value",
+                "label": "equity_value",
+                "kind": "calculation",
+                "value": 56072.09935467,
+                "unit": "USD millions",
+                "operation": "subtract",
+                "formula": "plus_cash - debt",
+                "substituted_formula": "75479.099 - 19407",
+                "dependencies": [
+                  "plus_cash",
+                  "debt"
+                ]
+              },
+              {
+                "id": "value_per_share",
+                "label": "value_per_share",
+                "kind": "calculation",
+                "value": 79.22354675,
+                "unit": "USD per share",
+                "operation": "divide",
+                "formula": "equity_value ÷ shares_m",
+                "substituted_formula": "56072.099 ÷ 707.77063",
+                "dependencies": [
+                  "equity_value",
+                  "shares_m"
+                ]
+              }
+            ],
+            "base": [
+              {
+                "id": "owner_earnings",
+                "label": "Normalized owner earnings",
+                "kind": "fact",
+                "value": 5260.0,
+                "unit": "USD millions",
+                "source": {
+                  "ref": "DHR/research/evidence/sec_companyfacts.json",
+                  "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0000313616-26-000062; form 10-K",
+                  "as_of": "2025-12-31",
+                  "content_sha256": "94bf3a17cb97d7647cce691323364831f04ff0803fa37cf529d057e8903207ee",
+                  "source_id": "6a352970ea259e2830fe7bcbc8d611b3f35a74610fd4470896d8407da7cda28f"
+                },
+                "rationale": null
+              },
+              {
+                "id": "cash",
+                "label": "Cash",
+                "kind": "fact",
+                "value": 5701.0,
+                "unit": "USD millions",
+                "source": {
+                  "ref": "DHR/research/evidence/sec_companyfacts.json",
+                  "locator": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0000313616-26-000107; form 10-Q",
+                  "as_of": "2026-03-27",
+                  "content_sha256": "94bf3a17cb97d7647cce691323364831f04ff0803fa37cf529d057e8903207ee",
+                  "source_id": "b8df55e623e2f8d4455274e6e21480997a748b8e569e3c8df9cb860b673ced78"
+                },
+                "rationale": null
+              },
+              {
+                "id": "debt",
+                "label": "Debt",
+                "kind": "fact",
+                "value": 19407.0,
+                "unit": "USD millions",
+                "source": {
+                  "ref": "DHR/research/evidence/sec_companyfacts.json",
+                  "locator": "us-gaap:LongTermDebt; accession 0000313616-26-000107; form 10-Q + us-gaap:DebtCurrent; accession 0000313616-26-000107; form 10-Q",
+                  "as_of": "2026-03-27",
+                  "content_sha256": "94bf3a17cb97d7647cce691323364831f04ff0803fa37cf529d057e8903207ee",
+                  "source_id": "8b11016785a3be5ca44ddd40b4bc0f351c2176baae573d19d150e729254ccfcb"
+                },
+                "rationale": null
+              },
+              {
+                "id": "shares_m",
+                "label": "Diluted shares",
+                "kind": "fact",
+                "value": 707.770627,
+                "unit": "million shares",
+                "source": {
+                  "ref": "DHR/research/evidence/sec_companyfacts.json",
+                  "locator": "dei:EntityCommonStockSharesOutstanding; accession 0000313616-26-000107; form 10-Q",
+                  "as_of": "2026-04-16",
+                  "content_sha256": "94bf3a17cb97d7647cce691323364831f04ff0803fa37cf529d057e8903207ee",
+                  "source_id": "87a1e7127377a68fdc5bd044f0b51687a7b1d3c1f6b0b3c8756330d1975c8164"
+                },
+                "rationale": null
+              },
+              {
+                "id": "reinvestment",
+                "label": "Reinvestment rate",
+                "kind": "judgment",
+                "value": 0.4,
+                "unit": "ratio",
+                "source": null,
+                "rationale": "Issuer-specific review as of 2026-09-01: Recurring consumables and the Danaher Business System support reinvestment, but bioprocessing, China diagnostics, and instrument demand require a mid-cycle rather than peak-growth base case. Primary evidence: DHR/investor-documents/sec-edgar/10-K_20260224_rpt20251231_acc0000313616_26_000062.htm; DHR/investor-documents/sec-edgar/10-Q_20260421_rpt20260327_acc0000313616_26_000107.htm."
+              },
+              {
+                "id": "incremental_roic",
+                "label": "Incremental after-tax ROIC",
+                "kind": "judgment",
+                "value": 0.17,
+                "unit": "ratio",
+                "source": null,
+                "rationale": "Issuer-specific review as of 2026-09-01: Recurring consumables and the Danaher Business System support reinvestment, but bioprocessing, China diagnostics, and instrument demand require a mid-cycle rather than peak-growth base case. Primary evidence: DHR/investor-documents/sec-edgar/10-K_20260224_rpt20251231_acc0000313616_26_000062.htm; DHR/investor-documents/sec-edgar/10-Q_20260421_rpt20260327_acc0000313616_26_000107.htm."
+              },
+              {
+                "id": "discount_rate",
+                "label": "Discount rate",
+                "kind": "judgment",
+                "value": 0.1,
+                "unit": "ratio",
+                "source": null,
+                "rationale": "Issuer-specific review as of 2026-09-01: Recurring consumables and the Danaher Business System support reinvestment, but bioprocessing, China diagnostics, and instrument demand require a mid-cycle rather than peak-growth base case. Primary evidence: DHR/investor-documents/sec-edgar/10-K_20260224_rpt20251231_acc0000313616_26_000062.htm; DHR/investor-documents/sec-edgar/10-Q_20260421_rpt20260327_acc0000313616_26_000107.htm."
+              },
+              {
+                "id": "terminal_multiple",
+                "label": "Terminal owner-earnings multiple",
+                "kind": "judgment",
+                "value": 22.0,
+                "unit": "multiple",
+                "source": null,
+                "rationale": "Issuer-specific review as of 2026-09-01: Recurring consumables and the Danaher Business System support reinvestment, but bioprocessing, China diagnostics, and instrument demand require a mid-cycle rather than peak-growth base case. Primary evidence: DHR/investor-documents/sec-edgar/10-K_20260224_rpt20251231_acc0000313616_26_000062.htm; DHR/investor-documents/sec-edgar/10-Q_20260421_rpt20260327_acc0000313616_26_000107.htm."
+              },
+              {
+                "id": "growth",
+                "label": "Growth from reinvestment",
+                "kind": "calculation",
+                "value": 0.068,
+                "unit": "ratio",
+                "operation": "multiply",
+                "formula": "reinvestment × incremental_roic",
+                "substituted_formula": "0.4 × 0.17",
+                "dependencies": [
+                  "reinvestment",
+                  "incremental_roic"
+                ]
+              },
+              {
+                "id": "growth_factor",
+                "label": "growth_factor",
+                "kind": "calculation",
+                "value": 1.068,
+                "unit": "ratio",
+                "operation": "add",
+                "formula": "1 + growth",
+                "substituted_formula": "1 + 0.068",
+                "dependencies": [
+                  1,
+                  "growth"
+                ]
+              },
+              {
+                "id": "distribution_rate",
+                "label": "distribution_rate",
+                "kind": "calculation",
+                "value": 0.6,
+                "unit": "ratio",
+                "operation": "subtract",
+                "formula": "1 - reinvestment",
+                "substituted_formula": "1 - 0.4",
+                "dependencies": [
+                  1,
+                  "reinvestment"
+                ]
+              },
+              {
+                "id": "owner_earnings_y1",
+                "label": "owner_earnings_y1",
+                "kind": "calculation",
+                "value": 5617.68,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings × growth_factor",
+                "substituted_formula": "5260 × 1.068",
+                "dependencies": [
+                  "owner_earnings",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y1",
+                "label": "owner_cash_y1",
+                "kind": "calculation",
+                "value": 3370.608,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y1 × distribution_rate",
+                "substituted_formula": "5617.68 × 0.6",
+                "dependencies": [
+                  "owner_earnings_y1",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y2",
+                "label": "owner_earnings_y2",
+                "kind": "calculation",
+                "value": 5999.68224,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y1 × growth_factor",
+                "substituted_formula": "5617.68 × 1.068",
+                "dependencies": [
+                  "owner_earnings_y1",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y2",
+                "label": "owner_cash_y2",
+                "kind": "calculation",
+                "value": 3599.809344,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y2 × distribution_rate",
+                "substituted_formula": "5999.6822 × 0.6",
+                "dependencies": [
+                  "owner_earnings_y2",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y3",
+                "label": "owner_earnings_y3",
+                "kind": "calculation",
+                "value": 6407.66063232,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y2 × growth_factor",
+                "substituted_formula": "5999.6822 × 1.068",
+                "dependencies": [
+                  "owner_earnings_y2",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y3",
+                "label": "owner_cash_y3",
+                "kind": "calculation",
+                "value": 3844.59637939,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y3 × distribution_rate",
+                "substituted_formula": "6407.6606 × 0.6",
+                "dependencies": [
+                  "owner_earnings_y3",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y4",
+                "label": "owner_earnings_y4",
+                "kind": "calculation",
+                "value": 6843.38155532,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y3 × growth_factor",
+                "substituted_formula": "6407.6606 × 1.068",
+                "dependencies": [
+                  "owner_earnings_y3",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y4",
+                "label": "owner_cash_y4",
+                "kind": "calculation",
+                "value": 4106.02893319,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y4 × distribution_rate",
+                "substituted_formula": "6843.3816 × 0.6",
+                "dependencies": [
+                  "owner_earnings_y4",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y5",
+                "label": "owner_earnings_y5",
+                "kind": "calculation",
+                "value": 7308.73150108,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y4 × growth_factor",
+                "substituted_formula": "6843.3816 × 1.068",
+                "dependencies": [
+                  "owner_earnings_y4",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y5",
+                "label": "owner_cash_y5",
+                "kind": "calculation",
+                "value": 4385.23890065,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y5 × distribution_rate",
+                "substituted_formula": "7308.7315 × 0.6",
+                "dependencies": [
+                  "owner_earnings_y5",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y6",
+                "label": "owner_earnings_y6",
+                "kind": "calculation",
+                "value": 7805.72524315,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y5 × growth_factor",
+                "substituted_formula": "7308.7315 × 1.068",
+                "dependencies": [
+                  "owner_earnings_y5",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y6",
+                "label": "owner_cash_y6",
+                "kind": "calculation",
+                "value": 4683.43514589,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y6 × distribution_rate",
+                "substituted_formula": "7805.7252 × 0.6",
+                "dependencies": [
+                  "owner_earnings_y6",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y7",
+                "label": "owner_earnings_y7",
+                "kind": "calculation",
+                "value": 8336.51455969,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y6 × growth_factor",
+                "substituted_formula": "7805.7252 × 1.068",
+                "dependencies": [
+                  "owner_earnings_y6",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y7",
+                "label": "owner_cash_y7",
+                "kind": "calculation",
+                "value": 5001.90873581,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y7 × distribution_rate",
+                "substituted_formula": "8336.5146 × 0.6",
+                "dependencies": [
+                  "owner_earnings_y7",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "cash_pv",
+                "label": "cash_pv",
+                "kind": "calculation",
+                "value": 19665.54876586,
+                "unit": "USD millions",
+                "operation": "present_value",
+                "formula": "present_value(owner_cash_y1, 1, owner_cash_y2, 2, owner_cash_y3, 3, owner_cash_y4, 4, owner_cash_y5, 5, owner_cash_y6, 6, owner_cash_y7, 7, discount_rate)",
+                "substituted_formula": "present_value(3370.608, 1, 3599.8093, 2, 3844.5964, 3, 4106.0289, 4, 4385.2389, 5, 4683.4351, 6, 5001.9087, 7, 0.1)",
+                "dependencies": [
+                  "owner_cash_y1",
+                  1,
+                  "owner_cash_y2",
+                  2,
+                  "owner_cash_y3",
+                  3,
+                  "owner_cash_y4",
+                  4,
+                  "owner_cash_y5",
+                  5,
+                  "owner_cash_y6",
+                  6,
+                  "owner_cash_y7",
+                  7,
+                  "discount_rate"
+                ]
+              },
+              {
+                "id": "terminal_value",
+                "label": "terminal_value",
+                "kind": "calculation",
+                "value": 183403.32031312,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y7 × terminal_multiple",
+                "substituted_formula": "8336.5146 × 22",
+                "dependencies": [
+                  "owner_earnings_y7",
+                  "terminal_multiple"
+                ]
+              },
+              {
+                "id": "terminal_pv",
+                "label": "terminal_pv",
+                "kind": "calculation",
+                "value": 94114.90272914,
+                "unit": "USD millions",
+                "operation": "discount",
+                "formula": "discount(terminal_value, discount_rate, 7)",
+                "substituted_formula": "discount(183403.32, 0.1, 7)",
+                "dependencies": [
+                  "terminal_value",
+                  "discount_rate",
+                  7
+                ]
+              },
+              {
+                "id": "enterprise_value",
+                "label": "enterprise_value",
+                "kind": "calculation",
+                "value": 113780.451495,
+                "unit": "USD millions",
+                "operation": "add",
+                "formula": "cash_pv + terminal_pv",
+                "substituted_formula": "19665.549 + 94114.903",
+                "dependencies": [
+                  "cash_pv",
+                  "terminal_pv"
+                ]
+              },
+              {
+                "id": "plus_cash",
+                "label": "plus_cash",
+                "kind": "calculation",
+                "value": 119481.451495,
+                "unit": "USD millions",
+                "operation": "add",
+                "formula": "enterprise_value + cash",
+                "substituted_formula": "113780.45 + 5701",
+                "dependencies": [
+                  "enterprise_value",
+                  "cash"
+                ]
+              },
+              {
+                "id": "equity_value",
+                "label": "equity_value",
+                "kind": "calculation",
+                "value": 100074.451495,
+                "unit": "USD millions",
+                "operation": "subtract",
+                "formula": "plus_cash - debt",
+                "substituted_formula": "119481.45 - 19407",
+                "dependencies": [
+                  "plus_cash",
+                  "debt"
+                ]
+              },
+              {
+                "id": "value_per_share",
+                "label": "value_per_share",
+                "kind": "calculation",
+                "value": 141.39390316,
+                "unit": "USD per share",
+                "operation": "divide",
+                "formula": "equity_value ÷ shares_m",
+                "substituted_formula": "100074.45 ÷ 707.77063",
+                "dependencies": [
+                  "equity_value",
+                  "shares_m"
+                ]
+              }
+            ],
+            "high": [
+              {
+                "id": "owner_earnings",
+                "label": "Normalized owner earnings",
+                "kind": "fact",
+                "value": 5260.0,
+                "unit": "USD millions",
+                "source": {
+                  "ref": "DHR/research/evidence/sec_companyfacts.json",
+                  "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0000313616-26-000062; form 10-K",
+                  "as_of": "2025-12-31",
+                  "content_sha256": "94bf3a17cb97d7647cce691323364831f04ff0803fa37cf529d057e8903207ee",
+                  "source_id": "6a352970ea259e2830fe7bcbc8d611b3f35a74610fd4470896d8407da7cda28f"
+                },
+                "rationale": null
+              },
+              {
+                "id": "cash",
+                "label": "Cash",
+                "kind": "fact",
+                "value": 5701.0,
+                "unit": "USD millions",
+                "source": {
+                  "ref": "DHR/research/evidence/sec_companyfacts.json",
+                  "locator": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0000313616-26-000107; form 10-Q",
+                  "as_of": "2026-03-27",
+                  "content_sha256": "94bf3a17cb97d7647cce691323364831f04ff0803fa37cf529d057e8903207ee",
+                  "source_id": "b8df55e623e2f8d4455274e6e21480997a748b8e569e3c8df9cb860b673ced78"
+                },
+                "rationale": null
+              },
+              {
+                "id": "debt",
+                "label": "Debt",
+                "kind": "fact",
+                "value": 19407.0,
+                "unit": "USD millions",
+                "source": {
+                  "ref": "DHR/research/evidence/sec_companyfacts.json",
+                  "locator": "us-gaap:LongTermDebt; accession 0000313616-26-000107; form 10-Q + us-gaap:DebtCurrent; accession 0000313616-26-000107; form 10-Q",
+                  "as_of": "2026-03-27",
+                  "content_sha256": "94bf3a17cb97d7647cce691323364831f04ff0803fa37cf529d057e8903207ee",
+                  "source_id": "8b11016785a3be5ca44ddd40b4bc0f351c2176baae573d19d150e729254ccfcb"
+                },
+                "rationale": null
+              },
+              {
+                "id": "shares_m",
+                "label": "Diluted shares",
+                "kind": "fact",
+                "value": 707.770627,
+                "unit": "million shares",
+                "source": {
+                  "ref": "DHR/research/evidence/sec_companyfacts.json",
+                  "locator": "dei:EntityCommonStockSharesOutstanding; accession 0000313616-26-000107; form 10-Q",
+                  "as_of": "2026-04-16",
+                  "content_sha256": "94bf3a17cb97d7647cce691323364831f04ff0803fa37cf529d057e8903207ee",
+                  "source_id": "87a1e7127377a68fdc5bd044f0b51687a7b1d3c1f6b0b3c8756330d1975c8164"
+                },
+                "rationale": null
+              },
+              {
+                "id": "reinvestment",
+                "label": "Reinvestment rate",
+                "kind": "judgment",
+                "value": 0.5,
+                "unit": "ratio",
+                "source": null,
+                "rationale": "Issuer-specific review as of 2026-09-01: Recurring consumables and the Danaher Business System support reinvestment, but bioprocessing, China diagnostics, and instrument demand require a mid-cycle rather than peak-growth base case. Primary evidence: DHR/investor-documents/sec-edgar/10-K_20260224_rpt20251231_acc0000313616_26_000062.htm; DHR/investor-documents/sec-edgar/10-Q_20260421_rpt20260327_acc0000313616_26_000107.htm."
+              },
+              {
+                "id": "incremental_roic",
+                "label": "Incremental after-tax ROIC",
+                "kind": "judgment",
+                "value": 0.22,
+                "unit": "ratio",
+                "source": null,
+                "rationale": "Issuer-specific review as of 2026-09-01: Recurring consumables and the Danaher Business System support reinvestment, but bioprocessing, China diagnostics, and instrument demand require a mid-cycle rather than peak-growth base case. Primary evidence: DHR/investor-documents/sec-edgar/10-K_20260224_rpt20251231_acc0000313616_26_000062.htm; DHR/investor-documents/sec-edgar/10-Q_20260421_rpt20260327_acc0000313616_26_000107.htm."
+              },
+              {
+                "id": "discount_rate",
+                "label": "Discount rate",
+                "kind": "judgment",
+                "value": 0.09,
+                "unit": "ratio",
+                "source": null,
+                "rationale": "Issuer-specific review as of 2026-09-01: Recurring consumables and the Danaher Business System support reinvestment, but bioprocessing, China diagnostics, and instrument demand require a mid-cycle rather than peak-growth base case. Primary evidence: DHR/investor-documents/sec-edgar/10-K_20260224_rpt20251231_acc0000313616_26_000062.htm; DHR/investor-documents/sec-edgar/10-Q_20260421_rpt20260327_acc0000313616_26_000107.htm."
+              },
+              {
+                "id": "terminal_multiple",
+                "label": "Terminal owner-earnings multiple",
+                "kind": "judgment",
+                "value": 26.0,
+                "unit": "multiple",
+                "source": null,
+                "rationale": "Issuer-specific review as of 2026-09-01: Recurring consumables and the Danaher Business System support reinvestment, but bioprocessing, China diagnostics, and instrument demand require a mid-cycle rather than peak-growth base case. Primary evidence: DHR/investor-documents/sec-edgar/10-K_20260224_rpt20251231_acc0000313616_26_000062.htm; DHR/investor-documents/sec-edgar/10-Q_20260421_rpt20260327_acc0000313616_26_000107.htm."
+              },
+              {
+                "id": "growth",
+                "label": "Growth from reinvestment",
+                "kind": "calculation",
+                "value": 0.11,
+                "unit": "ratio",
+                "operation": "multiply",
+                "formula": "reinvestment × incremental_roic",
+                "substituted_formula": "0.5 × 0.22",
+                "dependencies": [
+                  "reinvestment",
+                  "incremental_roic"
+                ]
+              },
+              {
+                "id": "growth_factor",
+                "label": "growth_factor",
+                "kind": "calculation",
+                "value": 1.11,
+                "unit": "ratio",
+                "operation": "add",
+                "formula": "1 + growth",
+                "substituted_formula": "1 + 0.11",
+                "dependencies": [
+                  1,
+                  "growth"
+                ]
+              },
+              {
+                "id": "distribution_rate",
+                "label": "distribution_rate",
+                "kind": "calculation",
+                "value": 0.5,
+                "unit": "ratio",
+                "operation": "subtract",
+                "formula": "1 - reinvestment",
+                "substituted_formula": "1 - 0.5",
+                "dependencies": [
+                  1,
+                  "reinvestment"
+                ]
+              },
+              {
+                "id": "owner_earnings_y1",
+                "label": "owner_earnings_y1",
+                "kind": "calculation",
+                "value": 5838.6,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings × growth_factor",
+                "substituted_formula": "5260 × 1.11",
+                "dependencies": [
+                  "owner_earnings",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y1",
+                "label": "owner_cash_y1",
+                "kind": "calculation",
+                "value": 2919.3,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y1 × distribution_rate",
+                "substituted_formula": "5838.6 × 0.5",
+                "dependencies": [
+                  "owner_earnings_y1",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y2",
+                "label": "owner_earnings_y2",
+                "kind": "calculation",
+                "value": 6480.846,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y1 × growth_factor",
+                "substituted_formula": "5838.6 × 1.11",
+                "dependencies": [
+                  "owner_earnings_y1",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y2",
+                "label": "owner_cash_y2",
+                "kind": "calculation",
+                "value": 3240.423,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y2 × distribution_rate",
+                "substituted_formula": "6480.846 × 0.5",
+                "dependencies": [
+                  "owner_earnings_y2",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y3",
+                "label": "owner_earnings_y3",
+                "kind": "calculation",
+                "value": 7193.73906,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y2 × growth_factor",
+                "substituted_formula": "6480.846 × 1.11",
+                "dependencies": [
+                  "owner_earnings_y2",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y3",
+                "label": "owner_cash_y3",
+                "kind": "calculation",
+                "value": 3596.86953,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y3 × distribution_rate",
+                "substituted_formula": "7193.7391 × 0.5",
+                "dependencies": [
+                  "owner_earnings_y3",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y4",
+                "label": "owner_earnings_y4",
+                "kind": "calculation",
+                "value": 7985.0503566,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y3 × growth_factor",
+                "substituted_formula": "7193.7391 × 1.11",
+                "dependencies": [
+                  "owner_earnings_y3",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y4",
+                "label": "owner_cash_y4",
+                "kind": "calculation",
+                "value": 3992.5251783,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y4 × distribution_rate",
+                "substituted_formula": "7985.0504 × 0.5",
+                "dependencies": [
+                  "owner_earnings_y4",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y5",
+                "label": "owner_earnings_y5",
+                "kind": "calculation",
+                "value": 8863.40589583,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y4 × growth_factor",
+                "substituted_formula": "7985.0504 × 1.11",
+                "dependencies": [
+                  "owner_earnings_y4",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y5",
+                "label": "owner_cash_y5",
+                "kind": "calculation",
+                "value": 4431.70294791,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y5 × distribution_rate",
+                "substituted_formula": "8863.4059 × 0.5",
+                "dependencies": [
+                  "owner_earnings_y5",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y6",
+                "label": "owner_earnings_y6",
+                "kind": "calculation",
+                "value": 9838.38054437,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y5 × growth_factor",
+                "substituted_formula": "8863.4059 × 1.11",
+                "dependencies": [
+                  "owner_earnings_y5",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y6",
+                "label": "owner_cash_y6",
+                "kind": "calculation",
+                "value": 4919.19027218,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y6 × distribution_rate",
+                "substituted_formula": "9838.3805 × 0.5",
+                "dependencies": [
+                  "owner_earnings_y6",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "owner_earnings_y7",
+                "label": "owner_earnings_y7",
+                "kind": "calculation",
+                "value": 10920.60240425,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y6 × growth_factor",
+                "substituted_formula": "9838.3805 × 1.11",
+                "dependencies": [
+                  "owner_earnings_y6",
+                  "growth_factor"
+                ]
+              },
+              {
+                "id": "owner_cash_y7",
+                "label": "owner_cash_y7",
+                "kind": "calculation",
+                "value": 5460.30120212,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y7 × distribution_rate",
+                "substituted_formula": "10920.602 × 0.5",
+                "dependencies": [
+                  "owner_earnings_y7",
+                  "distribution_rate"
+                ]
+              },
+              {
+                "id": "cash_pv",
+                "label": "cash_pv",
+                "kind": "calculation",
+                "value": 19811.931832,
+                "unit": "USD millions",
+                "operation": "present_value",
+                "formula": "present_value(owner_cash_y1, 1, owner_cash_y2, 2, owner_cash_y3, 3, owner_cash_y4, 4, owner_cash_y5, 5, owner_cash_y6, 6, owner_cash_y7, 7, discount_rate)",
+                "substituted_formula": "present_value(2919.3, 1, 3240.423, 2, 3596.8695, 3, 3992.5252, 4, 4431.7029, 5, 4919.1903, 6, 5460.3012, 7, 0.09)",
+                "dependencies": [
+                  "owner_cash_y1",
+                  1,
+                  "owner_cash_y2",
+                  2,
+                  "owner_cash_y3",
+                  3,
+                  "owner_cash_y4",
+                  4,
+                  "owner_cash_y5",
+                  5,
+                  "owner_cash_y6",
+                  6,
+                  "owner_cash_y7",
+                  7,
+                  "discount_rate"
+                ]
+              },
+              {
+                "id": "terminal_value",
+                "label": "terminal_value",
+                "kind": "calculation",
+                "value": 283935.66251043,
+                "unit": "USD millions",
+                "operation": "multiply",
+                "formula": "owner_earnings_y7 × terminal_multiple",
+                "substituted_formula": "10920.602 × 26",
+                "dependencies": [
+                  "owner_earnings_y7",
+                  "terminal_multiple"
+                ]
+              },
+              {
+                "id": "terminal_pv",
+                "label": "terminal_pv",
+                "kind": "calculation",
+                "value": 155322.53072548,
+                "unit": "USD millions",
+                "operation": "discount",
+                "formula": "discount(terminal_value, discount_rate, 7)",
+                "substituted_formula": "discount(283935.66, 0.09, 7)",
+                "dependencies": [
+                  "terminal_value",
+                  "discount_rate",
+                  7
+                ]
+              },
+              {
+                "id": "enterprise_value",
+                "label": "enterprise_value",
+                "kind": "calculation",
+                "value": 175134.46255748,
+                "unit": "USD millions",
+                "operation": "add",
+                "formula": "cash_pv + terminal_pv",
+                "substituted_formula": "19811.932 + 155322.53",
+                "dependencies": [
+                  "cash_pv",
+                  "terminal_pv"
+                ]
+              },
+              {
+                "id": "plus_cash",
+                "label": "plus_cash",
+                "kind": "calculation",
+                "value": 180835.46255748,
+                "unit": "USD millions",
+                "operation": "add",
+                "formula": "enterprise_value + cash",
+                "substituted_formula": "175134.46 + 5701",
+                "dependencies": [
+                  "enterprise_value",
+                  "cash"
+                ]
+              },
+              {
+                "id": "equity_value",
+                "label": "equity_value",
+                "kind": "calculation",
+                "value": 161428.46255748,
+                "unit": "USD millions",
+                "operation": "subtract",
+                "formula": "plus_cash - debt",
+                "substituted_formula": "180835.46 - 19407",
+                "dependencies": [
+                  "plus_cash",
+                  "debt"
+                ]
+              },
+              {
+                "id": "value_per_share",
+                "label": "value_per_share",
+                "kind": "calculation",
+                "value": 228.08019491,
+                "unit": "USD per share",
+                "operation": "divide",
+                "formula": "equity_value ÷ shares_m",
+                "substituted_formula": "161428.46 ÷ 707.77063",
+                "dependencies": [
+                  "equity_value",
+                  "shares_m"
+                ]
+              }
+            ]
+          },
+          "source_lineage": [
+            {
+              "node_id": "owner_earnings",
+              "ref": "DHR/research/evidence/sec_companyfacts.json",
+              "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0000313616-26-000062; form 10-K",
+              "as_of": "2025-12-31",
+              "content_sha256": "94bf3a17cb97d7647cce691323364831f04ff0803fa37cf529d057e8903207ee",
+              "source_id": "6a352970ea259e2830fe7bcbc8d611b3f35a74610fd4470896d8407da7cda28f"
+            },
+            {
+              "node_id": "cash",
+              "ref": "DHR/research/evidence/sec_companyfacts.json",
+              "locator": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0000313616-26-000107; form 10-Q",
+              "as_of": "2026-03-27",
+              "content_sha256": "94bf3a17cb97d7647cce691323364831f04ff0803fa37cf529d057e8903207ee",
+              "source_id": "b8df55e623e2f8d4455274e6e21480997a748b8e569e3c8df9cb860b673ced78"
+            },
+            {
+              "node_id": "debt",
+              "ref": "DHR/research/evidence/sec_companyfacts.json",
+              "locator": "us-gaap:LongTermDebt; accession 0000313616-26-000107; form 10-Q + us-gaap:DebtCurrent; accession 0000313616-26-000107; form 10-Q",
+              "as_of": "2026-03-27",
+              "content_sha256": "94bf3a17cb97d7647cce691323364831f04ff0803fa37cf529d057e8903207ee",
+              "source_id": "8b11016785a3be5ca44ddd40b4bc0f351c2176baae573d19d150e729254ccfcb"
+            },
+            {
+              "node_id": "shares_m",
+              "ref": "DHR/research/evidence/sec_companyfacts.json",
+              "locator": "dei:EntityCommonStockSharesOutstanding; accession 0000313616-26-000107; form 10-Q",
+              "as_of": "2026-04-16",
+              "content_sha256": "94bf3a17cb97d7647cce691323364831f04ff0803fa37cf529d057e8903207ee",
+              "source_id": "87a1e7127377a68fdc5bd044f0b51687a7b1d3c1f6b0b3c8756330d1975c8164"
+            }
+          ],
+          "checks": {
+            "passed": true,
+            "errors": []
+          },
+          "proof_hash": "4f29a74c1b7ee105fa60c24b8188f15c615839299e3ef53128e561a8e5c40007"
+        },
+        "evidence_tier": "primary_derived",
+        "evidence_level": "primary_derived",
+        "evidence": "Locked owner-earnings bridge from SEC companyfacts; issuer-specific case judgments reviewed against DHR/investor-documents/sec-edgar/10-K_20260224_rpt20251231_acc0000313616_26_000062.htm and DHR/investor-documents/sec-edgar/10-Q_20260421_rpt20260327_acc0000313616_26_000107.htm.",
+        "scenario_assumptions": null,
+        "probability_and_timing": null,
+        "tax_and_realization_adjustments": null,
+        "falsifier": "Bioprocessing and diagnostics consumables recovery fails, core growth remains negative, or normalized owner earnings fall below the low-case path for two consecutive reporting periods.",
+        "overlap_key": "entire_security",
+        "assumption_type": "judgment"
+      },
+      "acceptance_tests": [
+        "target period is not observable at registration",
+        "historical adapter replay passes",
+        "threshold is economically material",
+        "independent reviewer approves"
+      ],
+      "state": "queued",
+      "attempts": 0,
+      "lease_owner": null,
+      "lease_expires_at": null,
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "8d38bf83a274ff51ca1e49c3",
@@ -23545,7 +23777,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "9a8e8b0d8fde02f37485d88f",
@@ -25013,7 +25245,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "a833f0d788394fd3e6e1916c",
@@ -26481,7 +26713,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "ac923e4dfeea659aff3fa993",
@@ -27949,7 +28181,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "b7e6c65af4325aa2a7bb9644",
@@ -29417,7 +29649,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "b816c2130c9f1d0dd549584d",
@@ -30885,7 +31117,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "bf615c61ca8bae2fa70e80c8",
@@ -32349,7 +32581,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "c37a28be0d0a5f1e52df7b12",
@@ -33817,7 +34049,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "d96c38aff49de4cc3899c19b",
@@ -35285,7 +35517,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "e1a4b688c069f4740b4bf64f",
@@ -36711,7 +36943,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "e3039298dc4c1d2d21af8f98",
@@ -38179,7 +38411,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "e4829d5261497a9db9aecaeb",
@@ -39647,7 +39879,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "e7996fb0810752241971a5d0",
@@ -41115,241 +41347,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
-    },
-    {
-      "work_id": "f97a8cc35b469704553f497f",
-      "task_type": "author_forecast",
-      "ticker": "AMZN",
-      "component_id": "cycle_reserve",
-      "component_fingerprint": "f4e072a39fc9cfd52ff3bc47339ec7aa724fa087a42a1de823732ddb5f05dae7",
-      "contract_hash": "24f36ef9f2f8a862db76fd07003d14b180c88eb0cb0f7c9501282919fcc5f47a",
-      "method_id": "midcycle_capacity_value",
-      "power_zone": "capital_cycle",
-      "metric_definition_id": "normalized_owner_earnings_ttm_m_v2",
-      "priority": 75,
-      "source_preflight_candidate": true,
-      "reason": "first_route_cohort_deficit",
-      "source_ref": "AMZN/research/valuation_contract.json",
-      "frozen_component": {
-        "component_id": "cycle_reserve",
-        "label": "Capex intensity and competition reserve",
-        "category": "liability_or_reserve",
-        "treatment": "additive",
-        "included_in_component_id": null,
-        "ownership_claim": "Capex intensity and competition reserve",
-        "ownership_percentage": 1.0,
-        "quantity": {
-          "value": 1,
-          "unit": "per-share economic claim"
-        },
-        "method": "midcycle_capacity_value",
-        "method_version": "1.0",
-        "method_provenance": {
-          "method_id": "midcycle_capacity_value",
-          "version": "1.0",
-          "label": "Capital-cycle normalized capacity value",
-          "output_basis": "present_value_today",
-          "power_zones": [
-            "capital_cycle"
-          ],
-          "equation": "equity = ((capacity*utilization*revenue_per_unit*margin - maintenance_capex)*(1-tax))*multiple - net_debt - downcycle_reserve",
-          "sources": [
-            {
-              "ref": "_system/frameworks/power_zones.json",
-              "locator": "capital_cycle profile"
-            }
-          ]
-        },
-        "comparable_ids": [],
-        "range_per_share": {
-          "low": -60.0,
-          "base": -20.0,
-          "high": -5.0
-        },
-        "output_basis": "present_value_today",
-        "legacy_range_per_share": {
-          "low": -60.0,
-          "base": -20.0,
-          "high": -5.0
-        },
-        "valuation_status": "bounded_estimate",
-        "calculation_proof": {
-          "status": "valid",
-          "method_id": "midcycle_capacity_value",
-          "method_version": "1.0",
-          "outputs": {
-            "low": -60.0,
-            "base": -20.0,
-            "high": -5.0
-          },
-          "output_unit": "USD_per_share",
-          "traces": {
-            "low": [
-              {
-                "id": "price_per_share",
-                "label": "Market price per share",
-                "kind": "fact",
-                "value": 249.99,
-                "unit": "USD_per_share",
-                "source": {
-                  "ref": "AMZN/research/valuation.json",
-                  "locator": "inputs.price",
-                  "as_of": "2026-07-25",
-                  "content_sha256": "1310dfe955fc7489d9353365aefdf599ce8df14bf71edda6f449025411f93392",
-                  "source_id": "e07b6927b3e8f443f79e01dc399de0455b5d915c4a25f1b1444ddf8b705c59fe"
-                },
-                "rationale": null
-              },
-              {
-                "id": "normalized_owner_cash",
-                "label": "Normalized owner cash per share",
-                "kind": "fact",
-                "value": 5.35,
-                "unit": "USD_per_share",
-                "source": {
-                  "ref": "AMZN/investor-documents/sec-edgar/10-K_20260206_rpt20251231_acc0001018724_26_000004.htm",
-                  "locator": "Q1-26 TTM OCF \\.5B less normalized capex ~\\ / ~10.95B diluted shares (valuation.json)",
-                  "as_of": "2025-12-31",
-                  "source_id": "3f3f261719defbb23392f677704105e6f6cc4b06380c9f5eaf99ed55cf6342af"
-                },
-                "rationale": null
-              },
-              {
-                "id": "cycle_reserve_per_share",
-                "label": "Capex intensity and competition reserve per share",
-                "kind": "judgment",
-                "value": -60.0,
-                "unit": "USD_per_share",
-                "source": null,
-                "rationale": "Negative reserve for prolonged AI capex and retail competition."
-              }
-            ],
-            "base": [
-              {
-                "id": "price_per_share",
-                "label": "Market price per share",
-                "kind": "fact",
-                "value": 249.99,
-                "unit": "USD_per_share",
-                "source": {
-                  "ref": "AMZN/research/valuation.json",
-                  "locator": "inputs.price",
-                  "as_of": "2026-07-25",
-                  "content_sha256": "1310dfe955fc7489d9353365aefdf599ce8df14bf71edda6f449025411f93392",
-                  "source_id": "e07b6927b3e8f443f79e01dc399de0455b5d915c4a25f1b1444ddf8b705c59fe"
-                },
-                "rationale": null
-              },
-              {
-                "id": "normalized_owner_cash",
-                "label": "Normalized owner cash per share",
-                "kind": "fact",
-                "value": 5.35,
-                "unit": "USD_per_share",
-                "source": {
-                  "ref": "AMZN/investor-documents/sec-edgar/10-K_20260206_rpt20251231_acc0001018724_26_000004.htm",
-                  "locator": "Q1-26 TTM OCF \\.5B less normalized capex ~\\ / ~10.95B diluted shares (valuation.json)",
-                  "as_of": "2025-12-31",
-                  "source_id": "3f3f261719defbb23392f677704105e6f6cc4b06380c9f5eaf99ed55cf6342af"
-                },
-                "rationale": null
-              },
-              {
-                "id": "cycle_reserve_per_share",
-                "label": "Capex intensity and competition reserve per share",
-                "kind": "judgment",
-                "value": -20.0,
-                "unit": "USD_per_share",
-                "source": null,
-                "rationale": "Negative reserve for prolonged AI capex and retail competition."
-              }
-            ],
-            "high": [
-              {
-                "id": "price_per_share",
-                "label": "Market price per share",
-                "kind": "fact",
-                "value": 249.99,
-                "unit": "USD_per_share",
-                "source": {
-                  "ref": "AMZN/research/valuation.json",
-                  "locator": "inputs.price",
-                  "as_of": "2026-07-25",
-                  "content_sha256": "1310dfe955fc7489d9353365aefdf599ce8df14bf71edda6f449025411f93392",
-                  "source_id": "e07b6927b3e8f443f79e01dc399de0455b5d915c4a25f1b1444ddf8b705c59fe"
-                },
-                "rationale": null
-              },
-              {
-                "id": "normalized_owner_cash",
-                "label": "Normalized owner cash per share",
-                "kind": "fact",
-                "value": 5.35,
-                "unit": "USD_per_share",
-                "source": {
-                  "ref": "AMZN/investor-documents/sec-edgar/10-K_20260206_rpt20251231_acc0001018724_26_000004.htm",
-                  "locator": "Q1-26 TTM OCF \\.5B less normalized capex ~\\ / ~10.95B diluted shares (valuation.json)",
-                  "as_of": "2025-12-31",
-                  "source_id": "3f3f261719defbb23392f677704105e6f6cc4b06380c9f5eaf99ed55cf6342af"
-                },
-                "rationale": null
-              },
-              {
-                "id": "cycle_reserve_per_share",
-                "label": "Capex intensity and competition reserve per share",
-                "kind": "judgment",
-                "value": -5.0,
-                "unit": "USD_per_share",
-                "source": null,
-                "rationale": "Negative reserve for prolonged AI capex and retail competition."
-              }
-            ]
-          },
-          "source_lineage": [
-            {
-              "node_id": "price_per_share",
-              "ref": "AMZN/research/valuation.json",
-              "locator": "inputs.price",
-              "as_of": "2026-07-25",
-              "content_sha256": "1310dfe955fc7489d9353365aefdf599ce8df14bf71edda6f449025411f93392",
-              "source_id": "e07b6927b3e8f443f79e01dc399de0455b5d915c4a25f1b1444ddf8b705c59fe"
-            },
-            {
-              "node_id": "normalized_owner_cash",
-              "ref": "AMZN/investor-documents/sec-edgar/10-K_20260206_rpt20251231_acc0001018724_26_000004.htm",
-              "locator": "Q1-26 TTM OCF \\.5B less normalized capex ~\\ / ~10.95B diluted shares (valuation.json)",
-              "as_of": "2025-12-31",
-              "source_id": "3f3f261719defbb23392f677704105e6f6cc4b06380c9f5eaf99ed55cf6342af"
-            }
-          ],
-          "checks": {
-            "passed": true,
-            "errors": []
-          },
-          "proof_hash": "ac97bc14d57f3d611f9031a212e3373aaceb31f410497d98d93a651159133218"
-        },
-        "evidence_tier": "primary_derived",
-        "evidence_level": "primary_derived",
-        "evidence": "Primary bridge from AMZN/investor-documents/sec-edgar/10-K_20260206_rpt20251231_acc0001018724_26_000004.htm; component schedule reconciled 2026-07-25.",
-        "scenario_assumptions": "Filing-grounded schedule 2026-07-25",
-        "probability_and_timing": null,
-        "tax_and_realization_adjustments": "Non-overlapping overlap key.",
-        "falsifier": "Primary evidence shows owner cash or capital structure materially worse than low case.",
-        "overlap_key": "cycle_reserve",
-        "assumption_type": "judgment"
-      },
-      "acceptance_tests": [
-        "target period is not observable at registration",
-        "historical adapter replay passes",
-        "threshold is economically material",
-        "independent reviewer approves"
-      ],
-      "state": "queued",
-      "attempts": 0,
-      "lease_owner": null,
-      "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "fdd60532822019586227c2f3",
@@ -41357,7 +41355,7 @@
       "ticker": "CVS",
       "component_id": "operating_business_and_net_assets",
       "component_fingerprint": "335194fe77d4073ab3a3e4c603db5df54408853db7f354f8a648d5a646a17d54",
-      "contract_hash": "b7fd815dd45a3639da5ef81a9e985af52203119a3066c74b4c6dd37f9bb3da9b",
+      "contract_hash": "0ac39e1ebf869278fbb2f744ee52890f236d9de41c2acbb04d37e150a7300d5c",
       "method_id": "owner_earnings_reinvestment_dcf",
       "power_zone": "quality_reinvestment",
       "metric_definition_id": "normalized_owner_earnings_ttm_m_v2",
@@ -42820,7 +42818,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "0cd76b377969969e86f4cbf0",
@@ -42839,7 +42837,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "9a4531b14602c82867be2cc7",
@@ -42858,7 +42856,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "d6e88a25ced3ca7665db9ec2",
@@ -42877,7 +42875,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "f71a27030bc4d43de1f4cf38",
@@ -42896,7 +42894,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "06981b29baff0a48ab716cc4",
@@ -42915,7 +42913,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "098e62385f65620eb1d69546",
@@ -42934,7 +42932,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "0b3e2a5fb66a3bd948e61264",
@@ -42953,7 +42951,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "1cc1dc2a3f0c671459aa8097",
@@ -42972,7 +42970,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "29ed365b38371768404a0358",
@@ -42991,7 +42989,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "2b8cb6d7b17092c2f56edea6",
@@ -43010,7 +43008,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "3d7a4fd245c8140688139c09",
@@ -43029,7 +43027,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "3f441740847c6cbaac5364d7",
@@ -43048,7 +43046,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "52e52059cfc5ddfdd1c5b8d8",
@@ -43067,7 +43065,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "5db5f77fc5841508db383518",
@@ -43086,7 +43084,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "6a93e4d337d92c4fa56f379b",
@@ -43105,7 +43103,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "7559dfabfcd17adf1ef1ea76",
@@ -43124,7 +43122,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "75ad49210dc985af969be468",
@@ -43143,7 +43141,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "7820b0534e3e52200796f0f7",
@@ -43162,7 +43160,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "784fbae8f6e5a7e81ed704ab",
@@ -43181,7 +43179,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "7f549d082ed6920f73c1a4da",
@@ -43200,7 +43198,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "7fb97bf8cfe28198cd637cc0",
@@ -43219,7 +43217,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "8231d9fd27b2e1b99e91d121",
@@ -43238,7 +43236,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "8e97958882034697804d11b5",
@@ -43257,7 +43255,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "90652fb0c52b7cef5d61c3a2",
@@ -43276,7 +43274,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "92b80cfc289aa0a4cb77daac",
@@ -43295,7 +43293,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "a16a07df1a52aca6105c7d09",
@@ -43314,7 +43312,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "aada8b20b50236ec1588b033",
@@ -43333,7 +43331,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "cd6e1f5e075bc44b4f4f35e8",
@@ -43352,7 +43350,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "e52590de39392658a189f327",
@@ -43371,7 +43369,7 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
       "work_id": "e82ddba4cf375c189b0978d5",
@@ -43390,13 +43388,13 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     },
     {
-      "work_id": "65c60ac34268208b4044bc65",
+      "work_id": "5f8652ff9797dc30178e0f21",
       "task_type": "memory_triage",
       "priority": 50,
-      "reason": "275_undecided_proposals|44_pending_deliveries",
+      "reason": "276_undecided_proposals|44_pending_deliveries",
       "acceptance_tests": [
         "nondurable items are routed or dropped",
         "durable items remain human promotion only",
@@ -43406,11 +43404,11 @@
       "attempts": 0,
       "lease_owner": null,
       "lease_expires_at": null,
-      "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     }
   ],
   "counts": {
-    "needs_semantic_review": 6,
-    "queued": 60
+    "needs_semantic_review": 7,
+    "queued": 59
   }
 }

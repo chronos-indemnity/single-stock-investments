@@ -1,7 +1,7 @@
 # Core compounder review: LMN
 
 Research only; pending human review.
-Proposal: `tci-3d483843976eceafb315`
+Proposal: `tci-68226e12ad7223f7990f`
 
 ## Evidence and underwriting gaps
 

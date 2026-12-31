@@ -2,18 +2,18 @@
 
 > Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].
 
-**ICS:** 1.38 (negligible) · **Bull case support:** none
+**ICS:** 2.57 (weak) · **Bull case support:** none
 
 | Scenario | Prior weight | Tilted weight |
 |----------|--------------|---------------|
-| Bear | 20% | 25% |
-| Base | 55% | 50% |
+| Bear | 20% | 23% |
+| Base | 55% | 52% |
 | Bull | 25% | 25% |
 
 | Insider | Date | Shares | Price | Value | Contrib |
 |---------|------|--------|-------|-------|---------|
-| Snabe Jim H. | 2026-03-09 | 25000 | $9.0 | $225000.0 | 1.247 |
-| Snabe Jim H. | 2026-03-27 | 10000 | $7.73 | $77300.0 | 0.955 |
+| Snabe Jim H. | 2026-03-09 | 25000 | $9.0 | $225000.0 | 1.834 |
+| Snabe Jim H. | 2026-03-27 | 10000 | $7.73 | $77300.0 | 1.405 |
 
 **Routine / planned sales (context):**
 

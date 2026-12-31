@@ -1,11 +1,11 @@
 # Core compounder review: ASML
 
 Research only; pending human review.
-Proposal: `tci-8828fe9d324af72c7a9d`
+Proposal: `tci-c8e807d257967ee67f88`
 
 ## Evidence and underwriting gaps
 
-- Independent review of v3 falsifier draft `asml-opbiz-oe-2026fy` (owner-earnings leg). — ASML/research/thesis_card.json (as of 2026-08-31; inference)
+- Scheduled promoter append for approved falsifier `asml-opbiz-oe-2026fy-v5` (owner-earnings leg; review 2026-12-30). — ASML/research/thesis_card.json (as of 2026-08-31; inference)
 - Stance and sizing authority remain in `human_decision.json` only. — ASML/research/thesis_card.json (as of 2026-08-31; inference)
 - Price as of 2026-07-20; refresh market inputs on next mechanical run. — ASML/research/thesis_card.json (as of 2026-08-31; inference)
 - Typed moat-impairment falsifiers are missing. — ASML/research/valuation_contract.json (as of 2026-08-31; inference)

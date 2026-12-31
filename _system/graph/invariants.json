@@ -1,8 +1,8 @@
 {
- "run_date": "2026-12-30",
- "git_head": "c21478cd90df7a40f9acff55e5c02d1d1a363dab",
- "nodes": 9083,
- "edges": 7889,
+ "run_date": "2026-12-31",
+ "git_head": "bed479d5c01513b3ea3a4ec52a71bb4c133bad60",
+ "nodes": 9093,
+ "edges": 7896,
  "exit_code": 0,
  "ratchet": {
   "armed": [
@@ -21,10 +21,10 @@
    "id": "P1",
    "severity": "report",
    "base_severity": "report",
-   "count": 14,
-   "delta": "0",
+   "count": 17,
+   "delta": "+3",
    "status": "VIOLATIONS",
-   "note": "14/28 corrections guarded",
+   "note": "14/31 corrections guarded",
    "violations": [
     "2026-08-07-assumed-committing-research-changes-upda",
     "2026-08-07-edited-ticker-research-security-ident",
@@ -39,9 +39,12 @@
     "2026-08-18-marvin-cloud-refresh-py-rewrote-a-hand",
     "2026-10-13-cloud-vm-secret-scrubber-rewrites-evide",
     "2026-11-06-research-evidence-hash-set-to-literal",
-    "2026-12-12-marvin-cloud-refresh-py-wrote-literal"
+    "2026-12-12-marvin-cloud-refresh-py-wrote-literal",
+    "2026-12-31-a-repository-dispatch-research-quality",
+    "2026-12-31-automerge-merged-main-into-pr-2161-and",
+    "2026-12-31-filing-extracts-treated-subscription-rev"
    ],
-   "violations_total": 14,
+   "violations_total": 17,
    "waived": []
   },
   {
@@ -122,9 +125,9 @@
    "severity": "hard",
    "base_severity": "hard",
    "count": 0,
-   "delta": "-1",
+   "delta": "0",
    "status": "OK",
-   "note": "14/14 feeds fresh (buyback_radar 19h, capitulation_daily 8h, criticality_summary 8h, desk_briefs 4h, market_risk_components_committed 14h, podcast_catalog 42h, reverse_splits 21h, separations 25h, short_alpha 41h, special_situations 25h, spx_surface 8h, technical_summary 8h, vol_metrics 8h, warrant_monitor 20h)",
+   "note": "14/14 feeds fresh (buyback_radar 18h, capitulation_daily 8h, criticality_summary 8h, desk_briefs 2h, market_risk_components_committed 13h, podcast_catalog 66h, reverse_splits 2h, separations 2h, short_alpha 17h, special_situations 2h, spx_surface 8h, technical_summary 8h, vol_metrics 8h, warrant_monitor 2h)",
    "violations": [],
    "violations_total": 0,
    "waived": []
@@ -145,26 +148,27 @@
    "id": "P8",
    "severity": "report",
    "base_severity": "report",
-   "count": 3,
+   "count": 4,
    "delta": "+1",
    "status": "VIOLATIONS",
-   "note": "44 lanes fresh; stale lanes alert through the repository-health supervisor, never through this gate",
+   "note": "43 lanes fresh; stale lanes alert through the repository-health supervisor, never through this gate",
    "violations": [
-    "company-underwriting: last work-done receipt 114.2h old (window 96h)",
-    "dashboard-d1-usage: last work-done receipt 294.0h old (window 7h)",
-    "ls-algo: last work-done receipt 54.3h old (window 54h)"
+    "company-underwriting: last work-done receipt 138.3h old (window 96h)",
+    "daily-sync: last work-done receipt 78.4h old (window 56h)",
+    "dashboard-d1-usage: last work-done receipt 318.2h old (window 7h)",
+    "ls-algo: last work-done receipt 78.5h old (window 54h)"
    ],
-   "violations_total": 3,
+   "violations_total": 4,
    "waived": []
   },
   {
    "id": "E1",
    "severity": "report",
    "base_severity": "report",
-   "count": 364,
-   "delta": "-2",
+   "count": 365,
+   "delta": "+1",
    "status": "VIOLATIONS",
-   "note": "typed coverage 23/387 (5.9%) -- net_asset_value 3/93; owner_cash_or_dividend_discount 4/43; owner_earnings_reinvestment_dcf 15/122; reinvestment_return_dcf 1/1; 57 methods 0/128",
+   "note": "typed coverage 23/388 (5.9%) -- net_asset_value 3/93; owner_cash_or_dividend_discount 4/43; owner_earnings_reinvestment_dcf 15/123; reinvestment_return_dcf 1/1; 57 methods 0/128",
    "violations": [
     "0388.HK:core_engine [owner_cash_or_dividend_discount]",
     "0388.HK:downside_reserve [midcycle_capacity_value]",
@@ -187,7 +191,7 @@
     "9984.T:investment_portfolio_uplift [net_asset_value]",
     "AAL:aadvantage_co_brand_option [risk_adjusted_milestone_value]"
    ],
-   "violations_total": 364,
+   "violations_total": 365,
    "waived": []
   },
   {
@@ -197,7 +201,7 @@
    "count": 0,
    "delta": "0",
    "status": "OK",
-   "note": "44 typed, 16 matured",
+   "note": "43 typed, 14 matured",
    "violations": [],
    "violations_total": 0,
    "waived": []
@@ -244,7 +248,7 @@
    "id": "E6",
    "severity": "report",
    "base_severity": "report",
-   "count": 238,
+   "count": 239,
    "delta": "+1",
    "status": "VIOLATIONS",
    "note": "",
@@ -270,7 +274,7 @@
     "2026-05-21 For exchanges, analyze **handled volume** alongside market share ? share loss an",
     "2026-05-21 Invest only in simple, understandable businesses with durable economics and hone"
    ],
-   "violations_total": 238,
+   "violations_total": 239,
    "waived": []
   },
   {
@@ -292,7 +296,7 @@
    "count": 0,
    "delta": "0",
    "status": "OK",
-   "note": "74 v3 forecasts, 9 derived eligible",
+   "note": "75 v3 forecasts, 10 derived eligible",
    "violations": [],
    "violations_total": 0,
    "waived": []
@@ -366,14 +370,15 @@
    "id": "L3",
    "severity": "report",
    "base_severity": "report",
-   "count": 35,
-   "delta": "0",
+   "count": 36,
+   "delta": "+1",
    "status": "VIOLATIONS",
-   "note": "35 stale, 0 missing where required, 0 undatable, over 742 tickers x 2 artifacts",
+   "note": "36 stale, 0 missing where required, 0 undatable, over 742 tickers x 2 artifacts",
    "violations": [
     "AAOI: research/valuation_route.json behind research/valuation.json -- heal: python _system/scripts/power_zone_router.py --scope valued (power-zone-universe cron 30 5 * * 1; ls-algo lane daily)",
     "ABX: research/valuation_route.json behind research/valuation.json -- heal: python _system/scripts/power_zone_router.py --scope valued (power-zone-universe cron 30 5 * * 1; ls-algo lane daily)",
     "ACMR: research/valuation_route.json behind research/valuation.json -- heal: python _system/scripts/power_zone_router.py --scope valued (power-zone-universe cron 30 5 * * 1; ls-algo lane daily)",
+    "AI: research/valuation_route.json behind research/valuation.json -- heal: python _system/scripts/power_zone_router.py --scope valued (power-zone-universe cron 30 5 * * 1; ls-algo lane daily)",
     "ALB: research/valuation_route.json behind research/valuation.json -- heal: python _system/scripts/power_zone_router.py --scope valued (power-zone-universe cron 30 5 * * 1; ls-algo lane daily)",
     "AMZN: research/valuation_route.json behind research/valuation.json -- heal: python _system/scripts/power_zone_router.py --scope valued (power-zone-universe cron 30 5 * * 1; ls-algo lane daily)",
     "ANET: research/valuation_route.json behind research/valuation.json -- heal: python _system/scripts/power_zone_router.py --scope valued (power-zone-universe cron 30 5 * * 1; ls-algo lane daily)",
@@ -389,10 +394,9 @@
     "BIIB: research/valuation_route.json behind research/valuation.json -- heal: python _system/scripts/power_zone_router.py --scope valued (power-zone-universe cron 30 5 * * 1; ls-algo lane daily)",
     "BTDR: research/valuation_route.json behind research/valuation.json -- heal: python _system/scripts/power_zone_router.py --scope valued (power-zone-universe cron 30 5 * * 1; ls-algo lane daily)",
     "C: research/valuation_route.json behind research/valuation.json -- heal: python _system/scripts/power_zone_router.py --scope valued (power-zone-universe cron 30 5 * * 1; ls-algo lane daily)",
-    "CAMT: research/valuation_route.json behind research/valuation.json -- heal: python _system/scripts/power_zone_router.py --scope valued (power-zone-universe cron 30 5 * * 1; ls-algo lane daily)",
-    "CEG: research/valuation_route.json behind research/valuation.json -- heal: python _system/scripts/power_zone_router.py --scope valued (power-zone-universe cron 30 5 * * 1; ls-algo lane daily)"
+    "CAMT: research/valuation_route.json behind research/valuation.json -- heal: python _system/scripts/power_zone_router.py --scope valued (power-zone-universe cron 30 5 * * 1; ls-algo lane daily)"
    ],
-   "violations_total": 35,
+   "violations_total": 36,
    "waived": []
   },
   {

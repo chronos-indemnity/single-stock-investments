@@ -163,10 +163,11 @@
 
   function renderPilot(snapshot) {
     const {feed, ticket} = snapshot;
-    const working = ticket.orders.filter(row => !terminal.has(row.state));
-    const shortFills = ticket.fills.filter(fill => ticket.orders.some(order => order.ref === fill.ref && order.side === "SELL"));
-    const covers = ticket.fills.filter(fill => ticket.orders.some(order => order.ref === fill.ref && order.side === "BUY"));
     const sum = (rows, field) => rows.reduce((total, row) => total + (Number.isFinite(row[field]) ? row[field] : 0), 0);
+    const sent = ticket.orders_count ?? ticket.orders.length, filled = ticket.fills_count ?? ticket.fills.length;
+    const working = ticket.orders_open ?? ticket.orders.filter(row => !terminal.has(row.state)).length;
+    const newest = (rows, all) => rows.length < all ? `, the newest ${count(rows.length)} of ${count(all)}` : "";
+    const today = side => sum(traded(ticket).filter(row => row.side === side), "shares");
     const five = fiveSessions(snapshot), repeats = repeatOpen(snapshot);
     const holding = five && snapshot.watchdog_current && snapshot.watchdog_state === "holding" && ticket.shares_short > 0;
     const most = snapshot.max_names, held = most === 1 ? "one name" : Number.isInteger(most) ? most + " names" : "names";
@@ -185,7 +186,7 @@
     return `<p class="rse-note">${note}${pricing}</p><dl class="rse-metrics">
       ${metric("Pilot ceiling", valueText(price, snapshot.target_notional), repeats ? `For each name · ${held} · five sessions` : snapshot.entry_method === "portfolio_open" ? `Score tiers · ${held} · five sessions` : five ? "Score tiers · one name · five sessions" : snapshot.sizing_mode === "score_bands" ? "Score tiers · one name · same day" : "One name · same-day round trip")}
       ${metric("Ready or waiting", count(feed.recent_count), `${count(feed.catalog_count)} retained research records`)}
-      ${metric("Live orders", count(ticket.orders.length), `${count(working.length)} pending · ${count(ticket.fills.length)} recorded fills`)}
+      ${metric("Live orders", count(sent), `${count(working)} pending · ${count(filled)} recorded fills`)}
       ${metric("Shares short", count(ticket.shares_short), holding ? "Target cover " + date(snapshot.planned_cover_at) : ticket.broker_confirmed_flat === true ? "Broker confirmed flat" : "Awaiting broker reconciliation")}
     </dl>
     <p class="rse-note">NY4 · ${esc(snapshot.account)} · Client ${count(snapshot.client_id)} · Session ${esc(snapshot.session_day)}</p>
@@ -217,14 +218,14 @@
     ${table("Live ticket timeline", ["Time (ET)", "Event", "Detail"],
       ticket.events.map(e => `<tr><td>${date(e.at)}</td><td>${esc(e.label)}</td><td>${esc(e.detail || "—")}</td></tr>`),
       "Awaiting a live ticket.")}
-    ${table("Live orders", ["Submitted (ET)", "Symbol", "Side", "Status", "Filled / requested", "Limit", "Reference"],
+    ${table("Live orders" + newest(ticket.orders, sent), ["Submitted (ET)", "Symbol", "Side", "Status", "Filled / requested", "Limit", "Reference"],
       ticket.orders.map(row => `<tr><td>${date(row.at)}</td><td>${esc(row.ticker)}</td>
         <td>${row.side === "SELL" ? "Short" : "Cover"}</td><td>${esc(states[row.state] || row.state)}</td>
         <td>${count(row.filled)} / ${count(row.shares)}</td><td>${valueText(price, row.limit_price)}</td><td><code>${esc(row.ref)}</code></td></tr>`),
       "Awaiting broker orders.")}
-    ${ticket.fills.length ? `<p class="rse-note">Short filled ${count(sum(shortFills, "shares"))} shares
-      · covered ${count(sum(covers, "shares"))} · recorded commissions ${valueText(price, sum(ticket.fills, "commission"))}</p>
-      ${table("Live fills", ["Time (ET)", "Shares", "Price", "Commission", "Reference"],
+    ${ticket.fills.length ? `<p class="rse-note">Short filled ${count(today("SELL"))} shares
+      · covered ${count(today("BUY"))} · recorded commissions ${valueText(price, sum(ticket.totals || ticket.fills, "commission"))}</p>
+      ${table("Live fills" + newest(ticket.fills, filled), ["Time (ET)", "Shares", "Price", "Commission", "Reference"],
         ticket.fills.map(row => `<tr><td>${date(row.at)}</td><td>${count(row.shares)}</td><td>${valueText(price, row.price)}</td>
           <td>${valueText(price, row.commission)}${row.commission_source === "broker" ? "" : "<small>Estimate</small>"}</td>
           <td><code>${esc(row.ref)}</code></td></tr>`), "Awaiting broker fills.")}` : ""}`;
@@ -345,15 +346,18 @@
 
   const sameStock = (a, b) => a.conid && b.conid ? a.conid === b.conid : a.ticker === b.ticker;
 
+  // Shares traded today, by stock and side. The program counts them itself, because its list of orders can be cut.
+  const traded = ({totals, orders = []}) => totals || orders.map(order => ({...order, shares: order.filled}));
+
   // What is open, checked three ways: the list, the recorded share count, and what today's orders sold.
   // `count` stays null when they disagree or the report cannot say, so doubt never reads as "nothing open".
   function openShorts(snapshot) {
     const {positions, ticket = {}, unreadable_sections: unreadable = [], positions_omitted: omitted = 0} = snapshot;
     const rows = (positions || []).filter(row => row.shares > 0), listed = rows.reduce((sum, row) => sum + row.shares, 0);
     const sold = new Map();
-    for (const order of (ticket.orders || []).filter(order => order.filled > 0 && !rows.some(row => sameStock(row, order)))) {
-      const key = order.conid ?? order.ticker;
-      sold.set(key, (sold.get(key) || 0) + (order.side === "BUY" ? -order.filled : order.filled));
+    for (const trade of traded(ticket).filter(trade => trade.shares > 0 && !rows.some(row => sameStock(row, trade)))) {
+      const key = trade.conid ?? trade.ticker;
+      sold.set(key, (sold.get(key) || 0) + (trade.side === "BUY" ? -trade.shares : trade.shares));
     }
     const loose = [...sold.values()].reduce((sum, shares) => sum + Math.max(0, shares), 0);
     const unlisted = omitted ? 0 : Math.max(listed + loose, ticket.shares_short || 0) - listed;
@@ -542,11 +546,11 @@
       ${view.detailed ? "" : `<p class="rse-note">This report is from the older program. Prices, coming splits, decisions and the scoreboard appear here after its next update.</p>`}`;
   }
 
-  const boughtBack = (row, orders) => orders.filter(order => order.side === "BUY" && order.filled > 0 && sameStock(row, order))
-    .reduce((sum, order) => sum + order.filled, 0);
+  const boughtBack = (row, trades) => trades.filter(trade => trade.side === "BUY" && trade.shares > 0 && sameStock(row, trade))
+    .reduce((sum, trade) => sum + trade.shares, 0);
 
   function buyBack(row, view) {
-    const {now, orders} = view, exit = row.exit || {}, at = stage(row, now), bought = boughtBack(row, orders);
+    const {now, snapshot} = view, exit = row.exit || {}, at = stage(row, now), bought = boughtBack(row, traded(snapshot.ticket || {}));
     const opens = Date.parse(exit.window_opens_at), due = Date.parse(row.due_at), last = Date.parse(exit.last_attempt_at);
     const start = Number.isFinite(opens) ? opens : due;
     const headline = {
@@ -613,17 +617,68 @@
     return state === "fail" ? failed : state === "pass" || state === "later" ? passed : missing;
   }
 
+  // A failed identity check returns no usable contract. The two empty
+  // borrow checks downstream do not establish that inventory was zero.
+  function listingHold(checks = []) {
+    return checks.some(c => c.name === "contract" && ["fail", "missing"].includes(c.state));
+  }
+
+  // A contradictory label warrants a review of the software. It is never
+  // evidence that the instrument is safe to trade. Keep the original refusal.
+  function listingConflict(check) {
+    return check.name === "contract" && check.state === "fail"
+      && /\b(?:isn't|is not) a common share:\s*.+\s[-\u2013]\s(?:class [A-Z] )?common (?:stock|shares?)\b/i.test(check.detail || "");
+  }
+
+  function dependentCheck(check, checks) {
+    if (check.state !== "missing") return false;
+    if (listingHold(checks)) {
+      if (check.name === "borrow_fee" && check.detail === "IBKR's file shows no borrow fee") return true;
+      if (check.name === "shares_available" && check.detail === "IBKR's file shows no shares to borrow") return true;
+    }
+    const terms = checks.find(c => c.name === "terms" && ["fail", "missing"].includes(c.state));
+    return Boolean(terms && ((check.name === "release_time" && check.detail === "Waiting for the terms") ||
+      (check.name === "announcement" && /conditions remain open/i.test(check.detail) && /still open/i.test(terms.detail))));
+  }
+
+  function borrowCell(row, view) {
+    const checks = row.checks || [];
+    if (!row.borrow) {
+      if (listingHold(checks)) return strong("Listing unresolved") + small("Borrow cannot be verified");
+      const fee = checks.find(c => c.name === "borrow_fee");
+      return fee?.state === "later" ? "Due at the open" : strong("No usable fee") + small("Availability unconfirmed");
+    }
+    const {apr, shares, at} = row.borrow;
+    const previous = checks.some(c => c.name === "borrow_fee" && /old contract|before the split/i.test(c.detail));
+    return aged(Number.isFinite(apr) ? yearly.format(apr) + " a year" : "No fee", at, BORROW_LIMIT, view,
+      Number.isFinite(shares) ? plural(shares, "share") : "No share count") +
+      (previous ? small("Pre-split figures") : "");
+  }
+
   function checkList({state, checks = []}) {
     const place = ({name}) => checkOrder.includes(name) ? checkOrder.indexOf(name) : checkOrder.length;
     const sorted = [...checks].sort((a, b) => place(a) - place(b));
     const passed = sorted.filter(check => check.state === "pass"), later = sorted.filter(check => check.state === "later");
-    const stops = sorted.filter(check => !passed.includes(check) && !later.includes(check));
+    const linked = sorted.filter(c => dependentCheck(c, checks));
+    const stops = sorted.filter(check => !passed.includes(check) && !later.includes(check) && !linked.includes(check));
+    const conflict = stops.some(listingConflict);
+    const needs = stops.filter(check => check.state === "missing");
+    const failed = stops.filter(check => check.state === "fail");
     const list = rows => rows.map(checkText).join(", ");
     const head = {ready: ["good", "Ready"], waiting: ["wait", "Waiting"],
       blocked: ["bad", stops.length ? "Blocked by " + plural(stops.length, "check") : "Blocked, no reason given"]}[state] || ["missing", sentence(state)];
+    // Keep the program's decision, including a refusal on incomplete evidence.
+    const summary = needs.length && failed.length
+      ? plural(failed.length, "failed check") + "\u0020\u00b7 " + plural(needs.length, "data gap") : "";
     return value(mark(head[0], strong(head[1])))
+      + (conflict ? small("Check the listing software. It rejected a security labeled as common stock. Trading stays blocked.") : "")
       + (stops.length ? `<ul class="rse-stops">${stops.map(check =>
         `<li>${mark(check.state === "fail" ? "bad" : "missing", strong(checkText(check)))} ${small(esc(check.detail || ""))}</li>`).join("")}</ul>` : "")
+      + (summary ? small(summary) : "")
+      + (linked.length ? '<details data-key="linked"><summary>' + esc(plural(linked.length, "dependent check"))
+        + '</summary><ul>' + linked.map(c => '<li>' + strong(esc(checkNames[c.name][0])) +
+          ' ' + (["borrow_fee", "shares_available"].includes(c.name) ? "Requires a verified listing" : "Requires confirmed terms") +
+          '</li>').join("") + '</ul></details>' : "")
       + (later.length ? small(mark("wait", "Known at the open: " + list(later))) : "")
       + (passed.length ? `<details data-key="passed"><summary>${mark("good", "Passed: " + list(passed))}</summary><ul>${[...passed, ...later].map(check =>
         `<li>${strong(checkText(check))} ${esc(check.detail || "No detail given")}</li>`).join("")}</ul></details>` : "");
@@ -638,8 +693,16 @@
     const rules = [...new Set(rows.map(row => row.order?.rule).filter(Boolean))];
     const about = row => joined([row.split_number > 0 ? ordinal(row.split_number) + " split" : "", row.ratio > 0 ? "1 for " + row.ratio : ""]);
     const near = {[today]: "Today", [addDays(today, 1)]: "Tomorrow"};
-    const borrow = ({apr, shares, at}) => aged(Number.isFinite(apr) ? yearly.format(apr) + " a year" : "No fee", at, BORROW_LIMIT, view,
-      Number.isFinite(shares) ? plural(shares, "share") : "No share count");
+    const groups = rows.map(row => (row.checks || []).filter(c => !dependentCheck(c, row.checks)));
+    const conflicts = groups.filter(checks => checks.some(listingConflict)).length;
+    const failed = groups.filter(checks => !checks.some(listingConflict) && checks.some(c => c.state === "fail")).length;
+    const gaps = groups.filter(checks => !checks.some(c => c.state === "fail") && checks.some(c => c.state === "missing")).length;
+    const ready = rows.filter(row => row.state === "ready").length;
+    const overview = rows.length ? '<div class="rse-coverage" data-key="coverage">' +
+      mark("good", ready + " ready") + mark("bad", failed + " failed a rule") +
+      (conflicts ? mark("missing", plural(conflicts, "listing conflict")) : "") +
+      mark("missing", gaps + " waiting on data only") +
+      '<small>Opening checks are scheduled. Borrow figures are estimates from the IBKR file.</small></div>' : "";
     const order = ({state, order: {shares, price_basis: basis, rule}}) => value(plural(shares, "share"))
       + small(joined([basis > 0 ? `about ${wholeDollars.format(shares * basis)} at ${price.format(basis)}` : "", state === "blocked" ? "if it clears" : ""]))
       + (rules.length > 1 ? small(esc(rule || "")) : "");
@@ -647,11 +710,11 @@
       .map(check => checkText(check) + (check.detail ? ": " + esc(check.detail) : "")).join(". ") || "No reason given";
     const note = joined([days.length ? `${dayText(days[0])} to ${dayText(days.at(-1))}` : "", "list made " + when(made, now)]);
     return panel(title, nyDay(made) < view.day ? `<span class="rse-old">${note}</span>` : note,
-      (rows.length ? grid("plan", title, ["Split day", "Stock", "Checks", "Score", "Borrow", "Order"], rows.map(row => [row.candidate_id ?? row.ticker,
+      overview + (rows.length ? grid("plan", title, ["Split day", "Stock", "Checks", "Score", "Borrow", "Order"], rows.map(row => [row.candidate_id ?? row.ticker,
         strong(dayText(row.trading_date)) + small(near[row.trading_date]) + (row.entry_day && row.entry_day !== row.trading_date ? small("Sells " + dayText(row.entry_day)) : ""),
         strong(esc(row.ticker || "No ticker")) + small(esc(row.company || "")) + small(about(row)),
-        checkList(row), Number.isFinite(row.score) ? value(row.score.toFixed(1)) : "None",
-        row.borrow ? borrow(row.borrow) : "None", row.order ? order(row) : "None"])) : empty("No split the program could trade in these sessions."))
+        checkList(row), Number.isFinite(row.score) ? value(row.score.toFixed(1)) : "Unscored",
+        borrowCell(row, view), row.order ? order(row) : "No estimate"])) : empty("No split the program could trade in these sessions."))
       + (rules.length === 1 ? `<p class="rse-foot">How it sells: ${esc(rules[0])}.</p>` : "")
       + (never.length ? `<details class="rse-foot" data-key="never"><summary>${plural(never.length, "more split")} the program will not trade</summary><ul>${never.map(row =>
         `<li>${strong(esc(row.ticker || row.company))} ${joined([dayText(row.trading_date), about(row)])}. ${reasons(row)}.</li>`).join("")}</ul></details>` : "")
