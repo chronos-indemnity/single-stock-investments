@@ -1,10 +1,18 @@
 # Event triage — human review queue
 
 **Date:** 2026-12-31
-**Rows:** 2152
+**Rows:** 2149
 
 | Date | Ticker | Source | Tier | Materiality | Rules | Title |
 |------|--------|--------|------|-------------|-------|-------|
+| 2026-12-31 | FRMI | vic_research | context | 33 | rule_conflict, activist_cross_link, neutral_low_impact | VIC PDF intake - FRMI - FRMI.pdf |
+| 2026-12-31 | FRMI | vic_research | context | 33 | rule_conflict, activist_cross_link, neutral_low_impact | VIC PDF intake - FRMI - FRMI VIC PDF |
+| 2026-12-31 | CRM | third_party | context | 25 | rule_conflict, activist_cross_link, neutral_low_impact | PX14A6G · CRM · 2024-03-28 |
+| 2026-12-31 | CRM | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | ValueAct Capital — DEFA14A |
+| 2026-12-31 | CRM | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Elliott Management — PX14A6G |
+| 2026-12-31 | CRM | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Teleios Capital — PX14A6G |
+| 2026-12-31 | FRMI | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Vicksburg Investments Management — DEFC14A (proxy solicitati |
+| 2026-12-31 | FRMI | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Vicksburg Investments Management — DFAN14A (proxy solicitati |
 | 2026-12-30 | CTVA | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | CTVA Class Action Notice: Robbins LLP Reminds Investors of t |
 | 2026-12-30 | UNP | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Union Pacific (UNP) Stock Could Be 11% Overvalued After Merg |
 | 2026-12-30 | GOOGL | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Billionaire Investor Stanley Druckenmiller Eliminated His Fu |
@@ -17,18 +25,10 @@
 | 2026-12-30 | AMZN | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Amazon (AMZN) Grapples With NLRB Union Case And 12 Reactor N |
 | 2026-12-29 | WELL | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | Welltower CEO Mitra Gifts 2,551 OP Class A Common Units - St |
 | 2026-12-29 | BB | news | context | 38 | rule_conflict, activist_cross_link, neutral_low_impact | BB: Insider proposes to sell 100,000 BlackBerry shares - Qua |
-| 2026-12-29 | FRMI | vic_research | context | 33 | rule_conflict, activist_cross_link, neutral_low_impact | VIC PDF intake - FRMI - FRMI.pdf |
-| 2026-12-29 | FRMI | vic_research | context | 33 | rule_conflict, activist_cross_link, neutral_low_impact | VIC PDF intake - FRMI - FRMI VIC PDF |
 | 2026-12-29 | GOOGL | vic_research | context | 33 | rule_conflict, activist_cross_link, neutral_low_impact | VIC PDF intake - GOOGL - GOOGL VIC PDF |
-| 2026-12-29 | CRM | third_party | context | 25 | rule_conflict, activist_cross_link, neutral_low_impact | PX14A6G · CRM · 2024-03-28 |
 | 2026-12-29 | GOOGL | third_party | context | 25 | rule_conflict, activist_cross_link, neutral_low_impact | PX14A6G · GOOGL · 2026-04-28 |
 | 2026-12-29 | GOOG | third_party | context | 25 | rule_conflict, activist_cross_link, neutral_low_impact | PX14A6G · GOOG · 2026-04-28 |
 | 2026-12-29 | GOOG | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Teleios Capital — PX14A6G |
-| 2026-12-29 | CRM | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | ValueAct Capital — DEFA14A |
-| 2026-12-29 | CRM | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Elliott Management — PX14A6G |
-| 2026-12-29 | CRM | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Teleios Capital — PX14A6G |
-| 2026-12-29 | FRMI | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Vicksburg Investments Management — DEFC14A (proxy solicitati |
-| 2026-12-29 | FRMI | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Vicksburg Investments Management — DFAN14A (proxy solicitati |
 | 2026-12-29 | BB | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | HoldCo Asset Management — SC 13D/A |
 | 2026-12-29 | GOOGL | third_party | context | 5 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | Teleios Capital — PX14A6G |
 | 2026-12-23 | SOC | third_party | context | 4 | rule_conflict, activist_cross_link, entity_mismatch, neutral_low_impact, subject | James C. Flores — SC 13D/A |

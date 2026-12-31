@@ -2,18 +2,18 @@
   "schema_version": "1.0",
   "draft_id": "24b7b7c2b5207b5a6cdad639",
   "work_id": "24b7b7c2b5207b5a6cdad639",
-  "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7",
+  "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d",
   "component_fingerprint": "24ef426e99e5a829e8179a4cfe12c4d4832f2d88569c482b180eb824c7c75ce6",
   "contract_hash": "686d12b280cae67b3a4a2e0d295d16b19bdde0b28042a91bb2d2073a6b1e3848",
   "status": "awaiting_review",
   "author_receipt": {
-    "authored_at": "2026-12-31T01:30:00Z",
+    "authored_at": "2026-12-31T22:30:00Z",
     "author": "marvin-cloud-agent",
     "model_id": "composer-2.5",
     "prompt_version": "cloud_marvin_runbook_2026-12-31",
     "analysis_run_id": "epistemic_author_forecast:24b7b7c2b5207b5a6cdad639",
-    "evidence_hash": "c6fbd8be23c9ea8e874c9d71e9adaf738a1de1a214950528eb409cd71644daae",
-    "epistemic_input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7",
+    "evidence_hash": "d44655eb4241d819ba71d12e6fc6c33704edac5b5c99e246782256540ef00042",
+    "epistemic_input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d",
     "contract_hash": "686d12b280cae67b3a4a2e0d295d16b19bdde0b28042a91bb2d2073a6b1e3848",
     "component_fingerprint": "24ef426e99e5a829e8179a4cfe12c4d4832f2d88569c482b180eb824c7c75ce6",
     "source_preflight": {
@@ -42,7 +42,7 @@
       "work_id": "24b7b7c2b5207b5a6cdad639",
       "task_type": "author_forecast",
       "disposition": "success",
-      "published_input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
+      "published_input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     }
   },
   "review_receipt": null,
@@ -53,10 +53,10 @@
     "spec_schema_version": "3.0",
     "forecast_class": "ex_ante",
     "forecast_role": "primary",
-    "authored_at": "2026-12-31T01:30:00Z",
-    "information_cutoff_at": "2026-12-31T01:30:00Z",
-    "registered_at": "2026-12-31T01:30:00Z",
-    "registration_commit": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7",
+    "authored_at": "2026-12-31T22:30:00Z",
+    "information_cutoff_at": "2026-12-31T22:30:00Z",
+    "registered_at": "2026-12-31T22:30:00Z",
+    "registration_commit": "4926fdb782e80dc371c10186cd2fbf14e696a74d",
     "analysis_run_id": "epistemic_author_forecast:24b7b7c2b5207b5a6cdad639",
     "author": "marvin-cloud-agent",
     "model_id": "composer-2.5",
@@ -73,7 +73,7 @@
     "threshold": 2875.0,
     "threshold_basis": {
       "source_ref": "CCI/research/valuation_contract.json#operating_business_and_net_assets.calculation_proof.traces.low.owner_earnings",
-      "rule": "Low-case trace node owner_earnings equals 2,875.0 USD millions (FY2025 normalized owner earnings anchor per CCI/research/valuation_fact_ledger.json field normalized_owner_earnings_m and us-gaap:NetCashProvidedByUsedInOperatingActivities minus capital spending in CCI/investor-documents/sec-edgar/10-K_20260223_rpt20251231_acc0001051470_26_000016.htm; contract frozen at epistemic_input_sha f8de33b6)."
+      "rule": "Low-case trace node owner_earnings equals 2,875.0 USD millions per CCI/research/valuation_contract.json#operating_business_and_net_assets.calculation_proof.traces.low.owner_earnings (matches CCI/research/valuation_fact_ledger.json normalized_owner_earnings_m built from FY2025 operating cash flow minus capital spending; contract frozen at epistemic_input_sha 4926fdb782e80dc371c10186cd2fbf14e696a74d)."
     },
     "unit": "USD millions",
     "measurement_period_end": "2026-09-30",
@@ -118,11 +118,11 @@
     "component_value_impact_pct": 79.2,
     "total_equity_value_impact_pct": 79.2,
     "derived_from": "Owner earnings, incremental returns, or reinvestment runway fall below the low-case bridge.",
-    "rationale": "Types the owner-earnings leg of operating_business_and_net_assets for Crown Castle (13.39 / 64.50 / 168.44 USD per share in the frozen owner_earnings_reinvestment_dcf proof at epistemic_input_sha f8de33b6). Resolution uses normalized_owner_earnings_ttm_m_v2 (trailing operating cash flow minus absolute trailing capital spending via sec_companyfacts_ttm). The low-case trace locks normalized owner earnings at 2,875.0 USD millions, matching the FY2025 fact-ledger anchor built from operating cash flow of 3,057 million less capital spending of 182 million per the FY2025 10-K. If trailing-twelve-month normalized owner earnings at 2026-09-30 resolve below that anchor, distributable owner cash has fallen below the low-case bridge and bounded per-share value should compress toward the low case. Heavy net debt near 24.3 billion USD against a thin equity stub amplifies per-share sensitivity when owner earnings disappoint. Incremental after-tax ROIC and reinvestment-rate legs remain judgment inputs without a resolvable SEC metric and are not typed here. Historical adapter replay on Q3 FY2025 (measurement end 2025-09-30) resolved 1,843.0 USD millions, already below the annual anchor and consistent with interim TTM weakness after fiber divestiture and lower sustaining capex. Target Q3 FY2026 TTM is not observable at registration under admitted companyfacts (adapter blocker ttm_period_inputs_missing). Observable-after is set to 2027-01-31 so registration precedes earliest defensible late-filing resolution when prior-year cadence filed 2025-11-06. A 56% fire probability weights fiber-transition cash recovery against the replayed sub-anchor TTM path.",
+    "rationale": "Types the owner-earnings leg of operating_business_and_net_assets for Crown Castle (13.39 / 64.50 / 168.44 USD per share in the frozen owner_earnings_reinvestment_dcf proof at epistemic_input_sha 4926fdb782e80dc371c10186cd2fbf14e696a74d). Resolution uses normalized_owner_earnings_ttm_m_v2 (trailing operating cash flow minus absolute trailing capital spending via sec_companyfacts_ttm). The low-case trace locks owner earnings at 2,875.0 USD millions, matching normalized_owner_earnings_m in CCI/research/valuation_fact_ledger.json (FY2025 operating cash flow of 3,057 million less capital spending of 182 million per accession 0001051470-26-000016). If trailing-twelve-month normalized owner earnings at 2026-09-30 resolve below that anchor, distributable owner cash has fallen below the low-case bridge and bounded per-share value should compress toward the low case. Heavy net debt near 24.3 billion USD against a thin equity stub amplifies per-share sensitivity when owner earnings disappoint. Incremental after-tax ROIC and reinvestment-rate legs remain judgment inputs without a resolvable SEC metric and are not typed here. Historical adapter replay on Q3 FY2025 (measurement end 2025-09-30) resolved 1,843.0 USD millions, already below the annual anchor and consistent with interim TTM weakness after portfolio reshaping. Target Q3 FY2026 TTM is not observable at registration under admitted companyfacts (adapter blocker ttm_period_inputs_missing). Observable-after is set to 2027-01-31 so registration precedes earliest defensible late-filing resolution when prior-year cadence filed 2025-11-06. A 56% fire probability weights fiber-transition cash recovery against the replayed sub-anchor TTM path.",
     "untestable": false,
     "calibration_eligible": false,
     "supersedes_spec_id": null
   },
-  "epistemic_input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7",
-  "evidence_hash": "c6fbd8be23c9ea8e874c9d71e9adaf738a1de1a214950528eb409cd71644daae"
+  "epistemic_input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d",
+  "evidence_hash": "d44655eb4241d819ba71d12e6fc6c33704edac5b5c99e246782256540ef00042"
 }

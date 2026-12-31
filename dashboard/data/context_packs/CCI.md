@@ -106,11 +106,11 @@ Documents in folder: **134** (all listed below; Tier 1–3 extracted or keyword-
 | scan | 8-K | 2026-02-25 | `investor-documents/sec-edgar/8-K_20260225_rpt20260225_acc0001051470_26_000019.htm` |
 
 ## Canonical pointers (open only when needed)
-- deep_dive: CCI/research/deep_dive_2026-12-31.md (sha256 sha256:2d658a3dc7840583...)
+- deep_dive: CCI/research/deep_dive_2026-12-31.md (sha256 sha256:f492e0e7812727b2...)
 - filing_digest: CCI/research/evidence/filing_digest.md (sha256 sha256:440dfbd24168c0fc...)
 - adversarial: CCI/research/adversarial_2026-12-31.md (sha256 sha256:7ba8e67f96265d2d...)
-- valuation: CCI/research/valuation.json (sha256 sha256:fbd2857d78f5b9a8...)
-- thesis_card: CCI/research/thesis_card.json (sha256 sha256:8c769d6a57ecddb8...)
+- valuation: CCI/research/valuation.json (sha256 sha256:8ac256a434305f72...)
+- thesis_card: CCI/research/thesis_card.json (sha256 sha256:1f5bf0d60461e3ec...)
 - cross_check: CCI/research/cross_check_third_party_2026-12-31.md (sha256 sha256:6d8f66e8ef7cb486...)
 
 ## Excluded from this pack
