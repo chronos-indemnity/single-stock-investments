@@ -78,6 +78,26 @@ Polling the Gateway, a standing session, connections beyond these counts,
 global cancel, auto-binding orders, and restarting or changing the Gateway
 stay forbidden. No change to any other process or client.
 
+**NY4 reverse-split supplement (`ny4_rs_client60_portfolio_multi.v1`).** Only
+for the separately reviewed multi-entry configuration of
+`rs_live_portfolio_five.v2`, with identical installed rules and registries in
+all four repositories and a fresh owner-written `rs_live_arm.v5` naming this
+supplement, account, dates, sizes and policy hash. An older arm never applies.
+The five-session v2 exception above still governs, with these changes only.
+
+Use the same client 60 opening session for sequential sales of distinct
+issuers. Only after a complete fill and reconciliation, before 09:45 ET,
+with all checks renewed. Never resume a batch after a restart or a doubtful
+order. At most 100 entry orders in a day and 100 names held. No new entries
+on cover days. At admission reserve strictly less than $500,000 gross across
+these shorts and at most $100,000 per name, subject to all lower limits.
+A fourth or later split with a decline of at least 70% in the preceding 20
+sessions or missing comparable closes has a $10,000 ceiling. Withdraw the
+remainder when the checked value exceeds the allowance. Fills and later
+marks can exceed it. No extra connections. Use at most two quote lines
+at once, including for buy-backs. Preserve all exit and SPX protections.
+No change to any other process or client.
+
 Until those programs are installed, the older exceptions in
 `.cursor/rules/ib-gateway-safety.mdc` apply.
 
