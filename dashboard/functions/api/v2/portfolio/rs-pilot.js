@@ -127,7 +127,9 @@ export function publicPilotStatus(report) {
       unmatched: safeRows(row.unmatched, "ticker source title received_at action_day reason", 20),
     }))} : {}),
     ticket: {
-      ...pick(ticket, "journal_present journal_status shares_short broker_confirmed_flat halted"),
+      ...pick(ticket, "journal_present journal_status shares_short broker_confirmed_flat halted orders_count fills_count orders_open"),
+      ...(Array.isArray(ticket?.totals)
+        ? {totals: safeRows(ticket.totals, "ticker conid side orders fills shares dollars commission commission_source", 20)} : {}),
       orders: safeRows(ticket?.orders, "ref conid ticker at side shares limit_price state filled", 60)
         .filter(row => orderRef.test(row.ref ?? "")),
       fills: safeRows(ticket?.fills, "ref at shares price commission commission_source", 100)
@@ -136,6 +138,21 @@ export function publicPilotStatus(report) {
     },
     ...newerSections(report),
   };
+}
+
+// Buying back a large short takes a few hundred orders, too many to list. NY4 then counts the whole day for each
+// stock and side, and its lists hold only the newest rows.
+function countsAgree(t, sent) {
+  const whole = n => Number.isSafeInteger(n) && n >= 0;
+  const all = key => t.totals.reduce((sum, row) => sum + row[key], 0);
+  return t.totals.length === sent.totals.length
+    && [t.orders_count, t.fills_count, t.orders_open].every(whole)
+    && new Set(t.totals.map(row => row.conid + row.side)).size === t.totals.length
+    && t.totals.every(row => row.ticker && whole(row.conid) && row.conid > 0 && ["BUY", "SELL"].includes(row.side)
+      && [row.orders, row.fills, row.shares].every(whole) && Number.isFinite(row.dollars)
+      && (row.shares > 0) === (row.fills > 0) && (row.shares > 0) === (row.dollars > 0))
+    && all("orders") === t.orders_count && all("fills") === t.fills_count
+    && t.orders.length <= t.orders_count && t.fills.length <= t.fills_count;
 }
 
 // A dated review can exist without a journal. Never turn an absent journal,
@@ -158,12 +175,15 @@ export function sessionResult(raw, day) {
   };
   if (t.journal_present !== true || t.journal_status !== "current") return row;
   row.state = "unreconciled";
-  if (t.orders.length !== raw.ticket.orders?.length || t.fills.length !== raw.ticket.fills?.length
+  const counted = Array.isArray(t.totals);
+  if (counted ? !countsAgree(t, raw.ticket)
+    : t.orders.length !== raw.ticket.orders?.length || t.fills.length !== raw.ticket.fills?.length
+      || t.orders.length !== (t.orders_count ?? t.orders.length) || t.fills.length !== (t.fills_count ?? t.fills.length)
       || t.orders.length >= 60 || t.fills.length >= 100) return row;
-  row.orders = t.orders.length;
-  row.fills = t.fills.length;
+  row.orders = counted ? t.orders_count : t.orders.length;
+  row.fills = counted ? t.fills_count : t.fills.length;
   const orders = new Map(t.orders.map(o => [o.ref, o]));
-  if (orders.size !== t.orders.length
+  if (counted ? t.orders_open !== 0 : orders.size !== t.orders.length
       || t.orders.some(o => !["filled", "cancelled", "rejected"].includes(o.state)
         || !["BUY", "SELL"].includes(o.side) || !Number.isSafeInteger(o.filled) || o.filled < 0
         || (o.state === "filled" && o.shares !== o.filled))) return row;
@@ -175,15 +195,22 @@ export function sessionResult(raw, day) {
     return {...row, state: late ? "overdue" : "holding"};
   }
   if (t.shares_short !== 0) return row;
-  if (s.entry_method === "repeat_open" && t.broker_confirmed_flat === true && t.fills.length
-      && t.orders.every(o => o.side === "BUY")) return {...row, state: "bought_back"};
-  if (!t.fills.length && t.orders.every(o => o.filled === 0)) return {...row, state: "no_fill"};
-  if (t.broker_confirmed_flat !== true || new Set(t.orders.map(o => o.conid)).size !== 1
-      || new Set(t.orders.map(o => o.ticker)).size !== 1) return row;
+  const sides = counted ? t.totals : t.orders;
+  if (s.entry_method === "repeat_open" && t.broker_confirmed_flat === true && row.fills
+      && sides.every(o => o.side === "BUY")) return {...row, state: "bought_back"};
+  if (!row.fills && sides.every(o => (counted ? o.shares : o.filled) === 0)) return {...row, state: "no_fill"};
+  if (t.broker_confirmed_flat !== true || new Set(sides.map(o => o.conid)).size !== 1
+      || new Set(sides.map(o => o.ticker)).size !== 1) return row;
   const filled = new Map();
   let short = 0, covered = 0, proceeds = 0, cost = 0, fees = 0;
   const et = new Intl.DateTimeFormat("sv-SE", {timeZone: "America/New_York"});
-  for (const fill of t.fills) {
+  for (const side of counted ? sides : []) {
+    if (side.side === "SELL") [short, proceeds] = [side.shares, side.dollars];
+    else [covered, cost] = [side.shares, side.dollars];
+    if (side.commission_source !== "broker" || !Number.isFinite(side.commission)) fees = null;
+    else if (fees !== null) fees += side.commission;
+  }
+  for (const fill of counted ? [] : t.fills) {
     const order = orders.get(fill.ref);
     if (!order || !order.ticker || !Number.isSafeInteger(order.conid) || order.conid <= 0
         || !Number.isSafeInteger(fill.shares) || fill.shares <= 0
@@ -200,8 +227,8 @@ export function sessionResult(raw, day) {
     if (fill.commission_source !== "broker" || !Number.isFinite(fill.commission)) fees = null;
     else if (fees !== null) fees += fill.commission;
   }
-  if (!short || short !== covered || t.orders.some(o => o.filled !== (filled.get(o.ref) || 0))) return row;
-  return {...row, state: fees === null ? "fees_pending" : "closed", symbol: t.orders[0].ticker,
+  if (!short || short !== covered || (!counted && t.orders.some(o => o.filled !== (filled.get(o.ref) || 0)))) return row;
+  return {...row, state: fees === null ? "fees_pending" : "closed", symbol: sides[0].ticker,
     shares: short, entry: proceeds / short, cover: cost / short, notional: proceeds,
     gross: proceeds - cost, fees, pnl: fees === null ? null : proceeds - cost - fees};
 }

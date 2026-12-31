@@ -637,6 +637,17 @@ test("the program's own reports read right from the morning list to the result",
   has(closed.health, "Round trips 1 of 30", "Result after costs -$23.44", "Clean in a row 1", "9 more clean trades in a row, then entries on buy-back days");
 });
 
+test("a buy-back with more orders than the list holds still shows every share bought", () => {
+  const report = structuredClone(program.review), [row] = report.positions;
+  const bought = shares => page(publicPilotStatus(report), at(report.observed_at) + 5 * SECOND).parts.now.includes(shares);
+  row.shares = 27;
+  Object.assign(report.ticket, {shares_short: 27, orders: [], orders_count: 214, fills_count: 300, orders_open: 0,
+    totals: [{ticker: row.ticker, conid: row.conid, side: "BUY", orders: 214, fills: 300, shares: 300, dollars: 930, commission: 60, commission_source: "broker"}]});
+  assert.ok(bought("300 of 327 shares bought back today"));
+  delete report.ticket.totals;
+  assert.ok(bought("0 of 27 shares bought back today"));
+});
+
 test("the program's own reports read right in practice, after a stop rule and when a short is left open", () => {
   const practice = told("practice");
   has(practice.status, "✓ No problems reported", "Trading ○ Practice No order is sent");
