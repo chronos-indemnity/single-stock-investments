@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T01:28:08Z",
+  "generated_at": "2026-12-31T10:03:45Z",
   "config_updated": "2026-07-14",
   "personas": {
     "pabrai": {
@@ -1057,7 +1057,7 @@
         "profile_id": "capital_cycle",
         "label": "Capital cycle and normalized industry economics",
         "status": "routed",
-        "input_hash": "5c90512e1b4c8ec61138568332e9917e5392a030255516bafd0e20d77beb7a08"
+        "input_hash": "7e9b19ce93b7c277508134e3ee562badd3bceaae5fd51e04fc5b21e33dd7cdb7"
       }
     },
     "ABNB": {
@@ -2039,17 +2039,16 @@
         },
         "munger": {
           "in_power_zone": true,
-          "fit": 1.0,
-          "matched": 3,
+          "fit": 0.667,
+          "matched": 2,
           "known_fields": 3,
           "matched_fields": [
             "archetype",
-            "moat",
-            "investment_sleeve"
+            "moat"
           ],
           "excluded_by": null,
           "match_rate": null,
-          "score": 85
+          "score": 57
         },
         "lawrence": {
           "in_power_zone": true,
@@ -7737,7 +7736,7 @@
         "profile_id": "catalyst_asset_value",
         "label": "Catalyst-backed asset value",
         "status": "routed",
-        "input_hash": "2a2fe0c8bc69ede4ebd0e4c3ec489bb72fc9c84534fd8f089c6af0915fdcbd0a"
+        "input_hash": "bb353522b76f783fc9abdfaf0cda178bbd373afa92fc2a64875c2eeb776c6708"
       }
     },
     "ETN": {
@@ -9450,17 +9449,16 @@
         },
         "munger": {
           "in_power_zone": true,
-          "fit": 1.0,
-          "matched": 3,
+          "fit": 0.667,
+          "matched": 2,
           "known_fields": 3,
           "matched_fields": [
             "archetype",
-            "moat",
-            "investment_sleeve"
+            "moat"
           ],
           "excluded_by": null,
           "match_rate": null,
-          "score": 85
+          "score": 57
         },
         "lawrence": {
           "in_power_zone": true,
@@ -11744,8 +11742,8 @@
       "valuation_route": {
         "profile_id": "quality_reinvestment",
         "label": "High-return compounder",
-        "status": "routed",
-        "input_hash": "12588c964d3a875ccef64b9b721192b9ede1a6c91024093e5f5504ac95d4c08e"
+        "status": "default_needs_review",
+        "input_hash": "db645c6063e198a8b2072e3b0fc6a64d465aa9adef8e7cf9f12cffb81e3a52a1"
       }
     },
     "KWY": {
@@ -17435,44 +17433,7 @@
     },
     "SMR": {
       "in_zone": [],
-      "zones": {
-        "pabrai": {
-          "in_power_zone": false,
-          "fit": 0.25,
-          "matched": 1,
-          "known_fields": 1,
-          "matched_fields": [
-            "investment_sleeve"
-          ],
-          "excluded_by": null,
-          "match_rate": null,
-          "score": 21
-        },
-        "hohn": {
-          "in_power_zone": false,
-          "fit": 0.333,
-          "matched": 1,
-          "known_fields": 2,
-          "matched_fields": [
-            "investment_sleeve"
-          ],
-          "excluded_by": null,
-          "match_rate": null,
-          "score": 28
-        },
-        "marathon_capital_cycle": {
-          "in_power_zone": false,
-          "fit": 0.333,
-          "matched": 1,
-          "known_fields": 1,
-          "matched_fields": [
-            "investment_sleeve"
-          ],
-          "excluded_by": null,
-          "match_rate": null,
-          "score": 28
-        }
-      },
+      "zones": {},
       "classified": true,
       "valuation_route": {
         "profile_id": "scarce_asset_optionality",
@@ -19059,44 +19020,7 @@
       "in_zone": [
         "marks_credit_cycle"
       ],
-      "zones": {
-        "pabrai": {
-          "in_power_zone": false,
-          "fit": 0.25,
-          "matched": 1,
-          "known_fields": 1,
-          "matched_fields": [
-            "investment_sleeve"
-          ],
-          "excluded_by": null,
-          "match_rate": null,
-          "score": 21
-        },
-        "hk": {
-          "in_power_zone": false,
-          "fit": 0.5,
-          "matched": 1,
-          "known_fields": 1,
-          "matched_fields": [
-            "investment_sleeve"
-          ],
-          "excluded_by": null,
-          "match_rate": null,
-          "score": 42
-        },
-        "stahl": {
-          "in_power_zone": false,
-          "fit": 0.5,
-          "matched": 1,
-          "known_fields": 1,
-          "matched_fields": [
-            "investment_sleeve"
-          ],
-          "excluded_by": null,
-          "match_rate": null,
-          "score": 42
-        }
-      },
+      "zones": {},
       "classified": true,
       "valuation_route": {
         "profile_id": "scarce_asset_optionality",
@@ -19904,7 +19828,7 @@
         "profile_id": "scarce_asset_optionality",
         "label": "Scarce assets, royalties, and optionality",
         "status": "routed",
-        "input_hash": "768e773dc52954b2f63fe47265f300141eecd0dfb226e0877589fc1088ef33fb"
+        "input_hash": "7393c5893437c830f9e1080037ac19cf752dac127b353eeaa896ece17a79e642"
       }
     },
     "USAR": {
