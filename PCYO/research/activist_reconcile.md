@@ -1,8 +1,8 @@
 # PCYO — Activist reconciliation (Milly mechanical)
 
-**Date:** 2026-12-21
-**Reports processed:** 4
-**Human review:** 4
+**Date:** 2026-12-31
+**Reports processed:** 5
+**Human review:** 5
 
 ## Summary
 
@@ -12,6 +12,7 @@
 | Unresolved SEC filer | long | 2026-12-10 | activist_proxy | human_review | needs_human | `PCYO/third-party-analyses/activist_reports/long/PREC14A_20261210_acc0001104659_26_136255.htm` |
 | Unresolved SEC filer | long | 2026-12-18 | activist_proxy | human_review | needs_human | `PCYO/third-party-analyses/activist_reports/long/DEFC14A_20261218_acc0001104659_26_139199.htm` |
 | Unresolved SEC filer | long | 2026-12-21 | activist_proxy | human_review | needs_human | `PCYO/third-party-analyses/activist_reports/long/DEFC14A_20261221_acc0001104659_26_139268.htm` |
+| Unresolved SEC filer | long | 2026-12-29 | activist_proxy | human_review | needs_human | `PCYO/third-party-analyses/activist_reports/long/DFAN14A_20261229_acc0001104659_26_141244.htm` |
 
 ## Notes (human review)
 
@@ -56,6 +57,20 @@
 <!-- Created on: 12/19/2026 12:48:20 AM -->
 <!-- iXBRL Library version: 1.0.9818.12528 -->
 <!-- iXBRL Service Job ID: c964cf33-3dbb-41b1-…
+
+**Unresolved SEC filer** (2026-12-29): <DOCUMENT>
+<TYPE>DFAN14A
+<SEQUENCE>1
+<FILENAME>tm2631794-5_dfan14a.htm
+<DESCRIPTION>DFAN14A
+<TEXT>
+<html>
+  <head>
+    <title>tm2631794-5_dfan14a - none - 1.5812825s</title>
+  </head>
+  <body>
+    <div style="background:#E5E4E2;padding:17.5pt 1pt 1pt 1pt;margin:-6pt;">
+      <div…
 
 ## [HUMAN REVIEW]
 

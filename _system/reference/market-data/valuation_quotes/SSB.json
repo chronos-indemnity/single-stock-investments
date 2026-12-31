@@ -7,7 +7,7 @@
     "coverage_end": "2026-12-30",
     "first_trade_date": "1997-01-28",
     "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SSB?period1=946684800&period2=1798761600&interval=1mo&events=splits",
-    "checked_at": "2026-12-31T00:15:19.886018+00:00",
+    "checked_at": "2026-12-31T02:30:05.029060+00:00",
     "events": [
       {
         "date": "2002-11-20",
@@ -39,21 +39,27 @@
     }
   },
   "quote": {
-    "value": 86.33999633789062,
+    "value": 86.34,
     "currency": "USD",
     "as_of": "2026-12-30",
     "symbol": "SSB",
     "company_name": "SouthState Bank Corporation",
     "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SSB?range=1mo&interval=1d",
-    "retrieved_at": "2026-12-31T00:15:19.886018+00:00",
-    "checked_at": "2026-12-31T00:15:19.886018+00:00",
+    "retrieved_at": "2026-12-31T02:30:05.029060+00:00",
+    "checked_at": "2026-12-31T02:30:05.029060+00:00",
     "price_type": "completed_session_close",
     "calendar": "XNYS",
     "exchange": "NYQ",
     "exchange_timezone": "America/New_York",
     "expected_close": "2026-12-30",
     "claim_type": "provider_observation",
-    "close_basis": "daily_bar"
+    "close_basis": "provider_regular_closing_tick",
+    "closing_tick_evidence": {
+      "regular_market_time": 1798664402,
+      "session_close": 1798664400.0,
+      "price_field": "meta.regularMarketPrice",
+      "time_field": "meta.regularMarketTime"
+    }
   },
   "error": null,
   "identity": {

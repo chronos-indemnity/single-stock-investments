@@ -436,7 +436,7 @@
       "accession": "0001104659-26-136775",
       "activist_intent": false,
       "campaign_freshness_floor": 0.55,
-      "campaign_group_size": 4,
+      "campaign_group_size": 5,
       "confidence": 0.4,
       "date_precision": "day",
       "date_source": "sec_filing_date",
@@ -472,7 +472,7 @@
       "accession": "0001104659-26-136255",
       "activist_intent": false,
       "campaign_freshness_floor": 0.55,
-      "campaign_group_size": 4,
+      "campaign_group_size": 5,
       "confidence": 0.4,
       "date_precision": "day",
       "date_source": "sec_filing_date",
@@ -507,7 +507,7 @@
       "accession": "0001104659-26-139199",
       "activist_intent": false,
       "campaign_freshness_floor": 0.55,
-      "campaign_group_size": 4,
+      "campaign_group_size": 5,
       "confidence": 0.4,
       "date_precision": "day",
       "date_source": "sec_filing_date",
@@ -543,7 +543,7 @@
       "accession": "0001104659-26-139268",
       "activist_intent": false,
       "campaign_freshness_floor": 0.55,
-      "campaign_group_size": 4,
+      "campaign_group_size": 5,
       "confidence": 0.4,
       "date_precision": "day",
       "date_source": "sec_filing_date",
@@ -576,6 +576,9 @@
     },
     {
       "accession": "0001104659-26-141244",
+      "activist_intent": false,
+      "campaign_freshness_floor": 0.55,
+      "campaign_group_size": 5,
       "confidence": 0.4,
       "date_precision": "day",
       "date_source": "sec_filing_date",
@@ -588,16 +591,25 @@
       "include_in_feed": true,
       "local_file": "PCYO/third-party-analyses/activist_reports/long/DFAN14A_20261229_acc0001104659_26_141244.htm",
       "local_pdf": null,
+      "materiality_floor": null,
+      "milly_verdict": "needs_human",
       "report_date": "2026-12-29",
       "reporting_persons": [],
       "side": "long",
       "source": "sec_edgar",
       "source_url": "https://www.sec.gov/Archives/edgar/data/276720/000110465926141244/tm2631794-5_dfan14a.htm",
-      "status": "new",
+      "status": "triaged_auto",
       "tier": "context",
-      "title": "DFAN14A (proxy solicitation) \u00b7 PCYO \u00b7 2026-12-29"
+      "title": "DFAN14A (proxy solicitation) \u00b7 PCYO \u00b7 2026-12-29",
+      "triage_confidence": 0.4,
+      "triage_rules": [
+        "unknown_material",
+        "low_confidence",
+        "active_campaign"
+      ],
+      "triage_verdict": "human_review"
     }
   ],
   "ticker": "PCYO",
-  "updated_at": "2026-12-30T14:23:42Z"
+  "updated_at": "2026-12-31T01:56:45Z"
 }
