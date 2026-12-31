@@ -230,7 +230,7 @@ def ticker_for_storage(row: dict) -> dict:
 
 def compact_row_for_shard_budget(row: dict) -> dict:
     """Shrink a full ticker shard row to the lazy-load budget (validation + export)."""
-    out = _archive_workbench_traces(row)
+    out = ticker_for_storage(row)
     kpi = out.get("kpi_trends")
     if isinstance(kpi, dict):
         out["kpi_trends"] = {
