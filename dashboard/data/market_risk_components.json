@@ -791,7 +791,7 @@
       "value": 315.0
     },
     {
-      "as_of": "2026-12-29T21:00:00+00:00",
+      "as_of": "2026-12-30T21:00:00+00:00",
       "borrow_spiking_count": 0,
       "cadence": "daily",
       "component": "volatility_borrow",
@@ -799,25 +799,25 @@
       "entitlement_mode": "derived",
       "high_intraday_risk_count": 0,
       "label": "Volatility, beta and borrow context",
-      "median_beta": 1.998139,
-      "median_borrow_fee_annual": 0.12696649999999998,
+      "median_beta": 1.998234,
+      "median_borrow_fee_annual": 0.126956,
       "median_underlying_rv_20d_annual": 0.481979,
-      "median_underlying_rv_20d_percentile": 0.326741,
+      "median_underlying_rv_20d_percentile": 0.32491,
       "model_version": "market-risk-components-v1",
-      "products": 674,
+      "products": 677,
       "purgatory_count": 125,
       "quality_state": "ready",
       "scope": "market",
-      "score": 22.87,
-      "session_date": "2026-12-29",
+      "score": 22.74,
+      "session_date": "2026-12-30",
       "source": "ls-algo:data/etf_screened_today.csv",
       "symbol": "LEVERAGED_ETFS",
       "top": [
         {
-          "Delta": "2.000492",
+          "Delta": "2.000543",
           "ETF": "CHNU",
           "Underlying": "CHNL",
-          "borrow_fee_annual": "",
+          "borrow_fee_annual": "0.064477",
           "borrow_spiking": "False",
           "high_intraday_risk": "False",
           "product_class": "letf",
@@ -826,10 +826,10 @@
           "und_vol_shape_20d": "choppy_volatile"
         },
         {
-          "Delta": "1.996196",
+          "Delta": "1.995929",
           "ETF": "AKAL",
           "Underlying": "AKAM",
-          "borrow_fee_annual": "0.104375",
+          "borrow_fee_annual": "0.104761",
           "borrow_spiking": "False",
           "high_intraday_risk": "False",
           "product_class": "letf",
@@ -838,7 +838,7 @@
           "und_vol_shape_20d": "choppy_volatile"
         },
         {
-          "Delta": "2.964917",
+          "Delta": "2.965381",
           "ETF": "HYGU",
           "Underlying": "HYG",
           "borrow_fee_annual": "",
@@ -850,7 +850,7 @@
           "und_vol_shape_20d": "boiling_trend"
         },
         {
-          "Delta": "3.002367",
+          "Delta": "3.002219",
           "ETF": "LQDU",
           "Underlying": "LQD",
           "borrow_fee_annual": "",
@@ -862,10 +862,10 @@
           "und_vol_shape_20d": "boiling_trend"
         },
         {
-          "Delta": "3.003793",
+          "Delta": "3.003962",
           "ETF": "BRZL",
           "Underlying": "EWZ",
-          "borrow_fee_annual": "0.128731",
+          "borrow_fee_annual": "0.257278",
           "borrow_spiking": "False",
           "high_intraday_risk": "False",
           "product_class": "letf",
@@ -874,7 +874,7 @@
           "und_vol_shape_20d": "boiling_trend"
         },
         {
-          "Delta": "3.000757",
+          "Delta": "3.000698",
           "ETF": "JPNU",
           "Underlying": "EWJ",
           "borrow_fee_annual": "",
@@ -886,7 +886,7 @@
           "und_vol_shape_20d": "choppy_volatile"
         },
         {
-          "Delta": "1.996605",
+          "Delta": "1.99661",
           "ETF": "METG",
           "Underlying": "META",
           "borrow_fee_annual": "0.148953",
@@ -898,10 +898,10 @@
           "und_vol_shape_20d": "volatile_mixed"
         },
         {
-          "Delta": "-2.003649",
+          "Delta": "-2.00256",
           "ETF": "METQ",
           "Underlying": "META",
-          "borrow_fee_annual": "0.18270299999999998",
+          "borrow_fee_annual": "0.176421",
           "borrow_spiking": "False",
           "high_intraday_risk": "False",
           "product_class": "inverse",
@@ -910,7 +910,7 @@
           "und_vol_shape_20d": "volatile_mixed"
         },
         {
-          "Delta": "-2.970294",
+          "Delta": "-2.96823",
           "ETF": "HYGD",
           "Underlying": "HYG",
           "borrow_fee_annual": "",
@@ -922,7 +922,7 @@
           "und_vol_shape_20d": "boiling_trend"
         },
         {
-          "Delta": "-3.002253",
+          "Delta": "-3.001973",
           "ETF": "LQDD",
           "Underlying": "LQD",
           "borrow_fee_annual": "",
@@ -934,7 +934,7 @@
           "und_vol_shape_20d": "boiling_trend"
         },
         {
-          "Delta": "-2.997587",
+          "Delta": "-2.997761",
           "ETF": "BRZD",
           "Underlying": "EWZ",
           "borrow_fee_annual": "0.132791",
@@ -946,7 +946,7 @@
           "und_vol_shape_20d": "boiling_trend"
         },
         {
-          "Delta": "-2.996599",
+          "Delta": "-2.996566",
           "ETF": "JPND",
           "Underlying": "EWJ",
           "borrow_fee_annual": "0.262041",
@@ -964,9 +964,9 @@
     },
     {
       "as_of": "2026-12-30T21:00:00+00:00",
-      "atm_iv_30d": 0.138242,
-      "atm_iv_91d": 0.153035,
-      "bf_25d_30d": 0.003108,
+      "atm_iv_30d": 0.141834,
+      "atm_iv_91d": 0.154885,
+      "bf_25d_30d": 0.006766,
       "cadence": "daily",
       "component": "options_stress",
       "description": "EOD SPX chain marks from this dashboard's own SPX tab (CBOE delayed quotes), scored against the listed vol complex. No orders, positions, fills or P&L are involved.",
@@ -979,20 +979,20 @@
         "straddle_residual_z": null,
         "term_ratio_z": -0.23
       },
-      "latest_underlying": 7331.4399,
+      "latest_underlying": 7331.44,
       "latest_vix": 16.82,
       "model_version": "market-risk-components-v1",
       "observations": 2635,
       "quality_state": "ready",
-      "rr_25d_30d": -0.0513,
+      "rr_25d_30d": -0.0546,
       "scope": "market",
       "score": 36.39,
       "session_date": "2026-12-30",
       "source": "single-stock-investments:dashboard/data/spx_surface_latest.json",
-      "spx_eod_mark": 7331.4399,
+      "spx_eod_mark": 7331.44,
       "spx_rv20": 20.3653,
       "symbol": "SPX",
-      "term_ratio": 0.903336,
+      "term_ratio": 0.915737,
       "term_state": "contango",
       "unit": "z_score",
       "value": 0.681,
@@ -1027,9 +1027,9 @@
     {
       "as_of": "2026-12-30T21:00:00+00:00",
       "cadence": "daily",
-      "call_gamma_notional": 192371821520.28,
+      "call_gamma_notional": 198629919176.85,
       "component": "dealer_gamma",
-      "contracts_used": 28737,
+      "contracts_used": 29102,
       "description": "Open-interest gamma proxy from the delayed CBOE chain. This is NOT licensed dealer positioning: the sign convention is an assumption and open interest is start-of-day, so intraday positioning is invisible.",
       "entitlement_mode": "derived",
       "formula": "sum(sign * gamma * open_interest * 100 * spot^2 * 0.01)",
@@ -1038,22 +1038,22 @@
       "label": "Dealer gamma (open-interest proxy)",
       "method": "proxy",
       "model_version": "market-risk-components-v1",
-      "net_gamma_notional": -27416364864.52,
+      "net_gamma_notional": -47519078606.3,
       "oi_caveat": "Open interest from the 15-minute-delayed CBOE feed is start-of-day and excludes today's trading, so intraday positioning changes are invisible here.",
-      "put_gamma_notional": 219788186384.8,
+      "put_gamma_notional": 246148997783.15,
       "quality_state": "ready",
       "research_only": true,
       "scope": "market",
-      "score": 6.65,
+      "score": 10.68,
       "session_basis": "Latest completed US cash-equity session; delayed chain snapshot time is separate",
       "session_date": "2026-12-30",
       "sign_convention": "ASSUMPTION, not an observation: dealers assumed long calls (+1) and short puts (-1). Dealer positioning is not published; if this convention is wrong for the current regime the sign of this value is wrong.",
-      "snapshot_timestamp": "2026-12-31 01:04:42",
+      "snapshot_timestamp": "2026-12-31 09:45:11",
       "source": "single-stock-investments:dashboard/data/spx_surface_latest.json",
       "symbol": "SPX",
       "unit": "USD",
       "unit_description": "USD delta change per 1% move in spot",
-      "value": -27416364864.52
+      "value": -47519078606.3
     },
     {
       "as_of": "2026-12-30T21:00:00+00:00",
@@ -1064,17 +1064,17 @@
       "entitlement_mode": "derived",
       "failed": 32,
       "fear_states": {
-        "capitulation_candidate": 1,
-        "normal": 509,
-        "panic": 21,
-        "stress_building": 435
+        "capitulation_candidate": 2,
+        "normal": 498,
+        "panic": 20,
+        "stress_building": 446
       },
       "interpretation": "Persistent weakness, but selling is not climactic",
       "label": "Single-stock stress breadth",
       "market_scores": {
         "confidence": 100.0,
         "exhaustion": 8.0,
-        "panic": 69.6,
+        "panic": 69.7,
         "pressure": 79.6
       },
       "market_state": "stress_building",
@@ -1082,24 +1082,24 @@
       "quality_state": "ready",
       "requested": 983,
       "scope": "market",
-      "score": 30.12,
+      "score": 30.75,
       "session_date": "2026-12-30",
       "setups": {
         "deteriorating": 219,
-        "extended": 9,
-        "improving": 180,
-        "neutral": 534,
-        "washed_out": 24
+        "extended": 7,
+        "improving": 181,
+        "neutral": 536,
+        "washed_out": 23
       },
       "severe_share": 0.0228,
       "source": "single-stock-investments:dashboard/data/technical_summary.json",
-      "stress_share": 0.4731,
+      "stress_share": 0.4845,
       "symbol": "SSI_UNIVERSE",
       "unit": "share_of_universe",
-      "value": 0.473085
+      "value": 0.484472
     },
     {
-      "as_of": "2026-12-31T04:06:49.859949+00:00",
+      "as_of": "2026-12-31T18:39:55.425886+00:00",
       "cadence": "daily",
       "component": "observed_vol_target_flows",
       "description": "Observed vol-control and risk-parity holdings are not public; current vol-target output remains a scenario estimate.",
@@ -1109,7 +1109,7 @@
       "quality_state": "unavailable",
       "scope": "market",
       "score": null,
-      "session_date": "2026-12-30",
+      "session_date": "2026-12-31",
       "source": "institutional-flow-provider",
       "symbol": "US_EQUITY",
       "unit": null,
@@ -1124,7 +1124,7 @@
     "unavailable": 1
   },
   "expected_session": "2026-12-30",
-  "generated_at": "2026-12-31T04:06:49.860027+00:00",
+  "generated_at": "2026-12-31T18:39:55.425974+00:00",
   "model_version": "market-risk-components-v1",
   "reconciliation": {
     "basis": "Matching trading session and underlying universe only; both legs are modeled estimates.",
@@ -1154,7 +1154,7 @@
       }
     ]
   },
-  "release_stage": "settled",
+  "release_stage": "provisional",
   "research_only": true,
   "schema_version": 1,
   "source": "single-stock-investments:market-risk-component-builder",
