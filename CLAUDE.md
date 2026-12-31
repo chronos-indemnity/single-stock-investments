@@ -45,19 +45,23 @@ a time. Each stock uses one quote line, released when the connection ends.
 
 New shorts, client 60: only with the owner's signed `rs_live_arm.v5`, bound
 to the account, the policy hash, the sizes and at most 23 sessions. At most
-one order a day, two names at a time, $5,000 a name and $10,000 together, and
-none on a day when another short is due. At most two connections a day, from
-100 seconds before the open until that order has ended. None opens unless SPX
-reported within two minutes and no protected program is in trouble.
+one order a day, two names at a time, $100,000 a name and $100,000 together, and
+none on a day when another short is due. A price that rises during the sale can
+bring at most 10% more. An order changes its price at most 60 times. At most two
+connections a day, from 100 seconds before the open until that order has ended.
+None opens unless SPX reported within two minutes and no protected program is in
+trouble.
 
 Buy-backs, client 60: they need no permission, so a lapsed one never leaves a
 short open. BUY only, and never more than the smaller of our record and
 IBKR's short. A recorded short is bought back in the last 30 minutes of its
-fifth session, the entry day being the first. A short that is overdue,
-recalled, too expensive to borrow or called in by the owner also gets one
-30-minute window earlier in the day. At most three connections a day, a
-minute apart, and one after the close. A connection may also settle an order
-without a result, or confirm that IBKR shows no short.
+fifth session, the entry day being the first, or in its last two hours when
+the sale was more than 1% of what the stock traded the day before, or over
+$10,000 when that isn't known. A short that is overdue, recalled, too
+expensive to borrow or called in by the owner also gets one 30-minute window
+earlier in the day. At most three connections a day, a minute apart, and one
+after the close. A connection may also settle an order without a result, or
+confirm that IBKR shows no short.
 
 Backup, client 140: from five minutes before the close, and only when the
 buy-back program has been silent for 90 seconds, at most two connections to
