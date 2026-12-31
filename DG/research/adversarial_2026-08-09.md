@@ -39,9 +39,9 @@ re_pass: false
 
 | # | Claim in dive | Dive cites | Filing value | Match? | Severity |
 |---|---------------|------------|--------------|--------|----------|
-| 1 | Latest revenue (filing) | — | **$42724.37B** vs prior $40612.31B (+5.2% YoY) | spot-check dive | — |
-| — | Stockholders' equity (filing) | — | **8511962.0** | spot-check dive | — |
-| — | Net income (filing) | — | **1512311.0** | spot-check dive | — |
+| 1 | Latest revenue (filing) | — | **$42724369.00B** vs prior $40612308.00B (+5.2% YoY) | spot-check dive | — |
+| — | Stockholders' equity (filing) | — | **8511962000.0** | spot-check dive | — |
+| — | Net income (filing) | — | **1512311000.0** | spot-check dive | — |
 | — | EPS basic (filing) | — | **6.87** | spot-check dive | — |
 
 ---
@@ -50,12 +50,9 @@ re_pass: false
 
 | Check | Expected (valuation.json) | Found in dive | OK? |
 |-------|---------------------------|---------------|-----|
-| Returns statement | n/a | 5.6% | — |
-| Classification IRR | n/a | 5.03% | — |
-| Valuation bridge base | n/a | 5.6% | — |
-
-**Lint notes:**
-- DG/research: dive header cites adversarial but file missing
+| Returns statement | n/a | 5.3% | — |
+| Classification IRR | n/a | 5.3% | — |
+| Valuation bridge base | n/a | 5.3% | — |
 
 ---
 
