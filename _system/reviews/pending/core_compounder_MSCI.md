@@ -1,7 +1,7 @@
 # Core compounder review: MSCI
 
 Research only; pending human review.
-Proposal: `tci-250edc52d53c89313b20`
+Proposal: `tci-ab732be2cca503d557d6`
 
 ## Evidence and underwriting gaps
 
@@ -9,4 +9,4 @@ Proposal: `tci-250edc52d53c89313b20`
 - Tracked lens-investor history must be reconciled; existing specialist signals do not establish Hohn coverage. — _system/lenses/personas.json (as of None; inference)
 - The strongest sourced bear argument is not available through latest.json. — MSCI/research/latest.json (as of 2026-07-20; opinion)
 - Issuer underwriting is missing; no growth rate or terminal multiple is inferred. — MSCI/research/valuation_contract.json (as of None; inference)
-- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/MSCI.json (as of 2026-12-29; inference)
+- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/MSCI.json (as of 2026-12-31; inference)

@@ -1,4 +1,4 @@
-# ABNB — Insider conviction (2026-12-16)
+# ABNB — Insider conviction (2026-12-30)
 
 > Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].
 
@@ -15,9 +15,9 @@
 
 **Routine / planned sales (context):**
 
-- Chesky Brian: 88989 @ $187.65 on 2026-12-15
-- Chesky Brian: 1780 @ $185.9601 on 2026-12-14
-- Chesky Brian: 32429 @ $186.5192 on 2026-12-14
+- Chesky Brian: 86604 @ $181.5087 on 2026-12-29
+- Chesky Brian: 11860 @ $182.1541 on 2026-12-29
+- Chesky Brian: 3108 @ $180.6994 on 2026-12-28
 
 Source: `_system/reference/market-data/insider/ABNB_transactions.csv`.
 Lawrence base IRR unchanged (`in_base_irr: False`).

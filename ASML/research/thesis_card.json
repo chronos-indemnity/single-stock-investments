@@ -12,13 +12,13 @@
     "ASML/research/cross_check_third_party_2026-08-18.md"
   ],
   "filing_digest": "ASML/research/evidence/filing_digest.md",
-  "generated_at": "2026-12-30T22:16:15+00:00",
+  "generated_at": "2026-12-31T12:49:39+00:00",
   "irr_label": "",
   "key_assumptions": [
     {
       "input": "Price today",
-      "source": "Yahoo ASML close 2026-12-30",
-      "value": "**$1367.67**"
+      "source": "Yahoo ASML close 2026-12-18",
+      "value": "**$1423.5**"
     },
     {
       "input": "Normalized owner earnings",
@@ -62,7 +62,7 @@
     "valuation_as_of": "2026-08-31"
   },
   "open_questions": [
-    "Scheduled promoter append for approved falsifier `asml-opbiz-oe-2026fy-v5` (owner-earnings leg; review 2026-12-30).",
+    "Independent review of v3 falsifier draft `asml-opbiz-oe-2026fy` (owner-earnings leg).",
     "Stance and sizing authority remain in `human_decision.json` only.",
     "Price as of 2026-07-20; refresh market inputs on next mechanical run."
   ],
@@ -132,13 +132,13 @@
   },
   "returns": {
     "base_irr_pct": null,
-    "unit": "percent_per_year",
-    "label": null,
     "display": null,
-    "scenarios_pct": {}
+    "label": "",
+    "scenarios_pct": {},
+    "unit": "percent_per_year"
   },
   "scenarios": {},
-  "schema_version": "2.0",
+  "schema_version": "3.0",
   "stance": null,
   "thesis": "ASML Holding (NASDAQ: ASML) designs and manufactures lithography systems that pattern silicon wafers for advanced semiconductors. **[Fact]** The company is the sole commercial supplier of extreme ultraviolet (EUV) scanners at leading-edge nodes; deep ultraviolet (DUV) systems serve mature and mid-range layers. **[Fact]** FY2025 revenue was **€32.7 billion** (about **$38.4 billion** at year-end FX) and normalized owner earnings (operating cash flow minus capital spending, converted to USD) were **$13.0 billion** on the locked fact ledger. **[Fact]** At December 31, 2025 the group held **€12.9 billion** of cash and **€2.7 billion** of long-term debt. **[Inference]** Customers are a concentrated set of foundries and memory makers; system shipments and service drive a cyclical but structurally scarce franchise.",
   "ticker": "ASML",

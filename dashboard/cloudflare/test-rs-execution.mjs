@@ -624,7 +624,7 @@ test("the program's own reports read right from the morning list to the result",
   has(morning.status, "✓ No problems reported", "✓ On New shorts allowed through Thu, Dec 31", "0 of 2 Nothing open", "ZZZT can be sold short in 55 s 9:30 AM");
   has(morning.upcoming, "Tue, Dec 22 Today ZZZT Zeta Test Ltd 2nd split, 1 for 30 ✓ Ready ○ Known at the open: Broker listing, Shares to borrow",
     "✓ Passed: Split terms, Announcement, Repeat split, Release time, Score, Trading volume, Borrow fee, Not halted, Short-sale rule, Free slot, Trading on",
-    "20% a year 1,000,000 shares, 5 min ago 333 shares about $999 at $3.00");
+    "20% a year 1,000,000 shares, 5 min ago Pre-split figures 333 shares about $999 at $3.00");
   has(morning.health, "Exchange notices ✓ On time", "IBKR loan file ✓ On time 5 min of 30 min", "Trading file size ✓ Fits 1 MB of 2 MB trading.json",
     "Last rehearsal – None yet", "Round trips 0 of 30", "Next step One live trade of $500 or less, watched from start to finish");
   const sold = told("sold");
@@ -694,4 +694,24 @@ test("text from the report cannot become markup", () => {
       assert.match(Object.values(parts).join(""), /&lt;img src=x&gt;/);
     }
   }
+});
+
+test("one cause per blocker, genuine zeros and independent failures stay visible", () => {
+  const check = (name, state, detail) => ({name, state, detail});
+  const example = (checks, borrow=null) => show("quiet", {change:report => {
+    report.upcoming.rows=[{...report.upcoming.rows[0],state:"blocked",checks,borrow}];
+  }}).upcoming;
+  const listing=example([check("contract","fail","OBAI isn't a common share: Our Bond, Inc. - Common Stock"),
+    check("borrow_fee","missing","IBKR's file shows no borrow fee"),
+    check("shares_available","missing","IBKR's file shows no shares to borrow")]);
+  has(listing,"1 listing conflict","0 failed a rule","Check the listing software.","Trading stays blocked.");
+  assert.doesNotMatch(example([check("contract","fail","Not a common share: Test Inc. - Warrant")]),/listing conflict|Check the listing software/);
+  has(listing,"Blocked by 1 check","2 dependent checks","Listing unresolved","Borrow cannot be verified");
+  assert.doesNotMatch(listing,/Borrow fee missing|Shares to borrow missing|\b0 shares/);
+  const terms=example([check("terms","missing","Something is still open"),
+    check("announcement","missing","Implementation conditions remain open"),
+    check("release_time","missing","Waiting for the terms"),check("borrow_fee","fail","137% on the old contract")],
+    {apr:1.37,shares:0,at:"2027-02-10T14:00:00Z"});
+  has(terms,"Blocked by 2 checks","1 failed check","1 data gap","2 dependent checks","0 shares","Pre-split figures");
+  has(example([check("contract","fail","Mismatch"),check("borrow_fee","missing","Stale quote")]),"Blocked by 2 checks","Stale quote");
 });

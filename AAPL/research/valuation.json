@@ -3305,7 +3305,7 @@
       ]
     },
     "change_control": {
-      "model_hash": "c812a5fa41849d339d2c1975aede2b07233f766b579edcf01a238401ceffd8dc",
+      "model_hash": "034c3d80a3ca44e6bca8109e3b4a578bd08fb622e639b7cc8e7685d4e4e48204",
       "method_versions": [
         "net_asset_value@1.0",
         "owner_earnings_reinvestment_dcf@1.0",
@@ -3383,7 +3383,7 @@
         "latest_report": {}
       },
       "assumptions_as_of": "2026-07-22",
-      "calculation_id": "bf06454cc26657ff5f3c31b81644a7bb11b3ca8782a6a7d3525fa9e378114aa8"
+      "calculation_id": "d9c3feea02b58000b12823bfc190ed124d79021301193fc01156f16a57d9e6d8"
     }
   },
   "synthesis": {
@@ -3460,7 +3460,7 @@
     "notes": "Capstone IRR combining filings, segments, overlays, third-party, qualitative"
   },
   "context_overlay": {
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "disclaimer": "Context only. Tailwinds inform stance and overlay sizing; they do not auto-inflate Lawrence base IRR. Promotion to base case requires [HUMAN REVIEW].",
     "themes": [
       {
@@ -3470,9 +3470,9 @@
           {
             "id": "hy_oas",
             "label": "High-yield OAS credit spread (%)",
-            "latest": 0.56,
-            "as_of": "2026-12-30",
-            "yoy_pct": -23.3,
+            "latest": 0.45,
+            "as_of": "2026-12-31",
+            "yoy_pct": -43.0,
             "direction": "down",
             "good_for": "risk_regime",
             "source": "spread:HYG-LQD:21d (HYG-LQD 1m spread proxy, not OAS)",
@@ -3482,9 +3482,9 @@
           {
             "id": "ust_10y",
             "label": "US Treasury 10Y yield (%)",
-            "latest": 5.061999797821045,
-            "as_of": "2026-12-30",
-            "yoy_pct": 22.6,
+            "latest": 5.199999809265137,
+            "as_of": "2026-12-31",
+            "yoy_pct": 24.9,
             "direction": "up",
             "good_for": "rates_regime",
             "source": "yahoo:^TNX",
@@ -3494,9 +3494,9 @@
           {
             "id": "ust_2y",
             "label": "US Treasury 2Y yield (%)",
-            "latest": 4.880000114440918,
-            "as_of": "2026-12-30",
-            "yoy_pct": 32.5,
+            "latest": 5.031000137329102,
+            "as_of": "2026-12-31",
+            "yoy_pct": 35.2,
             "direction": "up",
             "good_for": "rates_regime",
             "source": "yahoo:^FVX",
@@ -3506,9 +3506,9 @@
           {
             "id": "dxy_broad",
             "label": "Trade-weighted USD index (broad)",
-            "latest": 106.93699645996094,
-            "as_of": "2026-12-30",
-            "yoy_pct": 8.9,
+            "latest": 107.44999694824219,
+            "as_of": "2026-12-31",
+            "yoy_pct": 9.3,
             "direction": "up",
             "good_for": "dollar_regime",
             "source": "yahoo:DX-Y.NYB",
@@ -3518,9 +3518,9 @@
           {
             "id": "vix_level",
             "label": "VIX index level",
-            "latest": 16.530000686645508,
-            "as_of": "2026-12-30",
-            "yoy_pct": 15.4,
+            "latest": 18.139999389648438,
+            "as_of": "2026-12-31",
+            "yoy_pct": 21.3,
             "direction": "up",
             "good_for": "vol_regime",
             "source": "yahoo:^VIX",
@@ -3530,9 +3530,9 @@
           {
             "id": "credit_impulse_1m",
             "label": "HYG vs TLT 1-month return spread (%)",
-            "latest": 2.09,
-            "as_of": "2026-12-30",
-            "yoy_pct": -7.5,
+            "latest": 1.72,
+            "as_of": "2026-12-31",
+            "yoy_pct": -14.4,
             "direction": "down",
             "good_for": "credit_impulse",
             "source": "spread:HYG-TLT:21d",
@@ -3542,9 +3542,9 @@
           {
             "id": "spy_20d_realized_vol",
             "label": "SPY 20-day realized vol (annualized %)",
-            "latest": 19.72,
-            "as_of": "2026-12-30",
-            "yoy_pct": 146.8,
+            "latest": 20.05,
+            "as_of": "2026-12-31",
+            "yoy_pct": 139.0,
             "direction": "up",
             "good_for": "equity_vol",
             "source": "realized_vol:SPY:20d",
@@ -3580,9 +3580,9 @@
     ]
   },
   "insider_signal": {
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-30",
     "disclaimer": "Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].",
-    "processed_at": "2026-12-30",
+    "processed_at": "2026-12-31",
     "constituent_identity_verified": true,
     "score_version": 2,
     "in_base_irr": false,
@@ -3610,11 +3610,20 @@
       "sell_score": -1.0,
       "cluster_bonus": 0.0,
       "net_buy_usd": 0,
-      "net_sell_usd": 285291567.39,
+      "net_sell_usd": 286145282.59,
       "price_today": 326.59
     },
     "top_buys": [],
     "top_sells": [
+      {
+        "insider": "Newstead Jennifer",
+        "date": "2026-12-29",
+        "shares": 2480,
+        "price": 344.24,
+        "value_usd": 853715.2,
+        "is_10b5_1": false,
+        "contrib": -0.197
+      },
       {
         "insider": "Newstead Jennifer",
         "date": "2026-12-22",
@@ -3622,7 +3631,7 @@
         "price": 345.04,
         "value_usd": 855699.2,
         "is_10b5_1": false,
-        "contrib": -0.187
+        "contrib": -0.186
       },
       {
         "insider": "Borders Ben",
@@ -3631,7 +3640,7 @@
         "price": 326.64,
         "value_usd": 37236.96,
         "is_10b5_1": false,
-        "contrib": -0.178
+        "contrib": -0.176
       },
       {
         "insider": "Newstead Jennifer",
@@ -3640,7 +3649,7 @@
         "price": 332.42,
         "value_usd": 797143.16,
         "is_10b5_1": false,
-        "contrib": -0.176
+        "contrib": -0.175
       },
       {
         "insider": "Newstead Jennifer",
@@ -3649,20 +3658,11 @@
         "price": 350.37,
         "value_usd": 840187.26,
         "is_10b5_1": false,
-        "contrib": -0.166
-      },
-      {
-        "insider": "Newstead Jennifer",
-        "date": "2026-12-01",
-        "shares": 2398,
-        "price": 350.93,
-        "value_usd": 841530.14,
-        "is_10b5_1": false,
-        "contrib": -0.157
+        "contrib": -0.165
       }
     ],
     "narrative_hooks": [],
-    "transaction_count": 59
+    "transaction_count": 60
   },
   "lens_consensus": {
     "as_of": "2026-07-22",

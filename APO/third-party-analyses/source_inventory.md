@@ -1,7 +1,7 @@
 # APO — Third-party source inventory
 
-**Date:** 2026-12-16
-**Sources:** 159 total (0 approved, 0 pending, 159 context)
+**Date:** 2026-12-31
+**Sources:** 168 total (0 approved, 0 pending, 168 context)
 
 | ID | Title | Path | Status | Use |
 |----|-------|------|--------|-----|
@@ -55,6 +55,14 @@
 | activist_long | MJH Partners II LLC — SC 13D/A | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20250416_acc0000950103_25_004959.xml` | context | activist/long — sec_edgar |
 | activist_long | LDB 2014 LLC — SC 13D/A | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20250123_acc0000950142_25_000199.xml` | context | activist/long — sec_edgar |
 | activist_long | BLACK, LEON D — SC 13D/A | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20250122_acc0000950142_25_000169.xml` | context | activist/long — sec_edgar |
+| activist_long | LB 2018 GST Trust — SC 13D/A | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003406.xml` | context | activist/long — sec_edgar |
+| activist_long | LDB C LLC — SC 13D/A | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003405.xml` | context | activist/long — sec_edgar |
+| activist_long | LDB 2014 LLC — SC 13D/A | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003404.xml` | context | activist/long — sec_edgar |
+| activist_long | LDB 2025 LLC — SC 13D/A | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003403.xml` | context | activist/long — sec_edgar |
+| activist_long | Socrates Trust — SC 13D/A | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003402.xml` | context | activist/long — sec_edgar |
+| activist_long | BLACK, LEON D — SC 13D/A | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003401.xml` | context | activist/long — sec_edgar |
+| activist_long | MJR Foundation LLC — SC 13D/A | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0001011438_26_000767.xml` | context | activist/long — sec_edgar |
+| activist_long | Stockholders Agreement ProxyCo LLC — SC 13D | `APO/third-party-analyses/activist_reports/long/SC-13D_20261230_acc0000950142_26_003394.xml` | context | activist/long — sec_edgar |
 | activist_long | acc0000950142 22 000221 | `APO/third-party-analyses/activist_reports/long/8-K_20220107_acc0000950142_22_000221.htm` | context | activist/long — local |
 | activist_long | acc0001858681 22 000005 | `APO/third-party-analyses/activist_reports/long/8-K_20220114_acc0001858681_22_000005.htm` | context | activist/long — local |
 | activist_long | acc0001858681 22 000009 | `APO/third-party-analyses/activist_reports/long/8-K_20220127_acc0001858681_22_000009.htm` | context | activist/long — local |
@@ -164,5 +172,6 @@
 | activist_long | acc0001858681 26 000070 | `APO/third-party-analyses/activist_reports/long/8-K_20261112_acc0001858681_26_000070.htm` | context | activist/long — local |
 | activist_long | acc0001193125 26 460879 | `APO/third-party-analyses/activist_reports/long/8-K_20261113_acc0001193125_26_460879.htm` | context | activist/long — local |
 | activist_long | acc0001858681 26 000074 | `APO/third-party-analyses/activist_reports/long/8-K_20261209_acc0001858681_26_000074.htm` | context | activist/long — local |
+| activist_long | acc0000950142 26 003393 | `APO/third-party-analyses/activist_reports/long/8-K_20261230_acc0000950142_26_003393.htm` | context | activist/long — local |
 
-Cross-check required: `APO/research/cross_check_third_party_2026-12-16.md`
+Cross-check required: `APO/research/cross_check_third_party_2026-12-31.md`

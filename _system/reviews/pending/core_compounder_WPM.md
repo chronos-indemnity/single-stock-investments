@@ -1,7 +1,7 @@
 # Core compounder review: WPM
 
 Research only; pending human review.
-Proposal: `tci-35bc9aec34f770ecd28b`
+Proposal: `tci-7dc96abcafd2a991b353`
 
 ## Evidence and underwriting gaps
 
@@ -14,4 +14,4 @@ Proposal: `tci-35bc9aec34f770ecd28b`
 - Typed moat-impairment falsifiers are missing. — WPM/research/valuation_contract.json (as of 2026-06-08; inference)
 - Tracked lens-investor history must be reconciled; existing specialist signals do not establish Hohn coverage. — _system/lenses/personas.json (as of None; inference)
 - The strongest sourced bear argument is not available through latest.json. — WPM/research/latest.json (as of 2026-06-08; opinion)
-- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/WPM.json (as of 2026-12-29; inference)
+- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/WPM.json (as of 2026-12-31; inference)

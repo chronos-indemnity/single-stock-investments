@@ -1,7 +1,7 @@
 # Core compounder review: BRK.B
 
 Research only; pending human review.
-Proposal: `tci-4517bcb9d6fabced3ee4`
+Proposal: `tci-4a1f84885005f0877d91`
 
 ## Evidence and underwriting gaps
 

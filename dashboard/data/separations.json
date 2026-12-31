@@ -1,6 +1,6 @@
 {
   "schema_version": "separations.v1",
-  "generated_at": "2026-12-31T02:04:41Z",
+  "generated_at": "2026-12-31T15:32:04Z",
   "as_of": "2026-12-31",
   "caption": "Forced selling is a research trigger and a timing input. It does not change intrinsic value, and the average post-spin excess return has compressed as the trade became known. A spread without a filed formula is a headline.",
   "definition": "A separation hands a security to holders who did not choose it, or offers one at a discount to holders who must decide. The register holds the filed terms; the flow model says who must sell, how much, and until when.",
@@ -53,19 +53,19 @@
       "spread": {
         "basis": "final_filed",
         "as_of": "2026-11-23",
-        "parent_price": 93.36,
+        "parent_price": 92.99,
         "spinco_price": 16.68000030517578,
         "implied_ratio": 4.5939,
-        "uncapped_ratio": 5.988921,
+        "uncapped_ratio": 5.965186,
         "upper_limit_ratio": 4.5939,
         "upper_limit_binding": true,
         "discount_pct": 7.0,
-        "realized_discount_pct": -17.9239,
+        "realized_discount_pct": -17.5973,
         "days_to_settlement": -45,
         "annualized_spread_pct": null,
         "odd_lot_payoff_per_99": {
-          "gain_usd": -1664.23,
-          "gain_pct": -18.006
+          "gain_usd": -1627.6,
+          "gain_pct": -17.6797
         },
         "proration": {
           "low": 0.15,
@@ -74,9 +74,9 @@
           "basis": "reference_set"
         },
         "holder_expected_gain_pct": {
-          "low": -2.6886,
-          "base": -4.481,
-          "high": -7.1696
+          "low": -2.6396,
+          "base": -4.3993,
+          "high": -7.0389
         },
         "quote_sources": {
           "parent": "market_inputs",
@@ -4043,7 +4043,7 @@
       "sep:mdt-mmed-2026"
     ],
     "discovery_consecutive_failures": 0,
-    "checked_at": "2026-12-31T02:04:41Z"
+    "checked_at": "2026-12-31T15:32:04Z"
   },
   "research_only": true,
   "in_base_irr": false,

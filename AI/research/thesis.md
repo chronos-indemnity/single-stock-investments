@@ -17,11 +17,11 @@
 | **Payoff lens** | operating |
 | **MOI bucket** | pending |
 
-**Deep dive:** `AI/research/deep_dive_2026-10-15.md` (auto-sync)
+**Deep dive:** `AI/research/deep_dive_2026-12-31.md` (auto-sync)
 
 ## One-line thesis
 
-C3.ai is an enterprise AI application platform in a revenue trough (FY2026 **$227.1M**, **-31%** YoY) with **$66.2M** cash and no term debt; normalized owner cash **$0.80/sh** [Assumption] supports a **30.1%** synthesis base return at spot, but moat is unproven and the universal contract stays **evidence_blocked** on the dilution/competition reserve falsifier gate.
+C3.ai is an enterprise AI application platform in a revenue trough (FY2026 total revenue **$250.3 million**, **-36%** versus last year) with **$575.4 million** of cash and marketable securities and no tagged term debt; normalized owner cash **$0.80 per share** [Assumption] supports a **52.49%** synthesis base return at **$4.77**, but moat is unproven and the universal contract stays **evidence_blocked**.
 
 ## Key questions
 
