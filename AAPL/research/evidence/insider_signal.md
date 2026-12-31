@@ -1,4 +1,4 @@
-# AAPL — Insider conviction (2026-12-23)
+# AAPL — Insider conviction (2026-12-30)
 
 > Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].
 
@@ -15,9 +15,9 @@
 
 **Routine / planned sales (context):**
 
+- Newstead Jennifer: 2480 @ $344.24 on 2026-12-29
 - Newstead Jennifer: 2480 @ $345.04 on 2026-12-22
 - Borders Ben: 114 @ $326.64 on 2026-12-16
-- Newstead Jennifer: 2398 @ $332.42 on 2026-12-15
 
 Source: `_system/reference/market-data/insider/AAPL_transactions.csv`.
 Lawrence base IRR unchanged (`in_base_irr: False`).
