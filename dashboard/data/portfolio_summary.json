@@ -1,7 +1,7 @@
 {
   "schema_version": "magis.portfolio_summary.v1",
-  "generated_at": "2026-12-31T22:23:17Z",
-  "as_of": "2026-12-31T02:04:41Z",
+  "generated_at": "2026-12-18T18:11:49Z",
+  "as_of": "2026-12-18T14:38:06Z",
   "description": "L0 progressive-disclosure summary of active/classified portfolio tickers (< 100 KB). Read this file first before opening L1 dashboard/data/agent_shards/{TICKER}.json.",
   "counts": {
     "active_book": 357,
@@ -2090,7 +2090,7 @@
     },
     {
       "ticker": "PBT",
-      "company": "PBT Land and Minerals, Inc.",
+      "company": "Permian Basin Royalty Trust",
       "sleeve": "real_assets_lt",
       "archetype": "optionality",
       "base_irr_pct": -15.4,
@@ -2629,14 +2629,14 @@
   "_envelope": {
     "schema_version": "magis.feed.v2",
     "feed_id": "dashboard-portfolio-summary",
-    "generated_at": "2026-12-31T22:23:17Z",
-    "as_of": "2026-12-31T02:04:41Z",
-    "content_sha256": "sha256:63d049aa3af48968e6c418f843e3ff13821a91e81bb573ba4c101ce0537b40e9",
+    "generated_at": "2026-12-18T18:11:49Z",
+    "as_of": "2026-12-18T14:38:06Z",
+    "content_sha256": "sha256:4d13c2f46b5d23f58869846611700cc60201db6fe9139e6f80a1dab7ce440974",
     "row_count": 357,
     "upstream_inputs": [
       {
         "path": "_system/portfolio/registry.json",
-        "generated_at": "2026-12-31T02:04:41Z"
+        "generated_at": "2026-12-18T14:38:06Z"
       }
     ],
     "health": {
