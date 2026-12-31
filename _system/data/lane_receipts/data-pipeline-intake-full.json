@@ -4,44 +4,25 @@
   "workflow_file": "data-pipeline.yml",
   "job": "intake-full",
   "work_step": null,
-  "last_success_at": "2026-12-29T13:20:22Z",
-  "run_id": 52503908595,
-  "head_sha": "57d4a40a7da25e4edf79b4ab62b79ffa3d217c16",
-  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52503908595",
+  "last_success_at": "2026-12-31T13:10:31Z",
+  "run_id": 52949296491,
+  "head_sha": "5630ebb8e26cafd9f9e8569f96375b1f88519b3c",
+  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52949296491",
   "conclusion": "success",
   "latest": {
-    "run_id": 52813110988,
-    "at": "2026-12-30T20:49:47Z",
-    "outcome": "failure",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52813110988",
-    "event": "repository_dispatch",
-    "job_id": 163479745338,
-    "failed_step": "Report intake-full failure"
+    "run_id": 52949296491,
+    "at": "2026-12-31T13:10:31Z",
+    "outcome": "success",
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52949296491",
+    "event": "schedule",
+    "job_id": 163934692881,
+    "failed_step": null
   },
-  "failures": [
-    {
-      "run_id": 52813110988,
-      "at": "2026-12-30T20:49:47Z",
-      "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52813110988",
-      "event": "repository_dispatch",
-      "job_id": 163479745338,
-      "failed_step": "Report intake-full failure"
-    },
-    {
-      "run_id": 52731845661,
-      "at": "2026-12-30T12:48:48Z",
-      "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52731845661",
-      "event": "schedule",
-      "job_id": 163203146558,
-      "failed_step": "Report intake-full failure"
-    }
-  ],
-  "scanned_through": 52939619454,
+  "failures": [],
+  "scanned_through": 52980930426,
   "scan_low": null,
   "history_complete": true,
-  "scan_floor_at": "2026-12-26T21:53:23Z",
+  "scan_floor_at": "2026-12-27T06:13:14Z",
   "in_flight": false,
   "workflow_state": "active"
 }
