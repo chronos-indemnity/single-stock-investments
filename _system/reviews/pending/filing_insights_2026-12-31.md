@@ -1,7 +1,7 @@
 # Filing insights — human review queue
 
-**Date:** 2026-12-18
-**Rows:** 380
+**Date:** 2026-12-31
+**Rows:** 375
 
 | Ticker | Metric | Change | Confidence | Flags | Reason |
 |--------|--------|--------|------------|-------|--------|
@@ -112,11 +112,8 @@
 | CORZ | total_assets | -55.5% | low | footnote_pairing | low_confidence_or_skip_flags |
 | CPNG | Long-term debt | +52.5% | low | footnote_pairing, non_statement_debt | low_confidence_or_skip_flags |
 | CRDO | total_assets | -64.7% | low | footnote_pairing | low_confidence_or_skip_flags |
-| CRH | Long-term debt | -21.0% | low | footnote_pairing | low_confidence_or_skip_flags |
 | CRL | total_assets | +5.5% | low | footnote_pairing | low_confidence_or_skip_flags |
 | CRL | Long-term debt | +16.0% | low | footnote_pairing | low_confidence_or_skip_flags |
-| CRM | total_assets | -8.3% | low | footnote_pairing | low_confidence_or_skip_flags |
-| CRM | Long-term debt | -100.0% | low | footnote_pairing | low_confidence_or_skip_flags |
 | CRUS | total_assets | -6.5% | low | footnote_pairing | low_confidence_or_skip_flags |
 | CSCO | Long-term debt | -18.3% | low | footnote_pairing | low_confidence_or_skip_flags |
 | CSGP | total_assets | -12.2% | low | footnote_pairing | low_confidence_or_skip_flags |
@@ -135,8 +132,6 @@
 | DDOG | Long-term debt | -0.4% | low | footnote_pairing | low_confidence_or_skip_flags |
 | DDOG | cash | +210.7% | low | footnote_pairing | low_confidence_or_skip_flags |
 | DELL | Long-term debt | -22.0% | low | footnote_pairing | low_confidence_or_skip_flags |
-| DG | total_assets | +0.5% | low | footnote_pairing | low_confidence_or_skip_flags |
-| DG | Long-term debt | -0.0% | low | footnote_pairing | low_confidence_or_skip_flags |
 | DGX | total_assets | -0.4% | low | footnote_pairing | low_confidence_or_skip_flags |
 | DGX | Long-term debt | +9.6% | low | footnote_pairing | low_confidence_or_skip_flags |
 | DIS | Long-term debt | +47.4% | low | footnote_pairing | low_confidence_or_skip_flags |
@@ -205,3 +200,8 @@
 | FLEX | Long-term debt | -1.6% | low | footnote_pairing | low_confidence_or_skip_flags |
 | FLUX | total_assets | +2.2% | low | footnote_pairing | low_confidence_or_skip_flags |
 | FLY | total_assets | -77.7% | low | footnote_pairing | low_confidence_or_skip_flags |
+| FLY | Long-term debt | +5026.2% | low | footnote_pairing | low_confidence_or_skip_flags |
+| FN | total_assets | -17.4% | low | footnote_pairing | low_confidence_or_skip_flags |
+| FORM | Long-term debt | +9.1% | low | footnote_pairing | low_confidence_or_skip_flags |
+| FOX | Long-term debt | +9.0% | low | footnote_pairing | low_confidence_or_skip_flags |
+| FOXA | Long-term debt | +9.0% | low | footnote_pairing | low_confidence_or_skip_flags |
