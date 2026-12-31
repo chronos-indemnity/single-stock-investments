@@ -10,194 +10,263 @@
   },
   "metrics": {
     "revenues": {
-      "current": 42724369.0,
-      "prior": 40612308.0,
+      "current": 42724369000.0,
+      "prior": 40612308000.0,
       "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
-      "all_values": [
-        42724369.0,
-        40612308.0,
-        38691609.0,
-        35053180.0,
-        33370910.0,
-        31342595.0
-      ],
-      "current_line": 45,
-      "prior_line": 46,
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": "2025-02-01",
+        "end": "2026-01-30"
+      },
+      "prior_period": {
+        "start": "2024-02-03",
+        "end": "2025-01-31"
+      },
+      "scope": "consolidated",
       "parser_confidence": "high",
       "parser_flags": [],
-      "pair_score": 125.0,
       "comparison": "YoY annual",
-      "extract_snippet": "RevenueFromContractWithCustomerExcludingAssessedTax: 4.272e+07\nRevenueFromContractWithCustomerExcludingAssessedTax: 4.061e+07"
+      "extract_snippet": "RevenueFromContractWithCustomerExcludingAssessedTax [2026-01-30, USD]: 4.272e+10\nRevenueFromContractWithCustomerExcludingAssessedTax [2025-01-31, USD]: 4.061e+10",
+      "all_values": [
+        42724369000.0,
+        40612308000.0
+      ]
     },
     "operating_income": {
-      "current": 2203668.0,
-      "prior": 1714074.0,
+      "current": 2203668000.0,
+      "prior": 1714074000.0,
       "tag": "OperatingIncomeLoss",
-      "all_values": [
-        2203668.0,
-        1714074.0,
-        2446300.0
-      ],
-      "current_line": 48,
-      "prior_line": 49,
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": "2025-02-01",
+        "end": "2026-01-30"
+      },
+      "prior_period": {
+        "start": "2024-02-03",
+        "end": "2025-01-31"
+      },
+      "scope": "consolidated",
       "parser_confidence": "high",
       "parser_flags": [],
-      "pair_score": 115.0,
       "comparison": "YoY annual",
-      "extract_snippet": "OperatingIncomeLoss: 2.204e+06\nOperatingIncomeLoss: 1.714e+06"
+      "extract_snippet": "OperatingIncomeLoss [2026-01-30, USD]: 2.204e+09\nOperatingIncomeLoss [2025-01-31, USD]: 1.714e+09",
+      "all_values": [
+        2203668000.0,
+        1714074000.0
+      ]
     },
     "net_income": {
-      "current": 1512311.0,
-      "prior": 1125253.0,
+      "current": 1512311000.0,
+      "prior": 1125253000.0,
       "tag": "NetIncomeLoss",
-      "all_values": [
-        1512311.0,
-        1125253.0,
-        1661274.0,
-        1512311.0,
-        1125253.0,
-        1661274.0
-      ],
-      "current_line": 61,
-      "prior_line": 62,
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": "2025-02-01",
+        "end": "2026-01-30"
+      },
+      "prior_period": {
+        "start": "2024-02-03",
+        "end": "2025-01-31"
+      },
+      "scope": "consolidated",
       "parser_confidence": "high",
       "parser_flags": [],
-      "pair_score": 115.0,
       "comparison": "YoY annual",
-      "extract_snippet": "NetIncomeLoss: 1.512e+06\nNetIncomeLoss: 1.125e+06"
+      "extract_snippet": "NetIncomeLoss [2026-01-30, USD]: 1.512e+09\nNetIncomeLoss [2025-01-31, USD]: 1.125e+09",
+      "all_values": [
+        1512311000.0,
+        1125253000.0
+      ]
     },
     "eps_basic": {
       "current": 6.87,
       "prior": 5.12,
       "tag": "EarningsPerShareBasic",
-      "all_values": [
-        6.87,
-        5.12,
-        7.57,
-        6.87,
-        5.12,
-        7.57
-      ],
-      "current_line": 64,
-      "prior_line": 65,
+      "unit": "USD/shares",
+      "context_verified": true,
+      "current_period": {
+        "start": "2025-02-01",
+        "end": "2026-01-30"
+      },
+      "prior_period": {
+        "start": "2024-02-03",
+        "end": "2025-01-31"
+      },
+      "scope": "consolidated",
       "parser_confidence": "high",
       "parser_flags": [],
-      "pair_score": 115.0,
       "comparison": "YoY annual",
-      "extract_snippet": "EarningsPerShareBasic: 6.87\nEarningsPerShareBasic: 5.12"
+      "extract_snippet": "EarningsPerShareBasic [2026-01-30, USD/shares]: 6.87\nEarningsPerShareBasic [2025-01-31, USD/shares]: 5.12",
+      "all_values": [
+        6.87,
+        5.12
+      ]
     },
     "total_assets": {
-      "current": 30963730.0,
-      "prior": 31132733.0,
+      "current": 30963730000.0,
+      "prior": 31132733000.0,
       "tag": "Assets",
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": null,
+        "end": "2026-01-30"
+      },
+      "prior_period": {
+        "start": null,
+        "end": "2025-01-31"
+      },
+      "scope": "consolidated",
+      "parser_confidence": "high",
+      "parser_flags": [],
+      "comparison": "YoY balance",
+      "extract_snippet": "Assets [2026-01-30, USD]: 3.096e+10\nAssets [2025-01-31, USD]: 3.113e+10",
       "all_values": [
-        30963730.0,
-        31132733.0
-      ],
-      "current_line": 15,
-      "prior_line": 16,
-      "parser_confidence": "low",
-      "parser_flags": [
-        "footnote_pairing"
-      ],
-      "pair_score": 45.0,
-      "comparison": "YoY annual",
-      "extract_snippet": "Assets: 3.096e+07\nAssets: 3.113e+07"
+        30963730000.0,
+        31132733000.0
+      ]
     },
     "stockholders_equity": {
-      "current": 8511962.0,
-      "prior": 7413707.0,
+      "current": 8511962000.0,
+      "prior": 7413707000.0,
       "tag": "StockholdersEquity",
-      "all_values": [
-        8511962.0,
-        7413707.0,
-        191718.0,
-        3693871.0,
-        1656140.0,
-        43.0
-      ],
-      "current_line": 41,
-      "prior_line": 42,
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": null,
+        "end": "2026-01-30"
+      },
+      "prior_period": {
+        "start": null,
+        "end": "2025-01-31"
+      },
+      "scope": "consolidated",
       "parser_confidence": "high",
       "parser_flags": [],
-      "pair_score": 115.0,
-      "comparison": "YoY annual",
-      "extract_snippet": "StockholdersEquity: 8.512e+06\nStockholdersEquity: 7.414e+06"
+      "comparison": "YoY balance",
+      "extract_snippet": "StockholdersEquity [2026-01-30, USD]: 8.512e+09\nStockholdersEquity [2025-01-31, USD]: 7.414e+09",
+      "all_values": [
+        8511962000.0,
+        7413707000.0
+      ]
     },
     "long_term_debt": {
-      "current": 499872.0,
-      "prior": 499816.0,
-      "tag": "LongTermDebt",
+      "current": 4648666000.0,
+      "prior": null,
+      "tag": "DebtInstrumentCarryingAmount",
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": null,
+        "end": "2026-01-30"
+      },
+      "prior_period": null,
+      "scope": "consolidated",
+      "parser_confidence": "medium",
+      "parser_flags": [],
+      "comparison": "YoY balance",
+      "extract_snippet": "DebtInstrumentCarryingAmount [2026-01-30, USD]: 4.649e+09",
       "all_values": [
-        499929.0,
-        599888.0,
-        549700.0,
-        499872.0,
-        499816.0,
-        499927.0
-      ],
-      "current_line": 401,
-      "prior_line": 402,
-      "parser_confidence": "low",
-      "parser_flags": [
-        "footnote_pairing"
-      ],
-      "pair_score": 45.0,
-      "comparison": "YoY annual",
-      "extract_snippet": "LongTermDebt: 4.999e+05\nLongTermDebt: 4.998e+05"
+        4648666000.0
+      ]
     },
     "cash": {
-      "current": 1138501.0,
-      "prior": 932576.0,
+      "current": 1138501000.0,
+      "prior": 932576000.0,
       "tag": "CashAndCashEquivalentsAtCarryingValue",
-      "all_values": [
-        1138501.0,
-        932576.0
-      ],
-      "current_line": 1,
-      "prior_line": 2,
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": null,
+        "end": "2026-01-30"
+      },
+      "prior_period": {
+        "start": null,
+        "end": "2025-01-31"
+      },
+      "scope": "consolidated",
       "parser_confidence": "high",
       "parser_flags": [],
-      "pair_score": 115.0,
-      "comparison": "YoY annual",
-      "extract_snippet": "CashAndCashEquivalentsAtCarryingValue: 1.139e+06\nCashAndCashEquivalentsAtCarryingValue: 9.326e+05"
+      "comparison": "YoY balance",
+      "extract_snippet": "CashAndCashEquivalentsAtCarryingValue [2026-01-30, USD]: 1.139e+09\nCashAndCashEquivalentsAtCarryingValue [2025-01-31, USD]: 9.326e+08",
+      "all_values": [
+        1138501000.0,
+        932576000.0
+      ]
     },
     "operating_cash_flow": {
-      "current": 3634500.0,
-      "prior": 2996064.0,
+      "current": 3634500000.0,
+      "prior": 2996064000.0,
       "tag": "NetCashProvidedByUsedInOperatingActivities",
-      "all_values": [
-        3634500.0,
-        2996064.0,
-        2391798.0
-      ],
-      "current_line": 157,
-      "prior_line": 158,
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": "2025-02-01",
+        "end": "2026-01-30"
+      },
+      "prior_period": {
+        "start": "2024-02-03",
+        "end": "2025-01-31"
+      },
+      "scope": "consolidated",
       "parser_confidence": "high",
       "parser_flags": [],
-      "pair_score": 115.0,
       "comparison": "YoY annual",
-      "extract_snippet": "NetCashProvidedByUsedInOperatingActivities: 3.634e+06\nNetCashProvidedByUsedInOperatingActivities: 2.996e+06"
+      "extract_snippet": "NetCashProvidedByUsedInOperatingActivities [2026-01-30, USD]: 3.634e+09\nNetCashProvidedByUsedInOperatingActivities [2025-01-31, USD]: 2.996e+09",
+      "all_values": [
+        3634500000.0,
+        2996064000.0
+      ]
     },
     "capital_expenditures": {
-      "current": 1241162.0,
-      "prior": 1309888.0,
+      "current": 1241162000.0,
+      "prior": 1309888000.0,
       "tag": "PaymentsToAcquireProductiveAssets",
-      "all_values": [
-        1241162.0,
-        1309888.0,
-        1700222.0
-      ],
-      "current_line": 160,
-      "prior_line": 161,
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": "2025-02-01",
+        "end": "2026-01-30"
+      },
+      "prior_period": {
+        "start": "2024-02-03",
+        "end": "2025-01-31"
+      },
+      "scope": "consolidated",
       "parser_confidence": "high",
       "parser_flags": [],
-      "pair_score": 115.0,
       "comparison": "YoY annual",
-      "extract_snippet": "PaymentsToAcquireProductiveAssets: 1.241e+06\nPaymentsToAcquireProductiveAssets: 1.31e+06"
+      "extract_snippet": "PaymentsToAcquireProductiveAssets [2026-01-30, USD]: 1.241e+09\nPaymentsToAcquireProductiveAssets [2025-01-31, USD]: 1.31e+09",
+      "all_values": [
+        1241162000.0,
+        1309888000.0
+      ]
+    },
+    "shares_outstanding": {
+      "current": 220226320.0,
+      "prior": null,
+      "tag": "EntityCommonStockSharesOutstanding",
+      "unit": "shares",
+      "context_verified": true,
+      "current_period": {
+        "start": null,
+        "end": "2026-03-18"
+      },
+      "prior_period": null,
+      "scope": "consolidated",
+      "parser_confidence": "medium",
+      "parser_flags": [],
+      "comparison": "YoY balance",
+      "extract_snippet": "EntityCommonStockSharesOutstanding [2026-03-18, shares]: 2.202e+08",
+      "all_values": [
+        220226320.0
+      ]
     }
   },
-  "raw_tag_count": 152,
-  "parser": "ix_facts",
-  "as_of": "2026-08-10"
+  "raw_tag_count": 264,
+  "parser": "contextual_ix_facts",
+  "as_of": "2026-12-30"
 }

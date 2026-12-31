@@ -4,44 +4,25 @@
   "workflow_file": "repository-health-supervisor.yml",
   "job": "supervise",
   "work_step": null,
-  "last_success_at": "2026-12-30T11:45:06Z",
-  "run_id": 52743071686,
-  "head_sha": "d4043ddaecaa9a1bb2503295fe9e13a578bb94bd",
-  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52743071686",
+  "last_success_at": "2026-12-30T23:25:43Z",
+  "run_id": 52861708314,
+  "head_sha": "9e948727ba360d10f8090b19efa6e327222ece4d",
+  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52861708314",
   "conclusion": "success",
   "latest": {
-    "run_id": 52812739158,
-    "at": "2026-12-30T18:28:48Z",
-    "outcome": "failure",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52812739158",
+    "run_id": 52861708314,
+    "at": "2026-12-30T23:25:43Z",
+    "outcome": "success",
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52861708314",
     "event": "workflow_run",
-    "job_id": 163478388962,
-    "failed_step": "Verify the current production release against the dashboard inputs"
+    "job_id": 163644619250,
+    "failed_step": null
   },
-  "failures": [
-    {
-      "run_id": 52812739158,
-      "at": "2026-12-30T18:28:48Z",
-      "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52812739158",
-      "event": "workflow_run",
-      "job_id": 163478388962,
-      "failed_step": "Verify the current production release against the dashboard inputs"
-    },
-    {
-      "run_id": 52748267920,
-      "at": "2026-12-30T12:20:08Z",
-      "outcome": "failure",
-      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52748267920",
-      "event": "schedule",
-      "job_id": 163258416213,
-      "failed_step": "Verify the current production release against the dashboard inputs"
-    }
-  ],
-  "scanned_through": 52827976372,
+  "failures": [],
+  "scanned_through": 52877645289,
   "scan_low": null,
   "history_complete": true,
-  "scan_floor_at": "2026-12-29T19:54:28Z",
+  "scan_floor_at": "2026-12-30T01:19:35Z",
   "in_flight": true,
   "workflow_state": "active"
 }

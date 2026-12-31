@@ -1,6 +1,6 @@
 {
   "schema_version": "special_situations.v1",
-  "generated_at": "2026-12-29T16:09:21Z",
+  "generated_at": "2026-12-31T02:04:54Z",
   "definition": "A usual holder is forced to sell, or the security is too odd for the usual buyer, and the situation has a date when it ends. Spinoffs, merger securities, warrants, and restructurings follow Greenblatt. Forced sellers follow the Manual of Ideas. Buyback events are issuer tenders, accelerated share repurchases, and new programs of at least about 10 percent of market value. A plain authorization is a one-line mention.",
   "caption": "Forced selling is a research trigger and a timing input. It does not change intrinsic value, and the average post-spin excess return has compressed as the trade became known. A spread without a filed formula is a headline.",
   "lanes": [
@@ -46,7 +46,7 @@
       "split_offs": 1,
       "mergers": 63,
       "warrants": 4,
-      "restructurings": 7,
+      "restructurings": 6,
       "forced_sellers": 16,
       "buyback_events": 0
     },
@@ -145,92 +145,6 @@
       "missing_terms": []
     },
     {
-      "id": "sit:kbr-trinzic-2027",
-      "lane": "spinoffs",
-      "lanes": [
-        "spinoffs"
-      ],
-      "book": "ranked",
-      "ticker": "KBR",
-      "company": "KBR, Inc.",
-      "what": "The earnings release in the October 29, 2026 8-K targets completion of the Trinzic spin-off on January 4, 2027, subject to board approval and customary conditions, including effectiveness of the Form 10 filed September 30, 2026.",
-      "ends": "2027-01-04",
-      "ends_label": "2027-01-04",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1357615/000135761526000194/kbr-20261029.htm",
-      "evidence_label": "8-K 0001357615-26-000194",
-      "evidence_kind": "filing",
-      "source_feed": "situation_register",
-      "as_of": "2026-10-29",
-      "desk": "special_situations",
-      "status": "open",
-      "situation_status": "open",
-      "next": "Pass until the Form 10 states a ratio, a record date, and who must sell. January 4 is a target with conditions, not a completed distribution.",
-      "one_number": "targeted completion January 4, 2027",
-      "inbox": true,
-      "situation_id": "sit:kbr-trinzic-2027",
-      "situation_type": "spinoff_orphan",
-      "field_tags": {
-        "catalyst": "fact",
-        "forced_seller_or_ignored_buyer": "fact",
-        "one_number": "fact",
-        "pass_if": "inference",
-        "primary_filing": "fact",
-        "situation_type": "fact"
-      },
-      "drew_verdict": null,
-      "outcome": null,
-      "cross_desk_tags": [
-        "fundamental"
-      ],
-      "research_only": true,
-      "in_base_irr": false,
-      "authority": "none"
-    },
-    {
-      "id": "sit:abt-nutrition-2026",
-      "lane": "spinoffs",
-      "lanes": [
-        "spinoffs"
-      ],
-      "book": "ranked",
-      "ticker": "ABT",
-      "company": "Abbott Laboratories",
-      "what": "Abbott says it expects to complete a tax-free distribution of the Nutrition business by the end of 2027. No record date or distribution date is in the 8-K.",
-      "ends": null,
-      "ends_label": "End date not stated",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1800/000110465926117587/tm2627971d1_8k.htm",
-      "evidence_label": "8-K 0001104659-26-117587",
-      "evidence_kind": "filing",
-      "source_feed": "situation_register",
-      "as_of": "2026-10-29",
-      "desk": "special_situations",
-      "status": "open",
-      "situation_status": "open",
-      "next": "Pass until a Form 10 states a ratio, a record date, or who must sell. The end-of-2027 line is the company's expectation, not a trading window.",
-      "one_number": "about $8.5 billion annual Nutrition sales",
-      "inbox": true,
-      "situation_id": "sit:abt-nutrition-2026",
-      "situation_type": "spinoff_orphan",
-      "field_tags": {
-        "catalyst": "fact",
-        "forced_seller_or_ignored_buyer": "fact",
-        "one_number": "fact",
-        "pass_if": "inference",
-        "primary_filing": "fact",
-        "situation_type": "fact"
-      },
-      "drew_verdict": null,
-      "outcome": null,
-      "cross_desk_tags": [
-        "nol_tax_assets"
-      ],
-      "research_only": true,
-      "in_base_irr": false,
-      "authority": "none"
-    },
-    {
       "id": "ss:4ea50351e5e2",
       "lane": "split_offs",
       "lanes": [
@@ -259,19 +173,19 @@
       "spread": {
         "basis": "final_filed",
         "as_of": "2026-11-23",
-        "parent_price": 93.56,
+        "parent_price": 93.36,
         "spinco_price": 16.68000030517578,
         "implied_ratio": 4.5939,
-        "uncapped_ratio": 6.00175,
+        "uncapped_ratio": 5.988921,
         "upper_limit_ratio": 4.5939,
         "upper_limit_binding": true,
         "discount_pct": 7.0,
-        "realized_discount_pct": -18.0993,
+        "realized_discount_pct": -17.9239,
         "days_to_settlement": -45,
         "annualized_spread_pct": null,
         "odd_lot_payoff_per_99": {
-          "gain_usd": -1684.03,
-          "gain_pct": -18.1812
+          "gain_usd": -1664.23,
+          "gain_pct": -18.006
         },
         "proration": {
           "low": 0.15,
@@ -280,9 +194,9 @@
           "basis": "reference_set"
         },
         "holder_expected_gain_pct": {
-          "low": -2.7149,
-          "base": -4.5248,
-          "high": -7.2397
+          "low": -2.6886,
+          "base": -4.481,
+          "high": -7.1696
         },
         "quote_sources": {
           "parent": "market_inputs",
@@ -353,7 +267,7 @@
       "evidence_label": "CVR universe",
       "evidence_kind": "screen",
       "source_feed": "cvr_universe",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "desk": "special_situations",
       "status": "open",
       "next": "Extract the milestone, the cap, and the expiry before sizing.",
@@ -377,7 +291,7 @@
       "evidence_label": "CVR universe",
       "evidence_kind": "screen",
       "source_feed": "cvr_universe",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "desk": "special_situations",
       "status": "open",
       "next": "Read the milestone, the cap, and whether the right trades.",
@@ -401,7 +315,7 @@
       "evidence_label": "CVR universe",
       "evidence_kind": "screen",
       "source_feed": "cvr_universe",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "desk": "special_situations",
       "status": "open",
       "next": "Read the milestone, the cap, and whether the right trades.",
@@ -425,7 +339,7 @@
       "evidence_label": "CVR universe",
       "evidence_kind": "screen",
       "source_feed": "cvr_universe",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "desk": "special_situations",
       "status": "open",
       "next": "Read the milestone, the cap, and whether the right trades.",
@@ -911,49 +825,6 @@
       "next": "Extract the milestone, the cap, and the expiry before sizing.",
       "headline_count": 1,
       "inbox": false
-    },
-    {
-      "id": "sit:dash-cart-2026",
-      "lane": "mergers",
-      "lanes": [
-        "mergers"
-      ],
-      "book": "ranked",
-      "ticker": "DASH",
-      "company": "DoorDash, Inc. / Maplebear Inc.",
-      "what": "The Rule 425 states a definitive agreement and the $65.00 price. It does not state a closing date or what ends the deal.",
-      "ends": null,
-      "ends_label": "End date not stated",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000065/dashform425combined.htm",
-      "evidence_label": "425 0001792789-26-000065",
-      "evidence_kind": "filing",
-      "source_feed": "situation_register",
-      "as_of": "2026-10-29",
-      "desk": "special_situations",
-      "status": "open",
-      "situation_status": "open",
-      "next": "Pass as a no-vote deal. This filing does not say whether holders vote, and it states no closing date and no CVR.",
-      "one_number": "$65.00 per Maplebear (Instacart) share",
-      "inbox": true,
-      "situation_id": "sit:dash-cart-2026",
-      "situation_type": "merger",
-      "field_tags": {
-        "catalyst": "fact",
-        "forced_seller_or_ignored_buyer": "inference",
-        "one_number": "fact",
-        "pass_if": "inference",
-        "primary_filing": "fact",
-        "situation_type": "fact"
-      },
-      "drew_verdict": null,
-      "outcome": null,
-      "cross_desk_tags": [
-        "fundamental"
-      ],
-      "research_only": true,
-      "in_base_irr": false,
-      "authority": "none"
     },
     {
       "id": "ss:eaf6da2275a7",
@@ -1868,92 +1739,6 @@
       "inbox": false
     },
     {
-      "id": "sit:skya-tender-2026",
-      "lane": "warrants",
-      "lanes": [
-        "warrants"
-      ],
-      "book": "ranked",
-      "ticker": "SKYA",
-      "company": "SkyAI, Inc.",
-      "what": "Amendment No. 2's October 27 release, filed October 28, extends expiration to one minute after 11:59 p.m. New York City time on November 12, 2026, unless the offer is extended again or ended sooner.",
-      "ends": "2026-11-12",
-      "ends_label": "2026-11-12",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1737995/000093041326003076/c117899_sctoi.htm",
-      "evidence_label": "SC TO-I 0000930413-26-003076",
-      "evidence_kind": "filing",
-      "source_feed": "situation_register",
-      "as_of": "2026-10-29",
-      "desk": "special_situations",
-      "status": "open",
-      "situation_status": "open",
-      "next": "Pass for a small holder if the common-stock class misses its 50 percent minimum, or if proration on the 95 percent cap leaves little stock accepted. Not a price target.",
-      "one_number": "$3.00 cash for up to 95% of common (48,311,489 shares)",
-      "inbox": true,
-      "situation_id": "sit:skya-tender-2026",
-      "situation_type": "tender_odd_lot",
-      "field_tags": {
-        "catalyst": "fact",
-        "forced_seller_or_ignored_buyer": "inference",
-        "one_number": "fact",
-        "pass_if": "inference",
-        "primary_filing": "fact",
-        "situation_type": "fact"
-      },
-      "drew_verdict": null,
-      "outcome": null,
-      "cross_desk_tags": [
-        "activism"
-      ],
-      "research_only": true,
-      "in_base_irr": false,
-      "authority": "none"
-    },
-    {
-      "id": "sit:ari-delisting-2026",
-      "lane": "restructurings",
-      "lanes": [
-        "restructurings"
-      ],
-      "book": "ranked",
-      "ticker": "ARI",
-      "company": "Apollo Commercial Real Estate Finance, Inc.",
-      "what": "The October 16, 2026 8-K says the company expects November 6, 2026 to be the last NYSE trading day. Form 25 filed October 27, 2026 is the delisting notice and does not restate that date. Deregistration is expected November 9, 2026, then dissolution into a liquidating trust.",
-      "ends": "2026-11-06",
-      "ends_label": "2026-11-06",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1467760/000119312526424253/d170535d8k.htm",
-      "evidence_label": "8-K 0001193125-26-424253",
-      "evidence_kind": "filing",
-      "source_feed": "situation_register",
-      "as_of": "2026-10-29",
-      "desk": "special_situations",
-      "status": "open",
-      "situation_status": "open",
-      "next": "The last trading day is the company's expectation in the October 16 release. Pass if a later filing moves that day. Not a price target.",
-      "one_number": "expected last NYSE day November 6, 2026",
-      "inbox": true,
-      "situation_id": "sit:ari-delisting-2026",
-      "situation_type": "post_reorg",
-      "field_tags": {
-        "catalyst": "fact",
-        "forced_seller_or_ignored_buyer": "inference",
-        "one_number": "fact",
-        "pass_if": "inference",
-        "primary_filing": "fact",
-        "situation_type": "fact"
-      },
-      "drew_verdict": null,
-      "outcome": null,
-      "cross_desk_tags": [
-        "tape_index"
-      ],
-      "research_only": true,
-      "in_base_irr": false,
-      "authority": "none"
-    },
-    {
       "id": "ss:3fbe85c15e4c",
       "lane": "restructurings",
       "lanes": [
@@ -2046,30 +1831,6 @@
       "evidence_kind": "news",
       "source_feed": "portfolio_news",
       "as_of": "2026-12-21",
-      "desk": "special_situations",
-      "status": "open",
-      "next": "Confirm the filing. A segment reshuffle is not a restructuring workout.",
-      "headline_count": 1,
-      "inbox": true
-    },
-    {
-      "id": "ss:7e0dc1c4a46a",
-      "lane": "restructurings",
-      "lanes": [
-        "restructurings"
-      ],
-      "book": "ranked",
-      "ticker": "COST",
-      "company": "Costco",
-      "what": "Costco, Nordstrom jewelry supplier files for Chapter 11 bankruptcy - The Business Journals",
-      "ends": null,
-      "ends_label": "Case clock not stated in the headline",
-      "annualized_spread": null,
-      "evidence_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPaFcxOGxNcnZRN3dsM2xvUXNHOGdXV2dqUDdlcjJsSlZWQWlkUUhpWlJwYkNmOFJDWXRmY282cjJ4aDFUMHl4RkhCbjRPX0hxMDB5Y1RQR2RmMEtHZzBFY3Z5WWllZ21rbXBDTzlCRzlzMTc2YnJXdk11Ym1XY2pTelprOFU5REpVbkFQY09WWFFlUUJEMVhwZkE2SXhYbUVfWTU3MEVB?oc=5",
-      "evidence_label": "The Business Journals",
-      "evidence_kind": "news",
-      "source_feed": "portfolio_news",
-      "as_of": "2026-12-24",
       "desk": "special_situations",
       "status": "open",
       "next": "Confirm the filing. A segment reshuffle is not a restructuring workout.",
@@ -2245,7 +2006,7 @@
       "evidence_label": "Separation filing",
       "evidence_kind": "filing",
       "source_feed": "separations",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "desk": "special_situations",
       "status": "open",
       "next": "A modelled flow is a timing input, not a value. Confirm float and volume before leaning on the window.",
@@ -2259,50 +2020,6 @@
         "window_end": "2026-12-14",
         "confidence": "estimate"
       }
-    },
-    {
-      "id": "sit:fdx-freight-2026",
-      "lane": "forced_sellers",
-      "lanes": [
-        "forced_sellers"
-      ],
-      "book": "ranked",
-      "ticker": "FDX",
-      "company": "FedEx Corporation",
-      "what": "The September 30, 2026 10-Q says FedEx expects to fully monetize its remaining FedEx Freight stake within 12 months of that balance sheet date, subject to market conditions.",
-      "ends": "2027-09-30",
-      "ends_label": "2027-09-30",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000131/fdx-20260930.htm",
-      "evidence_label": "10-Q 0001048911-26-000131",
-      "evidence_kind": "filing",
-      "source_feed": "situation_register",
-      "as_of": "2026-10-29",
-      "desk": "special_situations",
-      "status": "open",
-      "situation_status": "open",
-      "next": "Pass as a must-sell trade. The filing gives an expectation and a market-conditions qualifier, not a contractual sale deadline.",
-      "one_number": "19.9% stake; monetize within 12 months of 2026-09-30",
-      "inbox": true,
-      "situation_id": "sit:fdx-freight-2026",
-      "situation_type": "spinoff_orphan",
-      "field_tags": {
-        "catalyst": "fact",
-        "forced_seller_or_ignored_buyer": "inference",
-        "one_number": "fact",
-        "pass_if": "inference",
-        "primary_filing": "fact",
-        "situation_type": "fact"
-      },
-      "drew_verdict": null,
-      "outcome": null,
-      "cross_desk_tags": [
-        "tape_index",
-        "fundamental"
-      ],
-      "research_only": true,
-      "in_base_irr": false,
-      "authority": "none"
     },
     {
       "id": "ss:21aaafe765c8",
@@ -2321,7 +2038,7 @@
       "evidence_label": "Separation filing",
       "evidence_kind": "filing",
       "source_feed": "separations",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-31",
       "desk": "special_situations",
       "status": "open",
       "next": "A modelled flow is a timing input, not a value. Confirm float and volume before leaning on the window.",
@@ -2575,6 +2292,265 @@
       "next": "Confirm the provider notice before treating the selling as mechanical.",
       "headline_count": 1,
       "inbox": true
+    },
+    {
+      "id": "sit:abt-nutrition-2026",
+      "lane": "spinoffs",
+      "lanes": [
+        "spinoffs"
+      ],
+      "book": "ranked",
+      "ticker": "ABT",
+      "company": "Abbott Laboratories",
+      "what": "Abbott says it expects to complete a tax-free distribution of the Nutrition business by the end of 2027. No record date or distribution date is in the 8-K.",
+      "ends": null,
+      "ends_label": "End date not stated",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1800/000110465926117587/tm2627971d1_8k.htm",
+      "evidence_label": "8-K 0001104659-26-117587",
+      "evidence_kind": "filing",
+      "source_feed": "situation_register",
+      "as_of": "2026-10-29",
+      "desk": "special_situations",
+      "status": "open",
+      "situation_status": "open",
+      "next": "Pass until a Form 10 states a ratio, a record date, or who must sell. The end-of-2027 line is the company's expectation, not a trading window.",
+      "one_number": "about $8.5 billion annual Nutrition sales",
+      "inbox": true,
+      "situation_id": "sit:abt-nutrition-2026",
+      "situation_type": "spinoff_orphan",
+      "field_tags": {
+        "catalyst": "fact",
+        "forced_seller_or_ignored_buyer": "fact",
+        "one_number": "fact",
+        "pass_if": "inference",
+        "primary_filing": "fact",
+        "situation_type": "fact"
+      },
+      "drew_verdict": null,
+      "outcome": null,
+      "cross_desk_tags": [
+        "nol_tax_assets"
+      ],
+      "research_only": true,
+      "in_base_irr": false,
+      "authority": "none"
+    },
+    {
+      "id": "sit:ari-delisting-2026",
+      "lane": "restructurings",
+      "lanes": [
+        "restructurings"
+      ],
+      "book": "ranked",
+      "ticker": "ARI",
+      "company": "Apollo Commercial Real Estate Finance, Inc.",
+      "what": "The October 16, 2026 8-K says the company expects November 6, 2026 to be the last NYSE trading day. Form 25 filed October 27, 2026 is the delisting notice and does not restate that date. Deregistration is expected November 9, 2026, then dissolution into a liquidating trust.",
+      "ends": "2026-11-06",
+      "ends_label": "2026-11-06",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1467760/000119312526424253/d170535d8k.htm",
+      "evidence_label": "8-K 0001193125-26-424253",
+      "evidence_kind": "filing",
+      "source_feed": "situation_register",
+      "as_of": "2026-10-29",
+      "desk": "special_situations",
+      "status": "open",
+      "situation_status": "open",
+      "next": "The last trading day is the company's expectation in the October 16 release. Pass if a later filing moves that day. Not a price target.",
+      "one_number": "expected last NYSE day November 6, 2026",
+      "inbox": true,
+      "situation_id": "sit:ari-delisting-2026",
+      "situation_type": "post_reorg",
+      "field_tags": {
+        "catalyst": "fact",
+        "forced_seller_or_ignored_buyer": "inference",
+        "one_number": "fact",
+        "pass_if": "inference",
+        "primary_filing": "fact",
+        "situation_type": "fact"
+      },
+      "drew_verdict": null,
+      "outcome": null,
+      "cross_desk_tags": [
+        "tape_index"
+      ],
+      "research_only": true,
+      "in_base_irr": false,
+      "authority": "none"
+    },
+    {
+      "id": "sit:dash-cart-2026",
+      "lane": "mergers",
+      "lanes": [
+        "mergers"
+      ],
+      "book": "ranked",
+      "ticker": "DASH",
+      "company": "DoorDash, Inc. / Maplebear Inc.",
+      "what": "The Rule 425 states a definitive agreement and the $65.00 price. It does not state a closing date or what ends the deal.",
+      "ends": null,
+      "ends_label": "End date not stated",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000065/dashform425combined.htm",
+      "evidence_label": "425 0001792789-26-000065",
+      "evidence_kind": "filing",
+      "source_feed": "situation_register",
+      "as_of": "2026-10-29",
+      "desk": "special_situations",
+      "status": "open",
+      "situation_status": "open",
+      "next": "Pass as a no-vote deal. This filing does not say whether holders vote, and it states no closing date and no CVR.",
+      "one_number": "$65.00 per Maplebear (Instacart) share",
+      "inbox": true,
+      "situation_id": "sit:dash-cart-2026",
+      "situation_type": "merger",
+      "field_tags": {
+        "catalyst": "fact",
+        "forced_seller_or_ignored_buyer": "inference",
+        "one_number": "fact",
+        "pass_if": "inference",
+        "primary_filing": "fact",
+        "situation_type": "fact"
+      },
+      "drew_verdict": null,
+      "outcome": null,
+      "cross_desk_tags": [
+        "fundamental"
+      ],
+      "research_only": true,
+      "in_base_irr": false,
+      "authority": "none"
+    },
+    {
+      "id": "sit:fdx-freight-2026",
+      "lane": "forced_sellers",
+      "lanes": [
+        "forced_sellers"
+      ],
+      "book": "ranked",
+      "ticker": "FDX",
+      "company": "FedEx Corporation",
+      "what": "The September 30, 2026 10-Q says FedEx expects to fully monetize its remaining FedEx Freight stake within 12 months of that balance sheet date, subject to market conditions.",
+      "ends": "2027-09-30",
+      "ends_label": "2027-09-30",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1048911/000104891126000131/fdx-20260930.htm",
+      "evidence_label": "10-Q 0001048911-26-000131",
+      "evidence_kind": "filing",
+      "source_feed": "situation_register",
+      "as_of": "2026-10-29",
+      "desk": "special_situations",
+      "status": "open",
+      "situation_status": "open",
+      "next": "Pass as a must-sell trade. The filing gives an expectation and a market-conditions qualifier, not a contractual sale deadline.",
+      "one_number": "19.9% stake; monetize within 12 months of 2026-09-30",
+      "inbox": true,
+      "situation_id": "sit:fdx-freight-2026",
+      "situation_type": "spinoff_orphan",
+      "field_tags": {
+        "catalyst": "fact",
+        "forced_seller_or_ignored_buyer": "inference",
+        "one_number": "fact",
+        "pass_if": "inference",
+        "primary_filing": "fact",
+        "situation_type": "fact"
+      },
+      "drew_verdict": null,
+      "outcome": null,
+      "cross_desk_tags": [
+        "tape_index",
+        "fundamental"
+      ],
+      "research_only": true,
+      "in_base_irr": false,
+      "authority": "none"
+    },
+    {
+      "id": "sit:kbr-trinzic-2027",
+      "lane": "spinoffs",
+      "lanes": [
+        "spinoffs"
+      ],
+      "book": "ranked",
+      "ticker": "KBR",
+      "company": "KBR, Inc.",
+      "what": "The earnings release in the October 29, 2026 8-K targets completion of the Trinzic spin-off on January 4, 2027, subject to board approval and customary conditions, including effectiveness of the Form 10 filed September 30, 2026.",
+      "ends": "2027-01-04",
+      "ends_label": "2027-01-04",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1357615/000135761526000194/kbr-20261029.htm",
+      "evidence_label": "8-K 0001357615-26-000194",
+      "evidence_kind": "filing",
+      "source_feed": "situation_register",
+      "as_of": "2026-10-29",
+      "desk": "special_situations",
+      "status": "open",
+      "situation_status": "open",
+      "next": "Pass until the Form 10 states a ratio, a record date, and who must sell. January 4 is a target with conditions, not a completed distribution.",
+      "one_number": "targeted completion January 4, 2027",
+      "inbox": true,
+      "situation_id": "sit:kbr-trinzic-2027",
+      "situation_type": "spinoff_orphan",
+      "field_tags": {
+        "catalyst": "fact",
+        "forced_seller_or_ignored_buyer": "fact",
+        "one_number": "fact",
+        "pass_if": "inference",
+        "primary_filing": "fact",
+        "situation_type": "fact"
+      },
+      "drew_verdict": null,
+      "outcome": null,
+      "cross_desk_tags": [
+        "fundamental"
+      ],
+      "research_only": true,
+      "in_base_irr": false,
+      "authority": "none"
+    },
+    {
+      "id": "sit:skya-tender-2026",
+      "lane": "warrants",
+      "lanes": [
+        "warrants"
+      ],
+      "book": "ranked",
+      "ticker": "SKYA",
+      "company": "SkyAI, Inc.",
+      "what": "Amendment No. 2's October 27 release, filed October 28, extends expiration to one minute after 11:59 p.m. New York City time on November 12, 2026, unless the offer is extended again or ended sooner.",
+      "ends": "2026-11-12",
+      "ends_label": "2026-11-12",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1737995/000093041326003076/c117899_sctoi.htm",
+      "evidence_label": "SC TO-I 0000930413-26-003076",
+      "evidence_kind": "filing",
+      "source_feed": "situation_register",
+      "as_of": "2026-10-29",
+      "desk": "special_situations",
+      "status": "open",
+      "situation_status": "open",
+      "next": "Pass for a small holder if the common-stock class misses its 50 percent minimum, or if proration on the 95 percent cap leaves little stock accepted. Not a price target.",
+      "one_number": "$3.00 cash for up to 95% of common (48,311,489 shares)",
+      "inbox": true,
+      "situation_id": "sit:skya-tender-2026",
+      "situation_type": "tender_odd_lot",
+      "field_tags": {
+        "catalyst": "fact",
+        "forced_seller_or_ignored_buyer": "inference",
+        "one_number": "fact",
+        "pass_if": "inference",
+        "primary_filing": "fact",
+        "situation_type": "fact"
+      },
+      "drew_verdict": null,
+      "outcome": null,
+      "cross_desk_tags": [
+        "activism"
+      ],
+      "research_only": true,
+      "in_base_irr": false,
+      "authority": "none"
     }
   ],
   "discovery": [
@@ -2688,6 +2664,30 @@
       "desk": "special_situations",
       "status": "open",
       "next": "Read the filing. Link it to a register record with the parent, the ratio or the formula, and the dates.",
+      "headline_count": 1,
+      "inbox": false
+    },
+    {
+      "id": "ss:508820004111",
+      "lane": "spinoffs",
+      "lanes": [
+        "spinoffs"
+      ],
+      "book": "discovery",
+      "ticker": "CMCSA",
+      "company": "Comcast",
+      "what": "What investors can expect with Comcast's NBCUniversal spinoff in 2027 (CMCSA) - Seeking Alpha Terms are not extracted.",
+      "ends": null,
+      "ends_label": "Distribution window",
+      "annualized_spread": null,
+      "evidence_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOd1gwVVpYNkNFU09TSkFibnBJUTEzRy1PcUQweDMyRDZFNXo4NUNNeFlNSzBadlFBbFVLR2tXUlNGNXBHQVBZdUdCbHlxVFdINy1LRGtMUUpBNmNTamI2a0dOempER3AzMlFKNUVWMHBuVGxfNEdaVnVycGo2TTNKcEhFZXdTdVRvallOeXZUOGtQa2FWc3RaUUhkQmU0V01VSHZ2WGJMcElIUQ?oc=5",
+      "evidence_label": "Seeking Alpha",
+      "evidence_kind": "news",
+      "source_feed": "portfolio_news",
+      "as_of": "2026-12-30",
+      "desk": "special_situations",
+      "status": "open",
+      "next": "Find the Form 10. Name the parent, the spun company, the ratio, and who must sell.",
       "headline_count": 1,
       "inbox": false
     },
@@ -2883,30 +2883,6 @@
       "desk": "special_situations",
       "status": "open",
       "next": "Read the filing. Link it to a register record with the parent, the ratio or the formula, and the dates.",
-      "headline_count": 1,
-      "inbox": false
-    },
-    {
-      "id": "ss:43218f56757a",
-      "lane": "spinoffs",
-      "lanes": [
-        "spinoffs"
-      ],
-      "book": "discovery",
-      "ticker": "MCHP",
-      "company": "Microchip Technology",
-      "what": "Microchip Technology to Spin Off, List Data Center-Focused Unit - Yahoo Finance Terms are not extracted.",
-      "ends": null,
-      "ends_label": "Distribution window",
-      "annualized_spread": null,
-      "evidence_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTHJuNFlQdWZ1WURvQTFGVVVKTzIybHhqbEEwRHkxV3VDWjJGNi0xeEpzbEFnSVo1M3FkVmhCd1NtSUtFSXBUS1pjUTc3Y2tCY0RqSVdiWkxCcEM2YnhyU0J2Y1VJUFVCYWRta0RpS2hwWXpGMGNjYW05a3UwQ3NnVGhIdVFSYThxZG5NYmN2OWo3Yy1Jd0g4LTZUYw?oc=5",
-      "evidence_label": "Yahoo Finance",
-      "evidence_kind": "news",
-      "source_feed": "portfolio_news",
-      "as_of": "2026-11-29",
-      "desk": "special_situations",
-      "status": "open",
-      "next": "Find the Form 10. Name the parent, the spun company, the ratio, and who must sell.",
       "headline_count": 1,
       "inbox": false
     },
@@ -12750,7 +12726,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-200682",
@@ -12762,7 +12738,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -12834,7 +12810,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-176228",
@@ -12846,7 +12822,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -12911,7 +12887,7 @@
         "authority": "none",
         "issuer_id": "cik:1825248",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "terms": {
           "proration": null,
           "withdrawal": "The Offer expired at 11:59 p.m., Eastern Time, on April 14, 2026, and a total of 34,527,343 Shares were validly tendered and not withdrawn as of such date.",
@@ -12932,7 +12908,7 @@
         "last_verified": "2026-05-12",
         "announced": "2026-05-12"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -12996,9 +12972,9 @@
         "authority": "none",
         "issuer_id": "cik:866729",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -13062,7 +13038,7 @@
         "authority": "none",
         "issuer_id": "cik:2039060",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "terms": {
           "proration": "Robin Energy has been informed by the depositary that the final proration factor for the tender offer was 42.069%.",
           "withdrawal": "Based on the final count by Broadridge Corporate Issuer Solutions LLC, the depositary for the tender offer, 1,909,473 common shares (the “Shares”) were properly tendered and not properly withdrawn prior to expiration of the Offer.",
@@ -13083,7 +13059,7 @@
         "last_verified": "2026-04-27",
         "announced": "2026-04-27"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -13155,7 +13131,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001875084-26-000017",
@@ -13167,7 +13143,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -13239,7 +13215,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-201613",
@@ -13267,7 +13243,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -13339,7 +13315,7 @@
         "book": "discovery",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0000930413-26-001497",
@@ -13359,7 +13335,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -13431,7 +13407,7 @@
         "book": "discovery",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-215912",
@@ -13443,7 +13419,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -13515,7 +13491,7 @@
         "book": "discovery",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0000930413-26-001589",
@@ -13535,7 +13511,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -13607,7 +13583,7 @@
         "book": "discovery",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001140361-26-023174",
@@ -13619,7 +13595,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -13701,7 +13677,7 @@
         "authority": "none",
         "issuer_id": "cik:1476840",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "terms": {
           "proration": null,
           "withdrawal": null,
@@ -13721,7 +13697,7 @@
         "last_verified": "2026-05-29",
         "announced": "2026-05-29"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -13793,7 +13769,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001104659-26-077774",
@@ -13805,7 +13781,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -13877,7 +13853,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001104659-26-062069",
@@ -13897,7 +13873,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -13969,7 +13945,7 @@
         "authority": "none",
         "issuer_id": "cik:1692705",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "terms": {
           "proration": null,
           "withdrawal": null,
@@ -13990,7 +13966,7 @@
         "last_verified": "2026-06-29",
         "announced": "2026-06-29"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -14062,7 +14038,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001661306-26-000051",
@@ -14074,7 +14050,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -14155,7 +14131,7 @@
         "authority": "none",
         "issuer_id": "cik:1702780",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "terms": {
           "proration": "The Offer provides stockholders with an opportunity to obtain liquidity with respect to all or a portion of their shares of Class A Common Stock (subject to the proration described herein if more than 120,000,000 shares of Class A Common Stock are validly tendered and not validly withdrawn) and, thereby, receive a return of some or all of their investment if they so elect, without potential disruption to the share price and the usual transaction costs associated with open market sales.",
           "withdrawal": "The Offer provides stockholders with an opportunity to obtain liquidity with respect to all or a portion of their shares of Class A Common Stock (subject to the proration described herein if more than 120,000,000 shares of Class A Common Stock are validly tendered and not validly withdrawn) and, thereby, receive a return of some or all of their investment if they so elect, without potential disruption to the share price and the usual transaction costs associated with open market sales.",
@@ -14176,7 +14152,7 @@
         "announced": "2026-06-22",
         "usd": 300000000.0
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -14238,9 +14214,9 @@
         "authority": "none",
         "issuer_id": "cik:1973266",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -14311,7 +14287,7 @@
         "book": "discovery",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001140361-26-028294",
@@ -14324,7 +14300,7 @@
         ],
         "ends": "2026-07-01"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -14395,7 +14371,7 @@
         "book": "discovery",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-291681",
@@ -14416,7 +14392,7 @@
         ],
         "ends": "2026-07-01"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -14487,7 +14463,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001580642-26-005472",
@@ -14508,7 +14484,7 @@
         ],
         "ends": "2026-08-14"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -14579,7 +14555,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-396639",
@@ -14608,7 +14584,7 @@
         ],
         "ends": "2026-08-26"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -14680,7 +14656,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0000930413-26-002081",
@@ -14700,7 +14676,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -14772,7 +14748,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-438099",
@@ -14784,7 +14760,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -14856,7 +14832,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001213900-26-050688",
@@ -14884,7 +14860,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -14955,7 +14931,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-391929",
@@ -15016,7 +14992,7 @@
         ],
         "ends": "2026-08-31"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -15088,7 +15064,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-190112",
@@ -15116,7 +15092,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -15188,7 +15164,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-437306",
@@ -15200,7 +15176,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -15272,7 +15248,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001628280-26-028886",
@@ -15300,7 +15276,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -15372,7 +15348,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001580642-26-004797",
@@ -15400,7 +15376,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -15472,7 +15448,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001140361-26-031151",
@@ -15500,7 +15476,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -15572,7 +15548,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001104659-26-077766",
@@ -15608,7 +15584,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -15680,7 +15656,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-337966",
@@ -15708,7 +15684,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -15780,7 +15756,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-407832",
@@ -15824,7 +15800,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -15896,7 +15872,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001911066-26-000061",
@@ -15924,7 +15900,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -15998,7 +15974,7 @@
         "authority": "none",
         "issuer_id": "cik:1848739",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "terms": {
           "proration": null,
           "withdrawal": null,
@@ -16018,7 +15994,7 @@
         "last_verified": "2026-09-29",
         "announced": "2026-09-29"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -16090,7 +16066,7 @@
         "authority": "none",
         "issuer_id": "cik:1447028",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "terms": {
           "proration": "Since the Offer was oversubscribed, shareholders who made auction tenders at or below the Purchase Price and shareholders who made, or were deemed to have made, purchase price tenders had approximately 55.6% of their tendered Shares taken up by Arbutus (other than “odd lot” tenders, which were not subject to proration).",
           "withdrawal": "Based on the final calculation of the Depositary, 65,709,919 Shares were validly tendered and not properly withdrawn pursuant to auction tenders at or below the Purchase Price and pursuant to purchase price tenders, which includes shares that were tendered through notice of guaranteed delivery at the final Purchase Price of US$5.00 per share or as purchase price tenders.",
@@ -16111,7 +16087,7 @@
         "last_verified": "2026-10-01",
         "announced": "2026-10-01"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -16184,7 +16160,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001104659-26-112892",
@@ -16204,7 +16180,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -16276,7 +16252,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001104659-26-086590",
@@ -16320,7 +16296,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -16392,7 +16368,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001104659-26-086594",
@@ -16436,7 +16412,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -16508,7 +16484,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-218424",
@@ -16536,7 +16512,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -16608,7 +16584,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001140361-26-023572",
@@ -16636,7 +16612,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -16708,7 +16684,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001628280-26-027580",
@@ -16736,7 +16712,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -16808,7 +16784,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001859919-26-000064",
@@ -16844,7 +16820,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -16916,7 +16892,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001628280-26-049599",
@@ -16944,7 +16920,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -17017,7 +16993,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001437749-26-032198",
@@ -17053,7 +17029,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -17124,7 +17100,7 @@
         "book": "discovery",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-417835",
@@ -17145,7 +17121,7 @@
         ],
         "ends": "2026-10-05"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -17233,7 +17209,7 @@
         "authority": "none",
         "issuer_id": "cik:1613103",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "terms": {
           "proration": "Shareholders who beneficially owned fewer than 100 Medtronic Ordinary Shares, or an “odd-lot,” and validly tendered all of their shares are not subject to proration, in accordance with the terms of the Exchange Offer.",
           "withdrawal": "Under the terms of the Exchange Offer, if the Exchange Offer is oversubscribed, Medtronic may, without extending the Exchange Offer period, exchange up to an additional 27,452,053 shares of MiniMed Common Stock, which amount constitutes all of Medtronic’s remaining interest in MiniMed, for an additional number of Medtronic Ordinary Shares that were validly tendered and not validly withdrawn not to exceed two percent of the total outstanding Medtronic Ordinary Shares (the “De Minimis Increase Amount”), p ursuant to Rule 13e-4(f)(1)(ii) and Rule 14e-1(b) under the Securities Exchange Act of 1934",
@@ -17254,7 +17230,7 @@
         "last_verified": "2026-10-14",
         "announced": "2026-10-14"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -17326,7 +17302,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-309523",
@@ -17347,7 +17323,7 @@
         ],
         "usd": 27.0
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -17419,7 +17395,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001702510-26-000069",
@@ -17471,7 +17447,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -17561,7 +17537,7 @@
         "authority": "none",
         "issuer_id": "cik:2094256",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "terms": {
           "proration": "Because the aggregate purchase price of the Shares properly tendered and not properly withdrawn did not exceed $15 million, no proration was required.",
           "withdrawal": "Based on the final count by Computershare Trust Company, N.A.., the depositary for the Offer, a total of 920,605 Shares were properly tendered and not properly withdrawn pursuant to the Offer.",
@@ -17581,7 +17557,7 @@
         "last_verified": "2026-10-21",
         "announced": "2026-10-21"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -17653,7 +17629,7 @@
         "book": "discovery",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001213900-26-111087",
@@ -17673,7 +17649,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -17745,7 +17721,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-192193",
@@ -17773,7 +17749,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -17845,7 +17821,7 @@
         "book": "discovery",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001096906-26-001502",
@@ -17873,7 +17849,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -17945,7 +17921,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001930087-26-000101",
@@ -17973,7 +17949,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -18045,7 +18021,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0002082557-26-000053",
@@ -18065,7 +18041,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -18137,7 +18113,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0002082559-26-000080",
@@ -18157,7 +18133,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -18229,7 +18205,7 @@
         "book": "discovery",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001923622-26-000016",
@@ -18257,7 +18233,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -18329,7 +18305,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-208928",
@@ -18349,7 +18325,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -18421,7 +18397,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001521945-26-000084",
@@ -18449,7 +18425,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -18521,7 +18497,7 @@
         "book": "discovery",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001554625-26-000016",
@@ -18557,7 +18533,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -18628,7 +18604,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-426726",
@@ -18673,7 +18649,7 @@
         ],
         "ends": "2026-11-06"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -18744,7 +18720,7 @@
         "book": "discovery",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001213900-26-112090",
@@ -18765,7 +18741,7 @@
         ],
         "ends": "2026-11-07"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -18836,7 +18812,7 @@
         "book": "discovery",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001493152-26-051201",
@@ -18865,7 +18841,7 @@
         ],
         "ends": "2026-11-12"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -18938,7 +18914,7 @@
         "book": "discovery",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001213900-26-122419",
@@ -18967,7 +18943,7 @@
         ],
         "completion_evidence": "Factors that could cause actual results to differ materially from those in the forward -looking statements include, but are not limited to, the risk that the tender offer will not be completed on the terms previously disclosed (including the price range and number of shares that the Company may purchase pursuant to the tender offer), or at all; the risk that the conditions of the tender offer are not satisfied or waived; changes in the determination of the final number of shares to be purchased in the tender offer and the final aggregate purchase price; developments or changes in general economic or market conditions; developments or changes in the securities markets; developments or changes in the Company’s business, financial condition, or cash needs and uses; and the other factors discussed in the Company’s periodic reports, including its Quarterly Report on Form 10 -Q for the quarter"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -19039,7 +19015,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001742313-26-000030",
@@ -19067,7 +19043,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -19139,7 +19115,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001628280-26-058340",
@@ -19167,7 +19143,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -19239,7 +19215,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0000930413-26-002783",
@@ -19267,7 +19243,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -19338,7 +19314,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001104659-26-091959",
@@ -19375,7 +19351,7 @@
         ],
         "ends": "2026-12-01"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -19447,7 +19423,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-338028",
@@ -19483,7 +19459,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -19555,7 +19531,7 @@
         "book": "discovery",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001823878-26-000077",
@@ -19584,7 +19560,7 @@
         ],
         "ends": "2026-12-10"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -19657,7 +19633,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001104659-26-077545",
@@ -19725,7 +19701,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -19797,7 +19773,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001104659-26-078246",
@@ -19825,7 +19801,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -19896,7 +19872,7 @@
         "book": "discovery",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001104659-26-131080",
@@ -19941,7 +19917,7 @@
         ],
         "ends": "2026-12-18"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -20013,7 +19989,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-368859",
@@ -20033,7 +20009,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -20105,7 +20081,7 @@
         "status": "expired_unconfirmed",
         "book": "discovery",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-285571",
@@ -20133,7 +20109,192 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
+      "research_only": true
+    },
+    {
+      "id": "bb:c57bebe9be4a041f",
+      "lane": "buyback_events",
+      "lanes": [
+        "buyback_events"
+      ],
+      "book": "discovery",
+      "ticker": "WKSP",
+      "company": "Worksport Ltd  (WKSP)  (CIK 0001096275)",
+      "what": "Issuer tender: $0.00.",
+      "ends": "2026-12-28",
+      "ends_label": "Expires 2026-12-28",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1096275/000143774926040856/wksp20261229_sctoia.htm",
+      "evidence_label": "SEC filing",
+      "evidence_kind": "filing",
+      "source_feed": "buyback_radar",
+      "as_of": "2026-12-29",
+      "desk": "special_situations",
+      "status": "expired_unconfirmed",
+      "next": "Find the final results or an extension.",
+      "headline_count": 1,
+      "inbox": false,
+      "event_type": "issuer_tender",
+      "accession": "0001437749-26-040856",
+      "one_number": "$0.00",
+      "buyback_event": {
+        "terms": {
+          "proration": null,
+          "withdrawal": "A total of 50 Eligible Holders validly tendered, and did not withdraw, Eligible Options to purchase an aggregate of 1,519,163 shares of Common Stock, representing approximately 99% of the 1,527,463 shares of Common Stock subject to Eligible Options outstanding as of the Expiration Time.",
+          "conditions": "INTRODUCTORY STATEMENT This Amendment No. 2 (this “Amendment”) amends and supplements the Tender Offer Statement on Schedule TO filed with the Securities and Exchange Commission (the “SEC”) on November 25, 2026, as amended and supplemented by Amendment No. 1 filed with the SEC on December 21, 2026 (as so amended and supplemented, the “Schedule TO”), by Worksport Ltd., a Nevada corporation (the “Company”), relating to the offer by the Company to Eligible Holders to exchange Eligible Options for New Options, upon the terms and subject to the conditions set forth in the Offer to Exchange Eligible",
+          "settlement": null
+        },
+        "event_type": "issuer_tender",
+        "security_type": "common",
+        "price_low": 0.001,
+        "price_high": 0.001,
+        "dutch_auction": false,
+        "fixed_price": true,
+        "one_number": "$0.00",
+        "what": "Issuer tender: $0.00.",
+        "date_precision": "day",
+        "date_label": "Expires 2026-12-28",
+        "ends_label": "Expires 2026-12-28",
+        "terms_verified": true,
+        "evidence_excerpt": "SC TO-I/A 1 wksp20261229_sctoia.htm SC TO-I/A wksp20261229_sctoia.htm UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 SCHEDULE TO (Rule 14d-100) Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 (Amendment No. 2) (Final Amendment) WORKSPORT LTD. (Name of Subject Company (Issuer)) WORKSPORT LTD. (Name of Filing Person (Offeror and Issuer)) Options to Purchase Common Stock, par value $0.001 per share (Title of Class of Securities) N/A* (CUSIP Number of Class of Securities) Steven Rossi Chairman, President and Chief Executive Officer Worksport Ltd. 2500 North America Drive West Seneca, New York 14224 (888) 554-8789 (Name, address and telephone number of person authorized to receive notices and communications on behalf of filing persons) Copies to: Ross D. Carmel, Esq. Philip Magri, Esq. Sichenzia Ross Ference Carmel LLP ",
+        "field_evidence": {
+          "price": "$0.001 per share",
+          "expiration": "Expires 2026-12-28"
+        },
+        "ticker": "WKSP",
+        "company": "Worksport Ltd  (WKSP)  (CIK 0001096275)",
+        "cik": "0001096275",
+        "accession": "0001437749-26-040856",
+        "url": "https://www.sec.gov/Archives/edgar/data/1096275/000143774926040856/wksp20261229_sctoia.htm",
+        "filed": "2026-12-29",
+        "amendment": true,
+        "last_verified": "2026-12-29",
+        "announced": "2026-12-29",
+        "id": "bb:c57bebe9be4a041f",
+        "research_only": true,
+        "in_base_irr": false,
+        "authority": "none",
+        "issuer_id": "cik:1096275",
+        "status": "expired_unconfirmed",
+        "book": "discovery",
+        "review_reason": "deadline_passed_without_results",
+        "next": "Find the final results or an extension.",
+        "as_of": "2026-12-30",
+        "amendments": [
+          {
+            "accession": "0001437749-26-040326",
+            "url": "https://www.sec.gov/Archives/edgar/data/1096275/000143774926040326/wksp20261218_sctoia.htm",
+            "filed": "2026-12-21",
+            "usd": null,
+            "ends": null,
+            "status": "needs_review"
+          },
+          {
+            "accession": "0001437749-26-040856",
+            "url": "https://www.sec.gov/Archives/edgar/data/1096275/000143774926040856/wksp20261229_sctoia.htm",
+            "filed": "2026-12-29",
+            "usd": null,
+            "ends": "2026-12-28",
+            "status": "expired_unconfirmed"
+          }
+        ],
+        "ends": "2026-12-28"
+      },
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
+      "research_only": true
+    },
+    {
+      "id": "bb:348ad63290b15174",
+      "lane": "buyback_events",
+      "lanes": [
+        "buyback_events"
+      ],
+      "book": "discovery",
+      "ticker": "SEER",
+      "company": "Seer, Inc.  (SEER)  (CIK 0001726445)",
+      "what": "Issuer tender: $0.00.",
+      "ends": "2026-12-29",
+      "ends_label": "Expires 2026-12-29",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526515217/d710877dsctoia.htm",
+      "evidence_label": "SEC filing",
+      "evidence_kind": "filing",
+      "source_feed": "buyback_radar",
+      "as_of": "2026-12-30",
+      "desk": "special_situations",
+      "status": "expired_unconfirmed",
+      "next": "Find the final results or an extension.",
+      "headline_count": 1,
+      "inbox": false,
+      "event_type": "issuer_tender",
+      "accession": "0001193125-26-515217",
+      "one_number": "$0.00",
+      "buyback_event": {
+        "terms": {
+          "proration": null,
+          "withdrawal": null,
+          "conditions": "Seer’s offer was made upon the terms and subject to the conditions set forth in the Offer to Purchase, dated November 30, 2026, a copy of which was filed as Exhibit (a)(1)(A) to the Schedule TO and as amended on December 14, 2026 (together with any subsequent amendments and supplements thereto, the “Offer to Purchase”), and the related Letter of Transmittal, a copy of which was filed as Exhibit (a)(1)(B) to the Schedule TO (the “ Letter of Transmittal ” and, together with the Offer to Purchase, the “ Offer ”).",
+          "settlement": null
+        },
+        "event_type": "issuer_tender",
+        "security_type": "common",
+        "price_low": 1e-05,
+        "price_high": 1e-05,
+        "dutch_auction": false,
+        "fixed_price": true,
+        "usd": 40000000.0,
+        "one_number": "$0.00",
+        "what": "Issuer tender: $0.00.",
+        "date_precision": "day",
+        "date_label": "Expires 2026-12-29",
+        "ends_label": "Expires 2026-12-29",
+        "terms_verified": true,
+        "evidence_excerpt": "SC TO-I/A 1 d710877dsctoia.htm SC TO-I/A SC TO-I/A SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 Amendment No. 2 to SCHEDULE TO Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 SEER, INC. (Name of Subject Company (Issuer)) Seer, Inc. (Names of Filing Persons (Issuer and Offeror)) Class A Common Stock, par value $0.00001 per share (Title of Class of Securities) 81578P106 (CUSIP Number of Class of Securities) Omid Farokhzad, M.D. Chief Executive Officer Seer, Inc. 3800 Bridge Parkway, Suite 102 Redwood City, California 94065 (650) 453-0000 (Name, Address and Telephone Number of Person Authorized to Receive Notices and Communications on Behalf of the Filing Person) Copies to: Tony Jeffries Christina Poulsen Michael Rosati Wilson Sonsini Goodrich & Rosati, P.C. 650 Page Mill Road Palo Alto, CA 94304 (650) 493-9300 ☐ Check box if the",
+        "field_evidence": {
+          "price": "$0.00001 per share",
+          "expiration": "Expires 2026-12-29"
+        },
+        "ticker": "SEER",
+        "company": "Seer, Inc.  (SEER)  (CIK 0001726445)",
+        "cik": "0001726445",
+        "accession": "0001193125-26-515217",
+        "url": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526515217/d710877dsctoia.htm",
+        "filed": "2026-12-30",
+        "amendment": true,
+        "last_verified": "2026-12-30",
+        "announced": "2026-12-30",
+        "id": "bb:348ad63290b15174",
+        "research_only": true,
+        "in_base_irr": false,
+        "authority": "none",
+        "issuer_id": "cik:1726445",
+        "status": "expired_unconfirmed",
+        "book": "discovery",
+        "review_reason": "deadline_passed_without_results",
+        "next": "Find the final results or an extension.",
+        "as_of": "2026-12-30",
+        "amendments": [
+          {
+            "accession": "0001193125-26-495976",
+            "url": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526495976/d168572dsctoia.htm",
+            "filed": "2026-12-14",
+            "usd": 40000000.0,
+            "ends": null,
+            "status": "needs_review"
+          },
+          {
+            "accession": "0001193125-26-515217",
+            "url": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526515217/d710877dex99a5c.htm",
+            "filed": "2026-12-30",
+            "usd": null,
+            "ends": "2026-12-29",
+            "status": "expired_unconfirmed"
+          }
+        ],
+        "ends": "2026-12-29"
+      },
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -20217,9 +20378,9 @@
         "authority": "none",
         "issuer_id": "cik:1514991",
         "next": "Check subsequent filings for settlement or amendment.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -20278,9 +20439,9 @@
         "authority": "none",
         "issuer_id": "issuer:AOUT",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -20339,9 +20500,9 @@
         "authority": "none",
         "issuer_id": "issuer:AVO",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -20413,7 +20574,7 @@
         "book": "discovery",
         "review_reason": "terms_unverified",
         "next": "Verify the agreement and amount.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001140361-26-048361",
@@ -20425,7 +20586,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -20496,7 +20657,7 @@
         "book": "discovery",
         "review_reason": "terms_unverified",
         "next": "Verify the agreement and amount.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-467488",
@@ -20516,7 +20677,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -20577,9 +20738,9 @@
         "authority": "none",
         "issuer_id": "cik:885725",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -20651,7 +20812,7 @@
         "book": "discovery",
         "review_reason": "terms_unverified",
         "next": "Verify the agreement and amount.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001493152-26-050180",
@@ -20671,7 +20832,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -20730,9 +20891,9 @@
         "authority": "none",
         "issuer_id": "issuer:BUKS",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -20793,9 +20954,9 @@
         "authority": "none",
         "issuer_id": "cik:721371",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -20854,9 +21015,9 @@
         "authority": "none",
         "issuer_id": "issuer:CALM",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -20915,9 +21076,9 @@
         "authority": "none",
         "issuer_id": "issuer:CALX",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -20977,9 +21138,9 @@
         "authority": "none",
         "issuer_id": "cik:759944",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -21050,7 +21211,7 @@
         "status": "needs_review",
         "book": "discovery",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-278100",
@@ -21078,7 +21239,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -21149,7 +21310,7 @@
         "status": "needs_review",
         "book": "discovery",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001213900-26-074885",
@@ -21161,7 +21322,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -21233,7 +21394,7 @@
         "status": "needs_review",
         "book": "discovery",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-210754",
@@ -21245,7 +21406,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -21316,7 +21477,7 @@
         "status": "needs_review",
         "book": "discovery",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001104659-26-086528",
@@ -21345,7 +21506,7 @@
         ],
         "usd": 4364188.0
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -21416,7 +21577,7 @@
         "status": "needs_review",
         "book": "discovery",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001140361-26-031970",
@@ -21444,7 +21605,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -21516,7 +21677,7 @@
         "status": "needs_review",
         "book": "discovery",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193125-26-210756",
@@ -21544,7 +21705,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -21615,7 +21776,7 @@
         "status": "needs_review",
         "book": "discovery",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001104659-26-141049",
@@ -21627,7 +21788,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -21698,7 +21859,7 @@
         "status": "needs_review",
         "book": "discovery",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001104659-26-141050",
@@ -21710,7 +21871,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -21771,9 +21932,9 @@
         "authority": "none",
         "issuer_id": "cik:1267565",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -21834,9 +21995,9 @@
         "authority": "none",
         "issuer_id": "cik:1058290",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -21897,9 +22058,9 @@
         "authority": "none",
         "issuer_id": "cik:26324",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -21960,9 +22121,9 @@
         "authority": "none",
         "issuer_id": "cik:1070985",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -22021,9 +22182,9 @@
         "authority": "none",
         "issuer_id": "issuer:EARN",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -22095,7 +22256,7 @@
         "book": "discovery",
         "review_reason": "terms_unverified",
         "next": "Verify the agreement and amount.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001104659-26-084521",
@@ -22115,7 +22276,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -22176,9 +22337,9 @@
         "authority": "none",
         "issuer_id": "cik:39911",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -22239,9 +22400,9 @@
         "authority": "none",
         "issuer_id": "cik:1820144",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -22305,7 +22466,7 @@
         "issuer_id": "cik:1433660",
         "status": "authorized",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "review_reason": "amendment_parent_unresolved",
         "amendments": [
           {
@@ -22318,7 +22479,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -22379,9 +22540,9 @@
         "authority": "none",
         "issuer_id": "cik:1159152",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -22440,9 +22601,9 @@
         "authority": "none",
         "issuer_id": "issuer:JVA",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -22506,7 +22667,7 @@
         "issuer_id": "cik:874396",
         "status": "authorized",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "review_reason": "amendment_parent_unresolved",
         "amendments": [
           {
@@ -22519,7 +22680,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -22584,7 +22745,7 @@
         "issuer_id": "cik:886163",
         "status": "needs_review",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "review_reason": "amendment_parent_unresolved",
         "amendments": [
           {
@@ -22597,7 +22758,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -22656,9 +22817,9 @@
         "authority": "none",
         "issuer_id": "issuer:LOPE",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -22717,9 +22878,9 @@
         "authority": "none",
         "issuer_id": "issuer:LW",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -22783,7 +22944,7 @@
         "issuer_id": "cik:1590976",
         "status": "needs_review",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "review_reason": "amendment_parent_unresolved",
         "amendments": [
           {
@@ -22796,7 +22957,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -22856,9 +23017,9 @@
         "authority": "none",
         "issuer_id": "cik:1441816",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -22918,9 +23079,9 @@
         "authority": "none",
         "issuer_id": "cik:895421",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -22998,9 +23159,9 @@
         "authority": "none",
         "issuer_id": "cik:1050446",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -23061,9 +23222,9 @@
         "authority": "none",
         "issuer_id": "cik:1902733",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -23128,9 +23289,9 @@
         "authority": "none",
         "issuer_id": "cik:1561032",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -23194,7 +23355,7 @@
         "issuer_id": "cik:2054696",
         "status": "authorized",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "review_reason": "amendment_parent_unresolved",
         "amendments": [
           {
@@ -23207,7 +23368,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -23266,9 +23427,9 @@
         "authority": "none",
         "issuer_id": "issuer:NOG",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -23327,9 +23488,9 @@
         "authority": "none",
         "issuer_id": "issuer:NSLR",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -23389,9 +23550,9 @@
         "authority": "none",
         "issuer_id": "cik:1564708",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -23450,9 +23611,9 @@
         "authority": "none",
         "issuer_id": "issuer:OLLI",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -23511,9 +23672,9 @@
         "authority": "none",
         "issuer_id": "issuer:PBAM",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -23574,9 +23735,9 @@
         "authority": "none",
         "issuer_id": "cik:857005",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -23637,9 +23798,9 @@
         "authority": "none",
         "issuer_id": "cik:1410384",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -23700,9 +23861,9 @@
         "authority": "none",
         "issuer_id": "cik:2041385",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -23763,9 +23924,9 @@
         "authority": "none",
         "issuer_id": "cik:917273",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -23826,9 +23987,9 @@
         "authority": "none",
         "issuer_id": "cik:943819",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -23887,9 +24048,9 @@
         "authority": "none",
         "issuer_id": "cik:866729",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -23953,7 +24114,7 @@
         "issuer_id": "cik:2094496",
         "status": "authorized",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "review_reason": "amendment_parent_unresolved",
         "amendments": [
           {
@@ -23966,91 +24127,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
-      "research_only": true
-    },
-    {
-      "id": "bb:348ad63290b15174",
-      "lane": "buyback_events",
-      "lanes": [
-        "buyback_events"
-      ],
-      "book": "discovery",
-      "ticker": "SEER",
-      "company": "Seer, Inc.  (SEER)  (CIK 0001726445)",
-      "what": "Issuer tender: $0.00.",
-      "ends": null,
-      "ends_label": "Expiration requires review",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526495976/d168572dsctoia.htm",
-      "evidence_label": "SEC filing",
-      "evidence_kind": "filing",
-      "source_feed": "buyback_radar",
-      "as_of": "2026-12-14",
-      "desk": "special_situations",
-      "status": "needs_review",
-      "next": "Verify the agreement and amount.",
-      "headline_count": 1,
-      "inbox": false,
-      "event_type": "issuer_tender",
-      "accession": "0001193125-26-495976",
-      "one_number": "$0.00",
-      "buyback_event": {
-        "terms": {
-          "proration": null,
-          "withdrawal": null,
-          "conditions": "Seer’s offer was made upon the terms and subject to the conditions set forth in the Offer to Purchase, dated November 30, 2026 (the “Offer to Purchase”), a copy of which was filed as Exhibit (a)(1)(A) to the Schedule TO, and the related Letter of Transmittal (the “Letter of Transmittal” and, together with the Offer to Purchase, as they may be amended and supplemented from time to time, the “Offer”), a copy of which was filed as Exhibit (a)(1)(B) to the Schedule TO.",
-          "settlement": "Are there any conditions to the Offer? Page 5 of the Offer to Purchase is hereby amended and supplemented by replacing the first bullet with the following: “there has been instituted, threatened in writing, pending or taken any action, suit or proceeding by any government or governmental, regulatory or administrative agency, authority or tribunal or by any other person, domestic, foreign or supranational, before any court, authority, agency or other tribunal that, in our reasonable judgment:” Page 5 of the Offer to Purchase is hereby amended and supplemented by replacing the third bullet with "
-        },
-        "event_type": "issuer_tender",
-        "security_type": "common",
-        "price_low": 1e-05,
-        "price_high": 1e-05,
-        "dutch_auction": false,
-        "fixed_price": true,
-        "usd": 40000000.0,
-        "one_number": "$0.00",
-        "what": "Issuer tender: $0.00.",
-        "date_precision": "unknown",
-        "date_label": "Expiration requires review",
-        "ends_label": "Expiration requires review",
-        "terms_verified": false,
-        "evidence_excerpt": "SC TO-I/A 1 d168572dsctoia.htm SC TO-I/A SC TO-I/A SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 Amendment No. 1 to SCHEDULE TO Tender Offer Statement under Section 14(d)(1) or 13(e)(1) of the Securities Exchange Act of 1934 SEER, INC. (Name of Subject Company (Issuer)) Seer, Inc. (Names of Filing Persons (Issuer and Offeror)) Class A Common Stock, par value $0.00001 per share (Title of Class of Securities) 81578P106 (CUSIP Number of Class of Securities) Omid Farokhzad, M.D. Chief Executive Officer Seer, Inc. 3800 Bridge Parkway, Suite 102 Redwood City, California 94065 (650) 453-0000 (Name, Address and Telephone Number of Person Authorized to Receive Notices and Communications on Behalf of the Filing Person) Copies to: Tony Jeffries Christina Poulsen Michael Rosati Wilson Sonsini Goodrich & Rosati, P.C. 650 Page Mill Road Palo Alto, CA 94304 (650) 493-9300 ☐ Check box if the",
-        "field_evidence": {
-          "price": "$0.00001 per share",
-          "expiration": "Expiration requires review"
-        },
-        "ticker": "SEER",
-        "company": "Seer, Inc.  (SEER)  (CIK 0001726445)",
-        "cik": "0001726445",
-        "accession": "0001193125-26-495976",
-        "url": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526495976/d168572dsctoia.htm",
-        "filed": "2026-12-14",
-        "amendment": true,
-        "last_verified": "2026-12-14",
-        "announced": "2026-12-14",
-        "id": "bb:348ad63290b15174",
-        "research_only": true,
-        "in_base_irr": false,
-        "authority": "none",
-        "issuer_id": "cik:1726445",
-        "status": "needs_review",
-        "book": "discovery",
-        "review_reason": "terms_unverified",
-        "next": "Verify the agreement and amount.",
-        "as_of": "2026-12-29",
-        "amendments": [
-          {
-            "accession": "0001193125-26-495976",
-            "url": "https://www.sec.gov/Archives/edgar/data/1726445/000119312526495976/d168572dsctoia.htm",
-            "filed": "2026-12-14",
-            "usd": 40000000.0,
-            "ends": null,
-            "status": "needs_review"
-          }
-        ]
-      },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -24111,9 +24188,9 @@
         "authority": "none",
         "issuer_id": "cik:832988",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -24174,9 +24251,9 @@
         "authority": "none",
         "issuer_id": "cik:1519449",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -24237,9 +24314,9 @@
         "authority": "none",
         "issuer_id": "cik:883241",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -24300,9 +24377,9 @@
         "authority": "none",
         "issuer_id": "cik:2064953",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -24366,7 +24443,7 @@
         "issuer_id": "cik:912593",
         "status": "needs_review",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "review_reason": "amendment_parent_unresolved",
         "amendments": [
           {
@@ -24379,7 +24456,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -24438,9 +24515,9 @@
         "authority": "none",
         "issuer_id": "issuer:SUNS",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -24501,9 +24578,9 @@
         "authority": "none",
         "issuer_id": "cik:96943",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -24564,9 +24641,9 @@
         "authority": "none",
         "issuer_id": "cik:1622536",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -24630,7 +24707,7 @@
         "issuer_id": "cik:1069878",
         "status": "needs_review",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "review_reason": "amendment_parent_unresolved",
         "amendments": [
           {
@@ -24643,7 +24720,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -24703,9 +24780,9 @@
         "authority": "none",
         "issuer_id": "cik:1116942",
         "next": "Monitor execution and remaining capacity.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -24766,9 +24843,9 @@
         "authority": "none",
         "issuer_id": "cik:1082554",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -24829,9 +24906,9 @@
         "authority": "none",
         "issuer_id": "cik:1111335",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -24892,9 +24969,9 @@
         "authority": "none",
         "issuer_id": "cik:1442145",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -24955,9 +25032,9 @@
         "authority": "none",
         "issuer_id": "cik:2067876",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -25018,92 +25095,9 @@
         "authority": "none",
         "issuer_id": "cik:1309108",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29"
+        "as_of": "2026-12-30"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
-      "research_only": true
-    },
-    {
-      "id": "bb:c57bebe9be4a041f",
-      "lane": "buyback_events",
-      "lanes": [
-        "buyback_events"
-      ],
-      "book": "discovery",
-      "ticker": "WKSP",
-      "company": "Worksport Ltd  (WKSP)  (CIK 0001096275)",
-      "what": "Issuer tender: $0.34.",
-      "ends": null,
-      "ends_label": "Expiration requires review",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1096275/000143774926040326/ex_1060516.htm",
-      "evidence_label": "SEC filing",
-      "evidence_kind": "filing",
-      "source_feed": "buyback_radar",
-      "as_of": "2026-12-21",
-      "desk": "special_situations",
-      "status": "needs_review",
-      "next": "Verify the agreement and amount.",
-      "headline_count": 1,
-      "inbox": false,
-      "event_type": "issuer_tender",
-      "accession": "0001437749-26-040326",
-      "one_number": "$0.34",
-      "buyback_event": {
-        "terms": {
-          "proration": null,
-          "withdrawal": "The Offer, and your right to withdraw your election, will continue to expire at 11:59 p.m., Eastern Time, on December 28, 2026, unless we extend it.",
-          "conditions": null,
-          "settlement": null
-        },
-        "event_type": "issuer_tender",
-        "security_type": "common",
-        "price_low": 0.34,
-        "price_high": 0.34,
-        "dutch_auction": false,
-        "fixed_price": true,
-        "one_number": "$0.34",
-        "what": "Issuer tender: $0.34.",
-        "date_precision": "unknown",
-        "date_label": "Expiration requires review",
-        "ends_label": "Expiration requires review",
-        "terms_verified": false,
-        "evidence_excerpt": "EX-99 2 ex_1060516.htm EXHIBIT (A)(1)(L) ex_1060516.htm Exhibit (a)(1)(L) Form of Email to Eligible Holders Announcing Amendment No. 1 From: optionexchange@worksport.com Subject: Worksport Option Exchange: Supplemental Information Date: December 18, 2026 Dear Eligible Holder: Worksport Ltd. has supplemented the Offer to Exchange Eligible Options for New Options. The Offer, and your right to withdraw your election, will continue to expire at 11:59 p.m., Eastern Time, on December 28, 2026, unless we extend it. On December 18, 2026, we filed Amendment No. 1 to our Tender Offer Statement on Schedule TO with the SEC. The amendment supplements the Offer to Exchange with information about (1) a notice we received from Nasdaq on December 2, 2026 regarding Nasdaq Listing Rule 5635(d) and our plan to regain compliance, and (2) actions we intend to take by written consent of our majority shareholde",
-        "field_evidence": {
-          "price": "price of $0.34 per share",
-          "expiration": "Expiration requires review"
-        },
-        "ticker": "WKSP",
-        "company": "Worksport Ltd  (WKSP)  (CIK 0001096275)",
-        "cik": "0001096275",
-        "accession": "0001437749-26-040326",
-        "url": "https://www.sec.gov/Archives/edgar/data/1096275/000143774926040326/ex_1060516.htm",
-        "filed": "2026-12-21",
-        "amendment": true,
-        "last_verified": "2026-12-21",
-        "announced": "2026-12-21",
-        "id": "bb:c57bebe9be4a041f",
-        "research_only": true,
-        "in_base_irr": false,
-        "authority": "none",
-        "issuer_id": "cik:1096275",
-        "status": "needs_review",
-        "book": "discovery",
-        "review_reason": "terms_unverified",
-        "next": "Verify the agreement and amount.",
-        "as_of": "2026-12-29",
-        "amendments": [
-          {
-            "accession": "0001437749-26-040326",
-            "url": "https://www.sec.gov/Archives/edgar/data/1096275/000143774926040326/wksp20261218_sctoia.htm",
-            "filed": "2026-12-21",
-            "usd": null,
-            "ends": null,
-            "status": "needs_review"
-          }
-        ]
-      },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -25175,7 +25169,7 @@
         "book": "discovery",
         "review_reason": "amendment_parent_unresolved",
         "next": "Check the next amendment or settlement notice.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001213900-26-059589",
@@ -25187,7 +25181,7 @@
           }
         ]
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     }
   ],
@@ -25581,55 +25575,6 @@
       ]
     },
     {
-      "id": "sit:mdt-mmed-2026",
-      "lane": "split_offs",
-      "lanes": [
-        "split_offs"
-      ],
-      "book": "history",
-      "ticker": "MDT",
-      "company": "Medtronic plc / MiniMed Group, Inc.",
-      "what": "The exchange offer and withdrawal rights expired at 12:00 midnight, New York City time, at the end of October 9, 2026. Final results were released October 14, 2026.",
-      "ends": "2026-10-09",
-      "ends_label": "2026-10-09",
-      "annualized_spread": null,
-      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1613103/000162828026061683/kangaroo-scheduleto.htm",
-      "evidence_label": "SC TO-I 0001628280-26-061683",
-      "evidence_kind": "filing",
-      "source_feed": "situation_register",
-      "as_of": "2026-10-29",
-      "desk": "special_situations",
-      "status": "ended",
-      "situation_status": "closed",
-      "next": "The offer is over. A new pass would be a later filing that changes the accepted count or the proration factor.",
-      "one_number": "proration 18.289133%; odd lots accepted in full",
-      "inbox": false,
-      "situation_id": "sit:mdt-mmed-2026",
-      "situation_type": "tender_odd_lot",
-      "field_tags": {
-        "catalyst": "fact",
-        "forced_seller_or_ignored_buyer": "fact",
-        "one_number": "fact",
-        "outcome": "fact",
-        "pass_if": "inference",
-        "primary_filing": "fact",
-        "situation_type": "fact"
-      },
-      "drew_verdict": null,
-      "outcome": {
-        "accession": "0001628280-26-065819",
-        "as_of": "2026-10-14",
-        "tag": "fact",
-        "text": "Offer expired October 9, 2026. Final proration 18.289133 percent. Odd lots under 100 shares accepted in full. Medtronic keeps no MiniMed shares."
-      },
-      "cross_desk_tags": [
-        "tape_index"
-      ],
-      "research_only": true,
-      "in_base_irr": false,
-      "authority": "none"
-    },
-    {
       "id": "ss:8dda4109ecbb",
       "lane": "warrants",
       "lanes": [
@@ -25818,7 +25763,7 @@
         "book": "history",
         "review_reason": "deadline_passed_without_results",
         "next": "Find the final results or an extension.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193805-26-000720",
@@ -25864,7 +25809,7 @@
         "ends": "2026-06-08",
         "completion_evidence": "The holders of the Series H Convertible Preferred Stock are entitled to vote with the Common Stock as a single class on an as-converted basis. 2 The Series H Convertible Preferred Stock have certain rights upon a (i) “Change of Control Transaction”, which includes an acquisition by an individual or legal entity or “group” (as described in Rule 13d-5(b)(1) promulgated under the Exchange Act) of effective control (whether through legal or beneficial ownership of capital stock of the Company, by contract or otherwise) of in excess of 50% of the voting securities of the Company (other than by means of the issuance, sale, conversion or exercise of Series H Convertible Preferred Stock), and (ii) “Fundamental Transaction”, which includes any, direct or indirect, purchase offer, tender offer or exchange offer (whether by the Company or another person) is completed pursuant to which holders of Co"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -25935,7 +25880,7 @@
         "book": "history",
         "review_reason": "terms_unverified",
         "next": "Verify the agreement and amount.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001493152-26-047675",
@@ -25982,7 +25927,7 @@
         "usd": 214346565.7,
         "completion_evidence": "As Depositary and Information Agent, MacKenzie sends the offer materials and DocuSigns to security holders, receives completed tender documents and answers questions about the tender offer."
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -26054,7 +25999,7 @@
         "book": "history",
         "review_reason": "terms_unverified",
         "next": "Verify the agreement and amount.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001493152-26-049114",
@@ -26092,7 +26037,7 @@
         "usd": 214346565.7,
         "completion_evidence": "As Depositary and Information Agent, MacKenzie sends the offer materials and DocuSigns to security holders, receives completed tender documents and answers questions about the tender offer."
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -26164,7 +26109,7 @@
         "book": "history",
         "review_reason": "terms_unverified",
         "next": "Verify the agreement and amount.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001213900-26-114054",
@@ -26194,7 +26139,7 @@
         "ends": "2026-11-19",
         "completion_evidence": "Factors that could cause actual results to differ materially from those in the forward -looking statements include, but are not limited to, the risk that the tender offer will not be completed on the terms previously disclosed (including the price range and number of shares that the Company may purchase pursuant to the tender offer), or at all; the risk that the conditions of the tender offer are not satisfied or waived; changes in the determination of the final number of shares to be purchased in the tender offer and the final aggregate purchase price; developments or changes in general economic or market conditions; developments or changes in the securities markets; developments or changes in the Company’s business, financial condition, or cash needs and uses; and the other factors discussed in the Company’s periodic reports, including its Quarterly Report on Form 10 -Q for the quarter"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -26266,7 +26211,7 @@
         "book": "history",
         "review_reason": "terms_unverified",
         "next": "Verify the agreement and amount.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001193805-26-001610",
@@ -26295,7 +26240,7 @@
         ],
         "completion_evidence": "In addition, Section 7(d)(iii) of each of the CODs provides that any upon the occurrence of “any, direct or indirect, purchase offer, tender offer or exchange offer [emphasis added] (whether by the Corporation or another Person) is completed pursuant to which holders of Common Stock are permitted to sell, tender or exchange their shares for other securities, cash or property and has been accepted by the holders of at least 50% of the outstanding Common Stock . . . (a “ Fundamental Transaction ”)” then “ upon any subsequent conversion of the [Preferred Stock], the Holder shall have the right to receive, for each Conversion Share that would have been issuable upon such conversion immediately prior to the occurrence of such Fundamental Transaction, the number of shares of Common Stock of the successor or acquiring corporation or of the Corporation, if it is the surviving corporation, and an"
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
     },
     {
@@ -26366,7 +26311,7 @@
         "book": "history",
         "review_reason": "terms_unverified",
         "next": "Verify the agreement and amount.",
-        "as_of": "2026-12-29",
+        "as_of": "2026-12-30",
         "amendments": [
           {
             "accession": "0001493152-26-049641",
@@ -26379,15 +26324,63 @@
         ],
         "completion_evidence": "As Depositary and Information Agent, MacKenzie sends the offer materials and DocuSigns to security holders, receives completed tender documents and answers questions about the tender offer."
       },
-      "snapshot_id": "a274a2b7edd307d4ddf9",
+      "snapshot_id": "fe73a7ab592c6e7d1b9f",
       "research_only": true
+    },
+    {
+      "id": "sit:mdt-mmed-2026",
+      "lane": "split_offs",
+      "lanes": [
+        "split_offs"
+      ],
+      "book": "history",
+      "ticker": "MDT",
+      "company": "Medtronic plc / MiniMed Group, Inc.",
+      "what": "The exchange offer and withdrawal rights expired at 12:00 midnight, New York City time, at the end of October 9, 2026. Final results were released October 14, 2026.",
+      "ends": "2026-10-09",
+      "ends_label": "2026-10-09",
+      "annualized_spread": null,
+      "evidence_url": "https://www.sec.gov/Archives/edgar/data/1613103/000162828026061683/kangaroo-scheduleto.htm",
+      "evidence_label": "SC TO-I 0001628280-26-061683",
+      "evidence_kind": "filing",
+      "source_feed": "situation_register",
+      "as_of": "2026-10-29",
+      "desk": "special_situations",
+      "status": "ended",
+      "situation_status": "closed",
+      "next": "The offer is over. A new pass would be a later filing that changes the accepted count or the proration factor.",
+      "one_number": "proration 18.289133%; odd lots accepted in full",
+      "inbox": false,
+      "situation_id": "sit:mdt-mmed-2026",
+      "situation_type": "tender_odd_lot",
+      "field_tags": {
+        "catalyst": "fact",
+        "forced_seller_or_ignored_buyer": "fact",
+        "one_number": "fact",
+        "outcome": "fact",
+        "pass_if": "inference",
+        "primary_filing": "fact",
+        "situation_type": "fact"
+      },
+      "drew_verdict": null,
+      "outcome": {
+        "accession": "0001628280-26-065819",
+        "as_of": "2026-10-14",
+        "tag": "fact",
+        "text": "Offer expired October 9, 2026. Final proration 18.289133 percent. Odd lots under 100 shares accepted in full. Medtronic keeps no MiniMed shares."
+      },
+      "cross_desk_tags": [
+        "tape_index"
+      ],
+      "research_only": true,
+      "in_base_irr": false,
+      "authority": "none"
     }
   ],
   "buyback_mentions": [],
   "buyback_snapshot": {
-    "snapshot_id": "a274a2b7edd307d4ddf9",
-    "as_of": "2026-12-29",
-    "generated_at": "2026-12-29T22:31:15Z"
+    "snapshot_id": "fe73a7ab592c6e7d1b9f",
+    "as_of": "2026-12-30"
   },
   "situation_rows": [
     {

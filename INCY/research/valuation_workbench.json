@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "ticker": "INCY",
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-31",
   "proof_status": "evidence_blocked",
   "model_level": "evidence_blocked",
   "model_level_reason": "Curated primary-evidence follow-ups remain open.",
@@ -81,7 +81,7 @@
     "unvalued_component_count": 0,
     "unresolved_evidence_count": 0,
     "proof_complete_pct": 100.0,
-    "model_hash": "ca362a8388416675f18ac6863b3579bc685439008f7c7804aeb9529419b152a1",
+    "model_hash": "ee6244f30c6ccf554819c7585d615696a7b1380797050550c643d52f73c82db8",
     "dates": {
       "model_as_of": "2026-07-20",
       "latest_fact_as_of": "2026-04-21",
@@ -113,7 +113,7 @@
     "primary_power_zone": "High-return compounder",
     "owner_decision": null,
     "next_action": "Freeze the evidence packet and select three method-independent raters.",
-    "forecast_id": "a80e551a078f550dc499c6765b09b96eed7b3905208cd364376eebec166c5738",
+    "forecast_id": "2e1e6aeeca5def3316f589f0eeaaef66a642ae777754215c5bfd5a9bb05c0253",
     "calculation_status": "sync_gap",
     "economic_review_status": null,
     "research_return_available": false,
@@ -3243,7 +3243,7 @@
       }
     ],
     "change_control": {
-      "model_hash": "ca362a8388416675f18ac6863b3579bc685439008f7c7804aeb9529419b152a1",
+      "model_hash": "ee6244f30c6ccf554819c7585d615696a7b1380797050550c643d52f73c82db8",
       "method_versions": [
         "owner_earnings_reinvestment_dcf@1.0"
       ],
@@ -3440,7 +3440,7 @@
   },
   "freshness": {
     "status": "stale",
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-31",
     "dates": {
       "model_as_of": "2026-07-20",
       "latest_fact_as_of": "2026-04-21",
@@ -3453,9 +3453,9 @@
       "share_basis_as_of": null
     },
     "age_days": {
-      "model_as_of": 161,
-      "latest_fact_as_of": 251,
-      "price_as_of": 161
+      "model_as_of": 164,
+      "latest_fact_as_of": 254,
+      "price_as_of": 164
     },
     "review_threshold_days": {
       "model_as_of": 365,
@@ -3463,7 +3463,7 @@
       "price_as_of": 7
     },
     "warnings": [
-      "price_as_of is 161 days old (review threshold 7)"
+      "price_as_of is 164 days old (review threshold 7)"
     ],
     "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
   }

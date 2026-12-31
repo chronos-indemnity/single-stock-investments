@@ -1,23 +1,23 @@
 {
   "schema_version": "3.0",
   "ticker": "DG",
-  "as_of": "2026-12-28",
-  "proof_status": "evidence_blocked",
-  "model_level": "evidence_blocked",
-  "model_level_reason": "Prospective falsifier coverage is incomplete.",
+  "as_of": "2026-12-31",
+  "proof_status": "decision_grade",
+  "model_level": "screening_grade",
+  "model_level_reason": "The source-locked automated owner-earnings template uses generic assumption bounds; it is useful for triage but is not stock-specific underwriting.",
   "decision_eligibility": {
     "committee_eligible": false,
     "capital_actionable": false,
     "capital_authority_required": "human_decision",
-    "reason": "Close prospective falsifier coverage before committee review."
+    "reason": "Model must be stock-specific and evidence-clear before committee review."
   },
   "dates": {
     "model_as_of": "2026-08-10",
     "latest_fact_as_of": "2026-05-29",
     "oldest_fact_as_of": "2026-01-30",
-    "price_as_of": "2026-08-07",
+    "price_as_of": "2026-12-30",
     "forecast_as_of": "2026-08-10",
-    "calculation_as_of": "2026-08-07",
+    "calculation_as_of": "2026-12-30",
     "financial_period": "2026-05-29",
     "assumptions_as_of": "2026-08-10",
     "share_basis_as_of": null
@@ -26,22 +26,22 @@
     "actionable": false,
     "status": "audit_only",
     "annualized_return_at_price_pct": {
-      "low": -3.58,
-      "base": 5.34,
-      "high": 15.8
+      "low": -5.14,
+      "base": 3.64,
+      "high": 13.92
     },
     "formula": "((present_value_or_output + undated_distributions) / price) ** (1 / horizon_years) - 1",
     "reason_non_actionable": "This legacy calculation treated a present value as a future payoff and cannot be used as a forward return, hurdle entry price, ranking signal, or capital decision."
   },
   "decision": {
-    "status": "evidence_blocked",
-    "proof_status": "evidence_blocked",
-    "model_level": "evidence_blocked",
-    "model_level_reason": "Prospective falsifier coverage is incomplete.",
+    "status": "decision_grade",
+    "proof_status": "decision_grade",
+    "model_level": "screening_grade",
+    "model_level_reason": "The source-locked automated owner-earnings template uses generic assumption bounds; it is useful for triage but is not stock-specific underwriting.",
     "return_publishable": false,
     "price_per_share": null,
-    "market_cap_m": 27924.06,
-    "enterprise_value_m": 31147.36,
+    "market_cap_m": 31305.66,
+    "enterprise_value_m": 34528.95,
     "value_per_share": {
       "low": null,
       "base": null,
@@ -77,18 +77,18 @@
     "forward_return_status": "withheld",
     "forward_return_reason": "shared_forecast_incomplete",
     "required_return_pct": 10.0,
-    "downside_to_low_pct": -22.54,
+    "downside_to_low_pct": -30.9,
     "unvalued_component_count": 0,
     "unresolved_evidence_count": 0,
     "proof_complete_pct": 100.0,
-    "model_hash": "e04273a3afd426bade6c627a9b050a477a9247c11a09c060a2048e50f606f6ab",
+    "model_hash": "7a0242284cf0797a996e6cfade5be32a87eea705f4a95fe073a192c4c46ed014",
     "dates": {
       "model_as_of": "2026-08-10",
       "latest_fact_as_of": "2026-05-29",
       "oldest_fact_as_of": "2026-01-30",
-      "price_as_of": "2026-08-07",
+      "price_as_of": "2026-12-30",
       "forecast_as_of": "2026-08-10",
-      "calculation_as_of": "2026-08-07",
+      "calculation_as_of": "2026-12-30",
       "financial_period": "2026-05-29",
       "assumptions_as_of": "2026-08-10",
       "share_basis_as_of": null
@@ -97,9 +97,9 @@
       "actionable": false,
       "status": "audit_only",
       "annualized_return_at_price_pct": {
-        "low": -3.58,
-        "base": 5.34,
-        "high": 15.8
+        "low": -5.14,
+        "base": 3.64,
+        "high": 13.92
       },
       "formula": "((present_value_or_output + undated_distributions) / price) ** (1 / horizon_years) - 1",
       "reason_non_actionable": "This legacy calculation treated a present value as a future payoff and cannot be used as a forward return, hurdle entry price, ranking signal, or capital decision."
@@ -108,16 +108,16 @@
       "committee_eligible": false,
       "capital_actionable": false,
       "capital_authority_required": "human_decision",
-      "reason": "Close prospective falsifier coverage before committee review."
+      "reason": "Model must be stock-specific and evidence-clear before committee review."
     },
     "primary_power_zone": "High-return compounder",
     "owner_decision": null,
     "next_action": "Freeze the evidence packet and select three method-independent raters.",
-    "forecast_id": "3f32f63c582e5cfe4eb9be58d0a66515fe29afb5b09e8ee5c08ef3d31a2d9a63",
+    "forecast_id": "ad5390bfdb1bc5d4f4d27eca729681a5013f10863d4e2c7d412cac160f71f415",
     "calculation_status": "sync_gap",
     "economic_review_status": null,
     "research_return_available": false,
-    "calculation_reason": "listing_calendar_or_completed_close_unverified; model_assumptions_expired; corporate_action_history_unverified",
+    "calculation_reason": "listing_calendar_or_completed_close_unverified; corporate_action_history_unverified",
     "market_sync": {
       "status": "updating",
       "valid_until": null
@@ -1603,23 +1603,23 @@
     ]
   },
   "valuation": {
-    "status": "evidence_blocked",
-    "proof_status": "evidence_blocked",
-    "model_level": "evidence_blocked",
-    "model_level_reason": "Prospective falsifier coverage is incomplete.",
+    "status": "decision_grade",
+    "proof_status": "decision_grade",
+    "model_level": "screening_grade",
+    "model_level_reason": "The source-locked automated owner-earnings template uses generic assumption bounds; it is useful for triage but is not stock-specific underwriting.",
     "decision_eligibility": {
       "committee_eligible": false,
       "capital_actionable": false,
       "capital_authority_required": "human_decision",
-      "reason": "Close prospective falsifier coverage before committee review."
+      "reason": "Model must be stock-specific and evidence-clear before committee review."
     },
     "dates": {
       "model_as_of": "2026-08-10",
       "latest_fact_as_of": "2026-05-29",
       "oldest_fact_as_of": "2026-01-30",
-      "price_as_of": "2026-08-07",
+      "price_as_of": "2026-12-30",
       "forecast_as_of": "2026-08-10",
-      "calculation_as_of": "2026-08-07",
+      "calculation_as_of": "2026-12-30",
       "financial_period": "2026-05-29",
       "assumptions_as_of": "2026-08-10",
       "share_basis_as_of": null
@@ -1628,20 +1628,20 @@
       "actionable": false,
       "status": "audit_only",
       "annualized_return_at_price_pct": {
-        "low": -3.58,
-        "base": 5.34,
-        "high": 15.8
+        "low": -5.14,
+        "base": 3.64,
+        "high": 13.92
       },
       "formula": "((present_value_or_output + undated_distributions) / price) ** (1 / horizon_years) - 1",
       "reason_non_actionable": "This legacy calculation treated a present value as a future payoff and cannot be used as a forward return, hurdle entry price, ranking signal, or capital decision."
     },
     "market": {
-      "price_per_share": 126.59,
+      "price_per_share": 141.92,
       "fully_diluted_shares": 220586647.0,
-      "market_cap_m": 27924.06,
-      "enterprise_value_m": 31147.36,
-      "price_source": "Yahoo DG close 2026-08-07",
-      "price_as_of": "2026-08-07"
+      "market_cap_m": 31305.66,
+      "enterprise_value_m": 34528.95,
+      "price_source": "Yahoo DG close 2026-12-30",
+      "price_as_of": "2026-12-30"
     },
     "valuation": {
       "output_basis": "present_value_today",
@@ -1692,17 +1692,17 @@
       "annualized_return_field_status": "compatibility_alias_of_forward_return",
       "required_return_pct": 10.0,
       "margin_of_safety_pct": {
-        "low": -29.09,
-        "base": 30.54,
-        "high": 64.18
+        "low": -44.73,
+        "base": 22.13,
+        "high": 59.85
       },
       "margin_of_safety_definition": "(intrinsic_value_today - market_price) / intrinsic_value_today; positive means the quote is below intrinsic value",
       "upside_to_value_pct": {
-        "low": -22.54,
-        "base": 43.96,
-        "high": 179.2
+        "low": -30.9,
+        "base": 28.41,
+        "high": 149.04
       },
-      "downside_to_low_pct": -22.54,
+      "downside_to_low_pct": -30.9,
       "horizon_years": 7,
       "equity_liability_floor": 0.0,
       "interpretation": "output_basis states what the proof produced. value_per_share and present_value_today_per_share are intrinsic values today and are withheld while any material additive component is unpriced or dated future economics cannot be discounted at an explicit required return. priced_components_per_share is the raw proof-output sum. A present value is never annualized or discounted again."
@@ -3243,7 +3243,7 @@
       }
     ],
     "change_control": {
-      "model_hash": "e04273a3afd426bade6c627a9b050a477a9247c11a09c060a2048e50f606f6ab",
+      "model_hash": "7a0242284cf0797a996e6cfade5be32a87eea705f4a95fe073a192c4c46ed014",
       "method_versions": [
         "owner_earnings_reinvestment_dcf@1.0"
       ],
@@ -3446,32 +3446,30 @@
     }
   },
   "freshness": {
-    "status": "stale",
-    "as_of": "2026-12-28",
+    "status": "current",
+    "as_of": "2026-12-31",
     "dates": {
       "model_as_of": "2026-08-10",
       "latest_fact_as_of": "2026-05-29",
       "oldest_fact_as_of": "2026-01-30",
-      "price_as_of": "2026-08-07",
+      "price_as_of": "2026-12-30",
       "forecast_as_of": "2026-08-10",
-      "calculation_as_of": "2026-08-07",
+      "calculation_as_of": "2026-12-30",
       "financial_period": "2026-05-29",
       "assumptions_as_of": "2026-08-10",
       "share_basis_as_of": null
     },
     "age_days": {
-      "model_as_of": 140,
-      "latest_fact_as_of": 213,
-      "price_as_of": 143
+      "model_as_of": 143,
+      "latest_fact_as_of": 216,
+      "price_as_of": 1
     },
     "review_threshold_days": {
       "model_as_of": 365,
       "latest_fact_as_of": 548,
       "price_as_of": 7
     },
-    "warnings": [
-      "price_as_of is 143 days old (review threshold 7)"
-    ],
+    "warnings": [],
     "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
   }
 }

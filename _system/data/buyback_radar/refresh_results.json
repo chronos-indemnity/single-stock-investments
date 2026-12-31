@@ -1,8 +1,8 @@
 {
   "schema_version": "buyback_coverage.v2",
-  "generated_at": "2026-12-29T22:31:15Z",
-  "as_of": "2026-12-29",
-  "snapshot_id": "a274a2b7edd307d4ddf9",
+  "generated_at": "2026-12-30T23:15:42Z",
+  "as_of": "2026-12-30",
+  "snapshot_id": "fe73a7ab592c6e7d1b9f",
   "research_only": true,
   "in_base_irr": false,
   "authority": "none",
@@ -2638,7 +2638,7 @@
     },
     {
       "ticker": "ABX",
-      "status": "unchanged",
+      "status": "fetched",
       "observation": "2026-07-30",
       "filing_contexts": {
         "status": "complete",
@@ -3639,7 +3639,7 @@
     },
     {
       "ticker": "BIDU",
-      "status": "unchanged",
+      "status": "fetched",
       "observation": null,
       "filing_contexts": {
         "status": "complete",
@@ -4639,7 +4639,7 @@
     },
     {
       "ticker": "CRML",
-      "status": "unchanged",
+      "status": "fetched",
       "observation": "2026-06-30",
       "filing_contexts": {
         "status": "complete",
@@ -5204,7 +5204,7 @@
     },
     {
       "ticker": "EA",
-      "status": "unchanged",
+      "status": "fetched",
       "observation": "2026-07-29",
       "filing_contexts": {
         "status": "complete",
@@ -8523,11 +8523,11 @@
     },
     {
       "ticker": "NKE",
-      "status": "unchanged",
-      "observation": "2026-09-28",
+      "status": "fetched",
+      "observation": "2026-12-22",
       "filing_contexts": {
         "status": "complete",
-        "requested": 1,
+        "requested": 2,
         "historical_backfill": true,
         "failures": []
       }
@@ -8983,7 +8983,7 @@
     },
     {
       "ticker": "PBR",
-      "status": "unchanged",
+      "status": "fetched",
       "observation": "2025-12-31",
       "filing_contexts": {
         "status": "complete",
@@ -10075,7 +10075,7 @@
     },
     {
       "ticker": "SKHY",
-      "status": "unchanged",
+      "status": "fetched",
       "observation": null,
       "filing_contexts": {
         "status": "complete",
@@ -12433,17 +12433,6 @@
       }
     },
     {
-      "ticker": "CIK:0002031750",
-      "status": "unchanged",
-      "observation": "2026-11-03",
-      "filing_contexts": {
-        "status": "complete",
-        "requested": 2,
-        "historical_backfill": false,
-        "failures": []
-      }
-    },
-    {
       "ticker": "CIK:0001920145",
       "status": "unchanged",
       "observation": "2026-09-30",
@@ -12854,6 +12843,17 @@
       "ticker": "CIK:0001918712",
       "status": "unchanged",
       "observation": "2026-09-30",
+      "filing_contexts": {
+        "status": "complete",
+        "requested": 2,
+        "historical_backfill": false,
+        "failures": []
+      }
+    },
+    {
+      "ticker": "CIK:0002031750",
+      "status": "unchanged",
+      "observation": "2026-11-03",
       "filing_contexts": {
         "status": "complete",
         "requested": 2,
@@ -13457,7 +13457,7 @@
     },
     {
       "ticker": "SAN",
-      "status": "unchanged",
+      "status": "fetched",
       "observation": "2025-12-31",
       "filing_contexts": {
         "status": "complete",
@@ -13468,7 +13468,7 @@
     },
     {
       "ticker": "LI",
-      "status": "fetched",
+      "status": "unchanged",
       "observation": "2025-12-31",
       "filing_contexts": {
         "status": "complete",
@@ -13559,8 +13559,8 @@
     "complete": true,
     "status": "complete",
     "start": "2026-12-22",
-    "end": "2026-12-29",
-    "documents_read": 32,
+    "end": "2026-12-30",
+    "documents_read": 35,
     "errors": [
       {
         "ticker": "CEE",
