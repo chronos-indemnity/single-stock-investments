@@ -7,7 +7,7 @@
     "coverage_end": "2026-12-30",
     "first_trade_date": "2006-06-23",
     "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/HOMB?period1=946684800&period2=1798761600&interval=1mo&events=splits",
-    "checked_at": "2026-12-31T00:14:37.015531+00:00",
+    "checked_at": "2026-12-31T02:29:26.105962+00:00",
     "events": [
       {
         "date": "2008-08-11",
@@ -52,15 +52,21 @@
     "symbol": "HOMB",
     "company_name": "Home BancShares, Inc.",
     "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/HOMB?range=1mo&interval=1d",
-    "retrieved_at": "2026-12-31T00:14:37.015531+00:00",
-    "checked_at": "2026-12-31T00:14:37.015531+00:00",
+    "retrieved_at": "2026-12-31T02:29:26.105962+00:00",
+    "checked_at": "2026-12-31T02:29:26.105962+00:00",
     "price_type": "completed_session_close",
     "calendar": "XNYS",
     "exchange": "NYQ",
     "exchange_timezone": "America/New_York",
     "expected_close": "2026-12-30",
     "claim_type": "provider_observation",
-    "close_basis": "daily_bar"
+    "close_basis": "provider_regular_closing_tick",
+    "closing_tick_evidence": {
+      "regular_market_time": 1798664402,
+      "session_close": 1798664400.0,
+      "price_field": "meta.regularMarketPrice",
+      "time_field": "meta.regularMarketTime"
+    }
   },
   "error": null,
   "identity": {
