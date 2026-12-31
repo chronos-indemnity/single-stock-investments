@@ -16,15 +16,15 @@
     "model_as_of": "2026-07-29",
     "latest_fact_as_of": "2026-04-20",
     "oldest_fact_as_of": "2025-12-31",
-    "price_as_of": "2026-12-28"
+    "price_as_of": "2026-10-14"
   },
   "legacy_audit": {
     "actionable": false,
     "status": "audit_only",
     "annualized_return_at_price_pct": {
-      "low": -16.06,
-      "base": -5.47,
-      "high": 5.44
+      "low": -14.64,
+      "base": -3.87,
+      "high": 7.23
     },
     "formula": "((present_value_or_output + undated_distributions) / price) ** (1 / horizon_years) - 1",
     "reason_non_actionable": "This legacy calculation treated a present value as a future payoff and cannot be used as a forward return, hurdle entry price, ranking signal, or capital decision."
@@ -1642,12 +1642,12 @@
     "generated_at": "2026-07-29T21:05:51.957576+00:00"
   },
   "market": {
-    "price_per_share": 88.75,
+    "price_per_share": 78.905,
     "fully_diluted_shares": 668200216.0,
-    "market_cap_m": 59302.77,
-    "enterprise_value_m": 72133.77,
-    "price_source": "Yahoo CRH close 2026-12-28",
-    "price_as_of": "2026-12-28"
+    "market_cap_m": 52724.34,
+    "enterprise_value_m": 65555.34,
+    "price_source": "Yahoo CRH close 2026-10-14",
+    "price_as_of": "2026-10-14"
   },
   "valuation": {
     "output_basis": "present_value_today",
@@ -1698,17 +1698,17 @@
     "annualized_return_field_status": "compatibility_alias_of_forward_return",
     "required_return_pct": 10.0,
     "margin_of_safety_pct": {
-      "low": -240.64,
-      "base": -48.25,
-      "high": 31.0
+      "low": -202.85,
+      "base": -31.8,
+      "high": 38.66
     },
     "margin_of_safety_definition": "(intrinsic_value_today - market_price) / intrinsic_value_today; positive means the quote is below intrinsic value",
     "upside_to_value_pct": {
-      "low": -70.64,
-      "base": -32.54,
-      "high": 44.94
+      "low": -66.98,
+      "base": -24.13,
+      "high": 63.02
     },
-    "downside_to_low_pct": -70.64,
+    "downside_to_low_pct": -66.98,
     "horizon_years": 7,
     "equity_liability_floor": 0.0,
     "interpretation": "output_basis states what the proof produced. value_per_share and present_value_today_per_share are intrinsic values today and are withheld while any material additive component is unpriced or dated future economics cannot be discounted at an explicit required return. priced_components_per_share is the raw proof-output sum. A present value is never annualized or discounted again."
@@ -1810,7 +1810,7 @@
     ]
   },
   "change_control": {
-    "model_hash": "3786a15124a255f8f800e0c3410ce2ef97481728c596dab140fd59547f715011",
+    "model_hash": "603eb5faaaf99df8c0cf373bacb69e44e1b60ee1bfb376b1ba6ae114d4e18956",
     "method_versions": [
       "owner_earnings_reinvestment_dcf@1.0"
     ],
@@ -1826,12 +1826,12 @@
     "research_only": true,
     "requires_human_review": false,
     "capital_actionable": false,
-    "as_of": "2026-12-28",
+    "as_of": "2026-10-14",
     "model_as_of": "2026-07-29",
     "quote": {
-      "value": 88.75,
-      "as_of": "2026-12-28",
-      "source_url": "Yahoo CRH close 2026-12-28"
+      "value": 78.905,
+      "as_of": "2026-10-14",
+      "source_url": "Yahoo CRH close 2026-10-14"
     },
     "forecast_hash": null,
     "forward_irr_pct": {
@@ -1875,7 +1875,7 @@
     "financial_period": "2026-04-20",
     "market_sync": {
       "status": "updating",
-      "price_as_of": "2026-12-28",
+      "price_as_of": "2026-10-14",
       "financial_period": "2026-04-20",
       "model_as_of": "2026-07-29",
       "price_policy": "latest_completed_exchange_session",
@@ -1883,7 +1883,7 @@
       "latest_report": {}
     },
     "assumptions_as_of": "2026-07-29",
-    "calculation_id": "019a526401e460f3d06e0b8e9b231c37a306a87ebe31897bd1b408a9168d0531"
+    "calculation_id": "265455780e38e9ca4e9d99a086b10cc402605b4bfb4d63cdfcb138c9011b67a3"
   },
   "authority": "universal_valuation_contract",
   "legacy_reference_present": false,
