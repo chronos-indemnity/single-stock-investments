@@ -1,7 +1,7 @@
 # Core compounder review: SPGI
 
 Research only; pending human review.
-Proposal: `tci-a066a3c4372ca845d375`
+Proposal: `tci-bfce460eb6580ab32afd`
 
 ## Evidence and underwriting gaps
 
@@ -15,4 +15,4 @@ Proposal: `tci-a066a3c4372ca845d375`
 - Ratings issuance, index-linked fees, or subscription retention weaken enough that normalized owner earnings fall below the low-case path for two consecutive reporting periods. — SPGI/research/falsifier_specs.json (as of 2026-09-01T23:00:00Z; inference)
 - Tracked lens-investor history must be reconciled; existing specialist signals do not establish Hohn coverage. — _system/lenses/personas.json (as of None; inference)
 - The strongest sourced bear argument is not available through latest.json. — SPGI/research/latest.json (as of 2026-07-20; opinion)
-- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/SPGI.json (as of 2026-12-29; inference)
+- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/SPGI.json (as of 2026-12-31; inference)

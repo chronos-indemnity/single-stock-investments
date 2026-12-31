@@ -2,18 +2,10 @@
  "ticker": "AMP",
  "cik": "0000820027",
  "source": "sec_companyfacts",
- "fetched_at": "2026-10-09T03:23:02Z",
+ "taxonomy": "us-gaap",
+ "fetched_at": "2026-12-31T12:17:14Z",
  "metrics": {
   "revenues": [
-   {
-    "period": "2020-09-30",
-    "value": 3013000000.0,
-    "fy": 2021,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2021-11-09",
-    "tag": "Revenues"
-   },
    {
     "period": "2020-12-31",
     "value": 3189000000.0,
@@ -213,10 +205,10 @@
    {
     "period": "2025-09-30",
     "value": 4893000000.0,
-    "fy": 2025,
+    "fy": 2026,
     "fp": "Q3",
     "form": "10-Q",
-    "filed": "2025-10-31",
+    "filed": "2026-10-30",
     "tag": "Revenues"
    },
    {
@@ -225,7 +217,7 @@
     "fy": 2025,
     "fp": "FY",
     "form": "10-K/A",
-    "filed": "2026-03-12",
+    "filed": "2026-10-30",
     "tag": "Revenues",
     "derived": "ytd_difference",
     "from_periods": [
@@ -250,18 +242,18 @@
     "form": "10-Q",
     "filed": "2026-08-04",
     "tag": "Revenues"
+   },
+   {
+    "period": "2026-09-30",
+    "value": 5191000000.0,
+    "fy": 2026,
+    "fp": "Q3",
+    "form": "10-Q",
+    "filed": "2026-10-30",
+    "tag": "Revenues"
    }
   ],
   "net_income": [
-   {
-    "period": "2020-09-30",
-    "value": -140000000.0,
-    "fy": 2021,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2021-11-09",
-    "tag": "NetIncomeLoss"
-   },
    {
     "period": "2020-12-31",
     "value": 177000000.0,
@@ -446,10 +438,10 @@
    {
     "period": "2025-09-30",
     "value": 912000000.0,
-    "fy": 2025,
+    "fy": 2026,
     "fp": "Q3",
     "form": "10-Q",
-    "filed": "2025-10-31",
+    "filed": "2026-10-30",
     "tag": "NetIncomeLoss"
    },
    {
@@ -458,7 +450,7 @@
     "fy": 2025,
     "fp": "FY",
     "form": "10-K/A",
-    "filed": "2026-03-12",
+    "filed": "2026-10-30",
     "tag": "NetIncomeLoss",
     "derived": "ytd_difference",
     "from_periods": [
@@ -483,18 +475,18 @@
     "form": "10-Q",
     "filed": "2026-08-04",
     "tag": "NetIncomeLoss"
+   },
+   {
+    "period": "2026-09-30",
+    "value": 1126000000.0,
+    "fy": 2026,
+    "fp": "Q3",
+    "form": "10-Q",
+    "filed": "2026-10-30",
+    "tag": "NetIncomeLoss"
    }
   ],
   "eps_basic": [
-   {
-    "period": "2019-12-31",
-    "value": 3.59,
-    "fy": 2020,
-    "fp": "FY",
-    "form": "10-K",
-    "filed": "2021-02-24",
-    "tag": "EarningsPerShareBasic"
-   },
    {
     "period": "2020-03-31",
     "value": 16.11,
@@ -678,10 +670,10 @@
    {
     "period": "2025-09-30",
     "value": 9.47,
-    "fy": 2025,
+    "fy": 2026,
     "fp": "Q3",
     "form": "10-Q",
-    "filed": "2025-10-31",
+    "filed": "2026-10-30",
     "tag": "EarningsPerShareBasic"
    },
    {
@@ -701,23 +693,18 @@
     "form": "10-Q",
     "filed": "2026-08-04",
     "tag": "EarningsPerShareBasic"
+   },
+   {
+    "period": "2026-09-30",
+    "value": 12.47,
+    "fy": 2026,
+    "fp": "Q3",
+    "form": "10-Q",
+    "filed": "2026-10-30",
+    "tag": "EarningsPerShareBasic"
    }
   ],
   "cfo": [
-   {
-    "period": "2020-09-30",
-    "value": 936000000.0,
-    "fy": 2021,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2021-11-09",
-    "tag": "NetCashProvidedByUsedInOperatingActivities",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2020-06-30",
-     "2020-09-30"
-    ]
-   },
    {
     "period": "2020-12-31",
     "value": -1016000000.0,
@@ -962,10 +949,10 @@
    {
     "period": "2025-09-30",
     "value": 2204000000.0,
-    "fy": 2025,
+    "fy": 2026,
     "fp": "Q3",
     "form": "10-Q",
-    "filed": "2026-08-04",
+    "filed": "2026-10-30",
     "tag": "NetCashProvidedByUsedInOperatingActivities",
     "derived": "ytd_difference",
     "from_periods": [
@@ -979,7 +966,7 @@
     "fy": 2025,
     "fp": "FY",
     "form": "10-K/A",
-    "filed": "2026-03-12",
+    "filed": "2026-10-30",
     "tag": "NetCashProvidedByUsedInOperatingActivities",
     "derived": "ytd_difference",
     "from_periods": [
@@ -1009,236 +996,23 @@
      "2026-03-31",
      "2026-06-30"
     ]
-   }
-  ],
-  "cash": [
-   {
-    "period": "2010-12-31",
-    "value": 2861000000.0,
-    "fy": 2013,
-    "fp": "FY",
-    "form": "10-K",
-    "filed": "2014-02-27",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
    },
    {
-    "period": "2011-03-31",
-    "value": 2460000000.0,
-    "fy": 2012,
-    "fp": "Q1",
-    "form": "10-Q",
-    "filed": "2012-05-10",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2011-06-30",
-    "value": 2553000000.0,
-    "fy": 2012,
-    "fp": "Q2",
-    "form": "10-Q",
-    "filed": "2012-08-08",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2011-09-30",
-    "value": 2693000000.0,
-    "fy": 2012,
+    "period": "2026-09-30",
+    "value": 1471000000.0,
+    "fy": 2026,
     "fp": "Q3",
     "form": "10-Q",
-    "filed": "2012-11-05",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2011-12-31",
-    "value": 2781000000.0,
-    "fy": 2014,
-    "fp": "FY",
-    "form": "10-K",
-    "filed": "2015-02-24",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2012-03-31",
-    "value": 2312000000.0,
-    "fy": 2013,
-    "fp": "Q1",
-    "form": "10-Q",
-    "filed": "2013-05-01",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2012-06-30",
-    "value": 2721000000.0,
-    "fy": 2013,
-    "fp": "Q2",
-    "form": "10-Q",
-    "filed": "2013-07-31",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2012-09-30",
-    "value": 3325000000.0,
-    "fy": 2013,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2013-11-05",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2012-12-31",
-    "value": 2371000000.0,
-    "fy": 2015,
-    "fp": "FY",
-    "form": "10-K",
-    "filed": "2016-02-25",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2013-03-31",
-    "value": 2160000000.0,
-    "fy": 2014,
-    "fp": "Q1",
-    "form": "10-Q",
-    "filed": "2014-05-05",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2013-06-30",
-    "value": 2331000000.0,
-    "fy": 2014,
-    "fp": "Q2",
-    "form": "10-Q",
-    "filed": "2014-08-04",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2013-09-30",
-    "value": 3125000000.0,
-    "fy": 2014,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2014-11-03",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2013-12-31",
-    "value": 2632000000.0,
-    "fy": 2016,
-    "fp": "FY",
-    "form": "10-K",
-    "filed": "2017-02-23",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2014-03-31",
-    "value": 2403000000.0,
-    "fy": 2015,
-    "fp": "Q1",
-    "form": "10-Q",
-    "filed": "2015-05-04",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2014-06-30",
-    "value": 2141000000.0,
-    "fy": 2015,
-    "fp": "Q2",
-    "form": "10-Q",
-    "filed": "2015-08-03",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2014-09-30",
-    "value": 2876000000.0,
-    "fy": 2015,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2015-11-02",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2014-12-31",
-    "value": 2638000000.0,
-    "fy": 2016,
-    "fp": "FY",
-    "form": "10-K",
-    "filed": "2017-02-23",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2015-03-31",
-    "value": 2809000000.0,
-    "fy": 2016,
-    "fp": "Q1",
-    "form": "10-Q",
-    "filed": "2016-05-05",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2015-06-30",
-    "value": 2570000000.0,
-    "fy": 2016,
-    "fp": "Q2",
-    "form": "10-Q",
-    "filed": "2016-08-01",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2015-09-30",
-    "value": 2780000000.0,
-    "fy": 2015,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2015-11-02",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2015-12-31",
-    "value": 2357000000.0,
-    "fy": 2016,
-    "fp": "FY",
-    "form": "10-K",
-    "filed": "2017-02-23",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2016-03-31",
-    "value": 2649000000.0,
-    "fy": 2016,
-    "fp": "Q1",
-    "form": "10-Q",
-    "filed": "2016-05-05",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2016-06-30",
-    "value": 2819000000.0,
-    "fy": 2016,
-    "fp": "Q2",
-    "form": "10-Q",
-    "filed": "2016-08-01",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
-   },
-   {
-    "period": "2016-12-31",
-    "value": 2318000000.0,
-    "fy": 2016,
-    "fp": "FY",
-    "form": "10-K",
-    "filed": "2017-02-23",
-    "tag": "CashAndCashEquivalentsAtCarryingValue"
+    "filed": "2026-10-30",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "derived": "ytd_difference",
+    "from_periods": [
+     "2026-06-30",
+     "2026-09-30"
+    ]
    }
   ],
   "total_assets": [
-   {
-    "period": "2020-09-30",
-    "value": 158687000000.0,
-    "fy": 2020,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2020-11-09",
-    "tag": "Assets"
-   },
    {
     "period": "2020-12-31",
     "value": 165883000000.0,
@@ -1423,9 +1197,9 @@
     "period": "2025-12-31",
     "value": 190904000000.0,
     "fy": 2026,
-    "fp": "Q2",
+    "fp": "Q3",
     "form": "10-Q",
-    "filed": "2026-08-04",
+    "filed": "2026-10-30",
     "tag": "Assets"
    },
    {
@@ -1445,18 +1219,18 @@
     "form": "10-Q",
     "filed": "2026-08-04",
     "tag": "Assets"
+   },
+   {
+    "period": "2026-09-30",
+    "value": 191350000000.0,
+    "fy": 2026,
+    "fp": "Q3",
+    "form": "10-Q",
+    "filed": "2026-10-30",
+    "tag": "Assets"
    }
   ],
   "stockholders_equity": [
-   {
-    "period": "2020-09-30",
-    "value": 6067000000.0,
-    "fy": 2021,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2021-11-09",
-    "tag": "StockholdersEquity"
-   },
    {
     "period": "2020-12-31",
     "value": 6131000000.0,
@@ -1605,9 +1379,9 @@
     "period": "2024-12-31",
     "value": 5228000000.0,
     "fy": 2026,
-    "fp": "Q2",
+    "fp": "Q3",
     "form": "10-Q",
-    "filed": "2026-08-04",
+    "filed": "2026-10-30",
     "tag": "StockholdersEquity"
    },
    {
@@ -1623,27 +1397,27 @@
     "period": "2025-06-30",
     "value": 6082000000.0,
     "fy": 2026,
-    "fp": "Q2",
+    "fp": "Q3",
     "form": "10-Q",
-    "filed": "2026-08-04",
+    "filed": "2026-10-30",
     "tag": "StockholdersEquity"
    },
    {
     "period": "2025-09-30",
     "value": 6455000000.0,
-    "fy": 2025,
+    "fy": 2026,
     "fp": "Q3",
     "form": "10-Q",
-    "filed": "2025-10-31",
+    "filed": "2026-10-30",
     "tag": "StockholdersEquity"
    },
    {
     "period": "2025-12-31",
     "value": 6549000000.0,
     "fy": 2026,
-    "fp": "Q2",
+    "fp": "Q3",
     "form": "10-Q",
-    "filed": "2026-08-04",
+    "filed": "2026-10-30",
     "tag": "StockholdersEquity"
    },
    {
@@ -1659,57 +1433,19 @@
     "period": "2026-06-30",
     "value": 6366000000.0,
     "fy": 2026,
-    "fp": "Q2",
-    "form": "10-Q",
-    "filed": "2026-08-04",
-    "tag": "StockholdersEquity"
-   }
-  ],
-  "long_term_debt": [
-   {
-    "period": "2008-12-31",
-    "value": 2027000000.0,
-    "fy": 2009,
-    "fp": "FY",
-    "form": "10-K",
-    "filed": "2010-02-24",
-    "tag": "LongTermDebt"
-   },
-   {
-    "period": "2009-06-30",
-    "value": 2435000000.0,
-    "fy": 2009,
-    "fp": "Q2",
-    "form": "10-Q",
-    "filed": "2009-08-05",
-    "tag": "LongTermDebt"
-   },
-   {
-    "period": "2009-09-30",
-    "value": 2076000000.0,
-    "fy": 2009,
     "fp": "Q3",
     "form": "10-Q",
-    "filed": "2009-11-03",
-    "tag": "LongTermDebt"
+    "filed": "2026-10-30",
+    "tag": "StockholdersEquity"
    },
    {
-    "period": "2009-12-31",
-    "value": 1868000000.0,
-    "fy": 2010,
-    "fp": "Q2",
+    "period": "2026-09-30",
+    "value": 5110000000.0,
+    "fy": 2026,
+    "fp": "Q3",
     "form": "10-Q",
-    "filed": "2010-08-04",
-    "tag": "LongTermDebt"
-   },
-   {
-    "period": "2010-06-30",
-    "value": 2684000000.0,
-    "fy": 2010,
-    "fp": "Q2",
-    "form": "10-Q",
-    "filed": "2010-08-04",
-    "tag": "LongTermDebt"
+    "filed": "2026-10-30",
+    "tag": "StockholdersEquity"
    }
   ]
  }
