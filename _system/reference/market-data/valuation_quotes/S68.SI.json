@@ -16,14 +16,14 @@
     "claim_type": "provider_observation",
     "close_basis": "daily_bar"
   },
-  "error": null,
+  "error": "ValueError: The XSES holidays are only recorded to the year 2026, cannot instantiate the XSES calendar through to 2027-12-31 00:00:00.",
   "identity": {
     "expected_company": "Singapore Exchange Limited",
     "observed_company": "Singapore Exchange Limited",
     "status": "matched_name"
   },
   "corporate_actions": {
-    "status": "verified",
+    "status": "unverified",
     "symbol": "S68.SI",
     "currency": "SGD",
     "coverage_start": "2000-11-23",
@@ -31,6 +31,7 @@
     "first_trade_date": "2000-11-23",
     "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/S68.SI?period1=946684800&period2=1798761600&interval=1mo&events=splits",
     "checked_at": "2026-12-31T22:32:28.721059+00:00",
-    "events": []
+    "events": [],
+    "error": "ValueError: The XSES holidays are only recorded to the year 2026, cannot instantiate the XSES calendar through to 2027-12-31 00:00:00."
   }
 }

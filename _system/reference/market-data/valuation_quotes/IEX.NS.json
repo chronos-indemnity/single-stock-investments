@@ -22,14 +22,14 @@
       "time_field": "meta.regularMarketTime"
     }
   },
-  "error": null,
+  "error": "ValueError: The XBOM holidays are only recorded to the year 2026, cannot instantiate the XBOM calendar through to 2027-12-31 00:00:00.",
   "identity": {
     "expected_company": "Indian Energy Exchange Limited",
     "observed_company": "Indian Energy Exchange Limited",
     "status": "matched_name"
   },
   "corporate_actions": {
-    "status": "verified",
+    "status": "unverified",
     "symbol": "IEX.NS",
     "currency": "INR",
     "coverage_start": "2017-10-23",
@@ -58,7 +58,8 @@
       "accessions": {},
       "errors": [],
       "requires_human_review": false
-    }
+    },
+    "error": "ValueError: The XBOM holidays are only recorded to the year 2026, cannot instantiate the XBOM calendar through to 2027-12-31 00:00:00."
   },
   "share_evidence": {
     "action_hash": "92e1cb39143aa8882e9d33acf621b4e9b4605c249b29fd63f3745c60d17e3713",
