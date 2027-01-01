@@ -16,7 +16,7 @@
     "AI/investor-documents/sec-edgar/10-K_20230622_rpt20230430_acc0001628280_23_022983.htm"
   ],
   "filing_digest": "AI/research/evidence/filing_digest.md",
-  "generated_at": "2026-12-31T14:01:29+00:00",
+  "generated_at": "2027-01-01T13:00:07+00:00",
   "irr_label": "7yr IRR (total synthesis)",
   "key_assumptions": [
     {
@@ -26,12 +26,12 @@
     },
     {
       "input": "Starting free cash flow per share",
-      "source": "FY2026 cash from operations was a use of $190.228 million; stock-based compensation $263.715 million; capital spending $1.908 million. Starting owner cash $0.80/share remains [Assumption] and is not filing OCF. Prior locator citing OCF .2M was a parser error (sign dropped).",
-      "value": "**$0.8**"
+      "source": "**[Assumption]**; FY2026 cash from operations was a use of **$190.2 million**, so trailing cash flow is not the starting point",
+      "value": "**$0.80**"
     },
     {
       "input": "Growth in years 1 through 5",
-      "source": "[Assumption]",
+      "source": "**[Assumption]**; backlog conversion after FY2026 revenue decline",
       "value": "**15.0%** per year"
     },
     {
@@ -40,7 +40,7 @@
       "value": "**8.0%** per year"
     },
     {
-      "input": "Selling multiple in year 10",
+      "input": "Selling multiple in year 7",
       "source": "Scenario base",
       "value": "**18 times cash flow**"
     },
@@ -48,6 +48,16 @@
       "input": "Time horizon",
       "source": "7-year owner-cash model",
       "value": "**7 years**"
+    },
+    {
+      "input": "Cover shares",
+      "source": "10-K cover June 10, 2026: Class A 151,949,285 + Class B 3,499,992",
+      "value": "**155.4 million**"
+    },
+    {
+      "input": "Cash and marketable securities",
+      "source": "FY2026 10-K; cash **$66.2 million** + securities **$509.3 million**",
+      "value": "**$575.4 million**"
     }
   ],
   "last_verified": {

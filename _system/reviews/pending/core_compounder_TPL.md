@@ -1,7 +1,7 @@
 # Core compounder review: TPL
 
 Research only; pending human review.
-Proposal: `tci-a6dcf1ff5d6910f01022`
+Proposal: `tci-eeb3d7d151328a2003eb`
 
 ## Evidence and underwriting gaps
 
@@ -25,4 +25,4 @@ Proposal: `tci-a6dcf1ff5d6910f01022`
 - Utilization, incremental after-tax return on capital, or contract economics fall below the low-case assumptions. — TPL/research/falsifier_specs.json (as of 2026-08-10T10:40:30-04:00; inference)
 - Tracked lens-investor history must be reconciled; existing specialist signals do not establish Hohn coverage. — _system/lenses/personas.json (as of None; inference)
 - The strongest sourced bear argument is not available through latest.json. — TPL/research/latest.json (as of 2026-07-15; opinion)
-- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/TPL.json (as of 2026-12-31; inference)
+- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/TPL.json (as of 2027-01-01; inference)

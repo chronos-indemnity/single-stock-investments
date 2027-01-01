@@ -1,6 +1,6 @@
 {
   "schema_version": "magis.core_compounder_monitor.v1",
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-01",
   "config_version": "2026-10-29.1",
   "research_only": true,
   "capital_actionable": false,
@@ -20,47 +20,47 @@
       "condition_sources": {
         "operating:payments_volume_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MA.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:cross_border_volume_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MA.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:processed_transactions_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MA.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:client_incentives_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MA.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:services_revenue_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MA.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
           "ref": "MA/research/pricing_analysis.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_2": {
           "ref": "MA/research/pricing_analysis.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_3": {
           "ref": "MA/research/pricing_analysis.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "model_stale": {
           "ref": "MA/research/valuation_workbench.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "what_missing": {
@@ -111,28 +111,28 @@
         "operating:processed_transactions:stale": false,
         "operating:net_revenue_yield_pct:stale": false,
         "model_stale": true,
-        "what_missing": "5b9b0445796947ea9b895ce1ed9525a02d73a5375dd9d9ede81ea2837ca194a0",
+        "what_missing": "22dc5e5b8f207bf3de31d89428c26a3a109f01c196e02b1fbfb9a4323efada19",
         "operating:client_incentives_growth_pct:stale": false
       },
       "condition_sources": {
         "operating:payments_volume_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/V.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:cross_border_volume_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/V.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:processed_transactions:stale": {
           "ref": "_system/reference/market-data/operating_kpis/V.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:client_incentives_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/V.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -194,7 +194,7 @@
           "scenarios": {}
         }
       },
-      "sequence": 9
+      "sequence": 10
     },
     "CSU": {
       "conditions": {
@@ -204,23 +204,23 @@
         "operating:acquired_capital_roic_pct:stale": false,
         "operating:fcfa2s_per_share:stale": false,
         "model_stale": true,
-        "what_missing": "cd8b0aa8fa3b4f55d0fbc125285ef41843193b7a37b299d42c9d48986a0ca8bf",
+        "what_missing": "4fed01d47b0ed38ecc96e57ecc0270da9f1317ad3e3753246c07709651f185a9",
         "operating:fcfa2s_m:stale": false
       },
       "condition_sources": {
         "operating:organic_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CSU.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:acquisition_capital_deployed_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CSU.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:fcfa2s_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CSU.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -320,7 +320,7 @@
           }
         }
       },
-      "sequence": 5
+      "sequence": 6
     },
     "MCO": {
       "conditions": {
@@ -333,7 +333,7 @@
         "operating:index_linked_aum_m:stale": false,
         "operating:index_fee_bps:stale": false,
         "model_stale": true,
-        "what_missing": "6b75e1626796f12fda5b407f775b9de16727f3f1733066efea97d115a2b26b6b",
+        "what_missing": "627952e85bc4d997554e41961fc5b141c84e09ae81973df78041de3eb5df9a28",
         "operating:analytics_revenue_m:stale": false,
         "operating:ratings_transaction_revenue_m:stale": false,
         "operating:rated_issuance_growth_pct:stale": false,
@@ -352,27 +352,27 @@
         },
         "operating:ratings_revenue_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MCO.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:ratings_transaction_revenue_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MCO.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:rated_issuance_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MCO.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:analytics_revenue_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MCO.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:analytics_recurring_revenue_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MCO.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -434,7 +434,7 @@
           "scenarios": {}
         }
       },
-      "sequence": 5
+      "sequence": 6
     },
     "SPGI": {
       "conditions": {
@@ -447,7 +447,7 @@
         "operating:index_linked_aum_m:stale": false,
         "operating:index_fee_bps:stale": false,
         "model_stale": true,
-        "what_missing": "0720c695666009755ec8334f7246dd599345bbee5b415ec9aa11683abf0e4900",
+        "what_missing": "aa1fad019e0c151a671732949ed73ee94b381f6516d735ac052fbd6e4ce78f0a",
         "operating:ratings_transaction_revenue_m:stale": false,
         "operating:subscription_revenue_m:stale": false,
         "operating:index_asset_fees_m:stale": false
@@ -465,32 +465,32 @@
         },
         "operating:ratings_revenue_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/SPGI.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:ratings_transaction_revenue_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/SPGI.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:rated_issuance_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/SPGI.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:subscription_revenue_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/SPGI.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:index_asset_fees_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/SPGI.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:index_linked_aum_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/SPGI.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -552,7 +552,7 @@
           "scenarios": {}
         }
       },
-      "sequence": 7
+      "sequence": 8
     },
     "BRK.B": {
       "conditions": {
@@ -567,27 +567,27 @@
       "condition_sources": {
         "operating:nav_per_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/BRK.B.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:book_value_per_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/BRK.B.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:float_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/BRK.B.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:combined_ratio_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/BRK.B.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:distributable_earnings_per_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/BRK.B.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -662,7 +662,7 @@
         "operating:index_linked_aum_m:stale": false,
         "operating:index_fee_bps:stale": false,
         "model_stale": true,
-        "what_missing": "b4d3ec9bef008aebdf1dd2d13c69503e00aaa16dcba25f12225dcc4037adfcb2",
+        "what_missing": "ea415f18cda231e4620e38a95068addd3e91cb822dfc6d642de1d438776ff135",
         "operating:subscription_organic_growth_pct:stale": false
       },
       "condition_sources": {
@@ -678,27 +678,27 @@
         },
         "operating:subscription_abr_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MSCI.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:subscription_organic_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MSCI.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:subscription_retention_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MSCI.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:index_linked_aum_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MSCI.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:index_fee_bps:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MSCI.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -760,7 +760,7 @@
           "scenarios": {}
         }
       },
-      "sequence": 5
+      "sequence": 6
     },
     "CME": {
       "conditions": {
@@ -777,7 +777,7 @@
         "operating:adv_international:stale": false,
         "operating:rpc_total:stale": false,
         "model_stale": true,
-        "what_missing": "c0d78783140a9968a728f0994f4c98f332f95f3946e18b1b8c72b215a3391872"
+        "what_missing": "68fbcf6b6f3aa1bab856f453bf71c3dbdc94b7d5fca981383ef4701197298ebd"
       },
       "condition_sources": {
         "kpi:spy_20d_realized_vol": {
@@ -792,52 +792,52 @@
         },
         "operating:adv_total:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CME.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:adv_interest_rate:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CME.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:adv_equity_index:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CME.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:adv_energy:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CME.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:adv_agricultural:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CME.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:adv_metals:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CME.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:adv_fx:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CME.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:adv_crypto:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CME.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:adv_international:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CME.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:rpc_total:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CME.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -937,7 +937,7 @@
           }
         }
       },
-      "sequence": 13
+      "sequence": 14
     },
     "ICE": {
       "conditions": {
@@ -960,7 +960,7 @@
         "operating:nyse_options_share:stale": false,
         "operating:owner_earnings_m:stale": false,
         "model_stale": true,
-        "what_missing": "a8f8e63641527b856c721989b2cfc93ec4d70014d7d759d2c652e73011bcf03d"
+        "what_missing": "cf539d646dfb600717b8ce34ffb14ea2577ff695e24290a88fccce80ef05becf"
       },
       "condition_sources": {
         "kpi:vix_level": {
@@ -985,72 +985,72 @@
         },
         "operating:adv_total_fo:stale": {
           "ref": "_system/reference/market-data/operating_kpis/ICE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:adv_energy:stale": {
           "ref": "_system/reference/market-data/operating_kpis/ICE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:adv_brent:stale": {
           "ref": "_system/reference/market-data/operating_kpis/ICE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:adv_natgas:stale": {
           "ref": "_system/reference/market-data/operating_kpis/ICE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:adv_financials:stale": {
           "ref": "_system/reference/market-data/operating_kpis/ICE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:adv_stir:stale": {
           "ref": "_system/reference/market-data/operating_kpis/ICE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:rpc3m_energy:stale": {
           "ref": "_system/reference/market-data/operating_kpis/ICE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:rpc3m_financials:stale": {
           "ref": "_system/reference/market-data/operating_kpis/ICE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:rpc3m_interest_rates:stale": {
           "ref": "_system/reference/market-data/operating_kpis/ICE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:oi_commodities:stale": {
           "ref": "_system/reference/market-data/operating_kpis/ICE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:oi_financials:stale": {
           "ref": "_system/reference/market-data/operating_kpis/ICE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:nyse_options_adv:stale": {
           "ref": "_system/reference/market-data/operating_kpis/ICE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:nyse_options_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/ICE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:owner_earnings_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/ICE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -1112,7 +1112,7 @@
           "scenarios": {}
         }
       },
-      "sequence": 14
+      "sequence": 15
     },
     "FNV": {
       "conditions": {
@@ -1123,7 +1123,7 @@
         "operating:geo_guidance_low:stale": false,
         "operating:geo_guidance_high:stale": false,
         "model_stale": true,
-        "what_missing": "ba30c8eecf102e337eedaa458fbec8b448fcea1ac2848c6f97b3e0328ebfd759"
+        "what_missing": "52c1a4a84bdff29a66df3f167897b36d330c1945b8bb8c39ff6b9d5bf3c22e9c"
       },
       "condition_sources": {
         "kpi:gold_spot_proxy": {
@@ -1138,22 +1138,22 @@
         },
         "operating:geos_sold:stale": {
           "ref": "_system/reference/market-data/operating_kpis/FNV.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:net_geos_sold:stale": {
           "ref": "_system/reference/market-data/operating_kpis/FNV.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:geo_guidance_low:stale": {
           "ref": "_system/reference/market-data/operating_kpis/FNV.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:geo_guidance_high:stale": {
           "ref": "_system/reference/market-data/operating_kpis/FNV.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -1253,7 +1253,7 @@
           }
         }
       },
-      "sequence": 13
+      "sequence": 14
     },
     "TDG": {
       "conditions": {
@@ -1353,7 +1353,7 @@
         "operating:cash_margin_pct:stale": false,
         "operating:maintenance_capex_m:stale": false,
         "model_stale": true,
-        "what_missing": "b11aaf4b64fe2016838c65d13269a3938cd251b5103ae527663336c0b7f3ac6b",
+        "what_missing": "e9b7d902367e52a048670f44094f11b8f5d51a2a9a700d6a05de2751df9130f3",
         "operating:us_service_revenue_m:stale": false,
         "operating:international_service_revenue_m:stale": false,
         "operating:operating_margin_pct:stale": false
@@ -1361,22 +1361,22 @@
       "condition_sources": {
         "operating:us_service_revenue_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CPRT.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:international_service_revenue_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CPRT.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:operating_margin_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CPRT.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:cash_margin_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CPRT.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -1438,7 +1438,7 @@
           "scenarios": {}
         }
       },
-      "sequence": 11
+      "sequence": 12
     },
     "BN": {
       "conditions": {
@@ -1456,17 +1456,17 @@
       "condition_sources": {
         "operating:distributable_earnings_per_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/BN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:fee_related_earnings_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/BN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:fee_bearing_capital_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/BN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -1582,7 +1582,7 @@
         "operating:water_revenue_m:stale": false,
         "operating:trailing_owner_cash_m:stale": false,
         "model_stale": true,
-        "what_missing": "4dff0c94caaef79f9b5cb40f82e25c84dbe24fd31831bd8452c57a29c757420c"
+        "what_missing": "8a74591ced269142d6f80dee5b81302045b1f8fe454eb331722747b49a0d773a"
       },
       "condition_sources": {
         "kpi:hyperscaler_capex_guide_bn": {
@@ -1617,27 +1617,27 @@
         },
         "operating:oil_gas_royalty_production:stale": {
           "ref": "_system/reference/market-data/operating_kpis/TPL.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:produced_water_royalty_volume:stale": {
           "ref": "_system/reference/market-data/operating_kpis/TPL.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:water_sales_volume:stale": {
           "ref": "_system/reference/market-data/operating_kpis/TPL.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:water_revenue_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/TPL.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:trailing_owner_cash_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/TPL.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -1657,7 +1657,7 @@
         },
         "model_stale": {
           "ref": "TPL/research/valuation_workbench.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "what_missing": {
@@ -1737,7 +1737,7 @@
           }
         }
       },
-      "sequence": 13
+      "sequence": 14
     },
     "TOI.V": {
       "conditions": {
@@ -1752,27 +1752,27 @@
       "condition_sources": {
         "operating:organic_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/TOI.V.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:acquisition_capital_deployed_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/TOI.V.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:acquisition_hurdle_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/TOI.V.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:acquired_capital_roic_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/TOI.V.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:fcfa2s_per_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/TOI.V.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -1849,27 +1849,27 @@
       "condition_sources": {
         "operating:organic_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/LMN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:acquisition_capital_deployed_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/LMN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:acquisition_hurdle_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/LMN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:acquired_capital_roic_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/LMN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:fcfa2s_per_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/LMN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -1946,27 +1946,27 @@
       "condition_sources": {
         "operating:organic_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/LIFCO.ST.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:acquisition_capital_deployed_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/LIFCO.ST.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:acquisition_hurdle_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/LIFCO.ST.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:acquired_capital_roic_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/LIFCO.ST.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:fcfa2s_per_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/LIFCO.ST.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -2038,7 +2038,7 @@
         "operating:geo_guidance_low:stale": false,
         "operating:geo_guidance_high:stale": false,
         "model_stale": true,
-        "what_missing": "4110f6e0e21339d4fe9a11e9bd6d055cf63cb1a01b3f075dd30298e5880ca8ef"
+        "what_missing": "5267a5340a14323478eccf1a11da004d38f67dc69853c57866b2a862d8457389"
       },
       "condition_sources": {
         "kpi:gold_spot_proxy": {
@@ -2053,17 +2053,17 @@
         },
         "operating:attributable_geo_production:stale": {
           "ref": "_system/reference/market-data/operating_kpis/WPM.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:geo_guidance_low:stale": {
           "ref": "_system/reference/market-data/operating_kpis/WPM.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:geo_guidance_high:stale": {
           "ref": "_system/reference/market-data/operating_kpis/WPM.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -2163,7 +2163,7 @@
           }
         }
       },
-      "sequence": 13
+      "sequence": 14
     },
     "RGLD": {
       "conditions": {
@@ -2175,7 +2175,7 @@
         "operating:total_geos_sold:stale": false,
         "operating:fcf_per_share:stale": false,
         "model_stale": true,
-        "what_missing": "ae1bf265d845241e2971a87e9ced6e330011172766fe88c317ea16fc63cf6170"
+        "what_missing": "5b9af7c58a7ef296ba1cfd4a49748619d6dd0cf4d5bb437b9b9cb854a6796709"
       },
       "condition_sources": {
         "kpi:gold_spot_proxy": {
@@ -2200,17 +2200,17 @@
         },
         "operating:stream_geos_prelim:stale": {
           "ref": "_system/reference/market-data/operating_kpis/RGLD.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:total_geos_sold:stale": {
           "ref": "_system/reference/market-data/operating_kpis/RGLD.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:fcf_per_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/RGLD.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -2310,7 +2310,7 @@
           }
         }
       },
-      "sequence": 13
+      "sequence": 14
     },
     "PSK.TO": {
       "conditions": {
@@ -2320,7 +2320,7 @@
         "operating:oil_royalty_production:stale": false,
         "operating:royalty_production_revenue:stale": false,
         "model_stale": true,
-        "what_missing": "c379972b4a3ae286a2a7a3d799ba89dc7fc3d7a3c73d80638bd82444293a42c9"
+        "what_missing": "dbcf89981b4cb3150e9a3f0b64aff73d9fc4cb07f4a23cae352ffaa852a6f0b8"
       },
       "condition_sources": {
         "kpi:wti_crude_usd": {
@@ -2335,17 +2335,17 @@
         },
         "operating:total_royalty_production:stale": {
           "ref": "_system/reference/market-data/operating_kpis/PSK.TO.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:oil_royalty_production:stale": {
           "ref": "_system/reference/market-data/operating_kpis/PSK.TO.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:royalty_production_revenue:stale": {
           "ref": "_system/reference/market-data/operating_kpis/PSK.TO.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -2445,7 +2445,7 @@
           }
         }
       },
-      "sequence": 7
+      "sequence": 8
     },
     "MIAX": {
       "conditions": {
@@ -2459,52 +2459,52 @@
         "operating:futures_financial_rpc:stale": true,
         "operating:futures_ag_adv:stale": false,
         "model_stale": true,
-        "what_missing": "d8c74e182f80d861e1dee777393b9074122c591e1db115eab6b07d9ff45ac2d8"
+        "what_missing": "743916ff7e5fddcb317b7c6518d65c624a31282dc6f0f2a8dde07414186b4bff"
       },
       "condition_sources": {
         "operating:options_adv:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MIAX.json",
-          "as_of": "2026-12-31T12:17:41Z",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:options_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MIAX.json",
-          "as_of": "2026-12-31T12:17:41Z",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:options_rpc:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MIAX.json",
-          "as_of": "2026-12-31T12:17:41Z",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:options_industry_adv:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MIAX.json",
-          "as_of": "2026-12-31T12:17:41Z",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:equities_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MIAX.json",
-          "as_of": "2026-12-31T12:17:41Z",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:equities_capture:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MIAX.json",
-          "as_of": "2026-12-31T12:17:41Z",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:futures_financial_adv:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MIAX.json",
-          "as_of": "2026-12-31T12:17:41Z",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:futures_financial_rpc:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MIAX.json",
-          "as_of": "2026-12-31T12:17:41Z",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:futures_ag_adv:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MIAX.json",
-          "as_of": "2026-12-31T12:17:41Z",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -2604,7 +2604,7 @@
           }
         }
       },
-      "sequence": 11
+      "sequence": 12
     },
     "TEQ.ST": {
       "conditions": {
@@ -2614,24 +2614,24 @@
         "operating:acquired_capital_roic_pct:stale": false,
         "operating:fcfa2s_per_share:stale": false,
         "model_stale": true,
-        "what_missing": "2633310b81e5e34701c0db3855a7b22c9b6a0b40ad59b6ec0e94f0ddc1077ea3",
+        "what_missing": "7783ee2e8287fc2cf03f672f949f80ab34a5cbe4994e775c4b76f43792a4c578",
         "operating:ebita_margin_pct:stale": false,
         "operating:free_cash_flow_m:stale": false
       },
       "condition_sources": {
         "operating:organic_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/TEQ.ST.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:ebita_margin_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/TEQ.ST.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:free_cash_flow_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/TEQ.ST.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -2693,7 +2693,7 @@
           "scenarios": {}
         }
       },
-      "sequence": 5
+      "sequence": 6
     },
     "FRMO": {
       "conditions": {
@@ -2703,23 +2703,23 @@
         "operating:combined_ratio_pct:stale": false,
         "operating:distributable_earnings_per_share:stale": false,
         "model_stale": true,
-        "what_missing": "3bcb4382bd0ae10bf3c8286ead093ed41ba10e0e8dc17cffa09702edf11efb41",
+        "what_missing": "2e238b8e3b6fd3782bf065b145796e35bcb346b5298779e9458cdc8a0281d213",
         "operating:look_through_earnings_m:stale": false
       },
       "condition_sources": {
         "operating:nav_per_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/FRMO.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:book_value_per_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/FRMO.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:look_through_earnings_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/FRMO.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -2801,7 +2801,7 @@
           }
         }
       },
-      "sequence": 11
+      "sequence": 12
     },
     "RMS.PA": {
       "conditions": {
@@ -2817,22 +2817,22 @@
       "condition_sources": {
         "operating:organic_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/RMS.PA.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:price_mix_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/RMS.PA.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:segment_operating_income_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/RMS.PA.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:capex_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/RMS.PA.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -2905,37 +2905,37 @@
         "operating:segment_operating_income_m:stale": false,
         "operating:capex_m:stale": false,
         "model_stale": true,
-        "what_missing": "c7cdd2828bd829847e1b6387ad5a8a8f2670bebc3f565d4fa3f9a8b60d33e659"
+        "what_missing": "480ccb4b91dca085a8649d659f5b7321e4c998d6386f1ee63a46c433309e9853"
       },
       "condition_sources": {
         "operating:membership_fee_income_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/COST.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:renewal_rate_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/COST.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:organic_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/COST.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:price_mix_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/COST.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:segment_operating_income_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/COST.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:capex_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/COST.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -2955,7 +2955,7 @@
         },
         "model_stale": {
           "ref": "COST/research/valuation_workbench.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "what_missing": {
@@ -2997,7 +2997,7 @@
           "scenarios": {}
         }
       },
-      "sequence": 10
+      "sequence": 11
     },
     "GOOGL": {
       "conditions": {
@@ -3008,7 +3008,7 @@
         "operating:cloud_operating_income_m:stale": false,
         "operating:hyperscaler_capex_guide_bn:stale": false,
         "model_stale": true,
-        "what_missing": "cf6272b64c749655dc81df85af36b090637fd399b5e8c8489f2c178fbf712dcb",
+        "what_missing": "2af3c5233a96853618107f9ee85284352ffcaccede77bab6fa11835fd8c672d7",
         "operating:cloud_backlog_m:stale": false,
         "operating:capital_spending_m:stale": false
       },
@@ -3025,27 +3025,27 @@
         },
         "operating:search_revenue_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/GOOGL.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:cloud_revenue_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/GOOGL.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:cloud_operating_income_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/GOOGL.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:cloud_backlog_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/GOOGL.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:capital_spending_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/GOOGL.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -3065,7 +3065,7 @@
         },
         "model_stale": {
           "ref": "GOOGL/research/valuation_workbench.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "what_missing": {
@@ -3145,7 +3145,7 @@
           }
         }
       },
-      "sequence": 7
+      "sequence": 8
     },
     "RACE": {
       "conditions": {
@@ -3165,27 +3165,27 @@
       "condition_sources": {
         "operating:shipments:stale": {
           "ref": "_system/reference/market-data/operating_kpis/RACE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:average_selling_price:stale": {
           "ref": "_system/reference/market-data/operating_kpis/RACE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:personalization_revenue_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/RACE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:operating_margin_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/RACE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:capex_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/RACE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -3258,7 +3258,7 @@
         "operating:retail_operating_income_m:stale": false,
         "operating:hyperscaler_capex_guide_bn:stale": false,
         "model_stale": true,
-        "what_missing": "f59b35021cac4af1bbadabcdabc0abef685b765421a85bafa066331e8e3ee9c3",
+        "what_missing": "1bd662ba21e451b497cda51255ea78eb865248a23ce187bd8cf0c24b82174045",
         "operating:cloud_backlog_m:stale": false,
         "operating:capital_spending_m:stale": false
       },
@@ -3275,27 +3275,27 @@
         },
         "operating:aws_revenue_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/AMZN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:aws_operating_income_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/AMZN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:cloud_backlog_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/AMZN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:retail_operating_income_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/AMZN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:capital_spending_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/AMZN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -3315,7 +3315,7 @@
         },
         "model_stale": {
           "ref": "AMZN/research/valuation_workbench.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "what_missing": {
@@ -3395,7 +3395,7 @@
           }
         }
       },
-      "sequence": 12
+      "sequence": 13
     },
     "CP": {
       "conditions": {
@@ -3411,22 +3411,22 @@
       "condition_sources": {
         "operating:traffic_volume:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CP.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:freight_revenue_per_unit:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CP.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:operating_ratio_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CP.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:capex_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CP.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -3500,12 +3500,12 @@
       "condition_sources": {
         "operating:data_analytics_asv_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/LSEG.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:equity_fcf_per_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/LSEG.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -3617,12 +3617,12 @@
       "condition_sources": {
         "operating:net_revenue_ex_interest_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/DB1.DE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:recurring_revenue_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/DB1.DE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -3740,7 +3740,7 @@
         "operating:us_equities_adv:stale": false,
         "operating:us_equities_share:stale": false,
         "model_stale": true,
-        "what_missing": "aae382e689da5926591e6284a122d163cef06185f7dd1e5c9e957386237ba838"
+        "what_missing": "f7cff7aa2635bc5788b9d7eb66919eb167e6fbb9599814b4360211417dd92804"
       },
       "condition_sources": {
         "kpi:spy_20d_realized_vol": {
@@ -3755,57 +3755,57 @@
         },
         "operating:options_multilist_adv:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CBOE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:options_index_adv:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CBOE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:spx_options_adv:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CBOE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:vix_futures_adv:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CBOE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:futures_adv:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CBOE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:options_multilist_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CBOE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:options_multilist_rpc:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CBOE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:options_index_rpc:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CBOE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:futures_rpc:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CBOE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:us_equities_adv:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CBOE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "operating:us_equities_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/CBOE.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01T12:38:09Z",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -3905,7 +3905,7 @@
           }
         }
       },
-      "sequence": 13
+      "sequence": 14
     },
     "AENA.MC": {
       "conditions": {
@@ -3923,22 +3923,22 @@
       "condition_sources": {
         "operating:passengers:stale": {
           "ref": "_system/reference/market-data/operating_kpis/AENA.MC.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:aeronautical_revenue_per_passenger:stale": {
           "ref": "_system/reference/market-data/operating_kpis/AENA.MC.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:commercial_revenue_per_passenger:stale": {
           "ref": "_system/reference/market-data/operating_kpis/AENA.MC.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:capex_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/AENA.MC.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -4017,22 +4017,22 @@
       "condition_sources": {
         "operating:traffic_volume:stale": {
           "ref": "_system/reference/market-data/operating_kpis/FER.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:toll_revenue_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/FER.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:managed_lane_revenue_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/FER.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:capex_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/FER.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -4112,27 +4112,27 @@
       "condition_sources": {
         "operating:price_mix_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/WCN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:collection_volume_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/WCN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:organic_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/WCN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:operating_margin_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/WCN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:capex_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/WCN.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -4209,27 +4209,27 @@
       "condition_sources": {
         "operating:nav_per_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MKL.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:book_value_per_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MKL.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:float_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MKL.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:combined_ratio_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MKL.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:distributable_earnings_per_share:stale": {
           "ref": "_system/reference/market-data/operating_kpis/MKL.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -4297,12 +4297,12 @@
       "conditions": {
         "operating:mining_area_c_royalty_tonnage:stale": false,
         "model_stale": true,
-        "what_missing": "e6163da075fa7531165db64df26468b9ad102285d0584c4214310f1a7948b872"
+        "what_missing": "f9e8a4cdda8d3a2c8744e724ca07b9c3b94c63e45a752c82355bf1b28c04701e"
       },
       "condition_sources": {
         "operating:mining_area_c_royalty_tonnage:stale": {
           "ref": "_system/reference/market-data/operating_kpis/DRR.AX.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -4384,12 +4384,12 @@
           }
         }
       },
-      "sequence": 11
+      "sequence": 12
     },
     "AXP": {
       "conditions": {
         "model_stale": true,
-        "what_missing": "97211373fc7eccdaf44804cde8eef01c37217e86aa3b48b14ab3db3cf91f0f49",
+        "what_missing": "2d1b1524d4d280ae6311711e31430246d5e969378364cb30acdd58502031acc3",
         "operating:billed_business_m:stale": false,
         "operating:net_card_fees_m:stale": false,
         "operating:net_write_off_rate_pct:stale": false
@@ -4397,37 +4397,37 @@
       "condition_sources": {
         "operating:billed_business_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/AXP.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:net_card_fees_m:stale": {
           "ref": "_system/reference/market-data/operating_kpis/AXP.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:net_write_off_rate_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/AXP.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
           "ref": "AXP/research/pricing_analysis.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_2": {
           "ref": "AXP/research/pricing_analysis.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_3": {
           "ref": "AXP/research/pricing_analysis.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "model_stale": {
           "ref": "AXP/research/valuation_workbench.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "what_missing": {
@@ -4469,7 +4469,7 @@
           "scenarios": {}
         }
       },
-      "sequence": 3
+      "sequence": 4
     },
     "B3SA3.SA": {
       "conditions": {
@@ -4581,7 +4581,7 @@
         "kpi:n225_20d_realized_vol": false,
         "kpi:vix_level_global": false,
         "model_stale": true,
-        "what_missing": "4e754f2d29c28da3e010ce2ddc0d0d737378220694f2fe23dd30bed751b5abfa"
+        "what_missing": "09ffe323a8eebb140db59385a80d91e4c85b7180858deb6b5addbf5c4b44da0d"
       },
       "condition_sources": {
         "kpi:n225_20d_realized_vol": {
@@ -4691,7 +4691,7 @@
           }
         }
       },
-      "sequence": 9
+      "sequence": 10
     },
     "HEI": {
       "conditions": {
@@ -4703,12 +4703,12 @@
       "condition_sources": {
         "operating:flight_support_organic_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/HEI.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "operating:electronic_organic_growth_pct:stale": {
           "ref": "_system/reference/market-data/operating_kpis/HEI.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_1": {
@@ -5281,7 +5281,7 @@
         },
         "model_stale": {
           "ref": "META/research/valuation_workbench.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "what_missing": {
@@ -5366,27 +5366,27 @@
     "ASML": {
       "conditions": {
         "model_stale": true,
-        "what_missing": "57da430b3be87fa7087a89a6d75a6e0af0707519c4c8249d23fd3f26bd38fbcd"
+        "what_missing": "8f727747486b0305c7e25b2fecb8e8b10d0c8957d649f2499c3ceac31cb72d84"
       },
       "condition_sources": {
         "buy_zone:zone_1": {
           "ref": "ASML/research/pricing_analysis.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_2": {
           "ref": "ASML/research/pricing_analysis.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "buy_zone:zone_3": {
           "ref": "ASML/research/pricing_analysis.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "model_stale": {
           "ref": "ASML/research/valuation_workbench.json",
-          "as_of": "2026-12-31",
+          "as_of": "2027-01-01",
           "claim_type": "inference"
         },
         "what_missing": {
@@ -5428,13 +5428,13 @@
           "scenarios": {}
         }
       },
-      "sequence": 3
+      "sequence": 4
     }
   },
   "views": {
     "MA": {
       "ticker": "MA",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -5520,7 +5520,7 @@
           }
         ],
         "classification_moat": "unproven",
-        "locked_fact_count": 0,
+        "locked_fact_count": 6,
         "rule": "Unmeasured quality is unscored; every qualitative rating requires evidence and review."
       },
       "buy_zones": {
@@ -5642,7 +5642,7 @@
       ],
       "freshness": {
         "status": "undated",
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "dates": {
           "model_as_of": "2026-10-31",
           "latest_fact_as_of": "2026-09-30",
@@ -5655,8 +5655,8 @@
           "share_basis_as_of": null
         },
         "age_days": {
-          "model_as_of": 61,
-          "latest_fact_as_of": 92,
+          "model_as_of": 62,
+          "latest_fact_as_of": 93,
           "price_as_of": null
         },
         "review_threshold_days": {
@@ -5672,12 +5672,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-ea43d1c4cf4013ac40a2",
+      "proposal_id": "tci-d0d2875119b4027db5f8",
       "proposal_status": "pending_human_review"
     },
     "V": {
       "ticker": "V",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -5875,7 +5875,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/V.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -5918,7 +5918,7 @@
     },
     "CSU": {
       "ticker": "CSU",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "stock_specific",
@@ -6300,7 +6300,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/CSU.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -6338,12 +6338,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-b5daba15c782597fed8f",
+      "proposal_id": "tci-5c669739bd82c7c10ad2",
       "proposal_status": "pending_human_review"
     },
     "MCO": {
       "ticker": "MCO",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -6568,7 +6568,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/MCO.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -6607,12 +6607,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-b2aa259ed3f6ba30d432",
+      "proposal_id": "tci-a797eb5ea72437b26371",
       "proposal_status": "pending_human_review"
     },
     "SPGI": {
       "ticker": "SPGI",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "stock_specific",
@@ -6951,7 +6951,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/SPGI.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -6989,12 +6989,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-bfce460eb6580ab32afd",
+      "proposal_id": "tci-ed52c93a1a42817e7be0",
       "proposal_status": "pending_human_review"
     },
     "BRK.B": {
       "ticker": "BRK.B",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -7232,12 +7232,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-4a1f84885005f0877d91",
+      "proposal_id": "tci-04b71a7b1307c4c59aae",
       "proposal_status": "pending_human_review"
     },
     "MSCI": {
       "ticker": "MSCI",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -7462,7 +7462,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/MSCI.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -7501,12 +7501,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-ab732be2cca503d557d6",
+      "proposal_id": "tci-8fa7e64e758a9b84df8c",
       "proposal_status": "pending_human_review"
     },
     "CME": {
       "ticker": "CME",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -7973,7 +7973,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/CME.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -8022,12 +8022,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-2c5f8c1fade728f4cb55",
+      "proposal_id": "tci-1b68f9f8c7bcd4b2b763",
       "proposal_status": "pending_human_review"
     },
     "ICE": {
       "ticker": "ICE",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "stock_specific",
@@ -8462,7 +8462,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/ICE.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -8500,12 +8500,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-e1e13ffff0614601061e",
+      "proposal_id": "tci-bb4a61a1aa819bd8f801",
       "proposal_status": "pending_human_review"
     },
     "FNV": {
       "ticker": "FNV",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "stock_specific",
@@ -8912,7 +8912,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/FNV.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -8950,7 +8950,7 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-100a368e9e2018de3738",
+      "proposal_id": "tci-93b19cbc9abdbe6e0e00",
       "proposal_status": "pending_human_review"
     },
     "TDG": {
@@ -9181,7 +9181,7 @@
     },
     "CPRT": {
       "ticker": "CPRT",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -9458,7 +9458,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/CPRT.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -9501,7 +9501,7 @@
     },
     "BN": {
       "ticker": "BN",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -9757,12 +9757,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-466acca3a6a36c3c2df1",
+      "proposal_id": "tci-28f97df48bd6c05b4176",
       "proposal_status": "pending_human_review"
     },
     "TPL": {
       "ticker": "TPL",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "stock_specific",
@@ -10307,7 +10307,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/TPL.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -10315,7 +10315,7 @@
       ],
       "freshness": {
         "status": "stale",
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "dates": {
           "model_as_of": "2026-07-15",
           "latest_fact_as_of": "2026-03-31",
@@ -10328,9 +10328,9 @@
           "share_basis_as_of": null
         },
         "age_days": {
-          "model_as_of": 169,
-          "latest_fact_as_of": 275,
-          "price_as_of": 122
+          "model_as_of": 170,
+          "latest_fact_as_of": 276,
+          "price_as_of": 123
         },
         "review_threshold_days": {
           "model_as_of": 365,
@@ -10338,19 +10338,19 @@
           "price_as_of": 7
         },
         "warnings": [
-          "price_as_of is 122 days old (review threshold 7)"
+          "price_as_of is 123 days old (review threshold 7)"
         ],
         "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
       },
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-a6dcf1ff5d6910f01022",
+      "proposal_id": "tci-eeb3d7d151328a2003eb",
       "proposal_status": "pending_human_review"
     },
     "TOI.V": {
       "ticker": "TOI.V",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "unmodeled",
@@ -10583,7 +10583,7 @@
     },
     "LMN": {
       "ticker": "LMN",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -10810,12 +10810,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-68226e12ad7223f7990f",
+      "proposal_id": "tci-d1b9a6ec69fc735f31b6",
       "proposal_status": "pending_human_review"
     },
     "LIFCO.ST": {
       "ticker": "LIFCO.ST",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "unmodeled",
@@ -11048,7 +11048,7 @@
     },
     "WPM": {
       "ticker": "WPM",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -11472,7 +11472,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/WPM.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -11511,12 +11511,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-7dc96abcafd2a991b353",
+      "proposal_id": "tci-deea0f2837f7dfc37ac0",
       "proposal_status": "pending_human_review"
     },
     "RGLD": {
       "ticker": "RGLD",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "stock_specific",
@@ -11891,7 +11891,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/RGLD.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -11929,12 +11929,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-d0a3d6525543f525ce35",
+      "proposal_id": "tci-2cbcd5844889ef08e218",
       "proposal_status": "pending_human_review"
     },
     "PSK.TO": {
       "ticker": "PSK.TO",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "stock_specific",
@@ -12312,7 +12312,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/PSK.TO.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -12350,12 +12350,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-34fb43b33f46284b0b4c",
+      "proposal_id": "tci-79547a7bf166bb930230",
       "proposal_status": "pending_human_review"
     },
     "MIAX": {
       "ticker": "MIAX",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -12622,7 +12622,7 @@
           "unit": "contracts_per_day",
           "period": "2026-11",
           "source": {
-            "ref": "https://www.prnewswire.com/news-releases/miami-international-holdings-reports-november-2026-trading-results-302957407.html",
+            "ref": "https://www.prnewswire.com/news-releases/miami-international-holdings-reports-november-2026-trading-results-302957413.html",
             "as_of": "2026-11",
             "claim_type": "fact"
           }
@@ -12634,7 +12634,7 @@
           "unit": "share_pct",
           "period": "2026-11",
           "source": {
-            "ref": "https://www.prnewswire.com/news-releases/miami-international-holdings-reports-november-2026-trading-results-302957407.html",
+            "ref": "https://www.prnewswire.com/news-releases/miami-international-holdings-reports-november-2026-trading-results-302957413.html",
             "as_of": "2026-11",
             "claim_type": "fact"
           }
@@ -12658,7 +12658,7 @@
           "unit": "contracts_per_day",
           "period": "2026-11",
           "source": {
-            "ref": "https://www.prnewswire.com/news-releases/miami-international-holdings-reports-november-2026-trading-results-302957407.html",
+            "ref": "https://www.prnewswire.com/news-releases/miami-international-holdings-reports-november-2026-trading-results-302957413.html",
             "as_of": "2026-11",
             "claim_type": "fact"
           }
@@ -12670,7 +12670,7 @@
           "unit": "share_pct",
           "period": "2026-11",
           "source": {
-            "ref": "https://www.prnewswire.com/news-releases/miami-international-holdings-reports-november-2026-trading-results-302957407.html",
+            "ref": "https://www.prnewswire.com/news-releases/miami-international-holdings-reports-november-2026-trading-results-302957413.html",
             "as_of": "2026-11",
             "claim_type": "fact"
           }
@@ -12694,7 +12694,7 @@
           "unit": "contracts_per_day",
           "period": "2026-11",
           "source": {
-            "ref": "https://www.prnewswire.com/news-releases/miami-international-holdings-reports-november-2026-trading-results-302957407.html",
+            "ref": "https://www.prnewswire.com/news-releases/miami-international-holdings-reports-november-2026-trading-results-302957413.html",
             "as_of": "2026-11",
             "claim_type": "fact"
           }
@@ -12718,7 +12718,7 @@
           "unit": "contracts_per_day",
           "period": "2026-11",
           "source": {
-            "ref": "https://www.prnewswire.com/news-releases/miami-international-holdings-reports-november-2026-trading-results-302957407.html",
+            "ref": "https://www.prnewswire.com/news-releases/miami-international-holdings-reports-november-2026-trading-results-302957413.html",
             "as_of": "2026-11",
             "claim_type": "fact"
           }
@@ -12810,7 +12810,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/MIAX.json",
-            "as_of": "2026-12-31T12:17:41Z",
+            "as_of": "2027-01-01T12:38:09Z",
             "claim_type": "inference"
           },
           "status": "open"
@@ -12849,12 +12849,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-8888c2d7f38e464a5ce2",
+      "proposal_id": "tci-90eda733b92bf786bff7",
       "proposal_status": "pending_human_review"
     },
     "TEQ.ST": {
       "ticker": "TEQ.ST",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "stock_specific",
@@ -13121,7 +13121,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/TEQ.ST.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -13159,12 +13159,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-110417c5c638424a2bfc",
+      "proposal_id": "tci-b78221acd671b0a16fa8",
       "proposal_status": "pending_human_review"
     },
     "FRMO": {
       "ticker": "FRMO",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "stock_specific",
@@ -13396,7 +13396,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/FRMO.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -13434,12 +13434,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-178ca3e0c73f4bd9f6b5",
+      "proposal_id": "tci-7c36f79580b0be6251f6",
       "proposal_status": "pending_human_review"
     },
     "RMS.PA": {
       "ticker": "RMS.PA",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "unmodeled",
@@ -13581,7 +13581,7 @@
           "unit": "eur_m",
           "period": "2025",
           "source": {
-            "ref": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/RMS.PA?type=annualOperatingCashFlow,annualCapitalExpenditure,annualTotalRevenue,annualOperatingIncome,annualDepreciationAndAmortization,annualStockholdersEquity,annualDilutedAverageShares,annualOrdinarySharesNumber,annualPurchaseOfBusiness,annualStockBasedCompensation,annualCashDividendsPaid,annualMinorityInterest,annualNetIncomeCommonStockholders,annualTotalAssets,annualTotalDebt,annualCashAndCashEquivalents&period1=1577836800&period2=1798675200",
+            "ref": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/RMS.PA?type=annualOperatingCashFlow,annualCapitalExpenditure,annualTotalRevenue,annualOperatingIncome,annualDepreciationAndAmortization,annualStockholdersEquity,annualDilutedAverageShares,annualOrdinarySharesNumber,annualPurchaseOfBusiness,annualStockBasedCompensation,annualCashDividendsPaid,annualMinorityInterest,annualNetIncomeCommonStockholders,annualTotalAssets,annualTotalDebt,annualCashAndCashEquivalents&period1=1577836800&period2=1798761600",
             "as_of": "2025-12-31",
             "claim_type": "fact"
           }
@@ -13663,12 +13663,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-5d540d9b057560f184df",
+      "proposal_id": "tci-f4727f09639303c61104",
       "proposal_status": "pending_human_review"
     },
     "COST": {
       "ticker": "COST",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -13833,7 +13833,7 @@
           "unit": "usd_m",
           "period": "2026",
           "source": {
-            "ref": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/COST?type=annualOperatingCashFlow,annualCapitalExpenditure,annualTotalRevenue,annualOperatingIncome,annualDepreciationAndAmortization,annualStockholdersEquity,annualDilutedAverageShares,annualOrdinarySharesNumber,annualPurchaseOfBusiness,annualStockBasedCompensation,annualCashDividendsPaid,annualMinorityInterest,annualNetIncomeCommonStockholders,annualTotalAssets,annualTotalDebt,annualCashAndCashEquivalents&period1=1577836800&period2=1798675200",
+            "ref": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/COST?type=annualOperatingCashFlow,annualCapitalExpenditure,annualTotalRevenue,annualOperatingIncome,annualDepreciationAndAmortization,annualStockholdersEquity,annualDilutedAverageShares,annualOrdinarySharesNumber,annualPurchaseOfBusiness,annualStockBasedCompensation,annualCashDividendsPaid,annualMinorityInterest,annualNetIncomeCommonStockholders,annualTotalAssets,annualTotalDebt,annualCashAndCashEquivalents&period1=1577836800&period2=1798761600",
             "as_of": "2026-08-31",
             "claim_type": "fact"
           }
@@ -13885,7 +13885,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/COST.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -13893,7 +13893,7 @@
       ],
       "freshness": {
         "status": "stale",
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "dates": {
           "model_as_of": "2026-07-20",
           "latest_fact_as_of": null,
@@ -13906,9 +13906,9 @@
           "share_basis_as_of": null
         },
         "age_days": {
-          "model_as_of": 164,
+          "model_as_of": 165,
           "latest_fact_as_of": null,
-          "price_as_of": 164
+          "price_as_of": 165
         },
         "review_threshold_days": {
           "model_as_of": 365,
@@ -13917,19 +13917,19 @@
         },
         "warnings": [
           "latest_fact_as_of is not dated",
-          "price_as_of is 164 days old (review threshold 7)"
+          "price_as_of is 165 days old (review threshold 7)"
         ],
         "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
       },
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-557254fb1a571eda9074",
+      "proposal_id": "tci-2ec6053d674a80670e5a",
       "proposal_status": "pending_human_review"
     },
     "GOOGL": {
       "ticker": "GOOGL",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "stock_specific",
@@ -14345,7 +14345,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/GOOGL.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -14353,7 +14353,7 @@
       ],
       "freshness": {
         "status": "stale",
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "dates": {
           "model_as_of": "2026-07-24",
           "latest_fact_as_of": "2025-12-31",
@@ -14366,9 +14366,9 @@
           "share_basis_as_of": null
         },
         "age_days": {
-          "model_as_of": 160,
-          "latest_fact_as_of": 365,
-          "price_as_of": 122
+          "model_as_of": 161,
+          "latest_fact_as_of": 366,
+          "price_as_of": 123
         },
         "review_threshold_days": {
           "model_as_of": 365,
@@ -14376,19 +14376,19 @@
           "price_as_of": 7
         },
         "warnings": [
-          "price_as_of is 122 days old (review threshold 7)"
+          "price_as_of is 123 days old (review threshold 7)"
         ],
         "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
       },
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-6d5d2e2b3e6256e86db2",
+      "proposal_id": "tci-37db8e99b940d7183a75",
       "proposal_status": "pending_human_review"
     },
     "RACE": {
       "ticker": "RACE",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "unmodeled",
@@ -14625,7 +14625,7 @@
     },
     "AMZN": {
       "ticker": "AMZN",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -15052,7 +15052,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/AMZN.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -15060,7 +15060,7 @@
       ],
       "freshness": {
         "status": "stale",
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "dates": {
           "model_as_of": "2026-07-28",
           "latest_fact_as_of": "2026-07-25",
@@ -15073,9 +15073,9 @@
           "share_basis_as_of": null
         },
         "age_days": {
-          "model_as_of": 156,
-          "latest_fact_as_of": 159,
-          "price_as_of": 90
+          "model_as_of": 157,
+          "latest_fact_as_of": 160,
+          "price_as_of": 91
         },
         "review_threshold_days": {
           "model_as_of": 365,
@@ -15083,19 +15083,19 @@
           "price_as_of": 7
         },
         "warnings": [
-          "price_as_of is 90 days old (review threshold 7)"
+          "price_as_of is 91 days old (review threshold 7)"
         ],
         "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
       },
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-df5f1bd1046ef66144a9",
+      "proposal_id": "tci-c5c4f62a2d24ba94ce3a",
       "proposal_status": "pending_human_review"
     },
     "CP": {
       "ticker": "CP",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "unmodeled",
@@ -15324,7 +15324,7 @@
     },
     "LSEG": {
       "ticker": "LSEG",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "stock_specific",
@@ -15609,12 +15609,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-abf64e51ce632bd79a7a",
+      "proposal_id": "tci-6ee313f59905eeb3ea8e",
       "proposal_status": "pending_human_review"
     },
     "DB1.DE": {
       "ticker": "DB1.DE",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -16016,12 +16016,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-0f69477c1f1d41ef3ca1",
+      "proposal_id": "tci-005b8f1d37ef598eafed",
       "proposal_status": "pending_human_review"
     },
     "CBOE": {
       "ticker": "CBOE",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -16510,7 +16510,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/CBOE.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01T12:38:09Z",
             "claim_type": "inference"
           },
           "status": "open"
@@ -16549,12 +16549,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-960d46fb6280d1e7cc05",
+      "proposal_id": "tci-909a98853a39cef2c29e",
       "proposal_status": "pending_human_review"
     },
     "AENA.MC": {
       "ticker": "AENA.MC",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "unmodeled",
@@ -16696,7 +16696,7 @@
           "unit": "eur_m",
           "period": "2025",
           "source": {
-            "ref": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/AENA.MC?type=annualOperatingCashFlow,annualCapitalExpenditure,annualTotalRevenue,annualOperatingIncome,annualDepreciationAndAmortization,annualStockholdersEquity,annualDilutedAverageShares,annualOrdinarySharesNumber,annualPurchaseOfBusiness,annualStockBasedCompensation,annualCashDividendsPaid,annualMinorityInterest,annualNetIncomeCommonStockholders,annualTotalAssets,annualTotalDebt,annualCashAndCashEquivalents&period1=1577836800&period2=1798675200",
+            "ref": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/AENA.MC?type=annualOperatingCashFlow,annualCapitalExpenditure,annualTotalRevenue,annualOperatingIncome,annualDepreciationAndAmortization,annualStockholdersEquity,annualDilutedAverageShares,annualOrdinarySharesNumber,annualPurchaseOfBusiness,annualStockBasedCompensation,annualCashDividendsPaid,annualMinorityInterest,annualNetIncomeCommonStockholders,annualTotalAssets,annualTotalDebt,annualCashAndCashEquivalents&period1=1577836800&period2=1798761600",
             "as_of": "2025-12-31",
             "claim_type": "fact"
           }
@@ -16778,12 +16778,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-fb960c977bf00e1ba38a",
+      "proposal_id": "tci-64f57385d45df7c5eb27",
       "proposal_status": "pending_human_review"
     },
     "FER": {
       "ticker": "FER",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "unmodeled",
@@ -16925,7 +16925,7 @@
           "unit": "eur_m",
           "period": "2025",
           "source": {
-            "ref": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/FER?type=annualOperatingCashFlow,annualCapitalExpenditure,annualTotalRevenue,annualOperatingIncome,annualDepreciationAndAmortization,annualStockholdersEquity,annualDilutedAverageShares,annualOrdinarySharesNumber,annualPurchaseOfBusiness,annualStockBasedCompensation,annualCashDividendsPaid,annualMinorityInterest,annualNetIncomeCommonStockholders,annualTotalAssets,annualTotalDebt,annualCashAndCashEquivalents&period1=1577836800&period2=1798675200",
+            "ref": "https://query1.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/FER?type=annualOperatingCashFlow,annualCapitalExpenditure,annualTotalRevenue,annualOperatingIncome,annualDepreciationAndAmortization,annualStockholdersEquity,annualDilutedAverageShares,annualOrdinarySharesNumber,annualPurchaseOfBusiness,annualStockBasedCompensation,annualCashDividendsPaid,annualMinorityInterest,annualNetIncomeCommonStockholders,annualTotalAssets,annualTotalDebt,annualCashAndCashEquivalents&period1=1577836800&period2=1798761600",
             "as_of": "2025-12-31",
             "claim_type": "fact"
           }
@@ -17007,12 +17007,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-5d3eee2127a8d937e33f",
+      "proposal_id": "tci-5452472b76b136e832f6",
       "proposal_status": "pending_human_review"
     },
     "WCN": {
       "ticker": "WCN",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "unmodeled",
@@ -17265,7 +17265,7 @@
     },
     "MKL": {
       "ticker": "MKL",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "unmodeled",
@@ -17502,7 +17502,7 @@
     },
     "DRR.AX": {
       "ticker": "DRR.AX",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -17728,7 +17728,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/DRR.AX.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -17767,12 +17767,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-05d6e47bce2b18102c18",
+      "proposal_id": "tci-085a2317d6e2e408e56c",
       "proposal_status": "pending_human_review"
     },
     "AXP": {
       "ticker": "AXP",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "screening_grade",
@@ -17992,7 +17992,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/AXP.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -18000,7 +18000,7 @@
       ],
       "freshness": {
         "status": "current",
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "dates": {
           "model_as_of": "2026-08-31",
           "latest_fact_as_of": "2026-07-14",
@@ -18013,9 +18013,9 @@
           "share_basis_as_of": null
         },
         "age_days": {
-          "model_as_of": 122,
-          "latest_fact_as_of": 170,
-          "price_as_of": 3
+          "model_as_of": 123,
+          "latest_fact_as_of": 171,
+          "price_as_of": 4
         },
         "review_threshold_days": {
           "model_as_of": 365,
@@ -18028,12 +18028,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-7263dfd0841a66e7626d",
+      "proposal_id": "tci-7f4ab2da9655babfd5bb",
       "proposal_status": "pending_human_review"
     },
     "B3SA3.SA": {
       "ticker": "B3SA3.SA",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -18428,12 +18428,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-f68b7eac2587dccc38b3",
+      "proposal_id": "tci-8c8ea67c058b9d4a9ff2",
       "proposal_status": "pending_human_review"
     },
     "8697.T": {
       "ticker": "8697.T",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "stock_specific",
@@ -18808,7 +18808,7 @@
           "text": "Issuer operating periods postdate the model; reconcile them with its assumptions.",
           "source": {
             "ref": "_system/reference/market-data/operating_kpis/8697.T.json",
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "claim_type": "inference"
           },
           "status": "open"
@@ -18846,12 +18846,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-1695938bbc66af1051c8",
+      "proposal_id": "tci-93b95a36fedd41e13c35",
       "proposal_status": "pending_human_review"
     },
     "HEI": {
       "ticker": "HEI",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "unmodeled",
@@ -19068,7 +19068,7 @@
     },
     "TFPM": {
       "ticker": "TFPM",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -19433,12 +19433,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-3d1c6cb88ea0619e4782",
+      "proposal_id": "tci-67b0ba8245104d9247f9",
       "proposal_status": "pending_human_review"
     },
     "OR": {
       "ticker": "OR",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -19803,12 +19803,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-0b5cdf07f9442b8fd351",
+      "proposal_id": "tci-ef2b71e262594b30903a",
       "proposal_status": "pending_human_review"
     },
     "PBT": {
       "ticker": "PBT",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -20031,12 +20031,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-e703d88dd1259c5c599c",
+      "proposal_id": "tci-65d1dc3f915cf91e8ce4",
       "proposal_status": "pending_human_review"
     },
     "LB": {
       "ticker": "LB",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "stock_specific",
@@ -20399,12 +20399,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-7b605e8c135ac6b5f1ad",
+      "proposal_id": "tci-df980ef7c0167049f40f",
       "proposal_status": "pending_human_review"
     },
     "META": {
       "ticker": "META",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "evidence_blocked",
@@ -20758,7 +20758,7 @@
       ],
       "freshness": {
         "status": "undated",
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "dates": {
           "model_as_of": "2026-06-01",
           "latest_fact_as_of": null,
@@ -20771,7 +20771,7 @@
           "share_basis_as_of": null
         },
         "age_days": {
-          "model_as_of": 213,
+          "model_as_of": 214,
           "latest_fact_as_of": null,
           "price_as_of": null
         },
@@ -20789,12 +20789,12 @@
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-7852de42dc0546a96152",
+      "proposal_id": "tci-de2651c15c17a4e88093",
       "proposal_status": "pending_human_review"
     },
     "ASML": {
       "ticker": "ASML",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "research_only": true,
       "capital_actionable": false,
       "model_level": "screening_grade",
@@ -20914,7 +20914,7 @@
       "what_missing": [
         {
           "id": "open_question",
-          "text": "Scheduled promoter append for approved falsifier `asml-opbiz-oe-2026fy-v5` (owner-earnings leg; review 2026-12-30).",
+          "text": "Independent review of v3 falsifier draft `asml-opbiz-oe-2026fy` (owner-earnings leg).",
           "source": {
             "ref": "ASML/research/thesis_card.json",
             "as_of": "2026-08-31",
@@ -20943,11 +20943,11 @@
           "status": "open"
         },
         {
-          "id": "falsifier_gap",
-          "text": "Typed moat-impairment falsifiers are missing.",
+          "id": "unresolved_falsifier",
+          "text": "Owner earnings, incremental returns, or reinvestment runway fall below the low-case bridge.",
           "source": {
-            "ref": "ASML/research/valuation_contract.json",
-            "as_of": "2026-08-31",
+            "ref": "ASML/research/falsifier_specs.json",
+            "as_of": "2026-12-18T17:56:49Z",
             "claim_type": "inference"
           },
           "status": "open"
@@ -20975,7 +20975,7 @@
       ],
       "freshness": {
         "status": "stale",
-        "as_of": "2026-12-31",
+        "as_of": "2027-01-01",
         "dates": {
           "model_as_of": "2026-08-31",
           "latest_fact_as_of": "2025-12-31",
@@ -20988,9 +20988,9 @@
           "share_basis_as_of": null
         },
         "age_days": {
-          "model_as_of": 122,
-          "latest_fact_as_of": 365,
-          "price_as_of": 77
+          "model_as_of": 123,
+          "latest_fact_as_of": 366,
+          "price_as_of": 78
         },
         "review_threshold_days": {
           "model_as_of": 365,
@@ -20998,210 +20998,18 @@
           "price_as_of": 7
         },
         "warnings": [
-          "price_as_of is 77 days old (review threshold 7)"
+          "price_as_of is 78 days old (review threshold 7)"
         ],
         "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
       },
       "reported_after_model": [],
       "canonical_base_irr_pct": null,
       "operating_conflicts": [],
-      "proposal_id": "tci-c8e807d257967ee67f88",
+      "proposal_id": "tci-a0ad28bd2e1076055d01",
       "proposal_status": "pending_human_review"
     }
   },
   "pending_events": [
-    {
-      "ticker": "TPL",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "7ce103f63ada06f55fa6e1d0fda5715cfd57143e46958233ff76b3d44b5c627a",
-      "after": "780d07fe3689e1819b4c5cd0c9b9eda05bc0346cebf4419971da59e1805e535d",
-      "as_of": "2026-12-19",
-      "claim_type": "inference",
-      "source": {
-        "ref": "TPL/research/valuation_contract.json",
-        "as_of": "2026-07-15",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "97124384384135810954d8ca"
-    },
-    {
-      "ticker": "DRR.AX",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "eada47edff260dead8dbf6df313fea7357fc60f7088477dd5d60fce12967957c",
-      "after": "3a0de143bed2d3efcbe18aff15db2088bfe4f5266dbb55591b351fef49df0798",
-      "as_of": "2026-12-19",
-      "claim_type": "inference",
-      "source": {
-        "ref": "DRR.AX/research/valuation_contract.json",
-        "as_of": "2026-06-02",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "104223d355f817fe36bce826"
-    },
-    {
-      "ticker": "AMZN",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "b735be6c63915d2e8f9d52522db4630a80681d2cf6d5d6ef4854d03d7662908a",
-      "after": "c30d2ebd83705b22124373f9287fe79f8420cc83bad55a299a83f0734d69206c",
-      "as_of": "2026-12-19",
-      "claim_type": "inference",
-      "source": {
-        "ref": "AMZN/research/valuation_contract.json",
-        "as_of": "2026-07-28",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "f51af22494b7793e7803cb13"
-    },
-    {
-      "ticker": "COST",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "4a3f65987965d287b67a1c939bfb1e112bff0d6c9f3565ef3ec48e9309e1d875",
-      "after": "cc52cb05110b01a47e1cc7feb2399b2f42300cd8e7986bcfe1dc67ec0ee5c8b7",
-      "as_of": "2026-12-19",
-      "claim_type": "inference",
-      "source": {
-        "ref": "COST/research/valuation_contract.json",
-        "as_of": "2026-07-20",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "76da009d8df99d08c473833b"
-    },
-    {
-      "ticker": "CPRT",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "56c980c267d22a48766cdf970e0fe51f4bb0c6101ad87829c482ad7a2d7d7fc6",
-      "after": "0b0a26eeada0ffd6e32a62650712c41c2d96fc413f2a213f22ec5dd2f6e1b001",
-      "as_of": "2026-12-19",
-      "claim_type": "inference",
-      "source": {
-        "ref": "CPRT/research/valuation_contract.json",
-        "as_of": "2026-11-16",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "7a1995801b0b2e86eabd0908"
-    },
-    {
-      "ticker": "V",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "0667d6adc6d40543fa3d6cbd3e065189a306c1235cec3d16fc8e3d24db79ae54",
-      "after": "1280c097962e436c4b7ea24d864c68c05c36343a21795bee250aa040b864e956",
-      "as_of": "2026-12-23",
-      "claim_type": "inference",
-      "source": {
-        "ref": "V/research/valuation_contract.json",
-        "as_of": "2026-11-09",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "010f3ad5aaff938f1272870a"
-    },
-    {
-      "ticker": "CME",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "8ba32ba9ecf6b7570340dd5adfc164974dc0f4bdfbdf8168052b6804c864d332",
-      "after": "2cb94456d34eb6d3dd23491949719cb5aea381dd832322499254a98d94949d84",
-      "as_of": "2026-12-23",
-      "claim_type": "inference",
-      "source": {
-        "ref": "CME/research/valuation_contract.json",
-        "as_of": "2026-06-03",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "db2386b7160756e3cc4e42b1"
-    },
-    {
-      "ticker": "ICE",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "42ec18e8eb8b931e98ada772f3fe4bebbfff55b234a9b1227de85e096ec2ef51",
-      "after": "91185126e7dc95871d72acfb720bb07089f930df68af4985571145d8f4841699",
-      "as_of": "2026-12-23",
-      "claim_type": "inference",
-      "source": {
-        "ref": "ICE/research/valuation_contract.json",
-        "as_of": "2026-07-20",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "a266e03657184fd8a8330c5d"
-    },
-    {
-      "ticker": "CBOE",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "573d34f931a4d40814309b3cb1d8ddcfd52dd74e4b8e2a711d8edde7dffb181c",
-      "after": "5b39f1347c70b4134789fd76250407232cfcdbb6c0e1e76abf79e0a797b75a0b",
-      "as_of": "2026-12-23",
-      "claim_type": "inference",
-      "source": {
-        "ref": "CBOE/research/valuation_contract.json",
-        "as_of": "2026-06-03",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "e2c76a5a21ebc66c696954b7"
-    },
-    {
-      "ticker": "MIAX",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "dd3ab13af890f28ba2bcbf470d1b56e93c7c4813f3a570e8bc0365bb3f775985",
-      "after": "d8f40d146da863e20984a2ba9252ee46116c0809491cb2215ed0551974531f57",
-      "as_of": "2026-12-23",
-      "claim_type": "inference",
-      "source": {
-        "ref": "MIAX/research/valuation_contract.json",
-        "as_of": "2026-06-03",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "f2efb5e902424fbf96dbdcbb"
-    },
-    {
-      "ticker": "8697.T",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "d1dad4f815c1e098f71fda1abbba583325f23a2d20e6f9cf31ba0830da1f2765",
-      "after": "b7ec2dd9c66212c60c728691f6d0e47bd457e55e0fba604cb9d7f6a71e45b56c",
-      "as_of": "2026-12-23",
-      "claim_type": "inference",
-      "source": {
-        "ref": "8697.T/research/valuation_contract.json",
-        "as_of": "2026-08-04",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "cadb6c33fb27860b78c7df41"
-    },
-    {
-      "ticker": "TOI.V",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "a67427f49faa948af7bd81e8dcd2a9b60807c364b2cf466ff7e3b05475ebb42b",
-      "after": "104133398b5f317402e70625d7567cd9dbf7e8477b52d3c18a3210141c671fed",
-      "as_of": "2026-12-23",
-      "claim_type": "inference",
-      "source": {
-        "ref": "TOI.V/research/valuation_contract.json",
-        "as_of": "2026-12-22",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "77043d0d16875077264b8b4c"
-    },
     {
       "ticker": "LIFCO.ST",
       "lane": "what_missing",
@@ -23729,16 +23537,14 @@
       },
       "details": null,
       "event_id": "c18ada652da9124e5f1ba86f"
-    }
-  ],
-  "events_this_run": [
+    },
     {
       "ticker": "V",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "cf43d428f283a6248de8ad0c08b053f78d270089b4343a3f384fc90eac929a25",
-      "after": "5b9b0445796947ea9b895ce1ed9525a02d73a5375dd9d9ede81ea2837ca194a0",
-      "as_of": "2026-12-31",
+      "before": "5b9b0445796947ea9b895ce1ed9525a02d73a5375dd9d9ede81ea2837ca194a0",
+      "after": "22dc5e5b8f207bf3de31d89428c26a3a109f01c196e02b1fbfb9a4323efada19",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "V/research/valuation_contract.json",
@@ -23746,15 +23552,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "6af4860939d345470cec8d51"
+      "event_id": "239dd0cee79308c4320e217f"
     },
     {
       "ticker": "AXP",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "555d256d7edd61a128881708c3fcd4d15351cedba6098c7ed8ce16a4b2ba92f9",
-      "after": "97211373fc7eccdaf44804cde8eef01c37217e86aa3b48b14ab3db3cf91f0f49",
-      "as_of": "2026-12-31",
+      "before": "97211373fc7eccdaf44804cde8eef01c37217e86aa3b48b14ab3db3cf91f0f49",
+      "after": "2d1b1524d4d280ae6311711e31430246d5e969378364cb30acdd58502031acc3",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "AXP/research/valuation_contract.json",
@@ -23762,15 +23568,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "9a729a7d163431c3f3136e9e"
+      "event_id": "b8b45d18223208be79fc9a8d"
     },
     {
       "ticker": "MCO",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "a4fc693bca9b986c04af3b70e707d957b775b7afa241c8481d44fa600ce96b10",
-      "after": "6b75e1626796f12fda5b407f775b9de16727f3f1733066efea97d115a2b26b6b",
-      "as_of": "2026-12-31",
+      "before": "6b75e1626796f12fda5b407f775b9de16727f3f1733066efea97d115a2b26b6b",
+      "after": "627952e85bc4d997554e41961fc5b141c84e09ae81973df78041de3eb5df9a28",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "MCO/research/valuation_contract.json",
@@ -23778,15 +23584,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "102d121f9aae8445ce42b6f2"
+      "event_id": "f5951e80a80a8881ac7aa3d5"
     },
     {
       "ticker": "SPGI",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "fb8d926b35cdf075847c7a487bcdd4803fc1d4d9df46f28077219989827ecefb",
-      "after": "0720c695666009755ec8334f7246dd599345bbee5b415ec9aa11683abf0e4900",
-      "as_of": "2026-12-31",
+      "before": "0720c695666009755ec8334f7246dd599345bbee5b415ec9aa11683abf0e4900",
+      "after": "aa1fad019e0c151a671732949ed73ee94b381f6516d735ac052fbd6e4ce78f0a",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "SPGI/research/valuation_contract.json",
@@ -23794,15 +23600,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "4d5532d89456fe40cbcc9500"
+      "event_id": "7ea9c3555aa0124903f55877"
     },
     {
       "ticker": "MSCI",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "23e37d61a6bd95fb234126b0207997d02feb0f6deaee98cb55eda4b6aef4db14",
-      "after": "b4d3ec9bef008aebdf1dd2d13c69503e00aaa16dcba25f12225dcc4037adfcb2",
-      "as_of": "2026-12-31",
+      "before": "b4d3ec9bef008aebdf1dd2d13c69503e00aaa16dcba25f12225dcc4037adfcb2",
+      "after": "ea415f18cda231e4620e38a95068addd3e91cb822dfc6d642de1d438776ff135",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "MSCI/research/valuation_contract.json",
@@ -23810,15 +23616,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "e485892f12959b78636bda45"
+      "event_id": "3f67c6335c82aff226a095b1"
     },
     {
       "ticker": "CME",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "f8b57a2bafc185a3c6666f240f20a56eef2d1de2cbdbcbf9d0b2f76fb36d3bae",
-      "after": "c0d78783140a9968a728f0994f4c98f332f95f3946e18b1b8c72b215a3391872",
-      "as_of": "2026-12-31",
+      "before": "c0d78783140a9968a728f0994f4c98f332f95f3946e18b1b8c72b215a3391872",
+      "after": "68fbcf6b6f3aa1bab856f453bf71c3dbdc94b7d5fca981383ef4701197298ebd",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "CME/research/valuation_contract.json",
@@ -23826,15 +23632,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "b1d706840c1cfa61e78d38b5"
+      "event_id": "8d3ff707813f87f9e58b2231"
     },
     {
       "ticker": "ICE",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "e8f70cb7410e10bad72a6d12738d0dad99f53ae62b28979720cf69fcbba6b383",
-      "after": "a8f8e63641527b856c721989b2cfc93ec4d70014d7d759d2c652e73011bcf03d",
-      "as_of": "2026-12-31",
+      "before": "a8f8e63641527b856c721989b2cfc93ec4d70014d7d759d2c652e73011bcf03d",
+      "after": "cf539d646dfb600717b8ce34ffb14ea2577ff695e24290a88fccce80ef05becf",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "ICE/research/valuation_contract.json",
@@ -23842,15 +23648,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "2dbdf301bf0a15292cf43ae3"
+      "event_id": "6dc42f56800956fe7b6cc8ae"
     },
     {
       "ticker": "CBOE",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "c4729911178a076a9a7c4b74b8b5fd196d23981454f6fc9aa1bcaea5a90cafe9",
-      "after": "aae382e689da5926591e6284a122d163cef06185f7dd1e5c9e957386237ba838",
-      "as_of": "2026-12-31",
+      "before": "aae382e689da5926591e6284a122d163cef06185f7dd1e5c9e957386237ba838",
+      "after": "f7cff7aa2635bc5788b9d7eb66919eb167e6fbb9599814b4360211417dd92804",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "CBOE/research/valuation_contract.json",
@@ -23858,15 +23664,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "21a59727facdd7cc57b39580"
+      "event_id": "e5ec41d36f4916657b975535"
     },
     {
       "ticker": "MIAX",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "564a483a20a2e4afd37d146f0bcc201f9facafe1a956e70920bd9c1522c55d77",
-      "after": "d8c74e182f80d861e1dee777393b9074122c591e1db115eab6b07d9ff45ac2d8",
-      "as_of": "2026-12-31",
+      "before": "d8c74e182f80d861e1dee777393b9074122c591e1db115eab6b07d9ff45ac2d8",
+      "after": "743916ff7e5fddcb317b7c6518d65c624a31282dc6f0f2a8dde07414186b4bff",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "MIAX/research/valuation_contract.json",
@@ -23874,15 +23680,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "668e76eb8ada41a5e8c24595"
+      "event_id": "52282b859abb98662ae50fdd"
     },
     {
       "ticker": "8697.T",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "a10b11b6f1db8fdc171955414eef0b40e7cefd386650f3c83a6c1182847886e0",
-      "after": "4e754f2d29c28da3e010ce2ddc0d0d737378220694f2fe23dd30bed751b5abfa",
-      "as_of": "2026-12-31",
+      "before": "4e754f2d29c28da3e010ce2ddc0d0d737378220694f2fe23dd30bed751b5abfa",
+      "after": "09ffe323a8eebb140db59385a80d91e4c85b7180858deb6b5addbf5c4b44da0d",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "8697.T/research/valuation_contract.json",
@@ -23890,15 +23696,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "d7c6450d3d1b79eb82e15bfb"
+      "event_id": "4704fb47087b8d32d00fe2f8"
     },
     {
       "ticker": "CSU",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "da1f56cb836156214511a39e223a9d9112f47cf88613da98fb83a96884b309ce",
-      "after": "cd8b0aa8fa3b4f55d0fbc125285ef41843193b7a37b299d42c9d48986a0ca8bf",
-      "as_of": "2026-12-31",
+      "before": "cd8b0aa8fa3b4f55d0fbc125285ef41843193b7a37b299d42c9d48986a0ca8bf",
+      "after": "4fed01d47b0ed38ecc96e57ecc0270da9f1317ad3e3753246c07709651f185a9",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "CSU/research/valuation_contract.json",
@@ -23906,47 +23712,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "da92f945cd4fea8bbefab1e3"
-    },
-    {
-      "ticker": "TOI.V",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "7c6075cd317ea8d7ad9afdd38e578303c6f17b5db342fb09a034bd6ee6ab570e",
-      "after": "2f01b7425edd6390d27c3ee50e2ebe74197dd397a4a804342a540e3170871baa",
-      "as_of": "2026-12-31",
-      "claim_type": "inference",
-      "source": {
-        "ref": "TOI.V/research/valuation_contract.json",
-        "as_of": "2026-12-31",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "889197bff6259c55bfa86bf6"
-    },
-    {
-      "ticker": "LIFCO.ST",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "30438e97b206788ba4494128c5f2dc074181848da1a99e9d9ebdc79ae907cd56",
-      "after": "f3a0369de5a83eb712f321cd20d17fa38b417c6ee4a98dd2f9327eb5425de136",
-      "as_of": "2026-12-31",
-      "claim_type": "inference",
-      "source": {
-        "ref": "LIFCO.ST/research/valuation_contract.json",
-        "as_of": "2026-12-31",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "c6d83d37afd5a0829aec138a"
+      "event_id": "86c7037524d55459b538adbb"
     },
     {
       "ticker": "TEQ.ST",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "a644d76c68db8c8ef1190812e299172acad95278777b9741440ffde200db7c8c",
-      "after": "2633310b81e5e34701c0db3855a7b22c9b6a0b40ad59b6ec0e94f0ddc1077ea3",
-      "as_of": "2026-12-31",
+      "before": "2633310b81e5e34701c0db3855a7b22c9b6a0b40ad59b6ec0e94f0ddc1077ea3",
+      "after": "7783ee2e8287fc2cf03f672f949f80ab34a5cbe4994e775c4b76f43792a4c578",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "TEQ.ST/research/valuation_contract.json",
@@ -23954,47 +23728,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "4461d169779cf0eeb919e8af"
-    },
-    {
-      "ticker": "HEI",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "536526531977eb6562f0d76a57afd90b73ffa0831e9ab9114ebba3b9b10037da",
-      "after": "5b9624825ec694c86da8db88005ce8aaaa4143a08ed7c9e73e971eded7d4bd17",
-      "as_of": "2026-12-31",
-      "claim_type": "inference",
-      "source": {
-        "ref": "HEI/research/valuation_contract.json",
-        "as_of": "2026-12-31",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "3d7e750ff930bd76594eb2be"
-    },
-    {
-      "ticker": "MKL",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "6fc3d08312f76009d076aed6fe8e0d7352f219c51f9ff220aa35138a1bb4be56",
-      "after": "0796f9e5d86eb25b735cad65fbe855f936287d7a79fc7c50240f5e2297efda20",
-      "as_of": "2026-12-31",
-      "claim_type": "inference",
-      "source": {
-        "ref": "MKL/research/valuation_contract.json",
-        "as_of": "2026-12-31",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "026f2d42f71bc59b4914c8ca"
+      "event_id": "037c3838cdee38dc9114b194"
     },
     {
       "ticker": "FRMO",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "4494d39d658f08e1c65ca5988bb58d6b544d39b02dfdae91748cfd5fb4adfb95",
-      "after": "3bcb4382bd0ae10bf3c8286ead093ed41ba10e0e8dc17cffa09702edf11efb41",
-      "as_of": "2026-12-31",
+      "before": "3bcb4382bd0ae10bf3c8286ead093ed41ba10e0e8dc17cffa09702edf11efb41",
+      "after": "2e238b8e3b6fd3782bf065b145796e35bcb346b5298779e9458cdc8a0281d213",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "FRMO/research/valuation_contract.json",
@@ -24002,15 +23744,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "9c493593edb21f01bda27117"
+      "event_id": "3fd163be8efdecfc5ce7380a"
     },
     {
       "ticker": "FNV",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "d16e3be496c5061e81024dabc0257f60aeeccf8840b7d37f14d93c8f71f67894",
-      "after": "ba30c8eecf102e337eedaa458fbec8b448fcea1ac2848c6f97b3e0328ebfd759",
-      "as_of": "2026-12-31",
+      "before": "ba30c8eecf102e337eedaa458fbec8b448fcea1ac2848c6f97b3e0328ebfd759",
+      "after": "52c1a4a84bdff29a66df3f167897b36d330c1945b8bb8c39ff6b9d5bf3c22e9c",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "FNV/research/valuation_contract.json",
@@ -24018,15 +23760,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "4397fb25701df1b21cec280c"
+      "event_id": "a7530376b4dd66f2200a521f"
     },
     {
       "ticker": "WPM",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "6521cf2de029ee79de31f0321ca4387a3aee74c6ef16e401c8c9e21b047f7462",
-      "after": "4110f6e0e21339d4fe9a11e9bd6d055cf63cb1a01b3f075dd30298e5880ca8ef",
-      "as_of": "2026-12-31",
+      "before": "4110f6e0e21339d4fe9a11e9bd6d055cf63cb1a01b3f075dd30298e5880ca8ef",
+      "after": "5267a5340a14323478eccf1a11da004d38f67dc69853c57866b2a862d8457389",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "WPM/research/valuation_contract.json",
@@ -24034,15 +23776,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "b895e9b338d516491cacc2af"
+      "event_id": "32804be7e9943878db2a5e21"
     },
     {
       "ticker": "RGLD",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "fb08bc86f8f9b187aae42ebbfba1dde60750ce9b6aa511c2df90979c3c117b37",
-      "after": "ae1bf265d845241e2971a87e9ced6e330011172766fe88c317ea16fc63cf6170",
-      "as_of": "2026-12-31",
+      "before": "ae1bf265d845241e2971a87e9ced6e330011172766fe88c317ea16fc63cf6170",
+      "after": "5b9af7c58a7ef296ba1cfd4a49748619d6dd0cf4d5bb437b9b9cb854a6796709",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "RGLD/research/valuation_contract.json",
@@ -24050,15 +23792,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "4a65b28450bddfc0fd1e311b"
+      "event_id": "76bff99e64aefedefcc6de41"
     },
     {
       "ticker": "TPL",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "6a44a2e0f8875d789f558945bebf4bb194e9955993d9043c8e6f00d8519a1044",
-      "after": "4dff0c94caaef79f9b5cb40f82e25c84dbe24fd31831bd8452c57a29c757420c",
-      "as_of": "2026-12-31",
+      "before": "4dff0c94caaef79f9b5cb40f82e25c84dbe24fd31831bd8452c57a29c757420c",
+      "after": "8a74591ced269142d6f80dee5b81302045b1f8fe454eb331722747b49a0d773a",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "TPL/research/valuation_contract.json",
@@ -24066,15 +23808,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "31f8d1a9532c48a1784324eb"
+      "event_id": "c3be5278c8e929895188af0c"
     },
     {
       "ticker": "PSK.TO",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "2bcf68a0f279512dc5d84db099bed0d210c3b150ed0c4912cd85f220d848bb89",
-      "after": "c379972b4a3ae286a2a7a3d799ba89dc7fc3d7a3c73d80638bd82444293a42c9",
-      "as_of": "2026-12-31",
+      "before": "c379972b4a3ae286a2a7a3d799ba89dc7fc3d7a3c73d80638bd82444293a42c9",
+      "after": "dbcf89981b4cb3150e9a3f0b64aff73d9fc4cb07f4a23cae352ffaa852a6f0b8",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "PSK.TO/research/valuation_contract.json",
@@ -24082,15 +23824,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "8db96f08cc7ab790ee556cd1"
+      "event_id": "7bf8a3968ad3b4da1b9d5bdb"
     },
     {
       "ticker": "DRR.AX",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "868310abb49bd33adeb6929a3c16ff74bee98dfb48e30c223ab33f7eac5ff731",
-      "after": "e6163da075fa7531165db64df26468b9ad102285d0584c4214310f1a7948b872",
-      "as_of": "2026-12-31",
+      "before": "e6163da075fa7531165db64df26468b9ad102285d0584c4214310f1a7948b872",
+      "after": "f9e8a4cdda8d3a2c8744e724ca07b9c3b94c63e45a752c82355bf1b28c04701e",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "DRR.AX/research/valuation_contract.json",
@@ -24098,79 +23840,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "4bde8b524fedb739305aea7f"
-    },
-    {
-      "ticker": "CP",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "bf46faeabd06820413c71e0c92d569157f6fea72deedd47cd707610e0d5eb993",
-      "after": "57ee7ad72c3e8edd2949c1f00736003131793a6ce015719f937443065cee2805",
-      "as_of": "2026-12-31",
-      "claim_type": "inference",
-      "source": {
-        "ref": "CP/research/valuation_contract.json",
-        "as_of": "2026-12-31",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "581c97a9b1a25a4fa38a4a63"
-    },
-    {
-      "ticker": "FER",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "f784668600fbcb7148dbc104970c883b24b0a456fb2ebb76c1a7e7f30e190d98",
-      "after": "f383c9ffc78d3a9805c0e517b8e853f69b591f3cc6d09854686f34f564602a0d",
-      "as_of": "2026-12-31",
-      "claim_type": "inference",
-      "source": {
-        "ref": "FER/research/valuation_contract.json",
-        "as_of": "2026-12-31",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "012df5a93858f400f43f4d3e"
-    },
-    {
-      "ticker": "AENA.MC",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "36666f896571bad96889c6e6af54d24086362edcf25d699587f6b66ca1164aac",
-      "after": "e6b8930db473c71b3821b379095d582acb2533599f4323e36dc2f0f59c6984ad",
-      "as_of": "2026-12-31",
-      "claim_type": "inference",
-      "source": {
-        "ref": "AENA.MC/research/valuation_contract.json",
-        "as_of": "2026-12-31",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "b315699ac3cd8ef0b1ec08d8"
-    },
-    {
-      "ticker": "WCN",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "86c22b70af2e8623903f4ccef10524ef3f39f85cb2089b0517b0b4e793e69b8e",
-      "after": "ec1c4a97b05d7ef3e6454eec020e19a5f750661fdf79ff6cbe0eba7fd66d635b",
-      "as_of": "2026-12-31",
-      "claim_type": "inference",
-      "source": {
-        "ref": "WCN/research/valuation_contract.json",
-        "as_of": "2026-12-31",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "26a76b8aac753ad70d29e167"
+      "event_id": "b1005dd9e87eb2561bc756c0"
     },
     {
       "ticker": "GOOGL",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "f6b90454f2089fbf566d48822f65463e750da4ef1a2284c4eec088321a0183c3",
-      "after": "cf6272b64c749655dc81df85af36b090637fd399b5e8c8489f2c178fbf712dcb",
-      "as_of": "2026-12-31",
+      "before": "cf6272b64c749655dc81df85af36b090637fd399b5e8c8489f2c178fbf712dcb",
+      "after": "2af3c5233a96853618107f9ee85284352ffcaccede77bab6fa11835fd8c672d7",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "GOOGL/research/valuation_contract.json",
@@ -24178,15 +23856,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "a68df97c4e2347eafe3a7fd7"
+      "event_id": "e75cdfe8a9cf8f94b5c31ab0"
     },
     {
       "ticker": "AMZN",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "269d19eae3cfee9154438a82ee97c090a75305b94a211c0f1c785c66501baeb1",
-      "after": "f59b35021cac4af1bbadabcdabc0abef685b765421a85bafa066331e8e3ee9c3",
-      "as_of": "2026-12-31",
+      "before": "f59b35021cac4af1bbadabcdabc0abef685b765421a85bafa066331e8e3ee9c3",
+      "after": "1bd662ba21e451b497cda51255ea78eb865248a23ce187bd8cf0c24b82174045",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "AMZN/research/valuation_contract.json",
@@ -24194,15 +23872,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "57da4bfa9d20ea5f5c58f8e2"
+      "event_id": "c60945691e24c3db5a80fe69"
     },
     {
       "ticker": "ASML",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "83e6b3f23c1a22271cb69f20dfa961d9a0ccb02baa2a79e79aeed930bb6c67ec",
-      "after": "57da430b3be87fa7087a89a6d75a6e0af0707519c4c8249d23fd3f26bd38fbcd",
-      "as_of": "2026-12-31",
+      "before": "57da430b3be87fa7087a89a6d75a6e0af0707519c4c8249d23fd3f26bd38fbcd",
+      "after": "8f727747486b0305c7e25b2fecb8e8b10d0c8957d649f2499c3ceac31cb72d84",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "ASML/research/valuation_contract.json",
@@ -24210,47 +23888,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "983836092df72626e4117482"
-    },
-    {
-      "ticker": "RMS.PA",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "a58d17f5a764e4b56eb959fb787c9949346afd147ee18724d28bbd40c9e0218e",
-      "after": "cb4779fd42efb265f9541d439d0c773606d47aa86bf0e63ef5867a29c5c79a5a",
-      "as_of": "2026-12-31",
-      "claim_type": "inference",
-      "source": {
-        "ref": "RMS.PA/research/valuation_contract.json",
-        "as_of": "2026-12-31",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "d862eeed9118977ed9ebd863"
-    },
-    {
-      "ticker": "RACE",
-      "lane": "what_missing",
-      "condition": "what_missing",
-      "before": "bec6a55afb5a172f8660a02bb6211810892b7322337c1d98d82882c001949fc0",
-      "after": "0b00f0d72e3b6cc1fb84ab89517d8b18bcb45e14fd66cf7fc38eccbbe59ce26f",
-      "as_of": "2026-12-31",
-      "claim_type": "inference",
-      "source": {
-        "ref": "RACE/research/valuation_contract.json",
-        "as_of": "2026-12-31",
-        "claim_type": "inference"
-      },
-      "details": null,
-      "event_id": "d358de3093b56365ee2cfd2e"
+      "event_id": "8cd4c1e4c31ffdf28d74047e"
     },
     {
       "ticker": "COST",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "e172dbe31951ff1f90123d0d4672b64e6305540fed340e305c42464341aff94b",
-      "after": "c7cdd2828bd829847e1b6387ad5a8a8f2670bebc3f565d4fa3f9a8b60d33e659",
-      "as_of": "2026-12-31",
+      "before": "c7cdd2828bd829847e1b6387ad5a8a8f2670bebc3f565d4fa3f9a8b60d33e659",
+      "after": "480ccb4b91dca085a8649d659f5b7321e4c998d6386f1ee63a46c433309e9853",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "COST/research/valuation_contract.json",
@@ -24258,15 +23904,15 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "c8a672657a9e5f8bab30df68"
+      "event_id": "4b03070775d9251b1910fdc8"
     },
     {
       "ticker": "CPRT",
       "lane": "what_missing",
       "condition": "what_missing",
-      "before": "77d9338e59f80ff2fb6543a799902328efe66c77f400d57713a0acbfa01e5a92",
-      "after": "b11aaf4b64fe2016838c65d13269a3938cd251b5103ae527663336c0b7f3ac6b",
-      "as_of": "2026-12-31",
+      "before": "b11aaf4b64fe2016838c65d13269a3938cd251b5103ae527663336c0b7f3ac6b",
+      "after": "e9b7d902367e52a048670f44094f11b8f5d51a2a9a700d6a05de2751df9130f3",
+      "as_of": "2027-01-01",
       "claim_type": "inference",
       "source": {
         "ref": "CPRT/research/valuation_contract.json",
@@ -24274,7 +23920,393 @@
         "claim_type": "inference"
       },
       "details": null,
-      "event_id": "c18ada652da9124e5f1ba86f"
+      "event_id": "4314ef68fecec73c9ff85679"
+    }
+  ],
+  "events_this_run": [
+    {
+      "ticker": "V",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "5b9b0445796947ea9b895ce1ed9525a02d73a5375dd9d9ede81ea2837ca194a0",
+      "after": "22dc5e5b8f207bf3de31d89428c26a3a109f01c196e02b1fbfb9a4323efada19",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "V/research/valuation_contract.json",
+        "as_of": "2026-11-09",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "239dd0cee79308c4320e217f"
+    },
+    {
+      "ticker": "AXP",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "97211373fc7eccdaf44804cde8eef01c37217e86aa3b48b14ab3db3cf91f0f49",
+      "after": "2d1b1524d4d280ae6311711e31430246d5e969378364cb30acdd58502031acc3",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "AXP/research/valuation_contract.json",
+        "as_of": "2026-08-31",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "b8b45d18223208be79fc9a8d"
+    },
+    {
+      "ticker": "MCO",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "6b75e1626796f12fda5b407f775b9de16727f3f1733066efea97d115a2b26b6b",
+      "after": "627952e85bc4d997554e41961fc5b141c84e09ae81973df78041de3eb5df9a28",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "MCO/research/valuation_contract.json",
+        "as_of": "2026-07-20",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "f5951e80a80a8881ac7aa3d5"
+    },
+    {
+      "ticker": "SPGI",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "0720c695666009755ec8334f7246dd599345bbee5b415ec9aa11683abf0e4900",
+      "after": "aa1fad019e0c151a671732949ed73ee94b381f6516d735ac052fbd6e4ce78f0a",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "SPGI/research/valuation_contract.json",
+        "as_of": "2026-07-20",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "7ea9c3555aa0124903f55877"
+    },
+    {
+      "ticker": "MSCI",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "b4d3ec9bef008aebdf1dd2d13c69503e00aaa16dcba25f12225dcc4037adfcb2",
+      "after": "ea415f18cda231e4620e38a95068addd3e91cb822dfc6d642de1d438776ff135",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "MSCI/research/valuation_contract.json",
+        "as_of": "2026-07-20",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "3f67c6335c82aff226a095b1"
+    },
+    {
+      "ticker": "CME",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "c0d78783140a9968a728f0994f4c98f332f95f3946e18b1b8c72b215a3391872",
+      "after": "68fbcf6b6f3aa1bab856f453bf71c3dbdc94b7d5fca981383ef4701197298ebd",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "CME/research/valuation_contract.json",
+        "as_of": "2026-06-03",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "8d3ff707813f87f9e58b2231"
+    },
+    {
+      "ticker": "ICE",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "a8f8e63641527b856c721989b2cfc93ec4d70014d7d759d2c652e73011bcf03d",
+      "after": "cf539d646dfb600717b8ce34ffb14ea2577ff695e24290a88fccce80ef05becf",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "ICE/research/valuation_contract.json",
+        "as_of": "2026-07-20",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "6dc42f56800956fe7b6cc8ae"
+    },
+    {
+      "ticker": "CBOE",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "aae382e689da5926591e6284a122d163cef06185f7dd1e5c9e957386237ba838",
+      "after": "f7cff7aa2635bc5788b9d7eb66919eb167e6fbb9599814b4360211417dd92804",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "CBOE/research/valuation_contract.json",
+        "as_of": "2026-06-03",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "e5ec41d36f4916657b975535"
+    },
+    {
+      "ticker": "MIAX",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "d8c74e182f80d861e1dee777393b9074122c591e1db115eab6b07d9ff45ac2d8",
+      "after": "743916ff7e5fddcb317b7c6518d65c624a31282dc6f0f2a8dde07414186b4bff",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "MIAX/research/valuation_contract.json",
+        "as_of": "2026-06-03",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "52282b859abb98662ae50fdd"
+    },
+    {
+      "ticker": "8697.T",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "4e754f2d29c28da3e010ce2ddc0d0d737378220694f2fe23dd30bed751b5abfa",
+      "after": "09ffe323a8eebb140db59385a80d91e4c85b7180858deb6b5addbf5c4b44da0d",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "8697.T/research/valuation_contract.json",
+        "as_of": "2026-08-04",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "4704fb47087b8d32d00fe2f8"
+    },
+    {
+      "ticker": "CSU",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "cd8b0aa8fa3b4f55d0fbc125285ef41843193b7a37b299d42c9d48986a0ca8bf",
+      "after": "4fed01d47b0ed38ecc96e57ecc0270da9f1317ad3e3753246c07709651f185a9",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "CSU/research/valuation_contract.json",
+        "as_of": "2026-07-21",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "86c7037524d55459b538adbb"
+    },
+    {
+      "ticker": "TEQ.ST",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "2633310b81e5e34701c0db3855a7b22c9b6a0b40ad59b6ec0e94f0ddc1077ea3",
+      "after": "7783ee2e8287fc2cf03f672f949f80ab34a5cbe4994e775c4b76f43792a4c578",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "TEQ.ST/research/valuation_contract.json",
+        "as_of": "2026-08-31",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "037c3838cdee38dc9114b194"
+    },
+    {
+      "ticker": "FRMO",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "3bcb4382bd0ae10bf3c8286ead093ed41ba10e0e8dc17cffa09702edf11efb41",
+      "after": "2e238b8e3b6fd3782bf065b145796e35bcb346b5298779e9458cdc8a0281d213",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "FRMO/research/valuation_contract.json",
+        "as_of": "2026-07-21",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "3fd163be8efdecfc5ce7380a"
+    },
+    {
+      "ticker": "FNV",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "ba30c8eecf102e337eedaa458fbec8b448fcea1ac2848c6f97b3e0328ebfd759",
+      "after": "52c1a4a84bdff29a66df3f167897b36d330c1945b8bb8c39ff6b9d5bf3c22e9c",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "FNV/research/valuation_contract.json",
+        "as_of": "2026-07-23",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "a7530376b4dd66f2200a521f"
+    },
+    {
+      "ticker": "WPM",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "4110f6e0e21339d4fe9a11e9bd6d055cf63cb1a01b3f075dd30298e5880ca8ef",
+      "after": "5267a5340a14323478eccf1a11da004d38f67dc69853c57866b2a862d8457389",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "WPM/research/valuation_contract.json",
+        "as_of": "2026-06-08",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "32804be7e9943878db2a5e21"
+    },
+    {
+      "ticker": "RGLD",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "ae1bf265d845241e2971a87e9ced6e330011172766fe88c317ea16fc63cf6170",
+      "after": "5b9af7c58a7ef296ba1cfd4a49748619d6dd0cf4d5bb437b9b9cb854a6796709",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "RGLD/research/valuation_contract.json",
+        "as_of": "2026-07-21",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "76bff99e64aefedefcc6de41"
+    },
+    {
+      "ticker": "TPL",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "4dff0c94caaef79f9b5cb40f82e25c84dbe24fd31831bd8452c57a29c757420c",
+      "after": "8a74591ced269142d6f80dee5b81302045b1f8fe454eb331722747b49a0d773a",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "TPL/research/valuation_contract.json",
+        "as_of": "2026-07-15",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "c3be5278c8e929895188af0c"
+    },
+    {
+      "ticker": "PSK.TO",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "c379972b4a3ae286a2a7a3d799ba89dc7fc3d7a3c73d80638bd82444293a42c9",
+      "after": "dbcf89981b4cb3150e9a3f0b64aff73d9fc4cb07f4a23cae352ffaa852a6f0b8",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "PSK.TO/research/valuation_contract.json",
+        "as_of": "2026-07-21",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "7bf8a3968ad3b4da1b9d5bdb"
+    },
+    {
+      "ticker": "DRR.AX",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "e6163da075fa7531165db64df26468b9ad102285d0584c4214310f1a7948b872",
+      "after": "f9e8a4cdda8d3a2c8744e724ca07b9c3b94c63e45a752c82355bf1b28c04701e",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "DRR.AX/research/valuation_contract.json",
+        "as_of": "2026-06-02",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "b1005dd9e87eb2561bc756c0"
+    },
+    {
+      "ticker": "GOOGL",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "cf6272b64c749655dc81df85af36b090637fd399b5e8c8489f2c178fbf712dcb",
+      "after": "2af3c5233a96853618107f9ee85284352ffcaccede77bab6fa11835fd8c672d7",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "GOOGL/research/valuation_contract.json",
+        "as_of": "2026-07-24",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "e75cdfe8a9cf8f94b5c31ab0"
+    },
+    {
+      "ticker": "AMZN",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "f59b35021cac4af1bbadabcdabc0abef685b765421a85bafa066331e8e3ee9c3",
+      "after": "1bd662ba21e451b497cda51255ea78eb865248a23ce187bd8cf0c24b82174045",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "AMZN/research/valuation_contract.json",
+        "as_of": "2026-07-28",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "c60945691e24c3db5a80fe69"
+    },
+    {
+      "ticker": "ASML",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "57da430b3be87fa7087a89a6d75a6e0af0707519c4c8249d23fd3f26bd38fbcd",
+      "after": "8f727747486b0305c7e25b2fecb8e8b10d0c8957d649f2499c3ceac31cb72d84",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "ASML/research/valuation_contract.json",
+        "as_of": "2026-08-31",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "8cd4c1e4c31ffdf28d74047e"
+    },
+    {
+      "ticker": "COST",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "c7cdd2828bd829847e1b6387ad5a8a8f2670bebc3f565d4fa3f9a8b60d33e659",
+      "after": "480ccb4b91dca085a8649d659f5b7321e4c998d6386f1ee63a46c433309e9853",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "COST/research/valuation_contract.json",
+        "as_of": "2026-07-20",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "4b03070775d9251b1910fdc8"
+    },
+    {
+      "ticker": "CPRT",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "b11aaf4b64fe2016838c65d13269a3938cd251b5103ae527663336c0b7f3ac6b",
+      "after": "e9b7d902367e52a048670f44094f11b8f5d51a2a9a700d6a05de2751df9130f3",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "CPRT/research/valuation_contract.json",
+        "as_of": "2026-11-16",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "4314ef68fecec73c9ff85679"
     }
   ],
   "event_history": [
@@ -30261,6 +30293,390 @@
       },
       "details": null,
       "event_id": "c18ada652da9124e5f1ba86f"
+    },
+    {
+      "ticker": "V",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "5b9b0445796947ea9b895ce1ed9525a02d73a5375dd9d9ede81ea2837ca194a0",
+      "after": "22dc5e5b8f207bf3de31d89428c26a3a109f01c196e02b1fbfb9a4323efada19",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "V/research/valuation_contract.json",
+        "as_of": "2026-11-09",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "239dd0cee79308c4320e217f"
+    },
+    {
+      "ticker": "AXP",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "97211373fc7eccdaf44804cde8eef01c37217e86aa3b48b14ab3db3cf91f0f49",
+      "after": "2d1b1524d4d280ae6311711e31430246d5e969378364cb30acdd58502031acc3",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "AXP/research/valuation_contract.json",
+        "as_of": "2026-08-31",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "b8b45d18223208be79fc9a8d"
+    },
+    {
+      "ticker": "MCO",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "6b75e1626796f12fda5b407f775b9de16727f3f1733066efea97d115a2b26b6b",
+      "after": "627952e85bc4d997554e41961fc5b141c84e09ae81973df78041de3eb5df9a28",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "MCO/research/valuation_contract.json",
+        "as_of": "2026-07-20",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "f5951e80a80a8881ac7aa3d5"
+    },
+    {
+      "ticker": "SPGI",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "0720c695666009755ec8334f7246dd599345bbee5b415ec9aa11683abf0e4900",
+      "after": "aa1fad019e0c151a671732949ed73ee94b381f6516d735ac052fbd6e4ce78f0a",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "SPGI/research/valuation_contract.json",
+        "as_of": "2026-07-20",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "7ea9c3555aa0124903f55877"
+    },
+    {
+      "ticker": "MSCI",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "b4d3ec9bef008aebdf1dd2d13c69503e00aaa16dcba25f12225dcc4037adfcb2",
+      "after": "ea415f18cda231e4620e38a95068addd3e91cb822dfc6d642de1d438776ff135",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "MSCI/research/valuation_contract.json",
+        "as_of": "2026-07-20",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "3f67c6335c82aff226a095b1"
+    },
+    {
+      "ticker": "CME",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "c0d78783140a9968a728f0994f4c98f332f95f3946e18b1b8c72b215a3391872",
+      "after": "68fbcf6b6f3aa1bab856f453bf71c3dbdc94b7d5fca981383ef4701197298ebd",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "CME/research/valuation_contract.json",
+        "as_of": "2026-06-03",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "8d3ff707813f87f9e58b2231"
+    },
+    {
+      "ticker": "ICE",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "a8f8e63641527b856c721989b2cfc93ec4d70014d7d759d2c652e73011bcf03d",
+      "after": "cf539d646dfb600717b8ce34ffb14ea2577ff695e24290a88fccce80ef05becf",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "ICE/research/valuation_contract.json",
+        "as_of": "2026-07-20",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "6dc42f56800956fe7b6cc8ae"
+    },
+    {
+      "ticker": "CBOE",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "aae382e689da5926591e6284a122d163cef06185f7dd1e5c9e957386237ba838",
+      "after": "f7cff7aa2635bc5788b9d7eb66919eb167e6fbb9599814b4360211417dd92804",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "CBOE/research/valuation_contract.json",
+        "as_of": "2026-06-03",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "e5ec41d36f4916657b975535"
+    },
+    {
+      "ticker": "MIAX",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "d8c74e182f80d861e1dee777393b9074122c591e1db115eab6b07d9ff45ac2d8",
+      "after": "743916ff7e5fddcb317b7c6518d65c624a31282dc6f0f2a8dde07414186b4bff",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "MIAX/research/valuation_contract.json",
+        "as_of": "2026-06-03",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "52282b859abb98662ae50fdd"
+    },
+    {
+      "ticker": "8697.T",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "4e754f2d29c28da3e010ce2ddc0d0d737378220694f2fe23dd30bed751b5abfa",
+      "after": "09ffe323a8eebb140db59385a80d91e4c85b7180858deb6b5addbf5c4b44da0d",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "8697.T/research/valuation_contract.json",
+        "as_of": "2026-08-04",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "4704fb47087b8d32d00fe2f8"
+    },
+    {
+      "ticker": "CSU",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "cd8b0aa8fa3b4f55d0fbc125285ef41843193b7a37b299d42c9d48986a0ca8bf",
+      "after": "4fed01d47b0ed38ecc96e57ecc0270da9f1317ad3e3753246c07709651f185a9",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "CSU/research/valuation_contract.json",
+        "as_of": "2026-07-21",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "86c7037524d55459b538adbb"
+    },
+    {
+      "ticker": "TEQ.ST",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "2633310b81e5e34701c0db3855a7b22c9b6a0b40ad59b6ec0e94f0ddc1077ea3",
+      "after": "7783ee2e8287fc2cf03f672f949f80ab34a5cbe4994e775c4b76f43792a4c578",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "TEQ.ST/research/valuation_contract.json",
+        "as_of": "2026-08-31",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "037c3838cdee38dc9114b194"
+    },
+    {
+      "ticker": "FRMO",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "3bcb4382bd0ae10bf3c8286ead093ed41ba10e0e8dc17cffa09702edf11efb41",
+      "after": "2e238b8e3b6fd3782bf065b145796e35bcb346b5298779e9458cdc8a0281d213",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "FRMO/research/valuation_contract.json",
+        "as_of": "2026-07-21",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "3fd163be8efdecfc5ce7380a"
+    },
+    {
+      "ticker": "FNV",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "ba30c8eecf102e337eedaa458fbec8b448fcea1ac2848c6f97b3e0328ebfd759",
+      "after": "52c1a4a84bdff29a66df3f167897b36d330c1945b8bb8c39ff6b9d5bf3c22e9c",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "FNV/research/valuation_contract.json",
+        "as_of": "2026-07-23",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "a7530376b4dd66f2200a521f"
+    },
+    {
+      "ticker": "WPM",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "4110f6e0e21339d4fe9a11e9bd6d055cf63cb1a01b3f075dd30298e5880ca8ef",
+      "after": "5267a5340a14323478eccf1a11da004d38f67dc69853c57866b2a862d8457389",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "WPM/research/valuation_contract.json",
+        "as_of": "2026-06-08",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "32804be7e9943878db2a5e21"
+    },
+    {
+      "ticker": "RGLD",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "ae1bf265d845241e2971a87e9ced6e330011172766fe88c317ea16fc63cf6170",
+      "after": "5b9af7c58a7ef296ba1cfd4a49748619d6dd0cf4d5bb437b9b9cb854a6796709",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "RGLD/research/valuation_contract.json",
+        "as_of": "2026-07-21",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "76bff99e64aefedefcc6de41"
+    },
+    {
+      "ticker": "TPL",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "4dff0c94caaef79f9b5cb40f82e25c84dbe24fd31831bd8452c57a29c757420c",
+      "after": "8a74591ced269142d6f80dee5b81302045b1f8fe454eb331722747b49a0d773a",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "TPL/research/valuation_contract.json",
+        "as_of": "2026-07-15",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "c3be5278c8e929895188af0c"
+    },
+    {
+      "ticker": "PSK.TO",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "c379972b4a3ae286a2a7a3d799ba89dc7fc3d7a3c73d80638bd82444293a42c9",
+      "after": "dbcf89981b4cb3150e9a3f0b64aff73d9fc4cb07f4a23cae352ffaa852a6f0b8",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "PSK.TO/research/valuation_contract.json",
+        "as_of": "2026-07-21",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "7bf8a3968ad3b4da1b9d5bdb"
+    },
+    {
+      "ticker": "DRR.AX",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "e6163da075fa7531165db64df26468b9ad102285d0584c4214310f1a7948b872",
+      "after": "f9e8a4cdda8d3a2c8744e724ca07b9c3b94c63e45a752c82355bf1b28c04701e",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "DRR.AX/research/valuation_contract.json",
+        "as_of": "2026-06-02",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "b1005dd9e87eb2561bc756c0"
+    },
+    {
+      "ticker": "GOOGL",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "cf6272b64c749655dc81df85af36b090637fd399b5e8c8489f2c178fbf712dcb",
+      "after": "2af3c5233a96853618107f9ee85284352ffcaccede77bab6fa11835fd8c672d7",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "GOOGL/research/valuation_contract.json",
+        "as_of": "2026-07-24",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "e75cdfe8a9cf8f94b5c31ab0"
+    },
+    {
+      "ticker": "AMZN",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "f59b35021cac4af1bbadabcdabc0abef685b765421a85bafa066331e8e3ee9c3",
+      "after": "1bd662ba21e451b497cda51255ea78eb865248a23ce187bd8cf0c24b82174045",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "AMZN/research/valuation_contract.json",
+        "as_of": "2026-07-28",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "c60945691e24c3db5a80fe69"
+    },
+    {
+      "ticker": "ASML",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "57da430b3be87fa7087a89a6d75a6e0af0707519c4c8249d23fd3f26bd38fbcd",
+      "after": "8f727747486b0305c7e25b2fecb8e8b10d0c8957d649f2499c3ceac31cb72d84",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "ASML/research/valuation_contract.json",
+        "as_of": "2026-08-31",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "8cd4c1e4c31ffdf28d74047e"
+    },
+    {
+      "ticker": "COST",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "c7cdd2828bd829847e1b6387ad5a8a8f2670bebc3f565d4fa3f9a8b60d33e659",
+      "after": "480ccb4b91dca085a8649d659f5b7321e4c998d6386f1ee63a46c433309e9853",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "COST/research/valuation_contract.json",
+        "as_of": "2026-07-20",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "4b03070775d9251b1910fdc8"
+    },
+    {
+      "ticker": "CPRT",
+      "lane": "what_missing",
+      "condition": "what_missing",
+      "before": "b11aaf4b64fe2016838c65d13269a3938cd251b5103ae527663336c0b7f3ac6b",
+      "after": "e9b7d902367e52a048670f44094f11b8f5d51a2a9a700d6a05de2751df9130f3",
+      "as_of": "2027-01-01",
+      "claim_type": "inference",
+      "source": {
+        "ref": "CPRT/research/valuation_contract.json",
+        "as_of": "2026-11-16",
+        "claim_type": "inference"
+      },
+      "details": null,
+      "event_id": "4314ef68fecec73c9ff85679"
     }
   ],
   "royalty_signals": {
