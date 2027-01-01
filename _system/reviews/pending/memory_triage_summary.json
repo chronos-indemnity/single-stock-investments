@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "as_of": "2027-01-01",
-  "git_head": "f667b915c956fb27aa09fe9bfd362dc1e406ecd5",
+  "git_head": "ca446827962e1e5bf8a34c65b075f4b7725c9a35",
   "forecast_loop": {
     "specs": 131,
     "v2_specs": 131,
@@ -9,9 +9,9 @@
     "matured": 28,
     "calibration_eligible": 10,
     "diagnostic_only": 58,
-    "resolved": 27,
+    "resolved": 28,
     "pending_evidence": 0,
-    "overdue": 1
+    "overdue": 0
   },
   "decision_loop": {
     "pending_owner_decisions": 1,
@@ -19,19 +19,18 @@
   },
   "proposal_loop": {
     "total_unique": 1238,
-    "undecided": 277,
+    "undecided": 276,
     "undecided_by_kind": {
-      "company_observation": 1,
       "durable_belief": 269,
       "process_learning": 7
     },
     "duplicate_sightings": 17,
     "dispositions": {
       "dropped": 684,
-      "routed": 289
+      "routed": 290
     },
     "intake_last_7d": 10,
-    "closures_last_7d": 7,
+    "closures_last_7d": 8,
     "oldest_undecided_days": 225,
     "over_30_days": 254,
     "p90_age_days": 225,
@@ -41,14 +40,14 @@
       "target_p90_days": 14
     },
     "routed_delivery_pending": 44,
-    "routed_delivery_acknowledged": 245,
+    "routed_delivery_acknowledged": 246,
     "ledger_authority": "projection_of_triage_events_jsonl"
   },
   "calibration": {
     "falsifier": {
       "schema_version": "3.0",
       "status": "insufficient_outcomes",
-      "resolved_outcomes": 27,
+      "resolved_outcomes": 28,
       "scored_outcomes": 15,
       "diagnostic_scored_outcomes": 7,
       "eligible_scored_outcomes": 8,
@@ -266,10 +265,10 @@
           "power_zone": "quality_reinvestment",
           "hit": 4,
           "miss": 7,
-          "unresolvable": 9,
+          "unresolvable": 10,
           "eligible_hit": 2,
           "eligible_miss": 4,
-          "eligible_unresolvable": 0,
+          "eligible_unresolvable": 1,
           "scored_outcomes": 11,
           "hit_rate": 0.363636,
           "hit_rate_wilson_95": [
@@ -283,7 +282,7 @@
           "distinct_tickers": 6,
           "distinct_industries": 6,
           "measurement_periods": 3,
-          "resolution_yield": 1.0,
+          "resolution_yield": 0.857143,
           "maximum_cluster_share": 0.166667,
           "hit_rate_eligible": 0.333333,
           "hit_rate_eligible_wilson_95": [
