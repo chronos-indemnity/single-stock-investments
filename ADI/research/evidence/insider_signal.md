@@ -1,8 +1,8 @@
-# ADI — Insider conviction (2026-12-23)
+# ADI — Insider conviction (2026-12-31)
 
 > Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].
 
-**ICS:** 0.02 (negligible) · **Bull case support:** none
+**ICS:** 0.01 (negligible) · **Bull case support:** none
 
 | Scenario | Prior weight | Tilted weight |
 |----------|--------------|---------------|
@@ -12,7 +12,7 @@
 
 | Insider | Date | Shares | Price | Value | Contrib |
 |---------|------|--------|-------|-------|---------|
-| Oshana Robert | 2026-12-21 | 15 | $364.096 | $5461.44 | 1.016 |
+| Oshana Robert | 2026-12-21 | 15 | $364.096 | $5461.44 | 1.007 |
 
 **Routine / planned sales (context):**
 

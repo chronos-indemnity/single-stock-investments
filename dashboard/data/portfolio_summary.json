@@ -1,7 +1,7 @@
 {
   "schema_version": "magis.portfolio_summary.v1",
-  "generated_at": "2026-12-31T20:43:44Z",
-  "as_of": "2026-12-31T02:04:41Z",
+  "generated_at": "2027-01-01T00:02:10Z",
+  "as_of": "2026-12-31T20:29:03Z",
   "description": "L0 progressive-disclosure summary of active/classified portfolio tickers (< 100 KB). Read this file first before opening L1 dashboard/data/agent_shards/{TICKER}.json.",
   "counts": {
     "active_book": 357,
@@ -300,8 +300,8 @@
       "company": "AI",
       "sleeve": "ls_algo_underlying",
       "archetype": "compounder",
-      "base_irr_pct": 30.1,
-      "as_of": "2026-07-28"
+      "base_irr_pct": 52.49,
+      "as_of": "2026-12-31"
     },
     {
       "ticker": "AIG",
@@ -446,7 +446,7 @@
       "ticker": "APD",
       "company": "Air Products",
       "archetype": "infrastructure",
-      "base_irr_pct": 1.0,
+      "base_irr_pct": 1,
       "as_of": "2026-07-25"
     },
     {
@@ -617,7 +617,7 @@
       "company": "Bullish Global Limited",
       "sleeve": "ls_algo_underlying",
       "archetype": "croupier",
-      "base_irr_pct": -20.0,
+      "base_irr_pct": -20,
       "as_of": "2026-07-17"
     },
     {
@@ -1125,7 +1125,7 @@
       "market": "AU",
       "sleeve": "real_assets_lt",
       "archetype": "optionality",
-      "base_irr_pct": 8.0,
+      "base_irr_pct": 8,
       "as_of": "2026-06-02"
     },
     {
@@ -2161,8 +2161,8 @@
       "sleeve": "healthcare_pharma",
       "archetype": "turnaround",
       "stance": "hold",
-      "base_irr_pct": 18.05,
-      "as_of": "2026-07-21"
+      "base_irr_pct": 14,
+      "as_of": "2027-01-01"
     },
     {
       "ticker": "RDDT",
@@ -2629,14 +2629,14 @@
   "_envelope": {
     "schema_version": "magis.feed.v2",
     "feed_id": "dashboard-portfolio-summary",
-    "generated_at": "2026-12-31T20:43:44Z",
-    "as_of": "2026-12-31T02:04:41Z",
-    "content_sha256": "sha256:63d049aa3af48968e6c418f843e3ff13821a91e81bb573ba4c101ce0537b40e9",
+    "generated_at": "2027-01-01T00:02:10Z",
+    "as_of": "2026-12-31T20:29:03Z",
+    "content_sha256": "sha256:6bef3bee4888cc9bc589731ee4c7fa7d95b03efd7a35b4788e85488bde41e6c4",
     "row_count": 357,
     "upstream_inputs": [
       {
         "path": "_system/portfolio/registry.json",
-        "generated_at": "2026-12-31T02:04:41Z"
+        "generated_at": "2026-12-31T20:29:03Z"
       }
     ],
     "health": {

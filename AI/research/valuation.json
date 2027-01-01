@@ -25,7 +25,7 @@
     "marketable_securities_in_net_claims": true
   },
   "context_overlay": {
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-01",
     "disclaimer": "Context only. Tailwinds inform stance and overlay sizing; they do not auto-inflate Lawrence base IRR. Promotion to base case requires [HUMAN REVIEW].",
     "themes": [
       {
@@ -35,9 +35,9 @@
           {
             "id": "hy_oas",
             "label": "High-yield OAS credit spread (%)",
-            "latest": 0.45,
+            "latest": 0.38,
             "as_of": "2026-12-31",
-            "yoy_pct": -43.0,
+            "yoy_pct": -51.9,
             "direction": "down",
             "good_for": "risk_regime",
             "source": "spread:HYG-LQD:21d (HYG-LQD 1m spread proxy, not OAS)",
@@ -71,7 +71,7 @@
           {
             "id": "dxy_broad",
             "label": "Trade-weighted USD index (broad)",
-            "latest": 107.44999694824219,
+            "latest": 107.44000244140625,
             "as_of": "2026-12-31",
             "yoy_pct": 9.3,
             "direction": "up",
@@ -83,9 +83,9 @@
           {
             "id": "vix_level",
             "label": "VIX index level",
-            "latest": 18.139999389648438,
+            "latest": 17.690000534057617,
             "as_of": "2026-12-31",
-            "yoy_pct": 21.3,
+            "yoy_pct": 18.3,
             "direction": "up",
             "good_for": "vol_regime",
             "source": "yahoo:^VIX",
@@ -95,9 +95,9 @@
           {
             "id": "credit_impulse_1m",
             "label": "HYG vs TLT 1-month return spread (%)",
-            "latest": 1.72,
+            "latest": 1.75,
             "as_of": "2026-12-31",
-            "yoy_pct": -14.4,
+            "yoy_pct": -12.9,
             "direction": "down",
             "good_for": "credit_impulse",
             "source": "spread:HYG-TLT:21d",
@@ -107,9 +107,9 @@
           {
             "id": "spy_20d_realized_vol",
             "label": "SPY 20-day realized vol (annualized %)",
-            "latest": 20.05,
+            "latest": 19.98,
             "as_of": "2026-12-31",
-            "yoy_pct": 139.0,
+            "yoy_pct": 138.1,
             "direction": "up",
             "good_for": "equity_vol",
             "source": "realized_vol:SPY:20d",
@@ -147,7 +147,7 @@
   "insider_signal": {
     "as_of": "2026-12-17",
     "disclaimer": "Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].",
-    "processed_at": "2026-12-31",
+    "processed_at": "2027-01-01",
     "constituent_identity_verified": true,
     "score_version": 2,
     "in_base_irr": false,
@@ -175,7 +175,7 @@
       "sell_score": -1.0,
       "cluster_bonus": 0.0,
       "net_buy_usd": 302300.0,
-      "net_sell_usd": 66740761.66,
+      "net_sell_usd": 63555273.58,
       "price_today": 4.77
     },
     "top_buys": [
@@ -206,7 +206,7 @@
         "price": 10.71,
         "value_usd": 183676.5,
         "is_10b5_1": false,
-        "contrib": -0.255
+        "contrib": -0.253
       },
       {
         "insider": "Lath Hitesh",
@@ -215,7 +215,7 @@
         "price": 4.41,
         "value_usd": 95838.12,
         "is_10b5_1": false,
-        "contrib": -0.189
+        "contrib": -0.188
       },
       {
         "insider": "SIEBEL THOMAS M",
@@ -246,7 +246,7 @@
       }
     ],
     "narrative_hooks": [],
-    "transaction_count": 45
+    "transaction_count": 44
   },
   "valuation_mode": "economic_value",
   "valuation_methodology": {
@@ -11970,7 +11970,7 @@
     }
   },
   "biotech_overlay": {
-    "as_of": "2026-12-29",
+    "as_of": "2027-01-01",
     "source": "biotech_quant",
     "factor_spec_version": 2,
     "ticker": "AI",

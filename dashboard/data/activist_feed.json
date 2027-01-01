@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-31T15:28:53Z",
-  "last_scan": "2026-12-31T14:40:22Z",
+  "generated_at": "2027-01-01T15:42:58Z",
+  "last_scan": "2027-01-01T15:08:26Z",
   "github_repo": "chronos-indemnity/single-stock-investments",
   "summary": {
-    "portfolio_hits": 2075,
-    "long_count": 2037,
+    "portfolio_hits": 2076,
+    "long_count": 2038,
     "short_count": 38,
     "tickers_with_hits": 376,
     "unreconciled_count": 407,
@@ -15,7 +15,7 @@
     "weak_match_count": 0,
     "ghost_pruned_count": 0,
     "signal_count": 651,
-    "context_count": 1409,
+    "context_count": 1410,
     "noise_count": 15,
     "body_unverified_count": 0,
     "broken_link_count": 0,
@@ -24,7 +24,7 @@
     "canonical_duplicate_count": 18,
     "cross_ticker_conflict_count": 4,
     "triage_auto_signal": 651,
-    "triage_auto_context": 1359,
+    "triage_auto_context": 1360,
     "triage_auto_passive": 0,
     "triage_auto_noise": 13,
     "triage_human_review": 407,
@@ -34,7 +34,7 @@
       "sponsor": 204,
       "insider": 277,
       "index_passive": 0,
-      "unknown": 445
+      "unknown": 446
     },
     "activist_row_count": 926,
     "attribution_rate": 0.445
@@ -691,18 +691,18 @@
       "max_materiality": 0
     },
     "AOS": {
-      "long_count": 0,
+      "long_count": 1,
       "short_count": 1,
       "latest": {
-        "firm_id": "spruce_point",
-        "firm_name": "Spruce Point Capital",
-        "date": "2019-05-16",
-        "side": "short",
-        "title": "A O Smith Corp."
+        "firm_id": "sec_filer:smith_family_voting_trust",
+        "firm_name": "Smith Family Voting Trust",
+        "date": "2026-12-31",
+        "side": "long",
+        "title": "Smith Family Voting Trust \u2014 SC 13D/A"
       },
       "has_unreconciled": false,
       "signal_count": 1,
-      "max_materiality": 60
+      "max_materiality": 64
     },
     "APA": {
       "long_count": 0,
@@ -2156,7 +2156,7 @@
       },
       "has_unreconciled": false,
       "signal_count": 0,
-      "max_materiality": 41
+      "max_materiality": 40
     },
     "COO": {
       "long_count": 0,
@@ -3190,7 +3190,7 @@
       },
       "has_unreconciled": true,
       "signal_count": 2,
-      "max_materiality": 70
+      "max_materiality": 69
     },
     "EQIX": {
       "long_count": 0,
@@ -4902,7 +4902,7 @@
       },
       "has_unreconciled": false,
       "signal_count": 0,
-      "max_materiality": 60
+      "max_materiality": 59
     },
     "INVH": {
       "long_count": 2,
@@ -5806,7 +5806,7 @@
       },
       "has_unreconciled": false,
       "signal_count": 5,
-      "max_materiality": 83
+      "max_materiality": 82
     },
     "LYV": {
       "long_count": 1,
@@ -6974,7 +6974,7 @@
       },
       "has_unreconciled": false,
       "signal_count": 0,
-      "max_materiality": 56
+      "max_materiality": 55
     },
     "PCAR": {
       "long_count": 0,
@@ -8954,7 +8954,7 @@
       },
       "has_unreconciled": false,
       "signal_count": 0,
-      "max_materiality": 65
+      "max_materiality": 64
     },
     "TPG.DE": {
       "long_count": 0,
@@ -9402,7 +9402,7 @@
       },
       "has_unreconciled": false,
       "signal_count": 0,
-      "max_materiality": 53
+      "max_materiality": 52
     },
     "USB": {
       "long_count": 0,
@@ -10090,7 +10090,7 @@
       },
       "has_unreconciled": true,
       "signal_count": 0,
-      "max_materiality": 41
+      "max_materiality": 40
     },
     "XYL": {
       "long_count": 0,
@@ -10187,6 +10187,76 @@
   },
   "feed": [
     {
+      "ticker": "AOS",
+      "target_company": "A. O. Smith",
+      "target_verified": true,
+      "target_match_confidence": 1.0,
+      "target_match_evidence": "authoritative_source",
+      "firm_id": "sec_filer:smith_family_voting_trust",
+      "firm_name": "Smith Family Voting Trust",
+      "side": "long",
+      "report_date": "2026-12-31",
+      "title": "Smith Family Voting Trust \u2014 SC 13D/A",
+      "source": "sec_edgar",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/91142/000089706926002102/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "document_url": null,
+      "wire": null,
+      "local_file": "AOS/third-party-analyses/activist_reports/long/SC-13D/A_20261231_acc0000897069_26_002102.xml",
+      "local_pdf": null,
+      "canonical_file": "AOS/third-party-analyses/activist_reports/long/SC-13D/A_20261231_acc0000897069_26_002102.xml",
+      "local_is_pdf": false,
+      "file_exists": true,
+      "github_url": "https://github.com/chronos-indemnity/single-stock-investments/blob/main/AOS/third-party-analyses/activist_reports/long/SC-13D/A_20261231_acc0000897069_26_002102.xml",
+      "status": "triaged_auto",
+      "tier": "context",
+      "confidence": 0.97,
+      "match_reason": null,
+      "match_confidence": null,
+      "weak_match": false,
+      "body_verified": null,
+      "body_match_reason": null,
+      "stake_percent": 19.5,
+      "form": "SC 13D/A",
+      "filing_class": "activist_13d",
+      "filer_class": "unknown",
+      "milly_verdict": "context",
+      "date_source": "sec_filing_date",
+      "date_precision": "day",
+      "filer_resolution": "schedule_13_xml",
+      "reporting_persons": [
+        "Smith Family Voting Trust"
+      ],
+      "needs_filer_review": false,
+      "needs_file": false,
+      "triage_verdict": "auto_context",
+      "triage_rules": [
+        "default_recent_filing"
+      ],
+      "materiality_floor": 40,
+      "campaign_freshness_floor": null,
+      "campaign_group_size": 1,
+      "report_kind": "ownership_filing",
+      "campaign_id": "AOS|sec_filer:smith_family_voting_trust|long|ownership_filing",
+      "report_id": "20885ce57ffd824e",
+      "original_url": "https://www.sec.gov/Archives/edgar/data/91142/000089706926002102/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "archive_url": "https://github.com/chronos-indemnity/single-stock-investments/blob/main/AOS/third-party-analyses/activist_reports/long/SC-13D/A_20261231_acc0000897069_26_002102.xml",
+      "link_relevance": "verified",
+      "source_url_ok": true,
+      "source_url_status": 200,
+      "link_liveness": "working",
+      "materiality": 64,
+      "materiality_components": {
+        "base": 0.8,
+        "stake": 1.15,
+        "firm": 0.7,
+        "freshness": 0.9968623402760697,
+        "book": 1.0,
+        "campaign": 1.0,
+        "verification": 1.0
+      },
+      "eligibility_status": "eligible"
+    },
+    {
       "ticker": "APO",
       "target_company": "Apollo Global Management",
       "target_verified": true,
@@ -10244,12 +10314,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 48,
+      "materiality": 47,
       "materiality_components": {
         "base": 0.8,
         "stake": 0.8522,
         "firm": 0.7,
-        "freshness": 0.9968808496992678,
+        "freshness": 0.9949710617931129,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -10319,7 +10389,7 @@
         "base": 0.8,
         "stake": 0.8602,
         "firm": 0.7,
-        "freshness": 0.996880849696989,
+        "freshness": 0.9949710617926755,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -10389,7 +10459,7 @@
         "base": 0.8,
         "stake": 0.8572,
         "firm": 0.7,
-        "freshness": 0.996880849696266,
+        "freshness": 0.994971061791932,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -10459,7 +10529,7 @@
         "base": 0.8,
         "stake": 0.8602,
         "firm": 0.7,
-        "freshness": 0.9968808496958058,
+        "freshness": 0.9949710617916039,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -10529,7 +10599,7 @@
         "base": 0.8,
         "stake": 0.9503999999999999,
         "firm": 0.7,
-        "freshness": 0.9968808496954115,
+        "freshness": 0.9949710617913196,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -10599,7 +10669,7 @@
         "base": 0.8,
         "stake": 0.9818,
         "firm": 0.7,
-        "freshness": 0.9968808496950609,
+        "freshness": 0.994971061791101,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -10676,7 +10746,7 @@
         "base": 0.8,
         "stake": 0.966,
         "firm": 0.7,
-        "freshness": 0.9968808496947541,
+        "freshness": 0.9949710617909041,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -10746,7 +10816,7 @@
         "base": 0.92,
         "stake": 1.117,
         "firm": 0.7,
-        "freshness": 0.9968808496944255,
+        "freshness": 0.9949710617906635,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -10819,7 +10889,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9931018107557801,
+        "freshness": 0.9911992625969626,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -10890,7 +10960,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9837167701310972,
+        "freshness": 0.9818322014902653,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -10967,7 +11037,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9725717193315144,
+        "freshness": 0.9707085019719934,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -11041,7 +11111,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9725717193311725,
+        "freshness": 0.9707085019717374,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -11111,7 +11181,7 @@
         "base": 0.8,
         "stake": 1.018,
         "firm": 0.7,
-        "freshness": 0.9688848329809332,
+        "freshness": 0.9670286788237452,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -11183,7 +11253,7 @@
         "base": 0.8,
         "stake": 0.94,
         "firm": 0.7,
-        "freshness": 0.9670466343024672,
+        "freshness": 0.9651940016992616,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -11260,7 +11330,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9579078210902777,
+        "freshness": 0.9560726962916325,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -11330,7 +11400,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9560904483428864,
+        "freshness": 0.9542588052006429,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -11396,12 +11466,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 65,
+      "materiality": 64,
       "materiality_components": {
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9542765235720857,
+        "freshness": 0.9524483554806732,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -11473,7 +11543,7 @@
         "base": 0.92,
         "stake": 0.9593999999999999,
         "firm": 0.7,
-        "freshness": 0.954276523571792,
+        "freshness": 0.9524483554804638,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -11546,7 +11616,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9488553717652062,
+        "freshness": 0.9470375893184848,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -11620,7 +11690,7 @@
         "base": 0.8,
         "stake": 0.9319999999999999,
         "firm": 0.7,
-        "freshness": 0.9488553717648933,
+        "freshness": 0.9470375893182766,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -11693,7 +11763,7 @@
         "base": 0.8,
         "stake": 1.1239999999999999,
         "firm": 0.7,
-        "freshness": 0.9488553717645805,
+        "freshness": 0.9470375893180685,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -11764,7 +11834,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9470551736078329,
+        "freshness": 0.9452408399152674,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -11836,7 +11906,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9470551736075414,
+        "freshness": 0.9452408399150597,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -11907,7 +11977,7 @@
         "base": 0.8,
         "stake": 0.978,
         "firm": 0.7,
-        "freshness": 0.9470551736072291,
+        "freshness": 0.9452408399148312,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -11979,7 +12049,7 @@
         "base": 0.8,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.9470551736069169,
+        "freshness": 0.9452408399146441,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -12047,12 +12117,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 56,
+      "materiality": 55,
       "materiality_components": {
         "base": 0.8,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.9452583908425896,
+        "freshness": 0.9434474993611577,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -12122,7 +12192,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9452583908422779,
+        "freshness": 0.9434474993609504,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -12198,7 +12268,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9434650169905591,
+        "freshness": 0.9416575611894018,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -12275,7 +12345,7 @@
         "base": 0.8,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.9434650169902895,
+        "freshness": 0.9416575611891949,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -12347,7 +12417,7 @@
         "base": 0.8,
         "stake": 1.1239999999999999,
         "firm": 0.7,
-        "freshness": 0.9363254815440492,
+        "freshness": 0.9345317034041544,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -12419,7 +12489,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9363254815437405,
+        "freshness": 0.9345317034039695,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -12491,7 +12561,7 @@
         "base": 0.8,
         "stake": 1.126,
         "firm": 0.7,
-        "freshness": 0.9327759997228637,
+        "freshness": 0.9309890215507322,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -12563,7 +12633,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9327759997225562,
+        "freshness": 0.9309890215505275,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -12634,7 +12704,7 @@
         "base": 0.55,
         "stake": 0.95,
         "firm": 0.85,
-        "freshness": 0.9292399735016903,
+        "freshness": 0.9274597695195737,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -12707,7 +12777,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9292399735014247,
+        "freshness": 0.9274597695193901,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -12780,7 +12850,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9239610518925772,
+        "freshness": 0.9221909610757433,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -12853,7 +12923,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9239610518922725,
+        "freshness": 0.9221909610755609,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -12924,7 +12994,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.9204584419328581,
+        "freshness": 0.9186950612884033,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -12996,7 +13066,7 @@
         "base": 0.55,
         "stake": 0.972,
         "firm": 0.85,
-        "freshness": 0.9169691098886991,
+        "freshness": 0.9152124139791357,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -13068,7 +13138,7 @@
         "base": 0.55,
         "stake": 1.032,
         "firm": 0.85,
-        "freshness": 0.9169691098884168,
+        "freshness": 0.9152124139789546,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -13139,7 +13209,7 @@
         "base": 0.55,
         "stake": 0.986,
         "firm": 0.85,
-        "freshness": 0.9169691098881145,
+        "freshness": 0.9152124139787333,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -13211,7 +13281,7 @@
         "base": 0.55,
         "stake": 0.984,
         "firm": 0.85,
-        "freshness": 0.9169691098878122,
+        "freshness": 0.9152124139785321,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -13282,7 +13352,7 @@
         "base": 0.92,
         "stake": 1.056,
         "firm": 0.7,
-        "freshness": 0.9169691098875301,
+        "freshness": 0.915212413978331,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -13352,7 +13422,7 @@
         "base": 0.8,
         "stake": 0.979,
         "firm": 0.7,
-        "freshness": 0.9117598978574111,
+        "freshness": 0.9100131815663237,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -13422,7 +13492,7 @@
         "base": 0.8,
         "stake": 1.056,
         "firm": 0.7,
-        "freshness": 0.9117598978571506,
+        "freshness": 0.9100131815661436,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -13494,7 +13564,7 @@
         "base": 0.92,
         "stake": 0.956,
         "firm": 0.85,
-        "freshness": 0.9065802788522312,
+        "freshness": 0.9048434854860984,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -13564,7 +13634,7 @@
         "base": 0.8,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.9048602863270881,
+        "freshness": 0.903126788059875,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -13635,7 +13705,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 1.0,
-        "freshness": 0.899719863341967,
+        "freshness": 0.8979962129093043,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -13710,7 +13780,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.8997198633416703,
+        "freshness": 0.8979962129091069,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -13784,7 +13854,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.8997198633413935,
+        "freshness": 0.8979962129089095,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -13855,12 +13925,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 83,
+      "materiality": 82,
       "materiality_components": {
         "base": 0.8,
         "stake": 1.15,
         "firm": 1.0,
-        "freshness": 0.8980128866115832,
+        "freshness": 0.8962925063428324,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -13932,7 +14002,7 @@
         "base": 0.8,
         "stake": 1.142,
         "firm": 0.7,
-        "freshness": 0.8963091484115362,
+        "freshness": 0.8945920321022615,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -14007,7 +14077,7 @@
         "base": 0.8,
         "stake": 1.0739999999999998,
         "firm": 1.0,
-        "freshness": 0.8963091484112604,
+        "freshness": 0.8945920321020647,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -14079,7 +14149,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.8946086425967568,
+        "freshness": 0.8928947840545112,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -14152,7 +14222,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.8861543850745053,
+        "freshness": 0.8844567228899405,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -14225,7 +14295,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.8761146704557157,
+        "freshness": 0.874436241989649,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -14293,7 +14363,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.8694847990433916,
+        "freshness": 0.8678190718427494,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -14360,12 +14430,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 60,
+      "materiality": 59,
       "materiality_components": {
         "base": 0.8,
         "stake": 1.064,
         "firm": 0.7,
-        "freshness": 0.869484799043124,
+        "freshness": 0.8678190718425777,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -14435,7 +14505,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.8645453407490994,
+        "freshness": 0.8628890763823039,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -14509,7 +14579,7 @@
         "base": 0.8,
         "stake": 0.948,
         "firm": 0.7,
-        "freshness": 0.8596339430356222,
+        "freshness": 0.8579870877451798,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -14582,7 +14652,7 @@
         "base": 0.55,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.8531287871511598,
+        "freshness": 0.8514943942006687,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -14651,7 +14721,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.8515102044710138,
+        "freshness": 0.849878912342813,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -14719,7 +14789,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.8515102044707143,
+        "freshness": 0.8498789123426634,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -14794,7 +14864,7 @@
         "base": 0.8,
         "stake": 1.1139999999999999,
         "firm": 1.0,
-        "freshness": 0.8498946926170252,
+        "freshness": 0.8482664954276319,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -14871,7 +14941,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.8482822457630506,
+        "freshness": 0.8466571376405185,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -14941,7 +15011,7 @@
         "base": 0.8,
         "stake": 1.03,
         "firm": 0.7,
-        "freshness": 0.8482822457626963,
+        "freshness": 0.8466571376403325,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -15013,7 +15083,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.8418629922101276,
+        "freshness": 0.8402501818592119,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -15083,7 +15153,7 @@
         "base": 0.8,
         "stake": 0.9526,
         "firm": 0.7,
-        "freshness": 0.8386716047648033,
+        "freshness": 0.837064908357404,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -15154,7 +15224,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.8386716047645452,
+        "freshness": 0.8370649083572383,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -15224,7 +15294,7 @@
         "base": 0.8,
         "stake": 0.966,
         "firm": 0.7,
-        "freshness": 0.8370804507047108,
+        "freshness": 0.8354768025722693,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -15293,7 +15363,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.8354923154322763,
+        "freshness": 0.8338917097914171,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -15368,7 +15438,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 1.0,
-        "freshness": 0.8354923154320192,
+        "freshness": 0.8338917097912522,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -15438,7 +15508,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.8291698478326375,
+        "freshness": 0.8275813545442848,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -15508,7 +15578,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.8291698478322913,
+        "freshness": 0.8275813545441029,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -15579,7 +15649,7 @@
         "base": 0.8,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.8291698478320544,
+        "freshness": 0.827581354543921,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -15656,7 +15726,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.8244594148416944,
+        "freshness": 0.8228799456290251,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -15733,7 +15803,7 @@
         "base": 0.8,
         "stake": 1.092,
         "firm": 0.7,
-        "freshness": 0.8197757413614994,
+        "freshness": 0.8182052449593655,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -15804,7 +15874,7 @@
         "base": 0.8,
         "stake": 0.888,
         "firm": 0.7,
-        "freshness": 0.8197757413612292,
+        "freshness": 0.8182052449591857,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -15874,7 +15944,7 @@
         "base": 0.8,
         "stake": 1.034,
         "firm": 0.7,
-        "freshness": 0.8182204371258226,
+        "freshness": 0.81665292031884,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -15945,7 +16015,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.8182204371255708,
+        "freshness": 0.8166529203186604,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -16011,12 +16081,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 53,
+      "materiality": 52,
       "materiality_components": {
         "base": 0.92,
         "stake": 1.008,
         "firm": 0.7,
-        "freshness": 0.8089503823561567,
+        "freshness": 0.8074006247814353,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -16086,12 +16156,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 61,
+      "materiality": 60,
       "materiality_components": {
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.8089503823559078,
+        "freshness": 0.8074006247812578,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -16168,7 +16238,7 @@
         "base": 0.8,
         "stake": 1.088,
         "firm": 0.7,
-        "freshness": 0.8089503823556411,
+        "freshness": 0.8074006247810803,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -16239,7 +16309,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.8058837621121707,
+        "freshness": 0.804339879456655,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -16311,7 +16381,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.8058837621118873,
+        "freshness": 0.8043398794564782,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -16383,7 +16453,7 @@
         "base": 0.8,
         "stake": 1.1019999999999999,
         "firm": 0.7,
-        "freshness": 0.8043548141749902,
+        "freshness": 0.802813860622242,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -16451,12 +16521,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 60,
+      "materiality": 59,
       "materiality_components": {
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.8043548141747251,
+        "freshness": 0.8028138606220832,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -16530,7 +16600,7 @@
         "base": 0.8,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.7982679751253476,
+        "freshness": 0.7967386825165612,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -16602,7 +16672,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.7967534760982491,
+        "freshness": 0.7952270849114114,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -16672,7 +16742,7 @@
         "base": 0.8,
         "stake": 1.016,
         "firm": 0.7,
-        "freshness": 0.796753476098004,
+        "freshness": 0.795227084911254,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -16743,7 +16813,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.7922271973521061,
+        "freshness": 0.7907094774447341,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -16813,7 +16883,7 @@
         "base": 0.8,
         "stake": 1.038,
         "firm": 0.7,
-        "freshness": 0.7922271973518623,
+        "freshness": 0.7907094774445776,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -16883,7 +16953,7 @@
         "base": 0.8,
         "stake": 1.05,
         "firm": 0.7,
-        "freshness": 0.7877266319538208,
+        "freshness": 0.7862175340653079,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -16958,7 +17028,7 @@
         "base": 0.8,
         "stake": 0.996,
         "firm": 0.7,
-        "freshness": 0.7862321322934623,
+        "freshness": 0.7847258975128408,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -17029,7 +17099,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.7832516338283734,
+        "freshness": 0.7817511089778537,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -17102,7 +17172,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.7817656242747267,
+        "freshness": 0.7802679462669416,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -17172,7 +17242,7 @@
         "base": 0.8,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.7773244900524697,
+        "freshness": 0.7758353202073459,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -17243,7 +17313,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.7758497256618373,
+        "freshness": 0.7743633811164952,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -17313,7 +17383,7 @@
         "base": 0.8,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.7758497256616156,
+        "freshness": 0.7743633811163421,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -17383,7 +17453,7 @@
         "base": 0.8,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.775849725661411,
+        "freshness": 0.7743633811162229,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -17453,7 +17523,7 @@
         "base": 0.8,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.7758497256612064,
+        "freshness": 0.7743633811160867,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -17527,7 +17597,7 @@
         "base": 0.8,
         "stake": 1.137,
         "firm": 0.7,
-        "freshness": 0.7758497256609846,
+        "freshness": 0.7743633811159335,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -17592,12 +17662,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 56,
+      "materiality": 55,
       "materiality_components": {
         "base": 0.8,
         "stake": 1.068,
         "firm": 0.7,
-        "freshness": 0.7743777592396047,
+        "freshness": 0.7728942346340704,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -17669,12 +17739,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 45,
+      "materiality": 44,
       "materiality_components": {
         "base": 0.8,
         "stake": 0.9359999999999999,
         "firm": 0.7,
-        "freshness": 0.7729085854790125,
+        "freshness": 0.7714278754629512,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -17745,7 +17815,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.7714421990809358,
+        "freshness": 0.7699642983144199,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -17822,7 +17892,7 @@
         "base": 0.8,
         "stake": 1.01,
         "firm": 0.7,
-        "freshness": 0.7714421990806984,
+        "freshness": 0.7699642983142676,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -17894,7 +17964,7 @@
         "base": 0.55,
         "stake": 0.958,
         "firm": 0.85,
-        "freshness": 0.767059711229515,
+        "freshness": 0.7655902062732003,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -17965,7 +18035,7 @@
         "base": 0.55,
         "stake": 1.04,
         "firm": 0.85,
-        "freshness": 0.767059711229279,
+        "freshness": 0.7655902062730489,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -18036,7 +18106,7 @@
         "base": 0.55,
         "stake": 0.858,
         "firm": 0.85,
-        "freshness": 0.7670597112290429,
+        "freshness": 0.7655902062728807,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -18106,7 +18176,7 @@
         "base": 0.92,
         "stake": 0.8602,
         "firm": 0.7,
-        "freshness": 0.7670597112288069,
+        "freshness": 0.7655902062727123,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -18180,7 +18250,7 @@
         "base": 0.55,
         "stake": 1.15,
         "firm": 1.0,
-        "freshness": 0.7656044214983293,
+        "freshness": 0.7641377045331549,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -18253,7 +18323,7 @@
         "base": 0.55,
         "stake": 1.15,
         "firm": 1.0,
-        "freshness": 0.7656044214980937,
+        "freshness": 0.7641377045329869,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -18323,7 +18393,7 @@
         "base": 0.8,
         "stake": 1.048,
         "firm": 0.7,
-        "freshness": 0.7641518927888978,
+        "freshness": 0.7626879585252639,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -18400,7 +18470,7 @@
         "base": 0.8,
         "stake": 1.04,
         "firm": 0.7,
-        "freshness": 0.7641518927886795,
+        "freshness": 0.7626879585251298,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -18477,7 +18547,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.7627021198625028,
+        "freshness": 0.7612409630209974,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -18554,7 +18624,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.7627021198622681,
+        "freshness": 0.7612409630208469,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -18628,7 +18698,7 @@
         "base": 0.8,
         "stake": 1.0286,
         "firm": 0.7,
-        "freshness": 0.7627021198620334,
+        "freshness": 0.7612409630206628,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -18698,7 +18768,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.7569304815695355,
+        "freshness": 0.7554803818219284,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -18768,7 +18838,7 @@
         "base": 0.8,
         "stake": 1.018,
         "firm": 0.7,
-        "freshness": 0.756930481569286,
+        "freshness": 0.755480381821779,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -18838,7 +18908,7 @@
         "base": 0.8,
         "stake": 0.996,
         "firm": 0.7,
-        "freshness": 0.7569304815690863,
+        "freshness": 0.7554803818216296,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -18910,12 +18980,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 70,
+      "materiality": 69,
       "materiality_components": {
         "base": 0.8,
         "stake": 1.15,
         "firm": 1.0,
-        "freshness": 0.7554944093306739,
+        "freshness": 0.7540470607579831,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -18987,7 +19057,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.7540610616535314,
+        "freshness": 0.7526164590359747,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -19062,7 +19132,7 @@
         "base": 0.8,
         "stake": 0.938,
         "firm": 0.7,
-        "freshness": 0.7526304333685023,
+        "freshness": 0.7511885714964173,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -19133,7 +19203,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.745517902592702,
+        "freshness": 0.7440896666471464,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -19203,7 +19273,7 @@
         "base": 0.92,
         "stake": 0.996,
         "firm": 0.7,
-        "freshness": 0.745517902592489,
+        "freshness": 0.7440896666469992,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -19275,7 +19345,7 @@
         "base": 0.8,
         "stake": 1.138,
         "firm": 0.7,
-        "freshness": 0.7455179025922268,
+        "freshness": 0.7440896666468356,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -19351,7 +19421,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.7356731383076871,
+        "freshness": 0.7342637626019177,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -19420,7 +19490,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.7342773961673164,
+        "freshness": 0.7328706943733663,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -19491,7 +19561,7 @@
         "base": 0.8,
         "stake": 1.1019999999999999,
         "firm": 0.7,
-        "freshness": 0.7328843020724312,
+        "freshness": 0.7314802691175288,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -19562,7 +19632,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.7314938509991903,
+        "freshness": 0.7300924818200586,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -19632,7 +19702,7 @@
         "base": 0.8,
         "stake": 1.046,
         "firm": 0.7,
-        "freshness": 0.727338305815035,
+        "freshness": 0.725944897677552,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -19702,7 +19772,7 @@
         "base": 0.8,
         "stake": 1.046,
         "firm": 0.7,
-        "freshness": 0.7273383058147632,
+        "freshness": 0.7259448976773925,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -19774,7 +19844,7 @@
         "base": 0.55,
         "stake": 0.95,
         "firm": 0.85,
-        "freshness": 0.7273383058145074,
+        "freshness": 0.7259448976772489,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -19851,7 +19921,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.7259583767795807,
+        "freshness": 0.7245676122600014,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -19918,12 +19988,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 55,
+      "materiality": 54,
       "materiality_components": {
         "base": 0.8,
         "stake": 1.12,
         "firm": 0.7,
-        "freshness": 0.724581065789294,
+        "freshness": 0.7231929398718235,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -20000,7 +20070,7 @@
         "base": 0.8,
         "stake": 1.144,
         "firm": 0.7,
-        "freshness": 0.7163719012903993,
+        "freshness": 0.7149995021902534,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -20070,7 +20140,7 @@
         "base": 0.8,
         "stake": 1.12,
         "firm": 0.7,
-        "freshness": 0.7150127780619343,
+        "freshness": 0.7136429827204627,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -20142,7 +20212,7 @@
         "base": 0.8,
         "stake": 0.982,
         "firm": 0.7,
-        "freshness": 0.7150127780616986,
+        "freshness": 0.7136429827203059,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -20212,7 +20282,7 @@
         "base": 0.8,
         "stake": 1.12,
         "firm": 0.7,
-        "freshness": 0.7150127780614786,
+        "freshness": 0.7136429827201647,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -20283,7 +20353,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.7150127780612743,
+        "freshness": 0.7136429827200236,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -20353,7 +20423,7 @@
         "base": 0.8,
         "stake": 1.002,
         "firm": 0.7,
-        "freshness": 0.7150127780610386,
+        "freshness": 0.7136429827198824,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -20424,7 +20494,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.7136562334037712,
+        "freshness": 0.7122890368813402,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -20495,7 +20565,7 @@
         "base": 0.8,
         "stake": 1.072,
         "firm": 0.7,
-        "freshness": 0.7123022624255377,
+        "freshness": 0.7109376597912871,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -20566,7 +20636,7 @@
         "base": 0.8,
         "stake": 1.014,
         "firm": 0.7,
-        "freshness": 0.7069120177853785,
+        "freshness": 0.7055577415848323,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -20638,7 +20708,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.7069120177851765,
+        "freshness": 0.7055577415846928,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -20710,7 +20780,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.7055708421442528,
+        "freshness": 0.7042191353190933,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -20780,7 +20850,7 @@
         "base": 0.8,
         "stake": 1.1119999999999999,
         "firm": 0.7,
-        "freshness": 0.7042322110237994,
+        "freshness": 0.7028830686992801,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -20858,7 +20928,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.7042322110236136,
+        "freshness": 0.7028830686991564,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -20935,7 +21005,7 @@
         "base": 0.8,
         "stake": 0.954,
         "firm": 0.7,
-        "freshness": 0.6989030353335625,
+        "freshness": 0.6975641024491288,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -21002,12 +21072,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 48,
+      "materiality": 47,
       "materiality_components": {
         "base": 0.8,
         "stake": 0.852,
         "firm": 1.0,
-        "freshness": 0.697577054585202,
+        "freshness": 0.6962406619662871,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -21078,7 +21148,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6962535895291156,
+        "freshness": 0.6949197323562174,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -21153,7 +21223,7 @@
         "base": 0.8,
         "stake": 1.12,
         "firm": 0.7,
-        "freshness": 0.6962535895289014,
+        "freshness": 0.6949197323560646,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -21226,7 +21296,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.85,
-        "freshness": 0.6949326353921936,
+        "freshness": 0.6936013088550608,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -21297,7 +21367,7 @@
         "base": 0.92,
         "stake": 1.148,
         "firm": 0.7,
-        "freshness": 0.6949326353919798,
+        "freshness": 0.6936013088549235,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -21375,7 +21445,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.693614187410886,
+        "freshness": 0.6922853867083321,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -21444,7 +21514,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.6936141874107183,
+        "freshness": 0.6922853867082104,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -21521,7 +21591,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6883653620829736,
+        "freshness": 0.6870466168882281,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -21593,7 +21663,7 @@
         "base": 0.8,
         "stake": 1.002,
         "firm": 0.7,
-        "freshness": 0.687059373738677,
+        "freshness": 0.6857431305087163,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -21664,7 +21734,7 @@
         "base": 0.8,
         "stake": 0.946,
         "firm": 0.7,
-        "freshness": 0.6857558631563931,
+        "freshness": 0.6844421171444262,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -21738,7 +21808,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 1.0,
-        "freshness": 0.6857558631561822,
+        "freshness": 0.6844421171442907,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -21812,7 +21882,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 1.0,
-        "freshness": 0.6857558631559862,
+        "freshness": 0.6844421171441403,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -21881,7 +21951,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.6805665045636989,
+        "freshness": 0.6792627001353841,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -21959,7 +22029,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.6805665045635194,
+        "freshness": 0.6792627001352648,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -22029,7 +22099,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6792753124561927,
+        "freshness": 0.6779739816466316,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -22101,7 +22171,7 @@
         "base": 0.8,
         "stake": 0.986,
         "firm": 0.7,
-        "freshness": 0.6767002726645334,
+        "freshness": 0.6754038750221072,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -22174,7 +22244,7 @@
         "base": 0.8,
         "stake": 1.092,
         "firm": 0.7,
-        "freshness": 0.67670027266434,
+        "freshness": 0.6754038750219735,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -22242,7 +22312,7 @@
         "base": 0.6,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.6715794409470246,
+        "freshness": 0.6702928536069194,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -22312,7 +22382,7 @@
         "base": 0.8,
         "stake": 1.03,
         "firm": 0.7,
-        "freshness": 0.6715794409468031,
+        "freshness": 0.6702928536068015,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -22383,7 +22453,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6715794409466112,
+        "freshness": 0.6702928536066541,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -22453,7 +22523,7 @@
         "base": 0.8,
         "stake": 1.03,
         "firm": 0.7,
-        "freshness": 0.671579440946375,
+        "freshness": 0.6702928536065216,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -22530,7 +22600,7 @@
         "base": 0.8,
         "stake": 1.1,
         "firm": 0.7,
-        "freshness": 0.6715794409461832,
+        "freshness": 0.670292853606389,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -22600,7 +22670,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6703052993776839,
+        "freshness": 0.6690211529917824,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -22678,7 +22748,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.6703052993775072,
+        "freshness": 0.6690211529916501,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -22749,7 +22819,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6690335751503347,
+        "freshness": 0.667751865087316,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -22820,7 +22890,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6690335751501142,
+        "freshness": 0.6677518650871839,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -22892,7 +22962,7 @@
         "base": 0.8,
         "stake": 0.972,
         "firm": 0.7,
-        "freshness": 0.6677642636779835,
+        "freshness": 0.6664849853156378,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -22962,7 +23032,7 @@
         "base": 0.8,
         "stake": 0.978,
         "firm": 0.7,
-        "freshness": 0.6627110539199045,
+        "freshness": 0.6614414563121366,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -23032,7 +23102,7 @@
         "base": 0.8,
         "stake": 1.0566,
         "firm": 0.7,
-        "freshness": 0.6614537377332692,
+        "freshness": 0.6601865488459556,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -23109,7 +23179,7 @@
         "base": 0.8,
         "stake": 0.9219999999999999,
         "firm": 0.7,
-        "freshness": 0.6589462570935769,
+        "freshness": 0.6576838719460399,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -23187,7 +23257,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.6589462570933885,
+        "freshness": 0.6576838719459243,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -23262,7 +23332,7 @@
         "base": 0.8,
         "stake": 0.9312,
         "firm": 0.7,
-        "freshness": 0.653959776328389,
+        "freshness": 0.6527069440985055,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -23339,7 +23409,7 @@
         "base": 0.92,
         "stake": 0.972,
         "firm": 0.7,
-        "freshness": 0.6539597763281877,
+        "freshness": 0.6527069440983764,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -23410,7 +23480,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6527190633397553,
+        "freshness": 0.651468608022568,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -23481,7 +23551,7 @@
         "base": 0.8,
         "stake": 1.006,
         "firm": 0.7,
-        "freshness": 0.6527190633395543,
+        "freshness": 0.6514686080224247,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -23551,7 +23621,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.6527190633393536,
+        "freshness": 0.6514686080222959,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -23624,7 +23694,7 @@
         "base": 0.8,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.6514807042704839,
+        "freshness": 0.650232621356511,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -23701,7 +23771,7 @@
         "base": 0.8,
         "stake": 0.872,
         "firm": 0.7,
-        "freshness": 0.6514807042702834,
+        "freshness": 0.6502326213563824,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -23774,7 +23844,7 @@
         "base": 0.8,
         "stake": 1.056,
         "firm": 0.7,
-        "freshness": 0.6514807042700685,
+        "freshness": 0.6502326213562395,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -23848,7 +23918,7 @@
         "base": 0.8,
         "stake": 0.9414,
         "firm": 1.0,
-        "freshness": 0.6514807042698681,
+        "freshness": 0.6502326213560966,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -23921,7 +23991,7 @@
         "base": 0.8,
         "stake": 1.116,
         "firm": 0.7,
-        "freshness": 0.649011030035813,
+        "freshness": 0.6477676784337139,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -23989,7 +24059,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.6490110300354563,
+        "freshness": 0.6477676784334576,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -24059,7 +24129,7 @@
         "base": 0.8,
         "stake": 0.964,
         "firm": 0.7,
-        "freshness": 0.6490110300352709,
+        "freshness": 0.6477676784333152,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -24132,7 +24202,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6490110300350712,
+        "freshness": 0.6477676784332014,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -24201,7 +24271,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.6490110300348857,
+        "freshness": 0.6477676784330731,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -24270,7 +24340,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.6490110300346861,
+        "freshness": 0.6477676784329308,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -24335,12 +24405,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 41,
+      "materiality": 40,
       "materiality_components": {
         "base": 0.92,
         "stake": 0.9752,
         "firm": 0.7,
-        "freshness": 0.645324061707311,
+        "freshness": 0.6440877734647286,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -24412,7 +24482,7 @@
         "base": 0.8,
         "stake": 0.9488,
         "firm": 0.7,
-        "freshness": 0.6453240617070982,
+        "freshness": 0.644087773464587,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -24480,7 +24550,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.6453240617054671,
+        "freshness": 0.6440877734644596,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -24557,7 +24627,7 @@
         "base": 0.55,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.6453240617051692,
+        "freshness": 0.644087773464318,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -24630,7 +24700,7 @@
         "base": 0.55,
         "stake": 0.9591999999999999,
         "firm": 1.0,
-        "freshness": 0.6453240617049423,
+        "freshness": 0.6440877734641907,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -24702,12 +24772,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 42,
+      "materiality": 41,
       "materiality_components": {
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6453240617047153,
+        "freshness": 0.6440877734638791,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -24778,7 +24848,7 @@
         "base": 0.55,
         "stake": 1.0142,
         "firm": 1.0,
-        "freshness": 0.6453240617045026,
+        "freshness": 0.6440877734637093,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -24850,7 +24920,7 @@
         "base": 0.55,
         "stake": 0.89,
         "firm": 0.85,
-        "freshness": 0.6453240617042898,
+        "freshness": 0.6440877734635818,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -24921,7 +24991,7 @@
         "base": 0.92,
         "stake": 1.032,
         "firm": 0.7,
-        "freshness": 0.6453240617040913,
+        "freshness": 0.6440877734634545,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -24990,7 +25060,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.6453240617039211,
+        "freshness": 0.644087773463327,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -25059,12 +25129,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 42,
+      "materiality": 41,
       "materiality_components": {
         "base": 0.8,
         "stake": 0.958,
         "firm": 0.7,
-        "freshness": 0.6453240617037225,
+        "freshness": 0.6440877734631996,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -25136,12 +25206,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 42,
+      "materiality": 41,
       "materiality_components": {
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6453240617034955,
+        "freshness": 0.6440877734630439,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -25212,7 +25282,7 @@
         "base": 0.55,
         "stake": 0.952,
         "firm": 0.85,
-        "freshness": 0.6453240617032969,
+        "freshness": 0.6440877734629166,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -25283,7 +25353,7 @@
         "base": 0.55,
         "stake": 0.998,
         "firm": 0.85,
-        "freshness": 0.6453240617030984,
+        "freshness": 0.6440877734627891,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -25360,7 +25430,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.6440997326631851,
+        "freshness": 0.6428657899477237,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -25430,7 +25500,7 @@
         "base": 0.8,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.6440997326629728,
+        "freshness": 0.6428657899475966,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -25505,7 +25575,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 1.0,
-        "freshness": 0.6428777264584531,
+        "freshness": 0.6416461248179637,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -25578,7 +25648,7 @@
         "base": 0.8,
         "stake": 1.0699999999999998,
         "firm": 0.7,
-        "freshness": 0.6416580386824271,
+        "freshness": 0.6404287736752354,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -25646,7 +25716,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.6416580386822437,
+        "freshness": 0.6404287736750947,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -25716,7 +25786,7 @@
         "base": 0.55,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.6404406649361024,
+        "freshness": 0.6392137321291451,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -25786,7 +25856,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.6404406649359335,
+        "freshness": 0.639213732128864,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -25863,7 +25933,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.85,
-        "freshness": 0.6404406649357224,
+        "freshness": 0.6392137321287376,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -25940,7 +26010,7 @@
         "base": 0.8,
         "stake": 1.088,
         "firm": 0.7,
-        "freshness": 0.6404406649355394,
+        "freshness": 0.6392137321286112,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -26013,7 +26083,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.85,
-        "freshness": 0.6355942225702526,
+        "freshness": 0.6343765744004578,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -26086,7 +26156,7 @@
         "base": 0.8,
         "stake": 1.086,
         "firm": 0.7,
-        "freshness": 0.6355942225700569,
+        "freshness": 0.6343765744003323,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -26156,7 +26226,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6343883532859365,
+        "freshness": 0.633173015276519,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -26225,7 +26295,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.6343883532857831,
+        "freshness": 0.6331730152764077,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -26296,7 +26366,7 @@
         "base": 0.92,
         "stake": 1.08,
         "firm": 0.7,
-        "freshness": 0.6343883532855878,
+        "freshness": 0.6331730152762824,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -26373,7 +26443,7 @@
         "base": 0.8,
         "stake": 0.94,
         "firm": 1.0,
-        "freshness": 0.6343883532853787,
+        "freshness": 0.6331730152761572,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -26446,7 +26516,7 @@
         "base": 0.8,
         "stake": 1.08,
         "firm": 0.7,
-        "freshness": 0.6343883532851555,
+        "freshness": 0.6331730152760041,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -26519,7 +26589,7 @@
         "base": 0.8,
         "stake": 0.986,
         "firm": 0.7,
-        "freshness": 0.6331847718140449,
+        "freshness": 0.6319717395823192,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -26593,7 +26663,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.633184771813864,
+        "freshness": 0.6319717395821942,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -26667,7 +26737,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.6331847718136969,
+        "freshness": 0.6319717395820692,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -26743,7 +26813,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.6331847718135161,
+        "freshness": 0.6319717395819581,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -26811,7 +26881,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.6331847718133352,
+        "freshness": 0.6319717395818331,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -26883,7 +26953,7 @@
         "base": 0.8,
         "stake": 0.956,
         "firm": 0.7,
-        "freshness": 0.6331847718131403,
+        "freshness": 0.631971739581708,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -26953,7 +27023,7 @@
         "base": 0.92,
         "stake": 0.8502,
         "firm": 0.7,
-        "freshness": 0.6319834738145151,
+        "freshness": 0.6307727429859149,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -27023,7 +27093,7 @@
         "base": 0.92,
         "stake": 0.8502,
         "firm": 0.7,
-        "freshness": 0.6319834738143346,
+        "freshness": 0.6307727429857901,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -27091,7 +27161,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.631983473814154,
+        "freshness": 0.6307727429856653,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -27161,7 +27231,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6283932373720204,
+        "freshness": 0.6271893845872734,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -27231,7 +27301,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.6283932373718547,
+        "freshness": 0.6271893845871493,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -27298,12 +27368,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 47,
+      "materiality": 46,
       "materiality_components": {
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6283932373716612,
+        "freshness": 0.6271893845870252,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -27369,12 +27439,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 41,
+      "materiality": 40,
       "materiality_components": {
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.6272010300224008,
+        "freshness": 0.625999461225062,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -27443,7 +27513,7 @@
         "base": 0.88,
         "stake": 1.15,
         "firm": 1.0,
-        "freshness": 0.6236379621762425,
+        "freshness": 0.6224432193742052,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -27520,7 +27590,7 @@
         "base": 0.8,
         "stake": 1.016,
         "firm": 0.7,
-        "freshness": 0.6200951357711705,
+        "freshness": 0.6189071801866061,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -27589,7 +27659,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.6200951357709661,
+        "freshness": 0.6189071801864973,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -27657,7 +27727,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.6200951357707889,
+        "freshness": 0.6189071801863885,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -27729,7 +27799,7 @@
         "base": 0.8,
         "stake": 0.994,
         "firm": 0.7,
-        "freshness": 0.620095135770598,
+        "freshness": 0.618907180186266,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -27800,7 +27870,7 @@
         "base": 0.8,
         "stake": 1.012,
         "firm": 0.7,
-        "freshness": 0.61891867183983,
+        "freshness": 0.6177329700821412,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -27870,7 +27940,7 @@
         "base": 0.8,
         "stake": 0.9348,
         "firm": 0.7,
-        "freshness": 0.6189186718396532,
+        "freshness": 0.617732970082019,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -27942,7 +28012,7 @@
         "base": 0.8,
         "stake": 0.938,
         "firm": 0.85,
-        "freshness": 0.6189186718394492,
+        "freshness": 0.6177329700818969,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -28019,7 +28089,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6177444399329454,
+        "freshness": 0.616560987725992,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -28085,12 +28155,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 42,
+      "materiality": 41,
       "materiality_components": {
         "base": 0.8,
         "stake": 1.0939999999999999,
         "firm": 0.7,
-        "freshness": 0.6165724358160117,
+        "freshness": 0.6153912288917527,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -28162,12 +28232,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 48,
+      "materiality": 47,
       "materiality_components": {
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6154026552620431,
+        "freshness": 0.6142236893606441,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -28238,7 +28308,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6154026552618537,
+        "freshness": 0.6142236893605091,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -28310,7 +28380,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6154026552616644,
+        "freshness": 0.6142236893603875,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -28381,7 +28451,7 @@
         "base": 0.8,
         "stake": 0.9484,
         "firm": 0.7,
-        "freshness": 0.615402655261475,
+        "freshness": 0.6142236893602661,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -28452,7 +28522,7 @@
         "base": 0.8,
         "stake": 0.9279999999999999,
         "firm": 0.7,
-        "freshness": 0.611906612831487,
+        "freshness": 0.6107343445205795,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -28520,7 +28590,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.6119066128313121,
+        "freshness": 0.6107343445204453,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -28594,7 +28664,7 @@
         "base": 0.8,
         "stake": 1.006,
         "firm": 0.7,
-        "freshness": 0.610745684422964,
+        "freshness": 0.6095756401763528,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -28664,7 +28734,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.610745684422803,
+        "freshness": 0.6095756401762321,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -28736,7 +28806,7 @@
         "base": 0.8,
         "stake": 1.028,
         "firm": 0.7,
-        "freshness": 0.6107456844226284,
+        "freshness": 0.6095756401761115,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -28813,7 +28883,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6095869585640509,
+        "freshness": 0.6084191341622248,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -28883,7 +28953,7 @@
         "base": 0.8,
         "stake": 0.9299999999999999,
         "firm": 0.7,
-        "freshness": 0.6084304310762161,
+        "freshness": 0.6072648223078024,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -28953,7 +29023,7 @@
         "base": 0.8,
         "stake": 1.092,
         "firm": 0.7,
-        "freshness": 0.6084304310758283,
+        "freshness": 0.607264822307669,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -29025,7 +29095,7 @@
         "base": 0.8,
         "stake": 1.006,
         "firm": 0.7,
-        "freshness": 0.6072760977884805,
+        "freshness": 0.6061127004498832,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -29095,7 +29165,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6072760977882536,
+        "freshness": 0.60611270044975,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -29166,7 +29236,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.6072760977880535,
+        "freshness": 0.6061127004496167,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -29236,7 +29306,7 @@
         "base": 0.88,
         "stake": 1.022,
         "firm": 0.7,
-        "freshness": 0.6038262215380353,
+        "freshness": 0.6026694333464134,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -29306,7 +29376,7 @@
         "base": 0.8,
         "stake": 0.994,
         "firm": 0.7,
-        "freshness": 0.6038262215378363,
+        "freshness": 0.602669433346281,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -29377,12 +29447,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 45,
+      "materiality": 44,
       "materiality_components": {
         "base": 0.92,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.601537198929164,
+        "freshness": 0.6003847959634723,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -29452,7 +29522,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.601537198928992,
+        "freshness": 0.6003847959633535,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -29526,7 +29596,7 @@
         "base": 0.8,
         "stake": 1.0218,
         "firm": 0.7,
-        "freshness": 0.6015371989287938,
+        "freshness": 0.6003847959632347,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -29596,7 +29666,7 @@
         "base": 0.8,
         "stake": 0.967,
         "firm": 0.7,
-        "freshness": 0.5992568536917309,
+        "freshness": 0.5981088193282432,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -29666,7 +29736,7 @@
         "base": 0.92,
         "stake": 1.134,
         "firm": 0.7,
-        "freshness": 0.5992568536915202,
+        "freshness": 0.598108819328138,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -29736,7 +29806,7 @@
         "base": 0.92,
         "stake": 1.05,
         "firm": 0.7,
-        "freshness": 0.5958525339846371,
+        "freshness": 0.5947110214925069,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -29806,7 +29876,7 @@
         "base": 0.8,
         "stake": 0.948,
         "firm": 1.0,
-        "freshness": 0.5958525339844537,
+        "freshness": 0.5947110214923762,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -29880,7 +29950,7 @@
         "base": 0.8,
         "stake": 0.9486,
         "firm": 0.7,
-        "freshness": 0.5958525339842574,
+        "freshness": 0.5947110214922586,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -29950,7 +30020,7 @@
         "base": 0.92,
         "stake": 1.05,
         "firm": 0.7,
-        "freshness": 0.5958525339840609,
+        "freshness": 0.594711021492141,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -30020,7 +30090,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5947220638773896,
+        "freshness": 0.5935827170987933,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -30090,7 +30160,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.5924675538850926,
+        "freshness": 0.5913325262143351,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -30160,7 +30230,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.5924675538849233,
+        "freshness": 0.5913325262142181,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -30230,7 +30300,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.5913435058686108,
+        "freshness": 0.590210631608036,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -30304,7 +30374,7 @@
         "base": 0.8,
         "stake": 1.0002,
         "firm": 0.7,
-        "freshness": 0.5913435058684289,
+        "freshness": 0.5902106316079063,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -30374,7 +30444,7 @@
         "base": 0.88,
         "stake": 1.022,
         "firm": 0.7,
-        "freshness": 0.5879841411183117,
+        "freshness": 0.5868577026059751,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -30446,7 +30516,7 @@
         "base": 0.8,
         "stake": 1.142,
         "firm": 0.7,
-        "freshness": 0.5868685991732362,
+        "freshness": 0.5857442977754221,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -30523,7 +30593,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5868685991730557,
+        "freshness": 0.5857442977753062,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -30596,7 +30666,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.586868599172875,
+        "freshness": 0.5857442977751904,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -30666,7 +30736,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5857551736689492,
+        "freshness": 0.5846330053311859,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -30739,7 +30809,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5835346559308284,
+        "freshness": 0.5824167415797965,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -30808,7 +30878,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.5802196524951867,
+        "freshness": 0.5791080889065413,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -30878,7 +30948,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.5802196524950209,
+        "freshness": 0.5791080889064267,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -30955,7 +31025,7 @@
         "base": 0.8,
         "stake": 1.1219999999999999,
         "firm": 0.7,
-        "freshness": 0.5791188415811682,
+        "freshness": 0.5780093868859241,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -31021,12 +31091,12 @@
       "source_url_ok": true,
       "source_url_status": 200,
       "link_liveness": "working",
-      "materiality": 45,
+      "materiality": 44,
       "materiality_components": {
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5758289239557617,
+        "freshness": 0.574725771964488,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -31103,7 +31173,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5758289239555717,
+        "freshness": 0.574725771964387,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -31173,7 +31243,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5758289239553946,
+        "freshness": 0.5747257719642607,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -31243,7 +31313,7 @@
         "base": 0.8,
         "stake": 0.948,
         "firm": 0.7,
-        "freshness": 0.5725576960311352,
+        "freshness": 0.5714608109388613,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -31315,7 +31385,7 @@
         "base": 0.92,
         "stake": 1.1039999999999999,
         "firm": 0.7,
-        "freshness": 0.5714714216212784,
+        "freshness": 0.5703766175738375,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -31385,7 +31455,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5714714216211025,
+        "freshness": 0.5703766175737246,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -31457,7 +31527,7 @@
         "base": 0.8,
         "stake": 1.05,
         "firm": 0.7,
-        "freshness": 0.5714714216209267,
+        "freshness": 0.5703766175736118,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -31527,7 +31597,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.5714714216207634,
+        "freshness": 0.5703766175735115,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -31597,7 +31667,7 @@
         "base": 0.8,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.5714714216206,
+        "freshness": 0.5703766175733987,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -31674,7 +31744,7 @@
         "base": 0.55,
         "stake": 1.0739999999999998,
         "firm": 0.7,
-        "freshness": 0.5693050516326373,
+        "freshness": 0.5682143978378709,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -31751,7 +31821,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5693050516324495,
+        "freshness": 0.568214397837746,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -31823,7 +31893,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.568224948241512,
+        "freshness": 0.5671363636694283,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -31897,7 +31967,7 @@
         "base": 0.8,
         "stake": 0.9753999999999999,
         "firm": 0.7,
-        "freshness": 0.5682249482413247,
+        "freshness": 0.5671363636693285,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -31967,7 +32037,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.56822494824115,
+        "freshness": 0.5671363636692164,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -32037,7 +32107,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.5639249878967671,
+        "freshness": 0.5628446410316316,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -32107,7 +32177,7 @@
         "base": 0.8,
         "stake": 1.056,
         "firm": 0.7,
-        "freshness": 0.5639249878965935,
+        "freshness": 0.5628446410314213,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -32179,7 +32249,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5628550917312338,
+        "freshness": 0.5617767945340509,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -32251,7 +32321,7 @@
         "base": 0.8,
         "stake": 0.968,
         "firm": 0.85,
-        "freshness": 0.5628550917310606,
+        "freshness": 0.5617767945339399,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -32322,7 +32392,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5617872254062336,
+        "freshness": 0.5607109739884325,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -32399,7 +32469,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5617872254060609,
+        "freshness": 0.5607109739883093,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -32469,7 +32539,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5617872254058879,
+        "freshness": 0.560710973988186,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -32539,7 +32609,7 @@
         "base": 0.8,
         "stake": 1.062,
         "firm": 0.7,
-        "freshness": 0.560721385070209,
+        "freshness": 0.5596471755505963,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -32609,7 +32679,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.5607213850700488,
+        "freshness": 0.5596471755504856,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -32681,7 +32751,7 @@
         "base": 0.8,
         "stake": 0.94,
         "firm": 0.7,
-        "freshness": 0.557535981599891,
+        "freshness": 0.5564678745598421,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -32755,7 +32825,7 @@
         "base": 0.8,
         "stake": 1.064,
         "firm": 0.7,
-        "freshness": 0.5564782068575769,
+        "freshness": 0.5554121262637246,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -32825,7 +32895,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.5554224389586635,
+        "freshness": 0.554358380966383,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -32900,7 +32970,7 @@
         "base": 0.8,
         "stake": 1.0036,
         "firm": 0.7,
-        "freshness": 0.5554224389584925,
+        "freshness": 0.5543583809662733,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -32971,7 +33041,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5501735691071657,
+        "freshness": 0.55,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -33042,7 +33112,7 @@
         "base": 0.8,
         "stake": 0.964,
         "firm": 0.7,
-        "freshness": 0.5501735691069964,
+        "freshness": 0.55,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -33114,7 +33184,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5501735691066941,
+        "freshness": 0.5491195667076808,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -33549,7 +33619,7 @@
         "base": 0.92,
         "stake": 1.034,
         "firm": 0.7,
-        "freshness": 0.5480879363630199,
+        "freshness": 0.5470379295436845,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -33689,7 +33759,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.5470480867481445,
+        "freshness": 0.5460000720347955,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -33836,7 +33906,7 @@
         "base": 0.55,
         "stake": 0.9945999999999999,
         "firm": 0.85,
-        "freshness": 0.5470480867478199,
+        "freshness": 0.5460000720345795,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -33907,7 +33977,7 @@
         "base": 0.8,
         "stake": 0.98,
         "firm": 0.7,
-        "freshness": 0.5470480867476636,
+        "freshness": 0.5460000720344714,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -33980,7 +34050,7 @@
         "base": 0.55,
         "stake": 0.894,
         "firm": 0.85,
-        "freshness": 0.5470480867474953,
+        "freshness": 0.5460000720343514,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -34050,7 +34120,7 @@
         "base": 0.8,
         "stake": 0.946,
         "firm": 0.7,
-        "freshness": 0.5470480867473388,
+        "freshness": 0.5460000720342434,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -34124,7 +34194,7 @@
         "base": 0.92,
         "stake": 0.956,
         "firm": 0.7,
-        "freshness": 0.5470480867471826,
+        "freshness": 0.5460000720341234,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -34196,7 +34266,7 @@
         "base": 0.8,
         "stake": 0.948,
         "firm": 0.7,
-        "freshness": 0.5470480867470383,
+        "freshness": 0.5460000720340275,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -34270,7 +34340,7 @@
         "base": 0.55,
         "stake": 0.9364,
         "firm": 0.85,
-        "freshness": 0.54704808674687,
+        "freshness": 0.5460000720339074,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -34341,7 +34411,7 @@
         "base": 0.55,
         "stake": 0.9179999999999999,
         "firm": 0.85,
-        "freshness": 0.5470480867467017,
+        "freshness": 0.5460000720337994,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -34412,7 +34482,7 @@
         "base": 0.8,
         "stake": 0.95,
         "firm": 0.7,
-        "freshness": 0.5470480867465454,
+        "freshness": 0.5460000720336914,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -34553,7 +34623,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.5470480867462207,
+        "freshness": 0.5460000720334753,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -34630,7 +34700,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5470480867460524,
+        "freshness": 0.5460000720333554,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -34701,7 +34771,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5429083792467954,
+        "freshness": 0.5418682952343716,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -34771,7 +34841,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5429083792466163,
+        "freshness": 0.5418682952342644,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -34841,7 +34911,7 @@
         "base": 0.8,
         "stake": 1.03,
         "firm": 0.7,
-        "freshness": 0.5429083792464493,
+        "freshness": 0.5418682952341454,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -34911,7 +34981,7 @@
         "base": 0.92,
         "stake": 0.952,
         "firm": 0.7,
-        "freshness": 0.5429083792462941,
+        "freshness": 0.5418682952340501,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -35050,7 +35120,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5429083792459362,
+        "freshness": 0.5418682952338357,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -35121,7 +35191,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.5418783564493759,
+        "freshness": 0.540840245717304,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -35265,7 +35335,7 @@
         "base": 0.8,
         "stake": 1.026,
         "firm": 0.7,
-        "freshness": 0.5408502878440103,
+        "freshness": 0.5398141466483296,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -35409,7 +35479,7 @@
         "base": 0.8,
         "stake": 1.064,
         "firm": 0.7,
-        "freshness": 0.5408502878435467,
+        "freshness": 0.5398141466480212,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -35629,7 +35699,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.85,
-        "freshness": 0.5398241697220271,
+        "freshness": 0.5387899943262852,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -35704,7 +35774,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.539824169721861,
+        "freshness": 0.5387899943261786,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -35846,7 +35916,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5387999983841061,
+        "freshness": 0.5377677850585113,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -35916,7 +35986,7 @@
         "base": 0.92,
         "stake": 0.8603999999999999,
         "firm": 0.7,
-        "freshness": 0.5357391281725078,
+        "freshness": 0.5347127787501332,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -36349,7 +36419,7 @@
         "base": 0.8,
         "stake": 0.9488,
         "firm": 0.7,
-        "freshness": 0.5326956464648187,
+        "freshness": 0.5316751276337432,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -36776,7 +36846,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.520693637438047,
+        "freshness": 0.5196961116171769,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -36844,7 +36914,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.5187197590839288,
+        "freshness": 0.5177260147470741,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -36921,7 +36991,7 @@
         "base": 0.8,
         "stake": 1.0779999999999998,
         "firm": 0.7,
-        "freshness": 0.5187197590837691,
+        "freshness": 0.5177260147469603,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -37068,7 +37138,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5187197590834499,
+        "freshness": 0.5177260147467555,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -37357,7 +37427,7 @@
         "base": 0.55,
         "stake": 1.032,
         "firm": 0.85,
-        "freshness": 0.5138177380021127,
+        "freshness": 0.5128333847782536,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -37427,7 +37497,7 @@
         "base": 0.8,
         "stake": 0.954,
         "firm": 0.7,
-        "freshness": 0.5138177380019546,
+        "freshness": 0.5128333847781408,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -37497,7 +37567,7 @@
         "base": 0.8,
         "stake": 1.086,
         "firm": 0.7,
-        "freshness": 0.5138177380018192,
+        "freshness": 0.5128333847780393,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -37567,7 +37637,7 @@
         "base": 0.92,
         "stake": 1.088,
         "firm": 0.7,
-        "freshness": 0.5138177380016271,
+        "freshness": 0.5128333847779379,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -37860,7 +37930,7 @@
         "base": 0.8,
         "stake": 0.996,
         "firm": 0.7,
-        "freshness": 0.5118699252413729,
+        "freshness": 0.510889303566297,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -38156,7 +38226,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5079964234051035,
+        "freshness": 0.5070232224435833,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -38227,7 +38297,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.5070326366655744,
+        "freshness": 0.5060612820914937,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -38446,7 +38516,7 @@
         "base": 0.8,
         "stake": 1.058,
         "firm": 1.0,
-        "freshness": 0.5051105452964701,
+        "freshness": 0.5041428729948866,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -38667,7 +38737,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 1.0,
-        "freshness": 0.49938787912082716,
+        "freshness": 0.4984311700938741,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -39108,7 +39178,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.49092521585315557,
+        "freshness": 0.48998471928713433,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -39257,7 +39327,7 @@
         "base": 0.8,
         "stake": 1.03,
         "firm": 0.7,
-        "freshness": 0.48721021008487553,
+        "freshness": 0.4862768305911153,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -39330,7 +39400,7 @@
         "base": 0.8,
         "stake": 0.88,
         "firm": 0.7,
-        "freshness": 0.4872102100847363,
+        "freshness": 0.48627683059101917,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -40119,7 +40189,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.4663879998010637,
+        "freshness": 0.4654945107364153,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -40411,7 +40481,7 @@
         "base": 0.55,
         "stake": 0.978,
         "firm": 0.85,
-        "freshness": 0.4619805258865113,
+        "freshness": 0.46109548049931937,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -40992,7 +41062,7 @@
         "base": 0.55,
         "stake": 1.02,
         "firm": 0.85,
-        "freshness": 0.4567465026529154,
+        "freshness": 0.4558714844162271,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -41066,7 +41136,7 @@
         "base": 0.55,
         "stake": 1.15,
         "firm": 1.0,
-        "freshness": 0.4558799488696675,
+        "freshness": 0.4550065907450486,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -41291,7 +41361,7 @@
         "base": 0.92,
         "stake": 0.95,
         "firm": 0.7,
-        "freshness": 0.4550150391391625,
+        "freshness": 0.45414333797708656,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -41730,7 +41800,7 @@
         "base": 0.92,
         "stake": 1.034,
         "firm": 0.7,
-        "freshness": 0.453290139366307,
+        "freshness": 0.4524217427044664,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -42092,7 +42162,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.4481545741466962,
+        "freshness": 0.4472960160130341,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -42160,7 +42230,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.4481545741465681,
+        "freshness": 0.4472960160129456,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -43229,7 +43299,7 @@
         "base": 0.55,
         "stake": 0.954,
         "firm": 0.85,
-        "freshness": 0.4372262390598284,
+        "freshness": 0.4363886170315514,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -43367,7 +43437,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.4355687741954716,
+        "freshness": 0.43473432747781204,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -44672,7 +44742,7 @@
         "base": 0.55,
         "stake": 0.956,
         "firm": 0.85,
-        "freshness": 0.4201328916174075,
+        "freshness": 0.4193280163996351,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -45321,7 +45391,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 1.0,
-        "freshness": 0.40524403280591287,
+        "freshness": 0.4044676811193502,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -45395,7 +45465,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 1.0,
-        "freshness": 0.4052440328057882,
+        "freshness": 0.4044676811192702,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -45766,7 +45836,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.7,
-        "freshness": 0.40217740703265376,
+        "freshness": 0.40140693027580354,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -49699,7 +49769,7 @@
         "base": 0.92,
         "stake": 1.1119999999999999,
         "firm": 0.7,
-        "freshness": 0.35750638898144715,
+        "freshness": 0.3568214913283975,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -49771,7 +49841,7 @@
         "base": 0.92,
         "stake": 1.15,
         "firm": 0.7,
-        "freshness": 0.3568281166529143,
+        "freshness": 0.3561445184092019,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -50426,7 +50496,7 @@
         "base": 0.92,
         "stake": 0.98342,
         "firm": 0.7,
-        "freshness": 0.3501157682296868,
+        "freshness": 0.3494450292576686,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -51148,7 +51218,7 @@
         "base": 0.8,
         "stake": 1.15,
         "firm": 1.0,
-        "freshness": 0.3396376561814396,
+        "freshness": 0.33898699079360955,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -52091,7 +52161,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.32512234728353917,
+        "freshness": 0.32449948979373583,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -52159,7 +52229,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.3232753589558207,
+        "freshness": 0.3226560398587415,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -52304,7 +52374,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.3232753589555294,
+        "freshness": 0.3226560398585571,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -52372,7 +52442,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.3232753589553659,
+        "freshness": 0.3226560398584436,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -52522,7 +52592,7 @@
         "base": 0.55,
         "stake": 0.954,
         "firm": 0.85,
-        "freshness": 0.3226620308099832,
+        "freshness": 0.3220438867047515,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -52594,7 +52664,7 @@
         "base": 0.55,
         "stake": 0.9339999999999999,
         "firm": 0.85,
-        "freshness": 0.3226620308098839,
+        "freshness": 0.3220438867046807,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -52816,7 +52886,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.3214388631876274,
+        "freshness": 0.3208230623823058,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -52964,7 +53034,7 @@
         "base": 0.55,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.3214388631874295,
+        "freshness": 0.32082306238218594,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -53399,7 +53469,7 @@
         "base": 0.92,
         "stake": 0.976,
         "firm": 0.7,
-        "freshness": 0.31719417660159066,
+        "freshness": 0.3165865076116853,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -53686,7 +53756,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.3147938554165789,
+        "freshness": 0.31419078487428787,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -53963,7 +54033,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.3124116983160787,
+        "freshness": 0.31181319142325675,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -54100,7 +54170,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.31063691794479775,
+        "freshness": 0.3100418111112964,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -54517,7 +54587,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.30828621786883387,
+        "freshness": 0.30769561442067067,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -54585,7 +54655,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.3059533063772512,
+        "freshness": 0.3053671722355298,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -54653,7 +54723,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.30537284217316346,
+        "freshness": 0.30478782006354377,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -54863,7 +54933,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.30479347924362554,
+        "freshness": 0.30420956705641955,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -157099,7 +157169,7 @@
         "base": 0.72,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.6154026547691186,
+        "freshness": 0.6142236890993851,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -157168,7 +157238,7 @@
         "base": 0.72,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.5857551732063894,
+        "freshness": 0.5846330050865609,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -157237,7 +157307,7 @@
         "base": 0.86,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.5693050511854326,
+        "freshness": 0.5682143976016769,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -157306,7 +157376,7 @@
         "base": 0.86,
         "stake": 1.0,
         "firm": 0.85,
-        "freshness": 0.5337082140130873,
+        "freshness": 0.5326857555349109,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -157445,7 +157515,7 @@
         "base": 0.72,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.4439194099735093,
+        "freshness": 0.44306896556888836,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -157514,7 +157584,7 @@
         "base": 0.72,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.42737522287657886,
+        "freshness": 0.42655647321441426,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -157583,7 +157653,7 @@
         "base": 0.72,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.4098878703281766,
+        "freshness": 0.4091026222899718,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -157652,7 +157722,7 @@
         "base": 0.72,
         "stake": 1.0,
         "firm": 1.0,
-        "freshness": 0.30076859922477006,
+        "freshness": 0.30019239785465024,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -160001,7 +160071,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.9949895360953884,
+        "freshness": 0.993083371501238,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -160071,7 +160141,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.9799876344177815,
+        "freshness": 0.9781102099189851,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -160141,7 +160211,7 @@
         "base": 0.88,
         "stake": 1.144,
         "firm": 0.55,
-        "freshness": 0.9670466343021696,
+        "freshness": 0.9651940016990284,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -160211,7 +160281,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.8844731451953428,
+        "freshness": 0.8827787038687718,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -160280,7 +160350,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.6490110300356418,
+        "freshness": 0.6477676784335857,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -160349,7 +160419,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.6248233967122366,
+        "freshness": 0.6236263828978874,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -160419,7 +160489,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.624823396712058,
+        "freshness": 0.623626382897764,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -160489,7 +160559,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.6248233967118796,
+        "freshness": 0.6236263828976544,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -160558,7 +160628,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.5758289239559261,
+        "freshness": 0.5747257719645891,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -160628,7 +160698,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.5607213850705417,
+        "freshness": 0.55964717555083,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -160698,7 +160768,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.5607213850703815,
+        "freshness": 0.5596471755507193,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -160768,7 +160838,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.5533169084684543,
+        "freshness": 0.5522568841745921,
         "book": 1.0,
         "campaign": 1.2,
         "verification": 1.0
@@ -160838,7 +160908,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.5501735691073351,
+        "freshness": 0.55,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -160908,7 +160978,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.5501735691068634,
+        "freshness": 0.55,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -161677,7 +161747,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.4909252158530153,
+        "freshness": 0.4899847192870373,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -161816,7 +161886,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.44900644324699235,
+        "freshness": 0.4481462531335034,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -161885,7 +161955,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.4137983603452714,
+        "freshness": 0.41300562059092444,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -162024,7 +162094,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.3983767379944774,
+        "freshness": 0.39761354242050345,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -162093,7 +162163,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.39762092515842545,
+        "freshness": 0.3968591775431245,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -162302,7 +162372,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.3300994034382337,
+        "freshness": 0.32946701108621895,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -162371,7 +162441,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.3257403520913964,
+        "freshness": 0.32511631065042934,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -162440,7 +162510,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.3251223472837893,
+        "freshness": 0.32449948979385707,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -162509,7 +162579,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.32327535895591314,
+        "freshness": 0.3226560398587982,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -162718,7 +162788,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.3220498662899921,
+        "freshness": 0.3214328949472058,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -162779,15 +162849,15 @@
       "original_url": "https://www.sec.gov/Archives/edgar/data/1096343/000121465925007283/b59251px14a6g.htm",
       "archive_url": "https://github.com/chronos-indemnity/single-stock-investments/blob/main/MKL/third-party-analyses/activist_reports/long/PX14A6G_20250509_acc0001214659_25_007283.htm",
       "link_relevance": "verified",
-      "source_url_ok": null,
-      "source_url_status": null,
-      "link_liveness": "unknown",
+      "source_url_ok": true,
+      "source_url_status": 200,
+      "link_liveness": "working",
       "materiality": 17,
       "materiality_components": {
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.31900642094885007,
+        "freshness": 0.31839528012757007,
         "book": 1.0,
         "campaign": 1.1,
         "verification": 1.0
@@ -162856,7 +162926,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.31840119196658534,
+        "freshness": 0.31779121062086485,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -162925,7 +162995,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.3177971112437329,
+        "freshness": 0.3171882871737715,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -163134,7 +163204,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.31719417660150695,
+        "freshness": 0.31658650761162266,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -163203,7 +163273,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.3171941766014164,
+        "freshness": 0.3165865076115669,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -163272,7 +163342,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.3130055422431294,
+        "freshness": 0.3124058976858278,
         "book": 1.0,
         "campaign": 1.15,
         "verification": 1.0
@@ -163341,7 +163411,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.3100475678458555,
+        "freshness": 0.3094535900677628,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -163410,7 +163480,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.3094593358805599,
+        "freshness": 0.3088664850157554,
         "book": 1.0,
         "campaign": 1.05,
         "verification": 1.0
@@ -163479,7 +163549,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.3053728421730091,
+        "freshness": 0.3047878200634299,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -163618,7 +163688,7 @@
         "base": 0.88,
         "stake": 1.0,
         "firm": 0.55,
-        "freshness": 0.3001979718114454,
+        "freshness": 0.3,
         "book": 1.0,
         "campaign": 1.0,
         "verification": 1.0
@@ -188780,5 +188850,5 @@
     }
   ],
   "firms_active": 57,
-  "unattributed_filer_count": 293
+  "unattributed_filer_count": 294
 }

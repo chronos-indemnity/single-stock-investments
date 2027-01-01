@@ -1,7 +1,7 @@
 # Core compounder review: AENA.MC
 
 Research only; pending human review.
-Proposal: `tci-fb960c977bf00e1ba38a`
+Proposal: `tci-64f57385d45df7c5eb27`
 
 ## Evidence and underwriting gaps
 

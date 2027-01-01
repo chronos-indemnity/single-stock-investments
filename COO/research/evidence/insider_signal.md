@@ -1,28 +1,26 @@
-# COO — Insider conviction (2026-10-15)
+# COO — Insider conviction (2026-09-17)
 
 > Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].
 
-**ICS:** 8.64 (exceptional) · **Bull case support:** moderate
+**ICS:** 8.42 (exceptional) · **Bull case support:** moderate
 
 | Scenario | Prior weight | Tilted weight |
 |----------|--------------|---------------|
 | Bear | 20% | 20% |
-| Base | 55% | 43% |
-| Bull | 25% | 37% |
+| Base | 55% | 44% |
+| Bull | 25% | 36% |
 
 | Insider | Date | Shares | Price | Value | Contrib |
 |---------|------|--------|-------|-------|---------|
-| Kurzius Lawrence Erik | 2025-12-17 | 2000 | $82.5 | $165000.0 | 1.708 |
-| Lucchese Cynthia L | 2025-12-22 | 1784 | $84.06 | $149963.04 | 1.615 |
-| White Albert G III | 2025-12-16 | 10000 | $80.8 | $808000.0 | 1.455 |
-| Rivas Maria | 2025-12-18 | 1000 | $82.13 | $82130.0 | 1.35 |
-| Sheffield Holly R | 2025-12-16 | 1230 | $80.75 | $99322.5 | 1.2 |
+| Kurzius Lawrence Erik | 2026-09-14 | 10000 | $53.915 | $539150.0 | 1.605 |
+| Rosebrough Walter M Jr | 2026-09-11 | 7000 | $54.11 | $378770.0 | 1.566 |
+| Kurzius Lawrence Erik | 2026-09-16 | 10000 | $54.932 | $549320.0 | 1.507 |
+| Rosebrough Walter M Jr | 2026-09-14 | 3000 | $54.29 | $162870.0 | 1.263 |
+| Keel Paul A | 2026-09-11 | 4701 | $53.18 | $249999.18 | 0.977 |
 
-**Routine / planned sales (context):**
+**Narrative hooks:**
 
-- Andrews Brian G: 1893 @ $83.13 on 2026-01-08
-- White Albert G III: 9419 @ $83.13 on 2026-01-08
-- Warner Gerard H III: 1714 @ $83.13 on 2026-01-08
+- Multiple insiders bought within cluster window
 
 Source: `_system/reference/market-data/insider/COO_transactions.csv`.
 Lawrence base IRR unchanged (`in_base_irr: False`).

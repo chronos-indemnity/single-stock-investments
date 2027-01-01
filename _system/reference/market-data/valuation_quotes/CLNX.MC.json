@@ -1,20 +1,26 @@
 {
   "quote": {
-    "value": 27.15999984741211,
+    "value": 27.16,
     "currency": "EUR",
     "as_of": "2026-12-31",
     "symbol": "CLNX.MC",
     "company_name": "Cellnex Telecom, S.A.",
     "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CLNX.MC?range=1mo&interval=1d",
-    "retrieved_at": "2026-12-31T15:49:55.981862+00:00",
-    "checked_at": "2026-12-31T15:49:55.981862+00:00",
+    "retrieved_at": "2027-01-01T02:15:40.432620+00:00",
+    "checked_at": "2027-01-01T02:15:40.432620+00:00",
     "price_type": "completed_session_close",
     "calendar": "XMAD",
     "exchange": "MCE",
     "exchange_timezone": "Europe/Madrid",
     "expected_close": "2026-12-31",
     "claim_type": "provider_observation",
-    "close_basis": "daily_bar"
+    "close_basis": "provider_regular_closing_tick",
+    "closing_tick_evidence": {
+      "regular_market_time": 1798722013,
+      "session_close": 1798722000.0,
+      "price_field": "meta.regularMarketPrice",
+      "time_field": "meta.regularMarketTime"
+    }
   },
   "error": null,
   "identity": {
@@ -29,8 +35,8 @@
     "coverage_start": "2015-05-07",
     "coverage_end": "2026-12-31",
     "first_trade_date": "2015-05-07",
-    "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CLNX.MC?period1=946684800&period2=1798761600&interval=1mo&events=splits",
-    "checked_at": "2026-12-31T15:49:55.981862+00:00",
+    "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CLNX.MC?period1=946684800&period2=1798848000&interval=1mo&events=splits",
+    "checked_at": "2027-01-01T02:15:40.432620+00:00",
     "events": []
   }
 }

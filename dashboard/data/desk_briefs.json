@@ -1,6 +1,6 @@
 {
   "schema_version": "desk_briefs.v1",
-  "generated_at": "2026-12-31T15:32:26Z",
+  "generated_at": "2027-01-01T20:25:12Z",
   "caption": "Ranked output from the Magis desk bots, one brief per desk per day, filed by pull request and checked by schema. A brief is research only: it carries no authority, sizes nothing, and never enters a base IRR. The one number on each row is the dashboard's or the filing's, not the bot's.",
   "desks": [
     {
@@ -9,7 +9,7 @@
       "owner": "drew",
       "author": "grok-drew-special-situations",
       "as_of": "2026-10-29",
-      "age_hours": 1527.5,
+      "age_hours": 1556.4,
       "stale": true,
       "path": "_system/data/desk_briefs/special_situations/2026-10-29.json",
       "items": [
@@ -142,7 +142,7 @@
       "owner": "drew",
       "author": "grok-drew-activism",
       "as_of": "2026-12-30",
-      "age_hours": 39.5,
+      "age_hours": 68.4,
       "stale": false,
       "path": "_system/data/desk_briefs/activism/2026-12-30.json",
       "items": [
@@ -202,20 +202,20 @@
       "desk_label": "Fundamentals",
       "owner": "drew",
       "author": "codex-core-compounders",
-      "as_of": "2026-12-31",
-      "age_hours": 15.5,
+      "as_of": "2027-01-01",
+      "age_hours": 20.4,
       "stale": false,
-      "path": "_system/data/desk_briefs/fundamentals/2026-12-31.json",
+      "path": "_system/data/desk_briefs/fundamentals/2027-01-01.json",
       "items": [
         {
-          "ticker": "ASML",
-          "headline": "ASML: model stale changed; research review required",
+          "ticker": "TPL",
+          "headline": "TPL: what missing changed; research review required",
           "one_number": "1 changed research condition",
-          "lane": "model_stale",
+          "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "ASML/research/valuation_workbench.json",
+              "ref": "TPL/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -224,14 +224,62 @@
           "handoff": null
         },
         {
-          "ticker": "ASML",
-          "headline": "ASML: what missing changed; research review required",
+          "ticker": "DRR.AX",
+          "headline": "DRR.AX: what missing changed; research review required",
           "one_number": "1 changed research condition",
           "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "ASML/research/valuation_contract.json",
+              "ref": "DRR.AX/research/valuation_contract.json",
+              "url": null
+            }
+          ],
+          "confidence": "provider",
+          "next": "Review sources and pending model proposal; no capital action authorized.",
+          "handoff": null
+        },
+        {
+          "ticker": "AMZN",
+          "headline": "AMZN: what missing changed; research review required",
+          "one_number": "1 changed research condition",
+          "lane": "what_missing",
+          "evidence": [
+            {
+              "kind": "dashboard",
+              "ref": "AMZN/research/valuation_contract.json",
+              "url": null
+            }
+          ],
+          "confidence": "provider",
+          "next": "Review sources and pending model proposal; no capital action authorized.",
+          "handoff": null
+        },
+        {
+          "ticker": "COST",
+          "headline": "COST: what missing changed; research review required",
+          "one_number": "1 changed research condition",
+          "lane": "what_missing",
+          "evidence": [
+            {
+              "kind": "dashboard",
+              "ref": "COST/research/valuation_contract.json",
+              "url": null
+            }
+          ],
+          "confidence": "provider",
+          "next": "Review sources and pending model proposal; no capital action authorized.",
+          "handoff": null
+        },
+        {
+          "ticker": "CPRT",
+          "headline": "CPRT: what missing changed; research review required",
+          "one_number": "1 changed research condition",
+          "lane": "what_missing",
+          "evidence": [
+            {
+              "kind": "dashboard",
+              "ref": "CPRT/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -336,62 +384,14 @@
           "handoff": null
         },
         {
-          "ticker": "FRMO",
-          "headline": "FRMO: what missing changed; research review required",
+          "ticker": "TOI.V",
+          "headline": "TOI.V: what missing changed; research review required",
           "one_number": "1 changed research condition",
           "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "FRMO/research/valuation_contract.json",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "Review sources and pending model proposal; no capital action authorized.",
-          "handoff": null
-        },
-        {
-          "ticker": "FNV",
-          "headline": "FNV: what missing changed; research review required",
-          "one_number": "1 changed research condition",
-          "lane": "what_missing",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "FNV/research/valuation_contract.json",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "Review sources and pending model proposal; no capital action authorized.",
-          "handoff": null
-        },
-        {
-          "ticker": "WPM",
-          "headline": "WPM: what missing changed; research review required",
-          "one_number": "1 changed research condition",
-          "lane": "what_missing",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "WPM/research/valuation_contract.json",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "Review sources and pending model proposal; no capital action authorized.",
-          "handoff": null
-        },
-        {
-          "ticker": "RGLD",
-          "headline": "RGLD: what missing changed; research review required",
-          "one_number": "1 changed research condition",
-          "lane": "what_missing",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "RGLD/research/valuation_contract.json",
+              "ref": "TOI.V/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -403,7 +403,7 @@
       "inputs_read": [
         {
           "path": "_system/data/core_compounder_state.json",
-          "generated_at": "2026-12-31",
+          "generated_at": "2027-01-01",
           "age_hours_at_read": 24.0,
           "exists": true
         }
@@ -417,7 +417,7 @@
       "owner": "drew",
       "author": "grok-drew-nol-tax-assets",
       "as_of": "2026-10-30",
-      "age_hours": 1503.5,
+      "age_hours": 1532.4,
       "stale": true,
       "path": "_system/data/desk_briefs/nol_tax_assets/2026-10-30.json",
       "items": [
@@ -658,212 +658,65 @@
       "desk_label": "Index, forced flow and tape",
       "owner": "drew",
       "author": "grok-drew-tape-index",
-      "as_of": "2026-12-25",
-      "age_hours": 159.5,
+      "as_of": "2027-01-01",
+      "age_hours": 20.4,
       "stale": false,
-      "path": "_system/data/desk_briefs/tape_index/2026-12-25.json",
+      "path": "_system/data/desk_briefs/tape_index/2027-01-01.json",
       "items": [
         {
           "ticker": "FRMO",
-          "headline": "FRMO stored capitulation state moved to panic on the completed Dec 24 close, from stress_building; close 5.01, -1.96% vs Dec 23.",
-          "one_number": "panic 76.7 | dashboard/data/technical_summary.json 2026-12-25T09:22:47Z",
+          "headline": "FRMO stored capitulation state moved to panic on the completed Dec 31 close, from capitulation_candidate on Dec 30; close 5.11, +1.19%.",
+          "one_number": "panic 72.4 | dashboard/data/technical_summary.json 2027-01-01T10:06:04Z",
           "lane": "tape",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "panic; panic score 76.7; rvol 3.54; RSI 13.1; lagging_downtrend; close 5.01 [dashboard/data/technical_summary.json generated_at 2026-12-25T09:22:47Z]",
+              "ref": "panic; panic score 72.4; rvol 1.02; RSI 31.1; lagging_downtrend; close 5.11; gap -0.40% [dashboard/data/technical_summary.json generated_at 2027-01-01T10:06:04Z]",
               "url": null
             }
           ],
           "confidence": "provider",
-          "next": "TAPE-05/FLOW-05. TA-CAP-5D: 5-session close-to-close return beats SPY; window ends 2027-01-04.",
+          "next": "TAPE-05/FLOW-05. TA-CAP-5D: 5-session close-to-close return beats SPY; window ends 2027-01-08.",
           "handoff": null
         },
         {
-          "ticker": "AXTI",
-          "headline": "AXTI fell 15.04% on the completed Dec 22 close (40.70 to 34.58) and its stored capitulation state was panic.",
-          "one_number": "-15.04% | dashboard/data/technical_summary.json 2026-12-23T09:10:10Z",
-          "lane": "tape",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "close 34.58; stored gap -8.08%; panic; panic score 72.2; rvol 1.24 [dashboard/data/technical_summary.json generated_at 2026-12-23T09:10:10Z]",
-              "url": null
-            },
-            {
-              "kind": "dashboard",
-              "ref": "stress_building; close 35.21 [dashboard/data/technical_summary.json generated_at 2026-12-25T09:22:47Z]",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "TAPE-06/TAPE-05. No pre-registered test on this row. State eased to stress_building by the Dec 24 close.",
-          "handoff": null
-        },
-        {
-          "ticker": "COHR",
-          "headline": "COHR fell 12.62% on the completed Dec 22 close (284.54 to 248.63) and its stored capitulation state was panic.",
-          "one_number": "-12.62% | dashboard/data/technical_summary.json 2026-12-23T09:10:10Z",
-          "lane": "tape",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "close 248.63; stored gap -9.90%; panic; panic score 71.5; rvol 1.59 [dashboard/data/technical_summary.json generated_at 2026-12-23T09:10:10Z]",
-              "url": null
-            },
-            {
-              "kind": "dashboard",
-              "ref": "stress_building; close 257.40 [dashboard/data/technical_summary.json generated_at 2026-12-25T09:22:47Z]",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "TAPE-06/TAPE-05. No pre-registered test on this row. State eased to stress_building by the Dec 24 close.",
-          "handoff": null
-        },
-        {
-          "ticker": "TPL",
-          "headline": "TPL's Dec 16 TAPE-01 panic flag passed TA-CAP-5D on Dec 25 grading, the only pass among the five Dec 16 panic flags.",
-          "one_number": "+1.92pp vs SPY | _system/data/desk_evals/tape_index/run_log.jsonl 2026-12-25",
+          "ticker": "FRMO",
+          "headline": "FRMO's Dec 25 TAPE-05/FLOW-05 panic flag was graded persistence held on Jan 1; stored state still panic as of the Dec 31 close.",
+          "one_number": "held | _system/data/desk_evals/tape_index/run_log.jsonl 2027-01-01",
           "lane": "eval_grade",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "TPL TA-CAP-5D pass; +7.75% vs SPY +5.83%, Dec 15 to Dec 22 closes [_system/data/desk_evals/tape_index/run_log.jsonl test_graded_on 2026-12-25]",
+              "ref": "FRMO Dec 25 panic flag persistence held; state still panic as of Dec 31 close [_system/data/desk_evals/tape_index/run_log.jsonl persistence_graded_on 2027-01-01]",
               "url": null
             },
             {
               "kind": "dashboard",
-              "ref": "TAPE-01 live 12/28 (42.9%) vs 45.2% baseline; under review (newly) [_system/data/desk_evals/tape_index/report_2026-12-25.json generated_on 2026-12-25]",
+              "ref": "Live overall 55/98 (56.1%) vs 48.6% baseline; 2 live rows pending [_system/data/desk_evals/tape_index/report_2027-01-01.json generated_on 2027-01-01]",
               "url": null
             }
           ],
           "confidence": "provider",
-          "next": "TAPE-01 is newly under review at 12/28 live (42.9% vs 45.2% baseline). A review flag for Drew, not an automatic rule change.",
-          "handoff": null
-        },
-        {
-          "ticker": "IBIT",
-          "headline": "IBIT's Dec 16 TAPE-01 panic flag failed TA-CAP-5D on Dec 25 grading, trailing SPY by 2.24pp over five sessions.",
-          "one_number": "-2.24pp vs SPY | _system/data/desk_evals/tape_index/run_log.jsonl 2026-12-25",
-          "lane": "eval_grade",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "IBIT TA-CAP-5D fail; +3.58% vs SPY +5.83%, Dec 15 to Dec 22 closes [_system/data/desk_evals/tape_index/run_log.jsonl test_graded_on 2026-12-25]",
-              "url": null
-            },
-            {
-              "kind": "dashboard",
-              "ref": "TAPE-01 live 12/28 (42.9%) vs 45.2% baseline; under review (newly) [_system/data/desk_evals/tape_index/report_2026-12-25.json generated_on 2026-12-25]",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "TAPE-01 is newly under review at 12/28 live (42.9% vs 45.2% baseline). A review flag for Drew, not an automatic rule change.",
-          "handoff": null
-        },
-        {
-          "ticker": "AXP",
-          "headline": "AXP's Dec 16 TAPE-01 panic flag failed TA-CAP-5D on Dec 25 grading, trailing SPY by 2.13pp over five sessions.",
-          "one_number": "-2.13pp vs SPY | _system/data/desk_evals/tape_index/run_log.jsonl 2026-12-25",
-          "lane": "eval_grade",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "AXP TA-CAP-5D fail; +3.69% vs SPY +5.83%, Dec 15 to Dec 22 closes [_system/data/desk_evals/tape_index/run_log.jsonl test_graded_on 2026-12-25]",
-              "url": null
-            },
-            {
-              "kind": "dashboard",
-              "ref": "TAPE-01 live 12/28 (42.9%) vs 45.2% baseline; under review (newly) [_system/data/desk_evals/tape_index/report_2026-12-25.json generated_on 2026-12-25]",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "TAPE-01 is newly under review at 12/28 live (42.9% vs 45.2% baseline). A review flag for Drew, not an automatic rule change.",
-          "handoff": null
-        },
-        {
-          "ticker": "BRK.B",
-          "headline": "BRK.B's Dec 16 TAPE-01 panic flag failed TA-CAP-5D on Dec 25 grading, trailing SPY by 0.43pp over five sessions.",
-          "one_number": "-0.43pp vs SPY | _system/data/desk_evals/tape_index/run_log.jsonl 2026-12-25",
-          "lane": "eval_grade",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "BRK.B TA-CAP-5D fail; +5.40% vs SPY +5.83%, Dec 15 to Dec 22 closes [_system/data/desk_evals/tape_index/run_log.jsonl test_graded_on 2026-12-25]",
-              "url": null
-            },
-            {
-              "kind": "dashboard",
-              "ref": "TAPE-01 live 12/28 (42.9%) vs 45.2% baseline; under review (newly) [_system/data/desk_evals/tape_index/report_2026-12-25.json generated_on 2026-12-25]",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "TAPE-01 is newly under review at 12/28 live (42.9% vs 45.2% baseline). A review flag for Drew, not an automatic rule change.",
-          "handoff": null
-        },
-        {
-          "ticker": "MCO",
-          "headline": "MCO's Dec 16 TAPE-01 panic flag failed TA-CAP-5D on Dec 25 grading by a hair: level with SPY to two decimals over five sessions.",
-          "one_number": "-0.0006pp vs SPY | _system/data/desk_evals/tape_index/run_log.jsonl 2026-12-25",
-          "lane": "eval_grade",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "MCO TA-CAP-5D fail; +5.8274% vs SPY +5.8280%, Dec 15 to Dec 22 closes [_system/data/desk_evals/tape_index/run_log.jsonl test_graded_on 2026-12-25]",
-              "url": null
-            },
-            {
-              "kind": "dashboard",
-              "ref": "TAPE-01 live 12/28 (42.9%) vs 45.2% baseline; under review (newly) [_system/data/desk_evals/tape_index/report_2026-12-25.json generated_on 2026-12-25]",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "TAPE-01 is newly under review at 12/28 live (42.9% vs 45.2% baseline). A review flag for Drew, not an automatic rule change.",
-          "handoff": null
-        },
-        {
-          "ticker": "RMS.PA",
-          "headline": "RMS.PA's Dec 11 stress_building flag failed TA-CAP-5D on Dec 25 grading, trailing its IEUR benchmark by 4.79pp.",
-          "one_number": "-4.79pp vs IEUR | _system/data/desk_evals/tape_index/run_log.jsonl 2026-12-25",
-          "lane": "eval_grade",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "RMS.PA TA-CAP-5D fail; -5.71% vs IEUR -0.92%, Dec 10 to Dec 17 closes [_system/data/desk_evals/tape_index/run_log.jsonl test_graded_on 2026-12-25]",
-              "url": null
-            },
-            {
-              "kind": "dashboard",
-              "ref": "TAPE-05 live 11/29 (37.9%) vs 43.7% baseline; under review [_system/data/desk_evals/tape_index/report_2026-12-25.json generated_on 2026-12-25]",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "FLOW-05/TAPE-05. TAPE-05 remains under review at 11/29 live (37.9% vs 43.7% baseline).",
+          "next": "TAPE-05/FLOW-05. TA-CAP-5D window for the Dec 25 flag ends 2027-01-04 and is still pending.",
           "handoff": null
         }
       ],
       "inputs_read": [
         {
           "path": "dashboard/data/technical_summary.json",
-          "generated_at": "2026-12-23T09:10:10Z",
-          "age_hours_at_read": 62.8,
+          "generated_at": "2027-01-01T10:06:04Z",
+          "age_hours_at_read": 13.9,
           "exists": true
         },
         {
-          "path": "dashboard/data/technical_summary.json",
-          "generated_at": "2026-12-25T09:22:47Z",
-          "age_hours_at_read": 14.6,
+          "path": "_system/data/desk_evals/tape_index/report_2027-01-01.json",
+          "generated_at": "2027-01-01",
+          "age_hours_at_read": 24.0,
           "exists": true
         },
         {
-          "path": "_system/data/desk_evals/tape_index/report_2026-12-25.json",
-          "generated_at": "2026-12-25",
+          "path": "_system/data/desk_evals/tape_index/run_log.jsonl",
+          "generated_at": "2027-01-01",
           "age_hours_at_read": 24.0,
           "exists": true
         }
@@ -871,7 +724,7 @@
       "screens_empty": [
         "index_announcements_new"
       ],
-      "notes": "Weekly scorecard from _system/data/desk_evals/tape_index/report_2026-12-25.json: 7 test rows (1 pass, 5 fail, 1 no_data) and 43 baseline rows graded. Live overall 55/98 (56.1%) vs 48.6% baseline; held counterfactual 59.0% (n=83). TAPE-01 newly under review: 12/28 (42.9%) vs 45.2%. TAPE-05 remains under review: 11/29 (37.9%) vs 43.7%. No new index announcements Dec 18-25; live index catch rate 1/6 (16.7%), backfill 0/23."
+      "notes": "Weekly scorecard from _system/data/desk_evals/tape_index/report_2027-01-01.json: 0 new test grades, 1 persistence grade, 21 baseline rows graded, 2 live rows pending. Live overall 55/98 (56.1%) vs 48.6% baseline; held counterfactual 59.0% (n=83). No rule pass rate moved. TAPE-01 still under review 12/28 (42.9%) vs 45.2%; TAPE-05 still under review 11/29 (37.9%) vs 43.7%. Dec 25 narrowings await Drew, not applied. No new index announcements Dec 25-Jan 1; live catch rate 1/6 (LB hit; MSTR, WCN, FER, QDEL, MIAX misses). 16 Russell forward cases pending constituent refresh."
     }
   ],
   "items_flat": [
@@ -986,35 +839,14 @@
       "stale": false
     },
     {
-      "ticker": "ASML",
-      "headline": "ASML: model stale changed; research review required",
-      "one_number": "1 changed research condition",
-      "lane": "model_stale",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "ASML/research/valuation_workbench.json",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "Review sources and pending model proposal; no capital action authorized.",
-      "handoff": null,
-      "desk": "fundamentals",
-      "owner": "drew",
-      "as_of": "2026-12-31",
-      "author": "codex-core-compounders",
-      "stale": false
-    },
-    {
-      "ticker": "ASML",
-      "headline": "ASML: what missing changed; research review required",
+      "ticker": "TPL",
+      "headline": "TPL: what missing changed; research review required",
       "one_number": "1 changed research condition",
       "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "ASML/research/valuation_contract.json",
+          "ref": "TPL/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1023,7 +855,91 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
+      "author": "codex-core-compounders",
+      "stale": false
+    },
+    {
+      "ticker": "DRR.AX",
+      "headline": "DRR.AX: what missing changed; research review required",
+      "one_number": "1 changed research condition",
+      "lane": "what_missing",
+      "evidence": [
+        {
+          "kind": "dashboard",
+          "ref": "DRR.AX/research/valuation_contract.json",
+          "url": null
+        }
+      ],
+      "confidence": "provider",
+      "next": "Review sources and pending model proposal; no capital action authorized.",
+      "handoff": null,
+      "desk": "fundamentals",
+      "owner": "drew",
+      "as_of": "2027-01-01",
+      "author": "codex-core-compounders",
+      "stale": false
+    },
+    {
+      "ticker": "AMZN",
+      "headline": "AMZN: what missing changed; research review required",
+      "one_number": "1 changed research condition",
+      "lane": "what_missing",
+      "evidence": [
+        {
+          "kind": "dashboard",
+          "ref": "AMZN/research/valuation_contract.json",
+          "url": null
+        }
+      ],
+      "confidence": "provider",
+      "next": "Review sources and pending model proposal; no capital action authorized.",
+      "handoff": null,
+      "desk": "fundamentals",
+      "owner": "drew",
+      "as_of": "2027-01-01",
+      "author": "codex-core-compounders",
+      "stale": false
+    },
+    {
+      "ticker": "COST",
+      "headline": "COST: what missing changed; research review required",
+      "one_number": "1 changed research condition",
+      "lane": "what_missing",
+      "evidence": [
+        {
+          "kind": "dashboard",
+          "ref": "COST/research/valuation_contract.json",
+          "url": null
+        }
+      ],
+      "confidence": "provider",
+      "next": "Review sources and pending model proposal; no capital action authorized.",
+      "handoff": null,
+      "desk": "fundamentals",
+      "owner": "drew",
+      "as_of": "2027-01-01",
+      "author": "codex-core-compounders",
+      "stale": false
+    },
+    {
+      "ticker": "CPRT",
+      "headline": "CPRT: what missing changed; research review required",
+      "one_number": "1 changed research condition",
+      "lane": "what_missing",
+      "evidence": [
+        {
+          "kind": "dashboard",
+          "ref": "CPRT/research/valuation_contract.json",
+          "url": null
+        }
+      ],
+      "confidence": "provider",
+      "next": "Review sources and pending model proposal; no capital action authorized.",
+      "handoff": null,
+      "desk": "fundamentals",
+      "owner": "drew",
+      "as_of": "2027-01-01",
       "author": "codex-core-compounders",
       "stale": false
     },
@@ -1044,7 +960,7 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "author": "codex-core-compounders",
       "stale": false
     },
@@ -1065,7 +981,7 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "author": "codex-core-compounders",
       "stale": false
     },
@@ -1086,7 +1002,7 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "author": "codex-core-compounders",
       "stale": false
     },
@@ -1107,7 +1023,7 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "author": "codex-core-compounders",
       "stale": false
     },
@@ -1128,7 +1044,7 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "author": "codex-core-compounders",
       "stale": false
     },
@@ -1149,19 +1065,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "author": "codex-core-compounders",
       "stale": false
     },
     {
-      "ticker": "FRMO",
-      "headline": "FRMO: what missing changed; research review required",
+      "ticker": "TOI.V",
+      "headline": "TOI.V: what missing changed; research review required",
       "one_number": "1 changed research condition",
       "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "FRMO/research/valuation_contract.json",
+          "ref": "TOI.V/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1170,70 +1086,7 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-31",
-      "author": "codex-core-compounders",
-      "stale": false
-    },
-    {
-      "ticker": "FNV",
-      "headline": "FNV: what missing changed; research review required",
-      "one_number": "1 changed research condition",
-      "lane": "what_missing",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "FNV/research/valuation_contract.json",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "Review sources and pending model proposal; no capital action authorized.",
-      "handoff": null,
-      "desk": "fundamentals",
-      "owner": "drew",
-      "as_of": "2026-12-31",
-      "author": "codex-core-compounders",
-      "stale": false
-    },
-    {
-      "ticker": "WPM",
-      "headline": "WPM: what missing changed; research review required",
-      "one_number": "1 changed research condition",
-      "lane": "what_missing",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "WPM/research/valuation_contract.json",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "Review sources and pending model proposal; no capital action authorized.",
-      "handoff": null,
-      "desk": "fundamentals",
-      "owner": "drew",
-      "as_of": "2026-12-31",
-      "author": "codex-core-compounders",
-      "stale": false
-    },
-    {
-      "ticker": "RGLD",
-      "headline": "RGLD: what missing changed; research review required",
-      "one_number": "1 changed research condition",
-      "lane": "what_missing",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "RGLD/research/valuation_contract.json",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "Review sources and pending model proposal; no capital action authorized.",
-      "handoff": null,
-      "desk": "fundamentals",
-      "owner": "drew",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "author": "codex-core-compounders",
       "stale": false
     },
@@ -1501,230 +1354,48 @@
     },
     {
       "ticker": "FRMO",
-      "headline": "FRMO stored capitulation state moved to panic on the completed Dec 24 close, from stress_building; close 5.01, -1.96% vs Dec 23.",
-      "one_number": "panic 76.7 | dashboard/data/technical_summary.json 2026-12-25T09:22:47Z",
+      "headline": "FRMO stored capitulation state moved to panic on the completed Dec 31 close, from capitulation_candidate on Dec 30; close 5.11, +1.19%.",
+      "one_number": "panic 72.4 | dashboard/data/technical_summary.json 2027-01-01T10:06:04Z",
       "lane": "tape",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "panic; panic score 76.7; rvol 3.54; RSI 13.1; lagging_downtrend; close 5.01 [dashboard/data/technical_summary.json generated_at 2026-12-25T09:22:47Z]",
+          "ref": "panic; panic score 72.4; rvol 1.02; RSI 31.1; lagging_downtrend; close 5.11; gap -0.40% [dashboard/data/technical_summary.json generated_at 2027-01-01T10:06:04Z]",
           "url": null
         }
       ],
       "confidence": "provider",
-      "next": "TAPE-05/FLOW-05. TA-CAP-5D: 5-session close-to-close return beats SPY; window ends 2027-01-04.",
+      "next": "TAPE-05/FLOW-05. TA-CAP-5D: 5-session close-to-close return beats SPY; window ends 2027-01-08.",
       "handoff": null,
       "desk": "tape_index",
       "owner": "drew",
-      "as_of": "2026-12-25",
+      "as_of": "2027-01-01",
       "author": "grok-drew-tape-index",
       "stale": false
     },
     {
-      "ticker": "AXTI",
-      "headline": "AXTI fell 15.04% on the completed Dec 22 close (40.70 to 34.58) and its stored capitulation state was panic.",
-      "one_number": "-15.04% | dashboard/data/technical_summary.json 2026-12-23T09:10:10Z",
-      "lane": "tape",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "close 34.58; stored gap -8.08%; panic; panic score 72.2; rvol 1.24 [dashboard/data/technical_summary.json generated_at 2026-12-23T09:10:10Z]",
-          "url": null
-        },
-        {
-          "kind": "dashboard",
-          "ref": "stress_building; close 35.21 [dashboard/data/technical_summary.json generated_at 2026-12-25T09:22:47Z]",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "TAPE-06/TAPE-05. No pre-registered test on this row. State eased to stress_building by the Dec 24 close.",
-      "handoff": null,
-      "desk": "tape_index",
-      "owner": "drew",
-      "as_of": "2026-12-25",
-      "author": "grok-drew-tape-index",
-      "stale": false
-    },
-    {
-      "ticker": "COHR",
-      "headline": "COHR fell 12.62% on the completed Dec 22 close (284.54 to 248.63) and its stored capitulation state was panic.",
-      "one_number": "-12.62% | dashboard/data/technical_summary.json 2026-12-23T09:10:10Z",
-      "lane": "tape",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "close 248.63; stored gap -9.90%; panic; panic score 71.5; rvol 1.59 [dashboard/data/technical_summary.json generated_at 2026-12-23T09:10:10Z]",
-          "url": null
-        },
-        {
-          "kind": "dashboard",
-          "ref": "stress_building; close 257.40 [dashboard/data/technical_summary.json generated_at 2026-12-25T09:22:47Z]",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "TAPE-06/TAPE-05. No pre-registered test on this row. State eased to stress_building by the Dec 24 close.",
-      "handoff": null,
-      "desk": "tape_index",
-      "owner": "drew",
-      "as_of": "2026-12-25",
-      "author": "grok-drew-tape-index",
-      "stale": false
-    },
-    {
-      "ticker": "TPL",
-      "headline": "TPL's Dec 16 TAPE-01 panic flag passed TA-CAP-5D on Dec 25 grading, the only pass among the five Dec 16 panic flags.",
-      "one_number": "+1.92pp vs SPY | _system/data/desk_evals/tape_index/run_log.jsonl 2026-12-25",
+      "ticker": "FRMO",
+      "headline": "FRMO's Dec 25 TAPE-05/FLOW-05 panic flag was graded persistence held on Jan 1; stored state still panic as of the Dec 31 close.",
+      "one_number": "held | _system/data/desk_evals/tape_index/run_log.jsonl 2027-01-01",
       "lane": "eval_grade",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "TPL TA-CAP-5D pass; +7.75% vs SPY +5.83%, Dec 15 to Dec 22 closes [_system/data/desk_evals/tape_index/run_log.jsonl test_graded_on 2026-12-25]",
+          "ref": "FRMO Dec 25 panic flag persistence held; state still panic as of Dec 31 close [_system/data/desk_evals/tape_index/run_log.jsonl persistence_graded_on 2027-01-01]",
           "url": null
         },
         {
           "kind": "dashboard",
-          "ref": "TAPE-01 live 12/28 (42.9%) vs 45.2% baseline; under review (newly) [_system/data/desk_evals/tape_index/report_2026-12-25.json generated_on 2026-12-25]",
+          "ref": "Live overall 55/98 (56.1%) vs 48.6% baseline; 2 live rows pending [_system/data/desk_evals/tape_index/report_2027-01-01.json generated_on 2027-01-01]",
           "url": null
         }
       ],
       "confidence": "provider",
-      "next": "TAPE-01 is newly under review at 12/28 live (42.9% vs 45.2% baseline). A review flag for Drew, not an automatic rule change.",
+      "next": "TAPE-05/FLOW-05. TA-CAP-5D window for the Dec 25 flag ends 2027-01-04 and is still pending.",
       "handoff": null,
       "desk": "tape_index",
       "owner": "drew",
-      "as_of": "2026-12-25",
-      "author": "grok-drew-tape-index",
-      "stale": false
-    },
-    {
-      "ticker": "IBIT",
-      "headline": "IBIT's Dec 16 TAPE-01 panic flag failed TA-CAP-5D on Dec 25 grading, trailing SPY by 2.24pp over five sessions.",
-      "one_number": "-2.24pp vs SPY | _system/data/desk_evals/tape_index/run_log.jsonl 2026-12-25",
-      "lane": "eval_grade",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "IBIT TA-CAP-5D fail; +3.58% vs SPY +5.83%, Dec 15 to Dec 22 closes [_system/data/desk_evals/tape_index/run_log.jsonl test_graded_on 2026-12-25]",
-          "url": null
-        },
-        {
-          "kind": "dashboard",
-          "ref": "TAPE-01 live 12/28 (42.9%) vs 45.2% baseline; under review (newly) [_system/data/desk_evals/tape_index/report_2026-12-25.json generated_on 2026-12-25]",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "TAPE-01 is newly under review at 12/28 live (42.9% vs 45.2% baseline). A review flag for Drew, not an automatic rule change.",
-      "handoff": null,
-      "desk": "tape_index",
-      "owner": "drew",
-      "as_of": "2026-12-25",
-      "author": "grok-drew-tape-index",
-      "stale": false
-    },
-    {
-      "ticker": "AXP",
-      "headline": "AXP's Dec 16 TAPE-01 panic flag failed TA-CAP-5D on Dec 25 grading, trailing SPY by 2.13pp over five sessions.",
-      "one_number": "-2.13pp vs SPY | _system/data/desk_evals/tape_index/run_log.jsonl 2026-12-25",
-      "lane": "eval_grade",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "AXP TA-CAP-5D fail; +3.69% vs SPY +5.83%, Dec 15 to Dec 22 closes [_system/data/desk_evals/tape_index/run_log.jsonl test_graded_on 2026-12-25]",
-          "url": null
-        },
-        {
-          "kind": "dashboard",
-          "ref": "TAPE-01 live 12/28 (42.9%) vs 45.2% baseline; under review (newly) [_system/data/desk_evals/tape_index/report_2026-12-25.json generated_on 2026-12-25]",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "TAPE-01 is newly under review at 12/28 live (42.9% vs 45.2% baseline). A review flag for Drew, not an automatic rule change.",
-      "handoff": null,
-      "desk": "tape_index",
-      "owner": "drew",
-      "as_of": "2026-12-25",
-      "author": "grok-drew-tape-index",
-      "stale": false
-    },
-    {
-      "ticker": "BRK.B",
-      "headline": "BRK.B's Dec 16 TAPE-01 panic flag failed TA-CAP-5D on Dec 25 grading, trailing SPY by 0.43pp over five sessions.",
-      "one_number": "-0.43pp vs SPY | _system/data/desk_evals/tape_index/run_log.jsonl 2026-12-25",
-      "lane": "eval_grade",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "BRK.B TA-CAP-5D fail; +5.40% vs SPY +5.83%, Dec 15 to Dec 22 closes [_system/data/desk_evals/tape_index/run_log.jsonl test_graded_on 2026-12-25]",
-          "url": null
-        },
-        {
-          "kind": "dashboard",
-          "ref": "TAPE-01 live 12/28 (42.9%) vs 45.2% baseline; under review (newly) [_system/data/desk_evals/tape_index/report_2026-12-25.json generated_on 2026-12-25]",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "TAPE-01 is newly under review at 12/28 live (42.9% vs 45.2% baseline). A review flag for Drew, not an automatic rule change.",
-      "handoff": null,
-      "desk": "tape_index",
-      "owner": "drew",
-      "as_of": "2026-12-25",
-      "author": "grok-drew-tape-index",
-      "stale": false
-    },
-    {
-      "ticker": "MCO",
-      "headline": "MCO's Dec 16 TAPE-01 panic flag failed TA-CAP-5D on Dec 25 grading by a hair: level with SPY to two decimals over five sessions.",
-      "one_number": "-0.0006pp vs SPY | _system/data/desk_evals/tape_index/run_log.jsonl 2026-12-25",
-      "lane": "eval_grade",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "MCO TA-CAP-5D fail; +5.8274% vs SPY +5.8280%, Dec 15 to Dec 22 closes [_system/data/desk_evals/tape_index/run_log.jsonl test_graded_on 2026-12-25]",
-          "url": null
-        },
-        {
-          "kind": "dashboard",
-          "ref": "TAPE-01 live 12/28 (42.9%) vs 45.2% baseline; under review (newly) [_system/data/desk_evals/tape_index/report_2026-12-25.json generated_on 2026-12-25]",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "TAPE-01 is newly under review at 12/28 live (42.9% vs 45.2% baseline). A review flag for Drew, not an automatic rule change.",
-      "handoff": null,
-      "desk": "tape_index",
-      "owner": "drew",
-      "as_of": "2026-12-25",
-      "author": "grok-drew-tape-index",
-      "stale": false
-    },
-    {
-      "ticker": "RMS.PA",
-      "headline": "RMS.PA's Dec 11 stress_building flag failed TA-CAP-5D on Dec 25 grading, trailing its IEUR benchmark by 4.79pp.",
-      "one_number": "-4.79pp vs IEUR | _system/data/desk_evals/tape_index/run_log.jsonl 2026-12-25",
-      "lane": "eval_grade",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "RMS.PA TA-CAP-5D fail; -5.71% vs IEUR -0.92%, Dec 10 to Dec 17 closes [_system/data/desk_evals/tape_index/run_log.jsonl test_graded_on 2026-12-25]",
-          "url": null
-        },
-        {
-          "kind": "dashboard",
-          "ref": "TAPE-05 live 11/29 (37.9%) vs 43.7% baseline; under review [_system/data/desk_evals/tape_index/report_2026-12-25.json generated_on 2026-12-25]",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "FLOW-05/TAPE-05. TAPE-05 remains under review at 11/29 live (37.9% vs 43.7% baseline).",
-      "handoff": null,
-      "desk": "tape_index",
-      "owner": "drew",
-      "as_of": "2026-12-25",
+      "as_of": "2027-01-01",
       "author": "grok-drew-tape-index",
       "stale": false
     }
@@ -1744,25 +1415,25 @@
   },
   "counts": {
     "briefs": 5,
-    "items": 38,
-    "files": 63,
+    "items": 31,
+    "files": 65,
     "by_desk": {
       "special_situations": 4,
       "activism": 1,
       "fundamentals": 12,
       "nol_tax_assets": 12,
-      "tape_index": 9
+      "tape_index": 2
     },
     "by_owner": {
-      "drew": 38
+      "drew": 31
     }
   },
   "health": {
     "status": "degraded",
     "structural_errors": [],
     "problems": [
-      "special_situations brief is 64 days old (2026-10-29)",
-      "nol_tax_assets brief is 63 days old (2026-10-30)"
+      "special_situations brief is 65 days old (2026-10-29)",
+      "nol_tax_assets brief is 64 days old (2026-10-30)"
     ],
     "warnings": [
       "_system/data/desk_briefs/activism/2026-10-29.json: items[0].evidence[2] (MGM): filing without a URL",
@@ -1814,7 +1485,7 @@
       "_system/data/desk_briefs/tape_index/2026-10-29.json: inputs_read[5] (_system/data/desk_briefs/schema.json) carries no stamp"
     ],
     "stale_days": 7,
-    "checked_at": "2026-12-31T15:32:26Z"
+    "checked_at": "2027-01-01T20:25:12Z"
   },
   "research_only": true,
   "in_base_irr": false,
@@ -1822,10 +1493,10 @@
   "_envelope": {
     "schema_version": "magis.feed.v2",
     "feed_id": "dashboard-desk-briefs",
-    "generated_at": "2026-12-31T15:32:26Z",
-    "as_of": "2026-12-31",
-    "content_sha256": "sha256:bea9179a0b12576604be9d81e5dfe49b939d39b7bc94110723e0c2d1cc0473c1",
-    "row_count": 38,
+    "generated_at": "2027-01-01T20:25:12Z",
+    "as_of": "2027-01-01",
+    "content_sha256": "sha256:a0d3d8bf62943e06cfbda700ec0feb4dc67ba92daad85c4a3b006896e86daa4a",
+    "row_count": 31,
     "upstream_inputs": [],
     "health": {
       "status": "degraded",

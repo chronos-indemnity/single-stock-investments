@@ -1,14 +1,14 @@
 # Core compounder review: ASML
 
 Research only; pending human review.
-Proposal: `tci-c8e807d257967ee67f88`
+Proposal: `tci-a0ad28bd2e1076055d01`
 
 ## Evidence and underwriting gaps
 
-- Scheduled promoter append for approved falsifier `asml-opbiz-oe-2026fy-v5` (owner-earnings leg; review 2026-12-30). — ASML/research/thesis_card.json (as of 2026-08-31; inference)
+- Independent review of v3 falsifier draft `asml-opbiz-oe-2026fy` (owner-earnings leg). — ASML/research/thesis_card.json (as of 2026-08-31; inference)
 - Stance and sizing authority remain in `human_decision.json` only. — ASML/research/thesis_card.json (as of 2026-08-31; inference)
 - Price as of 2026-07-20; refresh market inputs on next mechanical run. — ASML/research/thesis_card.json (as of 2026-08-31; inference)
-- Typed moat-impairment falsifiers are missing. — ASML/research/valuation_contract.json (as of 2026-08-31; inference)
+- Owner earnings, incremental returns, or reinvestment runway fall below the low-case bridge. — ASML/research/falsifier_specs.json (as of 2026-12-18T17:56:49Z; inference)
 - Tracked lens-investor history must be reconciled; existing specialist signals do not establish Hohn coverage. — _system/lenses/personas.json (as of None; inference)
 - ---
 filing: pass

@@ -3312,7 +3312,7 @@
       ]
     },
     "change_control": {
-      "model_hash": "7dcc241a054a87614a0911e157f55e83aed889fb97931927abd4cca22a7a1e46",
+      "model_hash": "4637650296ce9b85a06750cbd88af789875fa5183ffeec56a346d803e5d1e201",
       "method_versions": [
         "net_asset_value@1.0",
         "owner_earnings_reinvestment_dcf@1.0",
@@ -3390,7 +3390,7 @@
         "latest_report": {}
       },
       "assumptions_as_of": "2026-07-22",
-      "calculation_id": "80dd0fcfe3e7d2bda1ecebb920a27d712a9c68b43a5e88956df2564f1b37df0f"
+      "calculation_id": "517124a25d6f951ae884e87e29ce700f9e6d115b7b75e28152aabf0897a37392"
     }
   },
   "synthesis": {
@@ -3467,7 +3467,7 @@
     "notes": "Capstone IRR combining filings, segments, overlays, third-party, qualitative"
   },
   "context_overlay": {
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-01",
     "disclaimer": "Context only. Tailwinds inform stance and overlay sizing; they do not auto-inflate Lawrence base IRR. Promotion to base case requires [HUMAN REVIEW].",
     "themes": [
       {
@@ -3477,9 +3477,9 @@
           {
             "id": "hy_oas",
             "label": "High-yield OAS credit spread (%)",
-            "latest": 0.45,
+            "latest": 0.38,
             "as_of": "2026-12-31",
-            "yoy_pct": -43.0,
+            "yoy_pct": -51.9,
             "direction": "down",
             "good_for": "risk_regime",
             "source": "spread:HYG-LQD:21d (HYG-LQD 1m spread proxy, not OAS)",
@@ -3513,7 +3513,7 @@
           {
             "id": "dxy_broad",
             "label": "Trade-weighted USD index (broad)",
-            "latest": 107.44999694824219,
+            "latest": 107.44000244140625,
             "as_of": "2026-12-31",
             "yoy_pct": 9.3,
             "direction": "up",
@@ -3525,9 +3525,9 @@
           {
             "id": "vix_level",
             "label": "VIX index level",
-            "latest": 18.139999389648438,
+            "latest": 17.690000534057617,
             "as_of": "2026-12-31",
-            "yoy_pct": 21.3,
+            "yoy_pct": 18.3,
             "direction": "up",
             "good_for": "vol_regime",
             "source": "yahoo:^VIX",
@@ -3537,9 +3537,9 @@
           {
             "id": "credit_impulse_1m",
             "label": "HYG vs TLT 1-month return spread (%)",
-            "latest": 1.72,
+            "latest": 1.75,
             "as_of": "2026-12-31",
-            "yoy_pct": -14.4,
+            "yoy_pct": -12.9,
             "direction": "down",
             "good_for": "credit_impulse",
             "source": "spread:HYG-TLT:21d",
@@ -3549,9 +3549,9 @@
           {
             "id": "spy_20d_realized_vol",
             "label": "SPY 20-day realized vol (annualized %)",
-            "latest": 20.05,
+            "latest": 19.98,
             "as_of": "2026-12-31",
-            "yoy_pct": 139.0,
+            "yoy_pct": 138.1,
             "direction": "up",
             "good_for": "equity_vol",
             "source": "realized_vol:SPY:20d",
@@ -3587,14 +3587,14 @@
     ]
   },
   "insider_signal": {
-    "as_of": "2026-12-23",
+    "as_of": "2026-12-31",
     "disclaimer": "Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].",
-    "processed_at": "2026-12-31",
+    "processed_at": "2027-01-01",
     "constituent_identity_verified": true,
     "score_version": 2,
     "in_base_irr": false,
     "window_days": 365,
-    "ics": 0.02,
+    "ics": 0.01,
     "band": "negligible",
     "bull_case_support": "none",
     "scenario_confidence": {
@@ -3613,11 +3613,11 @@
       "note": "Scenario weights are qualitative confidence only; Lawrence base IRR unchanged."
     },
     "factors": {
-      "buy_score": 1.016,
+      "buy_score": 1.007,
       "sell_score": -1.0,
       "cluster_bonus": 0.0,
       "net_buy_usd": 5461.44,
-      "net_sell_usd": 102320020.07,
+      "net_sell_usd": 102855235.07,
       "price_today": 372.46
     },
     "top_buys": [
@@ -3628,7 +3628,7 @@
         "price": 364.096,
         "value_usd": 5461.44,
         "shares_owned_after": 16682,
-        "contrib": 1.016
+        "contrib": 1.007
       }
     ],
     "top_sells": [
@@ -3679,7 +3679,7 @@
       }
     ],
     "narrative_hooks": [],
-    "transaction_count": 248
+    "transaction_count": 249
   },
   "lens_consensus": {
     "as_of": "2026-07-22",

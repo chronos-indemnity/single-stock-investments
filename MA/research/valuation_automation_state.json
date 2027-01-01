@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "ticker": "MA",
+  "stages": {
+    "identity": {
+      "status": "complete",
+      "at": "2027-01-01T10:27:56.187655Z"
+    },
+    "collection": {
+      "status": "complete",
+      "at": "2027-01-01T10:28:10.787270Z",
+      "results": [
+        {
+          "returncode": 0,
+          "stdout": "Saved MA/research/evidence/sec_companyfacts.json",
+          "stderr": ""
+        },
+        {
+          "returncode": 0,
+          "stdout": "nts/sec-edgar/8-K_20260507_rpt20260505_acc0001141391_26_000034.htm\n2027-01-01T10:28:06.870679 OK 35,677 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20260430_rpt20260430_acc0001141391_26_000029.htm\n2027-01-01T10:28:07.103426 OK 40,725 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20260205_rpt20260202_acc0001141391_26_000006.htm\n2027-01-01T10:28:07.294449 OK 35,094 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20260129_rpt20260129_acc0001141391_26_000003.htm\n2027-01-01T10:28:07.493799 OK 38,175 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20251112_rpt20251107_acc0001141391_25_000199.htm\n2027-01-01T10:28:07.691214 OK 44,157 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20251110_rpt20251110_acc0001141391_25_000197.htm\n2027-01-01T10:28:07.886983 OK 34,681 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20251030_rpt20251030_acc0001141391_25_000191.htm\n2027-01-01T10:28:08.136429 OK 34,670 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20250731_rpt20250731_acc0001141391_25_000170.htm\n2027-01-01T10:28:08.360064 OK 84,906 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20250626_rpt20250624_acc0001141391_25_000154.htm\n2027-01-01T10:28:08.565779 OK 34,602 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20250501_rpt20250501_acc0001141391_25_000088.htm\n2027-01-01T10:28:08.768480 OK 35,339 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20250227_rpt20250218_acc0001193125_25_039253.htm\n2027-01-01T10:28:08.965787 OK 35,860 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20250226_rpt20250225_acc0001141391_25_000023.htm\n2027-01-01T10:28:09.220576 OK 38,054 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20250210_rpt20250206_acc0001141391_25_000007.htm\n2027-01-01T10:28:09.495309 OK 34,637 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20250130_rpt20250130_acc0001141391_25_000003.htm\n2027-01-01T10:28:09.679255 OK 40,372 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20241113_rpt20241113_acc0001141391_24_000211.htm\n2027-01-01T10:28:09.871864 OK 35,027 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20241031_rpt20241031_acc0001141391_24_000200.htm\n2027-01-01T10:28:10.089723 OK 35,075 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20240905_rpt20240903_acc0001193125_24_214198.htm\n2027-01-01T10:28:10.307603 OK 35,420 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20240731_rpt20240731_acc0001141391_24_000159.htm\n2027-01-01T10:28:10.532424 OK 82,485 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20240621_rpt20240618_acc0001141391_24_000121.htm\n2027-01-01T10:28:10.719896 OK 34,182 bytes -> /home/runner/work/single-stock-investments/single-stock-investments/MA/investor-documents/sec-edgar/8-K_20240509_rpt20240507_acc0001193125_24_135252.htm\n2027-01-01T10:28:10.720286 SEC filings downloaded: 53\n2027-01-01T10:28:10.720312 IR PDF URLs found: 0\n2027-01-01T10:28:10.721143 Done MA. SEC=53 IR=0/0\n",
+          "stderr": ""
+        },
+        {
+          "returncode": 0,
+          "stdout": "OK MA: docs=0 full=0 partial=0\nDone. 1 tickers, 0 documents inventoried.\n",
+          "stderr": ""
+        }
+      ]
+    },
+    "model_compile": {
+      "status": "complete",
+      "at": "2027-01-01T10:28:10.868073Z",
+      "method_id": "owner_earnings_reinvestment_dcf",
+      "input_errors": []
+    },
+    "decision_contract": {
+      "status": "complete",
+      "at": "2027-01-01T10:28:12.056240Z",
+      "result": {
+        "returncode": 0,
+        "stdout": "[1/8] universe tiers: T1=40 T2=26 T3=920\nuniverse: scope=all tickers=1\n[2/8] routes: 1 processed, 0 errors\n[3/8] contracts: 1 ready, 0 model scaffolds, 0 missing, 0 errors\n[4/8] workbenches: 1 built, 0 skipped, 0 errors\n[5/8] pricing: 0 priced, 0 errors\n[6/8] committees: 0 initialized, 0 blocked, 0 evidence tasks, 1 outside Tier 1\n[7/8] Tier 1 readiness: 40 names, 5 research blocked, 0 need model depth, 0 committee ready\n[8/8] dashboard: skipped\nsummary: _system/data/runs/power_zone_security_run_2027-01-01_ma.json\n",
+        "stderr": ""
+      }
+    },
+    "ssi_report": {
+      "status": "complete",
+      "at": "2027-01-01T10:28:12.330028Z",
+      "results": [
+        {
+          "returncode": 0,
+          "stdout": "[ok] MA/research/evidence/ssi_evidence_pack_2027-01-01.json\n",
+          "stderr": ""
+        },
+        {
+          "returncode": 0,
+          "stdout": "[ok] MA/research/evidence/ssi_claims_2027-01-01.json\n",
+          "stderr": ""
+        },
+        {
+          "returncode": 0,
+          "stdout": "[ok] MA/research/evidence/ssi_verified_claims_2027-01-01.json\n[ok] MA/research/evidence/ssi_time_zero_2027-01-01.json\n",
+          "stderr": ""
+        },
+        {
+          "returncode": 0,
+          "stdout": "[ok] MA/research/ssi_report_2027-01-01.md (gate: see ssi_report_gate_2027-01-01.json)\n",
+          "stderr": ""
+        }
+      ]
+    }
+  },
+  "updated_at": "2027-01-01T10:28:12.056218Z",
+  "full_rerun": true,
+  "status": "evidence_blocked"
+}

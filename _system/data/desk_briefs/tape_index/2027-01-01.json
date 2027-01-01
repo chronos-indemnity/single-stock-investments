@@ -1,0 +1,70 @@
+{
+  "schema_version": "desk_briefs.v2",
+  "desk": "tape_index",
+  "as_of": "2027-01-01",
+  "author": "grok-drew-tape-index",
+  "owner": "drew",
+  "inputs_read": [
+    {
+      "path": "dashboard/data/technical_summary.json",
+      "generated_at": "2027-01-01T10:06:04Z"
+    },
+    {
+      "path": "_system/data/desk_evals/tape_index/report_2027-01-01.json",
+      "generated_at": "2027-01-01"
+    },
+    {
+      "path": "_system/data/desk_evals/tape_index/run_log.jsonl",
+      "generated_at": "2027-01-01"
+    }
+  ],
+  "items": [
+    {
+      "ticker": "FRMO",
+      "headline": "FRMO stored capitulation state moved to panic on the completed Dec 31 close, from capitulation_candidate on Dec 30; close 5.11, +1.19%.",
+      "one_number": "panic 72.4 | dashboard/data/technical_summary.json 2027-01-01T10:06:04Z",
+      "lane": "tape",
+      "evidence": [
+        {
+          "kind": "dashboard",
+          "ref": "panic; panic score 72.4; rvol 1.02; RSI 31.1; lagging_downtrend; close 5.11; gap -0.40% [dashboard/data/technical_summary.json generated_at 2027-01-01T10:06:04Z]",
+          "as_of": "2026-12-31",
+          "claim_type": "fact"
+        }
+      ],
+      "confidence": "provider",
+      "next": "TAPE-05/FLOW-05. TA-CAP-5D: 5-session close-to-close return beats SPY; window ends 2027-01-08.",
+      "handoff": null
+    },
+    {
+      "ticker": "FRMO",
+      "headline": "FRMO's Dec 25 TAPE-05/FLOW-05 panic flag was graded persistence held on Jan 1; stored state still panic as of the Dec 31 close.",
+      "one_number": "held | _system/data/desk_evals/tape_index/run_log.jsonl 2027-01-01",
+      "lane": "eval_grade",
+      "evidence": [
+        {
+          "kind": "dashboard",
+          "ref": "FRMO Dec 25 panic flag persistence held; state still panic as of Dec 31 close [_system/data/desk_evals/tape_index/run_log.jsonl persistence_graded_on 2027-01-01]",
+          "as_of": "2027-01-01",
+          "claim_type": "fact"
+        },
+        {
+          "kind": "dashboard",
+          "ref": "Live overall 55/98 (56.1%) vs 48.6% baseline; 2 live rows pending [_system/data/desk_evals/tape_index/report_2027-01-01.json generated_on 2027-01-01]",
+          "as_of": "2027-01-01",
+          "claim_type": "fact"
+        }
+      ],
+      "confidence": "provider",
+      "next": "TAPE-05/FLOW-05. TA-CAP-5D window for the Dec 25 flag ends 2027-01-04 and is still pending.",
+      "handoff": null
+    }
+  ],
+  "notes": "Weekly scorecard from _system/data/desk_evals/tape_index/report_2027-01-01.json: 0 new test grades, 1 persistence grade, 21 baseline rows graded, 2 live rows pending. Live overall 55/98 (56.1%) vs 48.6% baseline; held counterfactual 59.0% (n=83). No rule pass rate moved. TAPE-01 still under review 12/28 (42.9%) vs 45.2%; TAPE-05 still under review 11/29 (37.9%) vs 43.7%. Dec 25 narrowings await Drew, not applied. No new index announcements Dec 25-Jan 1; live catch rate 1/6 (LB hit; MSTR, WCN, FER, QDEL, MIAX misses). 16 Russell forward cases pending constituent refresh.",
+  "screens_empty": [
+    "index_announcements_new"
+  ],
+  "research_only": true,
+  "in_base_irr": false,
+  "authority": "none"
+}

@@ -4155,7 +4155,7 @@
       ]
     },
     "change_control": {
-      "model_hash": "4d718e14d4555d964d630ed3d4765ef6323d38a33332832286e8258d12f0a534",
+      "model_hash": "c4d80e538389adbf81fbffd5b6f1ae1b311c6da9ba86321ee7bdc5ce7ef8e44d",
       "method_versions": [
         "net_asset_value@1.0",
         "owner_cash_or_dividend_discount@1.0",
@@ -4231,7 +4231,7 @@
         "latest_report": {}
       },
       "assumptions_as_of": "2026-07-22",
-      "calculation_id": "04e686d29cc3f7e82bf446f69348d9d3c45f75f688d53590c1a6d17461a3a069"
+      "calculation_id": "c7a6322955c5bf2050d42636beddef452e32eaecd465e8b6dce4f8465a84cf86"
     }
   },
   "synthesis": {
@@ -4317,7 +4317,7 @@
     "notes": "Capstone IRR combining filings, segments, overlays, third-party, qualitative"
   },
   "context_overlay": {
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-01",
     "disclaimer": "Context only. Tailwinds inform stance and overlay sizing; they do not auto-inflate Lawrence base IRR. Promotion to base case requires [HUMAN REVIEW].",
     "themes": [
       {
@@ -4327,9 +4327,9 @@
           {
             "id": "hy_oas",
             "label": "High-yield OAS credit spread (%)",
-            "latest": 0.45,
+            "latest": 0.38,
             "as_of": "2026-12-31",
-            "yoy_pct": -43.0,
+            "yoy_pct": -51.9,
             "direction": "down",
             "good_for": "risk_regime",
             "source": "spread:HYG-LQD:21d (HYG-LQD 1m spread proxy, not OAS)",
@@ -4363,7 +4363,7 @@
           {
             "id": "dxy_broad",
             "label": "Trade-weighted USD index (broad)",
-            "latest": 107.44999694824219,
+            "latest": 107.44000244140625,
             "as_of": "2026-12-31",
             "yoy_pct": 9.3,
             "direction": "up",
@@ -4375,9 +4375,9 @@
           {
             "id": "vix_level",
             "label": "VIX index level",
-            "latest": 18.139999389648438,
+            "latest": 17.690000534057617,
             "as_of": "2026-12-31",
-            "yoy_pct": 21.3,
+            "yoy_pct": 18.3,
             "direction": "up",
             "good_for": "vol_regime",
             "source": "yahoo:^VIX",
@@ -4387,9 +4387,9 @@
           {
             "id": "credit_impulse_1m",
             "label": "HYG vs TLT 1-month return spread (%)",
-            "latest": 1.72,
+            "latest": 1.75,
             "as_of": "2026-12-31",
-            "yoy_pct": -14.4,
+            "yoy_pct": -12.9,
             "direction": "down",
             "good_for": "credit_impulse",
             "source": "spread:HYG-TLT:21d",
@@ -4399,9 +4399,9 @@
           {
             "id": "spy_20d_realized_vol",
             "label": "SPY 20-day realized vol (annualized %)",
-            "latest": 20.05,
+            "latest": 19.98,
             "as_of": "2026-12-31",
-            "yoy_pct": 139.0,
+            "yoy_pct": 138.1,
             "direction": "up",
             "good_for": "equity_vol",
             "source": "realized_vol:SPY:20d",
@@ -4439,7 +4439,7 @@
   "insider_signal": {
     "as_of": "2026-12-17",
     "disclaimer": "Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].",
-    "processed_at": "2026-12-31",
+    "processed_at": "2027-01-01",
     "constituent_identity_verified": true,
     "score_version": 2,
     "in_base_irr": false,
@@ -4489,7 +4489,7 @@
         "price": 195.7579,
         "value_usd": 856049.3,
         "is_10b5_1": false,
-        "contrib": -0.221
+        "contrib": -0.219
       },
       {
         "insider": "NARAYEN SHANTANU",
@@ -4498,7 +4498,7 @@
         "price": 196.6031,
         "value_usd": 1828605.43,
         "is_10b5_1": false,
-        "contrib": -0.221
+        "contrib": -0.219
       },
       {
         "insider": "NARAYEN SHANTANU",
@@ -4507,7 +4507,7 @@
         "price": 197.5697,
         "value_usd": 1246664.81,
         "is_10b5_1": false,
-        "contrib": -0.221
+        "contrib": -0.219
       },
       {
         "insider": "NARAYEN SHANTANU",
@@ -4516,7 +4516,7 @@
         "price": 198.7471,
         "value_usd": 489911.6,
         "is_10b5_1": false,
-        "contrib": -0.221
+        "contrib": -0.219
       },
       {
         "insider": "NARAYEN SHANTANU",
@@ -4525,7 +4525,7 @@
         "price": 199.7871,
         "value_usd": 2555476.8,
         "is_10b5_1": false,
-        "contrib": -0.221
+        "contrib": -0.219
       }
     ],
     "narrative_hooks": [],

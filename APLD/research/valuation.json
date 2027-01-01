@@ -237,7 +237,7 @@
     "synthesis_in_dive": true
   },
   "context_overlay": {
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-01",
     "disclaimer": "Context only. Tailwinds inform stance and overlay sizing; they do not auto-inflate Lawrence base IRR. Promotion to base case requires [HUMAN REVIEW].",
     "themes": [
       {
@@ -248,7 +248,7 @@
             "id": "hyperscaler_capex_ttm_usd_bn",
             "label": "Hyperscaler capex guide (USD bn, latest)",
             "latest": 467.3,
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "yoy_pct": null,
             "direction": "flat",
             "good_for": "land_power_demand",
@@ -259,9 +259,9 @@
           {
             "id": "henry_hub_gas",
             "label": "Natural gas (USD/MMBtu; spot or futures fallback)",
-            "latest": 2.684999942779541,
+            "latest": 2.688999891281128,
             "as_of": "2026-12-31",
-            "yoy_pct": -27.2,
+            "yoy_pct": -27.0,
             "direction": "down",
             "good_for": "power_cost",
             "source": "yahoo:NG=F",
@@ -277,15 +277,15 @@
             "direction": "up",
             "good_for": "power_cost",
             "source": "fred:APU000072610",
-            "stale": false,
+            "stale": true,
             "in_base_irr": false
           },
           {
             "id": "wti_crude",
             "label": "WTI crude (USD/bbl)",
-            "latest": 80.9800033569336,
+            "latest": 80.87000274658203,
             "as_of": "2026-12-31",
-            "yoy_pct": 41.0,
+            "yoy_pct": 40.8,
             "direction": "up",
             "good_for": "permian_cashflow",
             "source": "yahoo:CL=F",
@@ -301,7 +301,7 @@
             "direction": "up",
             "good_for": "permian_volume",
             "source": "fred:IPN213111S (US oil and gas extraction industrial production index (not kbbl/d))",
-            "stale": false,
+            "stale": true,
             "in_base_irr": false
           },
           {
@@ -343,9 +343,9 @@
           {
             "id": "hy_oas",
             "label": "High-yield OAS credit spread (%)",
-            "latest": 0.45,
+            "latest": 0.38,
             "as_of": "2026-12-31",
-            "yoy_pct": -43.0,
+            "yoy_pct": -51.9,
             "direction": "down",
             "good_for": "risk_regime",
             "source": "spread:HYG-LQD:21d (HYG-LQD 1m spread proxy, not OAS)",
@@ -361,9 +361,9 @@
           {
             "id": "hy_oas",
             "label": "High-yield OAS credit spread (%)",
-            "latest": 0.45,
+            "latest": 0.38,
             "as_of": "2026-12-31",
-            "yoy_pct": -43.0,
+            "yoy_pct": -51.9,
             "direction": "down",
             "good_for": "risk_regime",
             "source": "spread:HYG-LQD:21d (HYG-LQD 1m spread proxy, not OAS)",
@@ -397,7 +397,7 @@
           {
             "id": "dxy_broad",
             "label": "Trade-weighted USD index (broad)",
-            "latest": 107.44999694824219,
+            "latest": 107.44000244140625,
             "as_of": "2026-12-31",
             "yoy_pct": 9.3,
             "direction": "up",
@@ -409,9 +409,9 @@
           {
             "id": "vix_level",
             "label": "VIX index level",
-            "latest": 18.139999389648438,
+            "latest": 17.690000534057617,
             "as_of": "2026-12-31",
-            "yoy_pct": 21.3,
+            "yoy_pct": 18.3,
             "direction": "up",
             "good_for": "vol_regime",
             "source": "yahoo:^VIX",
@@ -421,9 +421,9 @@
           {
             "id": "credit_impulse_1m",
             "label": "HYG vs TLT 1-month return spread (%)",
-            "latest": 1.72,
+            "latest": 1.75,
             "as_of": "2026-12-31",
-            "yoy_pct": -14.4,
+            "yoy_pct": -12.9,
             "direction": "down",
             "good_for": "credit_impulse",
             "source": "spread:HYG-TLT:21d",
@@ -433,9 +433,9 @@
           {
             "id": "spy_20d_realized_vol",
             "label": "SPY 20-day realized vol (annualized %)",
-            "latest": 20.05,
+            "latest": 19.98,
             "as_of": "2026-12-31",
-            "yoy_pct": 139.0,
+            "yoy_pct": 138.1,
             "direction": "up",
             "good_for": "equity_vol",
             "source": "realized_vol:SPY:20d",
@@ -475,9 +475,9 @@
           {
             "id": "btc_usd",
             "label": "Bitcoin spot (USD)",
-            "latest": 49186.4609375,
-            "as_of": "2026-12-31",
-            "yoy_pct": -43.8,
+            "latest": 48930.01953125,
+            "as_of": "2027-01-01",
+            "yoy_pct": -44.9,
             "direction": "down",
             "good_for": "miner_revenue",
             "source": "yahoo:BTC-USD",
@@ -487,9 +487,9 @@
           {
             "id": "henry_hub_gas",
             "label": "Natural gas (USD/MMBtu; spot or futures fallback)",
-            "latest": 2.684999942779541,
+            "latest": 2.688999891281128,
             "as_of": "2026-12-31",
-            "yoy_pct": -27.2,
+            "yoy_pct": -27.0,
             "direction": "down",
             "good_for": "power_cost",
             "source": "yahoo:NG=F",
@@ -505,14 +505,14 @@
             "direction": "up",
             "good_for": "power_cost",
             "source": "fred:APU000072610",
-            "stale": false,
+            "stale": true,
             "in_base_irr": false
           },
           {
             "id": "hyperscaler_capex_ttm_usd_bn",
             "label": "Hyperscaler capex guide (USD bn, latest)",
             "latest": 467.3,
-            "as_of": "2026-12-31",
+            "as_of": "2027-01-01",
             "yoy_pct": null,
             "direction": "flat",
             "good_for": "site_repurpose_demand",
@@ -527,12 +527,12 @@
   "insider_signal": {
     "as_of": "2026-12-01",
     "disclaimer": "Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].",
-    "processed_at": "2026-12-31",
+    "processed_at": "2027-01-01",
     "constituent_identity_verified": true,
     "score_version": 2,
     "in_base_irr": false,
     "window_days": 365,
-    "ics": 6.87,
+    "ics": 6.8,
     "band": "strong",
     "bull_case_support": "moderate",
     "scenario_confidence": {
@@ -543,15 +543,15 @@
       },
       "tilted": {
         "bear": 0.2,
-        "base": 0.478,
-        "bull": 0.322
+        "base": 0.48,
+        "bull": 0.32
       },
-      "bull_delta": 0.072,
+      "bull_delta": 0.07,
       "bear_delta": 0.0,
       "note": "Scenario weights are qualitative confidence only; Lawrence base IRR unchanged."
     },
     "factors": {
-      "buy_score": 6.975,
+      "buy_score": 6.917,
       "sell_score": -1.0,
       "cluster_bonus": 0.0,
       "net_buy_usd": 7908736.12,
@@ -566,7 +566,7 @@
         "price": 13.79,
         "value_usd": 275800.0,
         "shares_owned_after": 219309,
-        "contrib": 2.297
+        "contrib": 2.278
       },
       {
         "insider": "Zhang Jason Gechen",
@@ -575,7 +575,7 @@
         "price": 12.91,
         "value_usd": 968250.0,
         "shares_owned_after": 2914227,
-        "contrib": 1.764
+        "contrib": 1.749
       },
       {
         "insider": "Zhang Jason Gechen",
@@ -584,7 +584,7 @@
         "price": 18.86,
         "value_usd": 5658000.0,
         "shares_owned_after": 2839227,
-        "contrib": 1.465
+        "contrib": 1.453
       },
       {
         "insider": "Cummins Wes",
@@ -593,7 +593,7 @@
         "price": 18.04,
         "value_usd": 1006686.12,
         "shares_owned_after": 5874453,
-        "contrib": 1.449
+        "contrib": 1.437
       }
     ],
     "top_sells": [
@@ -604,16 +604,7 @@
         "price": 12.51,
         "value_usd": 1172812.5,
         "is_10b5_1": false,
-        "contrib": -0.188
-      },
-      {
-        "insider": "Nottenburg Richard N",
-        "date": "2026-10-13",
-        "shares": 31250,
-        "price": 21.84,
-        "value_usd": 682500.0,
-        "is_10b5_1": false,
-        "contrib": -0.129
+        "contrib": -0.187
       },
       {
         "insider": "Cummins Wes",
@@ -623,6 +614,15 @@
         "value_usd": 6009300.0,
         "is_10b5_1": false,
         "contrib": -0.129
+      },
+      {
+        "insider": "Nottenburg Richard N",
+        "date": "2026-10-13",
+        "shares": 31250,
+        "price": 21.84,
+        "value_usd": 682500.0,
+        "is_10b5_1": false,
+        "contrib": -0.128
       },
       {
         "insider": "Nottenburg Richard N",

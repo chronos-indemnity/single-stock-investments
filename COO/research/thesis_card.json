@@ -4,17 +4,68 @@
   "classification": {
     "archetype": "compounder"
   },
-  "evidence_citations": [],
+  "evidence_citations": [
+    "COO/third-party-analyses/source_inventory_2026-10-11.md",
+    "COO/investor-documents/sec-edgar/10-K_20251205_rpt20251031_acc0001628280_25_055615.htm",
+    "COO/investor-documents/sec-edgar/10-K_20241206_rpt20241031_acc0000711404_24_000074.htm",
+    "COO/investor-documents/sec-edgar/10-Q_20260605_rpt20260430_acc0001628280_26_041305.htm",
+    "COO/investor-documents/sec-edgar/10-Q_20250828_rpt20250731_acc0000711404_25_000051.htm"
+  ],
   "filing_digest": "COO/research/evidence/filing_digest.md",
-  "generated_at": "2026-10-17T08:43:15+00:00",
+  "generated_at": "2027-01-01T13:00:07+00:00",
   "irr_label": "",
-  "key_assumptions": [],
+  "key_assumptions": [
+    {
+      "input": "Price today",
+      "source": "Yahoo COO close 2026-12-31",
+      "value": "**$58.12**"
+    },
+    {
+      "input": "Normalized owner earnings",
+      "source": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0001628280-25-055615; form 10-K",
+      "value": "**$434M**"
+    },
+    {
+      "input": "Cash",
+      "source": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0001628280-26-041305; form 10-Q",
+      "value": "**$139M**"
+    },
+    {
+      "input": "Debt",
+      "source": "us-gaap:LongTermDebtNoncurrent; accession 0001628280-26-041305; form 10-Q",
+      "value": "**$1,860M**"
+    },
+    {
+      "input": "Diluted shares",
+      "source": "dei:EntityCommonStockSharesOutstanding; accession 0001628280-26-041305; form 10-Q",
+      "value": "**195.0M**"
+    },
+    {
+      "input": "Reinvestment rate",
+      "source": "Versioned initial bounds; refresh from the issuer reinvestment ledger.",
+      "value": "**35.0%**"
+    },
+    {
+      "input": "Incremental after-tax ROIC",
+      "source": "Conservative bounded starting cases pending a longer primary-source capital bridge.",
+      "value": "**18.0%**"
+    },
+    {
+      "input": "Discount rate",
+      "source": "Approved risk bounds for the automated first pass.",
+      "value": "**10.0%**"
+    }
+  ],
   "last_verified": {
-    "deep_dive": null,
+    "deep_dive": "2026-12-31",
     "human_approved": null,
     "valuation_as_of": "2026-07-29"
   },
-  "open_questions": [],
+  "open_questions": [
+    "Replace screening-grade reinvestment and incremental return bounds with a filing-backed capital ledger.",
+    "Confirm moat grade after management session on myopia management and fertility cycle.",
+    "Independent review of falsifier draft `36237711e516db592accf8da.json` before promotion."
+  ],
   "returns": {
     "base_irr_pct": null,
     "display": null,
@@ -25,7 +76,7 @@
   "scenarios": {},
   "schema_version": "2.0",
   "stance": null,
-  "thesis": "",
+  "thesis": "The Cooper Companies, Inc. (NYSE: COO) manufactures and sells contact lenses through CooperVision and women's health and fertility products through CooperSurgical. **[Fact]** FY2025 revenue was **$4,092.4 million** versus **$3,895.4 million** in FY2024 per the FY2025 Form 10-K (`COO/investor-documents/sec-edgar/10-K_20251205_rpt20251031_acc0001628280_25_055615.htm`, iXBRL revenue tag). **[Fact]** The same filing shows long-term debt and capital lease obligations of about **$2,457.5 million** and stockholders' equity of about **$8,238.9 million** at October 31, 2025. **[Fact]** The April 30, 2026 Form 10-Q reports **$139.0 million** of cash and **$1,859.5 million** of long-term debt (non-current tag) on **195.0 million** cover shares. **[Inference]** Owner economics hinge on whether CooperVision's recurring lens wear and CooperSurgical's procedure volumes can grow owner cash faster than capital spending and leverage service the acquisition stack.",
   "ticker": "COO",
-  "why_market_wrong": ""
+  "why_market_wrong": "The market may still price COO as a steady global compounder while underestimating how much FY2025 owner cash is already absorbed by capital spending and integration debt. **[Fact]** FY2025 operating cash flow was about **$796.1 million** and property-plant-equipment payments about **$362.4 million**, yielding normalized owner earnings near **$433.7 million** in the fact ledger. **[Fact]** The automated owner-earnings reinvestment model values the operating business at only **$14.27 to $66.61 per share** at the July 2026 price of **$71.59**, with base intrinsic **$31.53 per share**. **[Inference]** The gap is not a hidden asset but a judgment that reinvestment returns and distributable cash must prove out after heavy capex and leverage. A prospective falsifier types whether trailing normalized owner earnings fall below the low-case bridge before Q3 FY2026 results (`COO/research/falsifier_drafts/36237711e516db592accf8da.json`)."
 }
