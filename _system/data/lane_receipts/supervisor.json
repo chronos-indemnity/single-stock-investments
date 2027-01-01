@@ -10,19 +10,29 @@
   "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53123808941",
   "conclusion": "success",
   "latest": {
-    "run_id": 53123808941,
-    "at": "2027-01-01T10:10:59Z",
-    "outcome": "success",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53123808941",
+    "run_id": 53137229605,
+    "at": "2027-01-01T12:19:29Z",
+    "outcome": "failure",
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53137229605",
     "event": "workflow_run",
-    "job_id": 164504840815,
-    "failed_step": null
+    "job_id": 164546731434,
+    "failed_step": "Verify the current production release against the dashboard inputs"
   },
-  "failures": [],
-  "scanned_through": 53137229604,
+  "failures": [
+    {
+      "run_id": 53137229605,
+      "at": "2027-01-01T12:19:29Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53137229605",
+      "event": "workflow_run",
+      "job_id": 164546731434,
+      "failed_step": "Verify the current production release against the dashboard inputs"
+    }
+  ],
+  "scanned_through": 53169249002,
   "scan_low": null,
   "history_complete": true,
-  "scan_floor_at": "2026-12-31T12:17:21Z",
+  "scan_floor_at": "2026-12-31T16:55:28Z",
   "in_flight": true,
   "workflow_state": "active"
 }
