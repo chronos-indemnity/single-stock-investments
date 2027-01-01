@@ -226,7 +226,7 @@
           "date": "2026-12-30",
           "age_days": 1,
           "maximum_age_days": 7,
-          "status": "current"
+          "status": "stale"
         }
       },
       "committee": {
@@ -260,6 +260,11 @@
           "code": "stock_specific_model_required",
           "severity": "high",
           "value": "evidence_blocked"
+        },
+        {
+          "code": "price_as_of_stale",
+          "severity": "high",
+          "detail": "price_as_of is 84 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Complete the source-linked contract proof and resolve every failed model check before committee work.",
