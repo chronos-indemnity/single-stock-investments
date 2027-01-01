@@ -1,43 +1,43 @@
 {
   "ticker": "QDEL",
-  "generated_at": "2027-01-01T12:38:07Z",
+  "generated_at": "2027-01-01T17:16:27Z",
   "as_of": "2027-01-01",
   "target": "Company-disclosed total respiratory revenue (USD millions)",
   "evidence_ref": "QDEL/research/evidence/respiratory_revenue_quarterly.json",
   "driver_panel_ref": "_system/reference/market-data/respiratory/manifest.json",
-  "n_observations": 14,
+  "n_observations": 15,
   "sample": {
     "first": "2023Q1",
-    "last": "2026Q2"
+    "last": "2026Q3"
   },
   "baseline": {
     "specification": "seasonal_trend_log",
     "form": "log(respiratory revenue) ~ intercept + Q2 + Q3 + Q4 + linear trend",
     "coefficients": {
-      "intercept": 5.3057,
-      "q2": -0.7401,
-      "q3": 0.1403,
-      "q4": 0.1749,
-      "trend_per_quarter": -0.0714
+      "intercept": 5.3341,
+      "q2": -0.7353,
+      "q3": 0.0962,
+      "q4": 0.1796,
+      "trend_per_quarter": -0.0762
     },
-    "implied_trend_pct_per_quarter": -6.9,
-    "r_squared_log": 0.9283,
-    "loocv_rmse_usd_m": 32.32,
-    "in_sample_residual_rmse_usd_m": 20.48
+    "implied_trend_pct_per_quarter": -7.33,
+    "r_squared_log": 0.9247,
+    "loocv_rmse_usd_m": 29.49,
+    "in_sample_residual_rmse_usd_m": 19.36
   },
   "benchmarks": {
     "seasonal_naive": {
-      "rmse_usd_m": 50.15,
-      "n": 10
+      "rmse_usd_m": 49.58,
+      "n": 11
     },
     "seasonal_naive_with_drift": {
-      "rmse_usd_m": 28.39,
-      "n": 10
+      "rmse_usd_m": 26.61,
+      "n": 11
     }
   },
   "baseline_on_comparable_subset": {
-    "rmse_usd_m": 17.07,
-    "n": 10,
+    "rmse_usd_m": 17.79,
+    "n": 11,
     "note": "Same quarters as the seasonal benchmarks, so the comparison is like-for-like."
   },
   "history": [
@@ -45,50 +45,50 @@
       "fiscal_quarter": "2023Q1",
       "period_end": "2023-04-02",
       "actual_usd_m": 265.6,
-      "fitted_usd_m": 201.5,
-      "residual_usd_m": 64.1
+      "fitted_usd_m": 207.3,
+      "residual_usd_m": 58.3
     },
     {
       "fiscal_quarter": "2023Q2",
       "period_end": "2023-07-02",
       "actual_usd_m": 89.0,
-      "fitted_usd_m": 89.5,
-      "residual_usd_m": -0.5
+      "fitted_usd_m": 92.1,
+      "residual_usd_m": -3.1
     },
     {
       "fiscal_quarter": "2023Q3",
       "period_end": "2023-10-01",
       "actual_usd_m": 185.4,
-      "fitted_usd_m": 201.0,
-      "residual_usd_m": -15.6
+      "fitted_usd_m": 196.0,
+      "residual_usd_m": -10.6
     },
     {
       "fiscal_quarter": "2023Q4",
       "period_end": "2023-12-31",
       "actual_usd_m": 174.6,
-      "fitted_usd_m": 193.7,
-      "residual_usd_m": -19.1
+      "fitted_usd_m": 197.4,
+      "residual_usd_m": -22.8
     },
     {
       "fiscal_quarter": "2024Q1",
       "period_end": "2024-03-31",
       "actual_usd_m": 137.3,
-      "fitted_usd_m": 151.4,
-      "residual_usd_m": -14.1
+      "fitted_usd_m": 152.8,
+      "residual_usd_m": -15.5
     },
     {
       "fiscal_quarter": "2024Q2",
       "period_end": "2024-06-30",
       "actual_usd_m": 58.0,
-      "fitted_usd_m": 67.2,
-      "residual_usd_m": -9.2
+      "fitted_usd_m": 67.9,
+      "residual_usd_m": -9.9
     },
     {
       "fiscal_quarter": "2024Q3",
       "period_end": "2024-09-29",
       "actual_usd_m": 165.4,
-      "fitted_usd_m": 151.0,
-      "residual_usd_m": 14.4
+      "fitted_usd_m": 144.5,
+      "residual_usd_m": 20.9
     },
     {
       "fiscal_quarter": "2024Q4",
@@ -101,43 +101,50 @@
       "fiscal_quarter": "2025Q1",
       "period_end": "2025-03-30",
       "actual_usd_m": 119.8,
-      "fitted_usd_m": 113.8,
-      "residual_usd_m": 6.0
+      "fitted_usd_m": 112.7,
+      "residual_usd_m": 7.1
     },
     {
       "fiscal_quarter": "2025Q2",
       "period_end": "2025-06-29",
       "actual_usd_m": 46.7,
-      "fitted_usd_m": 50.5,
-      "residual_usd_m": -3.8
+      "fitted_usd_m": 50.1,
+      "residual_usd_m": -3.4
     },
     {
       "fiscal_quarter": "2025Q3",
       "period_end": "2025-09-28",
       "actual_usd_m": 112.3,
-      "fitted_usd_m": 113.5,
-      "residual_usd_m": -1.2
+      "fitted_usd_m": 106.5,
+      "residual_usd_m": 5.8
     },
     {
       "fiscal_quarter": "2025Q4",
       "period_end": "2025-12-28",
       "actual_usd_m": 123.3,
-      "fitted_usd_m": 109.4,
-      "residual_usd_m": 13.9
+      "fitted_usd_m": 107.3,
+      "residual_usd_m": 16.0
     },
     {
       "fiscal_quarter": "2026Q1",
       "period_end": "2026-03-29",
       "actual_usd_m": 67.9,
-      "fitted_usd_m": 85.5,
-      "residual_usd_m": -17.6
+      "fitted_usd_m": 83.1,
+      "residual_usd_m": -15.2
     },
     {
       "fiscal_quarter": "2026Q2",
       "period_end": "2026-06-28",
       "actual_usd_m": 47.9,
-      "fitted_usd_m": 38.0,
-      "residual_usd_m": 9.9
+      "fitted_usd_m": 36.9,
+      "residual_usd_m": 11.0
+    },
+    {
+      "fiscal_quarter": "2026Q3",
+      "period_end": "2026-09-27",
+      "actual_usd_m": 68.8,
+      "fitted_usd_m": 78.6,
+      "residual_usd_m": -9.8
     }
   ],
   "demand_driver": {
@@ -154,50 +161,50 @@
       "specification": "seasonal_trend_log",
       "params": 5,
       "log_space": true,
-      "r_squared": 0.9283,
-      "loocv_rmse_usd_m": 32.32
-    },
-    {
-      "specification": "seasonal_trend_log_plus_flu",
-      "params": 6,
-      "log_space": true,
-      "r_squared": 0.9344,
-      "loocv_rmse_usd_m": 35.37
+      "r_squared": 0.9247,
+      "loocv_rmse_usd_m": 29.49
     },
     {
       "specification": "seasonal_trend_log_plus_allresp",
       "params": 6,
       "log_space": true,
-      "r_squared": 0.9318,
-      "loocv_rmse_usd_m": 35.39
+      "r_squared": 0.931,
+      "loocv_rmse_usd_m": 32.74
+    },
+    {
+      "specification": "seasonal_trend_log_plus_flu",
+      "params": 6,
+      "log_space": true,
+      "r_squared": 0.9261,
+      "loocv_rmse_usd_m": 34.25
     },
     {
       "specification": "seasonal_trend_linear",
       "params": 5,
       "log_space": false,
-      "r_squared": 0.82,
-      "loocv_rmse_usd_m": 41.5
+      "r_squared": 0.8273,
+      "loocv_rmse_usd_m": 38.65
     },
     {
       "specification": "trend_only",
       "params": 2,
       "log_space": false,
-      "r_squared": 0.4213,
-      "loocv_rmse_usd_m": 54.51
+      "r_squared": 0.449,
+      "loocv_rmse_usd_m": 52.17
     },
     {
       "specification": "seasonal_only",
       "params": 4,
       "log_space": false,
-      "r_squared": 0.4621,
-      "loocv_rmse_usd_m": 59.23
+      "r_squared": 0.3861,
+      "loocv_rmse_usd_m": 61.93
     },
     {
       "specification": "naive_mean",
       "params": 1,
       "log_space": false,
       "r_squared": 0.0,
-      "loocv_rmse_usd_m": 63.9
+      "loocv_rmse_usd_m": 63.17
     }
   ],
   "finding": {
@@ -208,34 +215,24 @@
   },
   "forward_view": [
     {
-      "fiscal_quarter": "2026Q3",
-      "period_end": "2026-09-27",
-      "point_estimate_usd_m": 85.3,
-      "low_usd_m": 52.9,
-      "high_usd_m": 117.6,
-      "prior_year_quarter": "2025Q3",
-      "prior_year_usd_m": 112.3,
-      "implied_yoy_pct": -24.1
-    },
-    {
       "fiscal_quarter": "2026Q4",
       "period_end": "2026-12-27",
-      "point_estimate_usd_m": 82.2,
-      "low_usd_m": 49.9,
-      "high_usd_m": 114.5,
+      "point_estimate_usd_m": 79.1,
+      "low_usd_m": 49.6,
+      "high_usd_m": 108.6,
       "prior_year_quarter": "2025Q4",
       "prior_year_usd_m": 123.3,
-      "implied_yoy_pct": -33.4
+      "implied_yoy_pct": -35.8
     },
     {
       "fiscal_quarter": "2027Q1",
       "period_end": "2027-03-28",
-      "point_estimate_usd_m": 64.2,
-      "low_usd_m": 31.9,
-      "high_usd_m": 96.6,
+      "point_estimate_usd_m": 61.3,
+      "low_usd_m": 31.8,
+      "high_usd_m": 90.8,
       "prior_year_quarter": "2026Q1",
       "prior_year_usd_m": 67.9,
-      "implied_yoy_pct": -5.4
+      "implied_yoy_pct": -9.8
     }
   ],
   "caveats": [
