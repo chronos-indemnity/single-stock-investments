@@ -16,15 +16,15 @@
     "model_as_of": "2026-07-29",
     "latest_fact_as_of": "2026-04-24",
     "oldest_fact_as_of": "2025-12-31",
-    "price_as_of": "2026-07-20"
+    "price_as_of": "2026-12-30"
   },
   "legacy_audit": {
     "actionable": false,
     "status": "audit_only",
     "annualized_return_at_price_pct": {
-      "low": -4.61,
-      "base": 3.28,
-      "high": 12.92
+      "low": -0.97,
+      "base": 7.22,
+      "high": 17.24
     },
     "formula": "((present_value_or_output + undated_distributions) / price) ** (1 / horizon_years) - 1",
     "reason_non_actionable": "This legacy calculation treated a present value as a future payoff and cannot be used as a forward return, hurdle entry price, ranking signal, or capital decision."
@@ -1642,12 +1642,12 @@
     "generated_at": "2026-07-29T20:54:29.129030+00:00"
   },
   "market": {
-    "price_per_share": 71.5,
+    "price_per_share": 55.0,
     "fully_diluted_shares": 422881942.0,
-    "market_cap_m": 30236.06,
-    "enterprise_value_m": 30166.06,
-    "price_source": "Yahoo CFG close 2026-07-20",
-    "price_as_of": "2026-07-20"
+    "market_cap_m": 23258.51,
+    "enterprise_value_m": 23188.51,
+    "price_source": "Yahoo CFG close 2026-12-30",
+    "price_as_of": "2026-12-30"
   },
   "valuation": {
     "output_basis": "present_value_today",
@@ -1698,17 +1698,17 @@
     "annualized_return_field_status": "compatibility_alias_of_forward_return",
     "required_return_pct": 10.0,
     "margin_of_safety_pct": {
-      "low": -39.2,
-      "base": 20.22,
-      "high": 57.29
+      "low": -7.07,
+      "base": 38.63,
+      "high": 67.15
     },
     "margin_of_safety_definition": "(intrinsic_value_today - market_price) / intrinsic_value_today; positive means the quote is below intrinsic value",
     "upside_to_value_pct": {
-      "low": -28.16,
-      "base": 25.35,
-      "high": 134.15
+      "low": -6.61,
+      "base": 62.95,
+      "high": 204.4
     },
-    "downside_to_low_pct": -28.16,
+    "downside_to_low_pct": -6.61,
     "horizon_years": 7,
     "equity_liability_floor": 0.0,
     "interpretation": "output_basis states what the proof produced. value_per_share and present_value_today_per_share are intrinsic values today and are withheld while any material additive component is unpriced or dated future economics cannot be discounted at an explicit required return. priced_components_per_share is the raw proof-output sum. A present value is never annualized or discounted again."
@@ -1810,7 +1810,7 @@
     ]
   },
   "change_control": {
-    "model_hash": "692016791043eac422f255e37c009851ca6874a4af0eaa3fd6b19284ac1b5535",
+    "model_hash": "783acd7723325f924112fa0557f43253739d78d3b25e34ea28efa5d0e3d7d3a2",
     "method_versions": [
       "owner_earnings_reinvestment_dcf@1.0"
     ],
@@ -1826,12 +1826,12 @@
     "research_only": true,
     "requires_human_review": false,
     "capital_actionable": false,
-    "as_of": "2026-07-20",
+    "as_of": "2026-12-30",
     "model_as_of": "2026-07-29",
     "quote": {
-      "value": 71.5,
-      "as_of": "2026-07-20",
-      "source_url": "Yahoo CFG close 2026-07-20"
+      "value": 55.0,
+      "as_of": "2026-12-30",
+      "source_url": "Yahoo CFG close 2026-12-30"
     },
     "forecast_hash": null,
     "forward_irr_pct": {
@@ -1862,9 +1862,6 @@
         "code": "listing_calendar_or_completed_close_unverified"
       },
       {
-        "code": "model_assumptions_expired"
-      },
-      {
         "code": "corporate_action_history_unverified"
       }
     ],
@@ -1878,7 +1875,7 @@
     "financial_period": "2026-04-24",
     "market_sync": {
       "status": "updating",
-      "price_as_of": "2026-07-20",
+      "price_as_of": "2026-12-30",
       "financial_period": "2026-04-24",
       "model_as_of": "2026-07-29",
       "price_policy": "latest_completed_exchange_session",
@@ -1886,7 +1883,7 @@
       "latest_report": {}
     },
     "assumptions_as_of": "2026-07-29",
-    "calculation_id": "76ca31cb60572cf6e63cd4bb4f0cbb71b9a1f4bf792312924d4150f98a3ef080"
+    "calculation_id": "8f3ad6260195deda04efdeddabca5eae3956017e6d0bd6e565ff67c4e290f955"
   },
   "authority": "universal_valuation_contract",
   "legacy_reference_present": false,

@@ -1,20 +1,26 @@
 {
   "quote": {
-    "value": 91.36000061035156,
+    "value": 90.0,
     "currency": "USD",
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "symbol": "KKR",
     "company_name": "KKR & Co. Inc.",
     "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/KKR?range=1mo&interval=1d",
-    "retrieved_at": "2026-12-31T04:25:47.709756+00:00",
-    "checked_at": "2026-12-31T04:25:47.709756+00:00",
+    "retrieved_at": "2027-01-01T02:16:20.048153+00:00",
+    "checked_at": "2027-01-01T02:16:20.048153+00:00",
     "price_type": "completed_session_close",
     "calendar": "XNYS",
     "exchange": "NYQ",
     "exchange_timezone": "America/New_York",
-    "expected_close": "2026-12-30",
+    "expected_close": "2026-12-31",
     "claim_type": "provider_observation",
-    "close_basis": "daily_bar"
+    "close_basis": "provider_regular_closing_tick",
+    "closing_tick_evidence": {
+      "regular_market_time": 1798750802,
+      "session_close": 1798750800.0,
+      "price_field": "meta.regularMarketPrice",
+      "time_field": "meta.regularMarketTime"
+    }
   },
   "error": null,
   "identity": {
@@ -27,10 +33,10 @@
     "symbol": "KKR",
     "currency": "USD",
     "coverage_start": "2010-07-15",
-    "coverage_end": "2026-12-30",
+    "coverage_end": "2026-12-31",
     "first_trade_date": "2010-07-15",
-    "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/KKR?period1=946684800&period2=1798761600&interval=1mo&events=splits",
-    "checked_at": "2026-12-31T04:25:47.709756+00:00",
+    "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/KKR?period1=946684800&period2=1798848000&interval=1mo&events=splits",
+    "checked_at": "2027-01-01T02:16:20.048153+00:00",
     "events": []
   }
 }

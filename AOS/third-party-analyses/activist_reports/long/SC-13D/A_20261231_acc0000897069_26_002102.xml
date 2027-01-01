@@ -1,0 +1,429 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:p="http://www.sec.gov/edgar/schedule13D" xmlns:p1="http://www.sec.gov/edgar/common"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link rel="stylesheet" type="text/css" href="/css/SDR_print.css"><style type="text/css">
+					.fakeTextBox {
+					border-top: 2px solid #999;
+					border-right: 1px solid #ccc;
+					border-bottom: 1px solid #ccc;
+					border-left: 2px solid #999;
+					padding: 2px;
+					_width: 800px;
+					height: auto;
+					min-width: 200px;
+					min-height: 50px;
+					word-wrap: break-word;
+					font-size: 0.9em;
+					color: blue;
+					}
+					table.tableClass { border: solid black;
+					border-top-width: 1;
+					border-right-width: 1;
+					border-bottom-width: 1;
+					border-left-width: 1;
+					table-layout:fixed;
+					}
+					table.innerTableClass { border: solid black;
+					border-top-width: 0;
+					border-right-width: 0;
+					border-bottom-width: 0;
+					border-left-width: 0;
+					table-layout:fixed;
+					}
+					th.tableClassLeft { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 0px;
+					border-bottom-width: 1px;
+					border-left-width: 1px;
+					padding: 2px;
+					}
+					th.tableClassRight { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 1px;
+					border-bottom-width: 1px;
+					border-left-width: 0;
+					padding: 2px;
+					}
+					th.tableClass { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 1px;
+					border-bottom-width: 1px;
+					border-left-width: 1px;
+					padding: 2px;
+					}
+					td.tableClassLeft { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 0px;
+					border-bottom-width: 1px;
+					border-left-width: 1px;
+					font-size: 0.9em;
+					color: blue;
+					word-wrap: break-word;
+					}
+					td.tableClassRight { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 1px;
+					border-bottom-width: 1px;
+					border-left-width: 0;
+					font-size: 0.9em;
+					color: blue;
+					word-wrap: break-word;
+					}
+					td.tableClass { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 1px;
+					border-bottom-width: 1px;
+					border-left-width: 1px;
+					font-size: 0.9em;
+					font-weight:bold;
+					color: black;
+					word-wrap: break-word;
+					}
+					td.tableClassNoBorder { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 0px;
+					border-bottom-width: 0px;
+					border-left-width: 0px;
+					font-size: 0.9em;
+					font-weight:bold;
+					color: black;
+					word-wrap: break-word;
+					}
+
+					td.tableClassNoBorderBlue { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 0px;
+					border-bottom-width: 0px;
+					border-left-width: 0px;
+					font-size: 0.9em;
+					font-weight:bold;
+					color: blue;
+					word-wrap: break-word;
+					}
+
+					td.tableClassInnerNoBorderBlue { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 0px;
+					border-bottom-width: 0px;
+					border-left-width: 0px;
+					font-size: 1.4em;
+					font-weight:bold;
+					color: blue;
+					word-wrap: break-word;
+					}
+
+					td.tableClassNoBorderAlignLeft { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 0px;
+					border-bottom-width: 0px;
+					border-left-width: 0px;
+					font-size: 0.9em;
+					font-weight:bold;
+					text-align: left;
+					color: black;
+					word-wrap: break-word;
+					}
+
+					td.signature {
+					padding: 4px 8px;
+					}
+
+					td.tableClassInner { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 1px;
+					border-bottom-width: 1px;
+					border-left-width: 1px;
+					font-size: 1em;
+					font-weight:bold;
+					color: black;
+					word-wrap: break-word;
+					}
+
+					td.tableClassValign { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 1px;
+					border-bottom-width: 1px;
+					border-left-width: 1px;
+					font-size: 0.9em;
+					font-weight:bold;
+					color: black;
+					vertical-align: middle;
+					text-align: center;
+					word-wrap: break-word;
+					}
+
+					td.tableClassValignNoBorder { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 0px;
+					border-bottom-width: 0px;
+					border-left-width: 0px;
+					font-size: 0.9em;
+					font-weight:bold;
+					color: black;
+					vertical-align: middle;
+					text-align: center;
+					word-wrap: break-word;
+					}
+
+					td.tableClassValignInner { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 1px;
+					border-bottom-width: 1px;
+					border-left-width: 1px;
+					font-size: 1em;
+					font-weight:bold;
+					color: black;
+					vertical-align: middle;
+					text-align: center;
+					word-wrap: break-word;
+					}
+
+					td.innerTableClassRightValign { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 1px;
+					border-bottom-width: 1px;
+					border-left-width: 0;
+					font-size: 1em;
+					font-weight:bold;
+					color: black;
+					vertical-align: middle;
+					text-align: center;
+					word-wrap: break-word;
+					}
+
+					td.innerTableClassRightValignBottomLess { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 1px;
+					border-bottom-width: 0px;
+					border-left-width: 0;
+					font-size: 1em;
+					font-weight:bold;
+					color: black;
+					vertical-align: middle;
+					text-align: center;
+					word-wrap: break-word;
+					}
+
+					td.tableClassInnerLeft { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 0px;
+					border-bottom-width: 1px;
+					border-left-width: 1px;
+					font-size: 1em;
+					font-weight:bold;
+					color: black;
+					word-wrap: break-word;
+					}
+
+					td.tableClassInnerLeftBottomLess { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 0px;
+					border-bottom-width: 0px;
+					border-left-width: 1px;
+					font-size: 1em;
+					font-weight:bold;
+					color: black;
+					word-wrap: break-word;
+					}
+
+					td.tableClassNoBorderAlignCenter { border: solid black;
+					border-top-width: 0px;
+					border-right-width: 0px;
+					border-bottom-width: 0px;
+					border-left-width: 0px;
+					font-size: 0.9em;
+					font-weight:bold;
+					color: black;
+					text-align: center;
+					word-wrap: break-word;
+					}
+
+					tr.tableClass { border: solid black;
+					border-top-width: 1px;
+					border-right-width: 1px;
+					border-bottom-width: 1px;
+					border-left-width: 1px;
+					}
+					tr.tableClassWithBg { border: solid black;
+					border-top-width: 0;
+					border-right-width: 1;
+					border-bottom-width: 1;
+					border-left-width: 0;
+					background-color: #e0e0ff
+					}
+
+					tr.tableClassWithBgBlack { border: solid black;
+					border-top-width: 0;
+					border-right-width: 1;
+					border-bottom-width: 1;
+					border-left-width: 0;
+					background-color: #D3D3D3
+					}
+
+					hr.header {
+					position: relative;
+					top: 20px;
+					border: none;
+					height: 6px;
+					background: black;
+					margin-bottom: 10px;
+					}
+
+					hr.separatorThin {
+					position: relative;
+					top: 2px;
+					border: none;
+					height: 2px;
+					background: black;
+					margin-bottom: 2px;
+					}
+
+					hr.headerThin {
+					position: relative;
+					top: 10px;
+					border: none;
+					height: 2px;
+					background: black;
+					margin-bottom: 10px;
+					}
+
+					hr.separator {
+					position: relative;
+					top: 20px;
+					border: none;
+					height: 4px;
+					background: black;
+					margin-bottom: 5px;
+					}
+
+					div.text {
+					background-color: #ffffff;
+					color: blue;
+					font-size: 1em;
+					font-weight:normal;
+					text-align:justify;
+					}
+
+
+					div.information {
+					background-color: #ffffff;
+					color: black;
+					font-size: 1em;
+					font-weight:normal;
+					text-align:justify;
+					}
+
+					#scheader {
+					font-size: 0.9em;
+					border: 0px solid #404040;
+					border-spacing: 2px;
+					}
+
+					div.largetext {
+					background-color: #ffffff;
+					color: blue;
+					font-size: 1em;
+					font-weight:normal;
+					text-align:justify;
+					white-space: pre-wrap;
+					word-break: normal;
+					}
+
+				</style></head><body lang="en-US" text="#000000" bgcolor="#ffffff"><hr class="header"><br><hr class="headerThin"><div class="contentwrapper"><table role="presentation" id="scheader"><tr><td class="tableClassNoBorderAlignCenter" style="font-size:2em;">
+						SECURITIES AND EXCHANGE COMMISSION
+						<br>
+						Washington, D.C. 20549
+					</td></tr><tr><td class="tableClassNoBorderAlignCenter"><br><br><div style="font-size:1.5em;">
+									SCHEDULE 13D
+								</div><br><div style="font-size:1.2em;">
+							Under the Securities Exchange Act of 1934
+						</div><br><div class="information" style="text-align:center; font-weight:bold;">
+									(Amendment No. <span style="color:blue;">3</span>)
+								</div><br><br></td></tr><tr><td class="center"><div class="information" style="text-align:center; font-weight:bold; color:blue;">A. O. Smith Corporation</div><div class="information" style="text-align:center; font-weight:bold;"><hr class="separatorThin">(Name of Issuer)</div><br><br></td></tr><tr><td class="center"><div class="information" style="text-align:center; font-weight:bold; color:blue;">Common Stock, par value of $1.00 per share</div><div class="information" style="text-align:center; font-weight:bold;"><hr class="separatorThin">(Title of Class of Securities)</div><br><br></td></tr><table border="1"><tr><td><div class="information" style="text-align:center; font-weight:bold; color:blue;">831865209</div><div class="information" style="text-align:center; font-weight:bold;"><hr class="separatorThin">(CUSIP Number)</div></td></tr><br><br></table><tr><td class="center"><div class="information" style="text-align:center; font-weight:bold; color:blue;">Bruce M. Smith<br>c/o Smith Family Voting Trust,
+								11270 West Park Place<br>Milwaukee,
+								WI,
+								53224<br>414-359-4000</div><div class="information" style="text-align:center; font-weight:bold;"><hr class="separatorThin">(Name, Address and Telephone Number of Person Authorized to
+									Receive Notices and Communications)</div></td></tr><tr><td class="center"><div class="information" style="text-align:center; font-weight:bold; color:blue;">12/31/2026</div><div class="information" style="text-align:center; font-weight:bold;"><hr class="separatorThin">(Date of Event Which Requires Filing of This Statement)</div></td></tr></table><br><br><div class="information" style="text-align:justify">
+				If the filing person has previously filed a statement on Schedule 13G to report the acquisition that is the subject of this Schedule 13D, and is filing this schedule because of §§ 240.13d-1(e), 240.13d-1(f) or 240.13d-1(g), check the following box.
+				<img src="/Images/box-unchecked.jpg" alt="Checkbox not checked"></div><br><div class="information" style="text-align:justify">
+				The information required on the remainder of this cover page shall not be deemed to be “filed” for the purpose of Section 18 of the
+				Securities Exchange Act of 1934 (“Act”) or otherwise subject to the liabilities of that section of the Act but shall be subject to all other
+				provisions of the Act (however, see the Notes).
+			</div></div><hr class="headerThin"><hr class="header"><br><br>
+  <div style="display:none">
+			schemaVersion:
+			</div>
+<div class="content"><div class="form1"></div></div>
+  <div class="content"><div class="form1"><table><tr><td class="center"><br><br><p><div align="center" style="font-size:1.2em;">
+									SCHEDULE 13D
+								</div></p></td></tr></table><table role="presentation" class="tableClass" id="cusipNumber"><tr class="tableClass"><td width="7%" style="font-weight:bold;">CUSIP Number(s):</td><td width="75%"><div style="font-size:.9em; color:#000000">831865209</div></td></tr></table><br><br><table role="presentation" class="tableClass" id="reportingPersonDetails"><tr class="tableClass"><td width="8%" class="tableClassValign">1</td><td width="92%" class="tableClass">
+					Name of reporting person
+					<br><br><div class="text">Smith Family Voting Trust</div></td></tr><tr><td width="8%" class="tableClassValign">2</td><td width="92%" class="tableClass">Check the appropriate box if a member of a Group (See Instructions)
+				<br><br><div class="text"><img src="/Images/box-unchecked.jpg" alt="Checkbox not checked">  (a)
+					<br><img src="/Images/box-checked.jpg" alt="Checkbox checked">  (b)	
+				</div></td></tr><tr class="tableClassWithBgBlack"><td width="8%" class="tableClassValign">3</td><td width="92%" class="tableClass">SEC use only</td></tr><tr><td width="8%" class="tableClassValign">4</td><td width="92%" class="tableClass">
+					Source of funds (See Instructions)
+					<br><br><div class="text">OO</div></td></tr><tr><td width="8%" class="tableClassValign">5</td><td width="92%" class="tableClass">
+					Check if disclosure of legal proceedings is required pursuant to Items 2(d) or 2(e)
+					<br><br><img src="/Images/box-unchecked.jpg" alt="Checkbox not checked"></td></tr><tr><td width="8%" class="tableClassValign">6</td><td width="92%" class="tableClass">Citizenship or place of organization
+				<br><br><div class="text">
+				UNITED STATES
+			</div></td></tr><tr><td width="8%" class="tableClassValign">Number of Shares Beneficially Owned by Each Reporting Person With:</td><td width="92%" class="tableClass"><table class="innerTableClass"><tr><td width="8%" class="innerTableClassRightValign">7</td><td width="92%" class="tableClassInnerLeft">Sole Voting Power
+							<br><br><div class="text">26,154,936.00</div></td></tr><tr><td width="8%" class="innerTableClassRightValign">8</td><td width="92%" class="tableClassInnerLeft">Shared Voting Power
+							<br><br><div class="text">0.00</div></td></tr><tr><td width="8%" class="innerTableClassRightValign">9</td><td width="92%" class="tableClassInnerLeft">Sole Dispositive Power
+							<br><br><div class="text">380,668.00</div></td></tr><tr><td width="8%" class="innerTableClassRightValignBottomLess">10</td><td width="92%" class="tableClassInnerLeftBottomLess">Shared Dispositive Power
+							<br><br><div class="text">0.00</div></td></tr></table></td></tr><tr><td width="8%" class="tableClassValign">11</td><td width="92%" class="tableClass">Aggregate amount beneficially owned by each reporting person
+				<br><br><div class="text">26,154,936.00</div></td></tr><tr><td width="8%" class="tableClassValign">12</td><td width="92%" class="tableClass">Check if the aggregate amount in Row (11) excludes certain shares (See Instructions)
+				<br><br><img src="/Images/box-checked.jpg" alt="Checkbox checked"></td></tr><tr><td width="8%" class="tableClassValign">13</td><td width="92%" class="tableClass">Percent of class represented by amount in Row (11)
+				<br><br><div class="text">19.5 % </div></td></tr><tr><td width="8%" class="tableClassValign">14</td><td width="92%" class="tableClass">Type of Reporting Person (See Instructions)
+				<br><br><div class="text">OO</div></td></tr></table><br></div><div class="form1"><table><tr><td class="center"><br><br><p><div align="center" style="font-size:1.2em;">
+									SCHEDULE 13D
+								</div></p></td></tr></table><table role="presentation" id="item1to7"><tr><td width="8%" class="tableClassValignNoBorder">Item 1.</td><td width="92%" class="tableClassNoBorder">Security and Issuer</td></tr><tr class="tableClass"><td width="8%" class="tableClassNoBorderAlignCenter">(a)</td><td width="92%" class="tableClassNoBorder">Title of Class of Securities:
+							<br><br><div class="text">Common Stock, par value of $1.00 per share</div></td></tr><tr class="tableClass"><td width="8%" class="tableClassNoBorderAlignCenter">(b)</td><td width="92%" class="tableClassNoBorder">Name of Issuer:
+							<br><br><div class="text">A. O. Smith Corporation</div></td></tr><tr><td width="8%" class="tableClassNoBorderAlignCenter">(c)</td><td width="92%" class="tableClassNoBorder">Address of Issuer's Principal Executive Offices:
+							<br><br><div class="text">11270 West Park Place, Milwaukee, 
+				WISCONSIN
+			, 53224.</div></td></tr><tr><td colspan="3"><div style="display: flex;"><div style="font-size: 0.9em; font-weight: bold; margin-right: 5px;">
+									Item 1 Comment:
+								</div><div class="largetext" style="text-align:justify">This Amendment No. 3 to Schedule 13D (this "Amendment") is being filed by the Smith Family Voting Trust, a Wisconsin organized trust (the "Voting Trust"), with respect to its beneficial ownership of shares of Common Stock, par value $1.00 per share (the "Common Stock"), of A. O. Smith Corporation, a Delaware corporation ("AOS"), including shares of Common Stock issuable upon conversion of Class A Common Stock, par value $5.00 per share (the "Class A Common Stock"), of AOS held by the Voting Trust.  This Amendment amends the Schedule 13D originally dated April 23, 2009 and filed by the Voting Trust with the Securities and Exchange Commission (the "SEC") on April 30, 2009, as amended by Amendment No. 1, dated July 6, 2011 and filed by the Voting Trust with the SEC on July 13, 2011 and Amendment No. 2 dated February 25, 2019 and filed by the Voting Trust with the SEC on February 25, 2019 (such original Schedule 13D, as previously amended and as further amended hereby, the "Schedule 13D").
+
+This Amendment is being filed to report that on December 31, 2026, Joshua D. Smith was appointed as a trustee of the Family Voting Trust, replacing Robert L. Smith who had previously been a trustee of the Voting Trust.
+
+All share numbers reported in this Amendment have been adjusted to reflect a two-for-one stock split of the Common Stock and the Class A Common Stock effected by AOS on May 15, 2013 and a two-for-one stock split of the Common Stock and the Class A Common Stock effected by AOS on October 5, 2016.</div></div></td></tr><tr><td width="8%" class="tableClassValignNoBorder">Item 2.</td><td width="92%" class="tableClassNoBorder">Identity and Background</td></tr><tr></tr><tr class="tableClass"><td width="8%" class="tableClassNoBorderAlignCenter">(a)</td><td width="92%" class="tableClassNoBorder"><div class="largetext">This filing is made by the Voting Trust as described above in "Preliminary Note."  The trustees of the Voting Trust are Bruce M. Smith, Mark D. Smith and Joshua D. Smith (collectively, the "Trustees").</div></td></tr><tr><td width="8%" class="tableClassNoBorderAlignCenter">(b)</td><td width="92%" class="tableClassNoBorder"><div class="largetext">The address of the Voting Trust (and each of the Trustees) is to the attention of Bruce M. Smith, in care of Smith Family Voting Trust, 11270 West Park Place, Milwaukee, Wisconsin 53224.</div></td></tr><tr><td width="8%" class="tableClassNoBorderAlignCenter">(c)</td><td width="92%" class="tableClassNoBorder"><div class="largetext">Bruce M. Smith was the Chairman, President and Chief Executive Officer of Smith Investment Company ("SICO") until the Merger described herein and was the Chairman and Chief Executive Officer of Smith Investment Company LLC until 2012 and the Chairman of Smith Investment Company LLC until 2016. Mark D. Smith was a product business manager for Strattec Security Corporation until 2019. Joshua D. Smith is the General Manager, North America Water Treatment Small Sites at AOS.  The Voting Trust was created by agreement as described herein.</div></td></tr><tr><td width="8%" class="tableClassNoBorderAlignCenter">(d)</td><td width="92%" class="tableClassNoBorder"><div class="largetext">None of the Voting Trust, Bruce M. Smith, Mark D. Smith or Joshua D. Smith has been convicted in a criminal proceeding (excluding traffic violations or similar misdemeanors) during the last five years.</div></td></tr><tr><td width="8%" class="tableClassNoBorderAlignCenter">(e)</td><td width="92%" class="tableClassNoBorder"><div class="largetext">None of the Voting Trust, Bruce M. Smith, Mark D. Smith or Joshua D. Smith has, during the last five years, been a party to a civil proceeding of a judicial or administrative body of competent jurisdiction and as a result of such proceeding was or is subject to a judgment, decree or final order enjoining future violations of, or prohibiting or mandating activities subject to, federal or state securities laws or finding any violation with respect to such laws.</div></td></tr><tr><td width="8%" class="tableClassNoBorderAlignCenter">(f)</td><td width="92%" class="tableClassNoBorder"><div class="largetext">The Voting Trust was organized under Wisconsin law. Each of Bruce M. Smith, Mark D. Smith and Joshua D. Smith is a citizen of the United States.</div></td></tr><tr><td width="8%" class="tableClassValignNoBorder">Item 3.</td><td width="92%" class="tableClassNoBorder">Source and Amount of Funds or Other Consideration</td></tr><tr><td width="8%" class="tableClassNoBorderAlignCenter"> </td><td width="92%" class="tableClassNoBorder"><div class="largetext">On December 9, 2008, AOS and SICO executed an Agreement and Plan of Merger among them and certain subsidiaries (the "Merger Agreement") pursuant to which SICO would merge into a subsidiary of AOS (the "Merger") and, among other matters, each outstanding share of SICO common stock (other than shares owned by AOS, SICO or their respective subsidiaries) would be converted into the right to receive 14.376 shares of AOS Class A Common Stock and 2.778 shares of AOS Common Stock (each as adjusted for stock splits since the Merger).  The aggregate number of AOS shares to be issued in the Merger represented a 1.5% discount to the aggregate number of AOS shares held by SICO.  A copy of the Merger Agreement was attached as Exhibit 2.1 to AOS's Current Report on Form 8 K, dated December 9, 2008.
+
+The Merger, and the other transactions contemplated by the Merger Agreement, were consummated on April 22, 2009, as provided in the Merger Agreement.  As further described in this Schedule 13D, certain members of the Smith family subsequently have entered into the Voting Trust, as contemplated by the Merger Agreement, by execution of the Voting Trust Agreement dated as of April 23, 2009 among the Trustees and the various signatories thereto (the "Voting Trust Agreement").
+
+The Voting Trust acquired its shares through contributions in exchange for interests in the Voting Trust pursuant to the Voting Trust Agreement, as of April 23, 2009.  The shares of Common Stock reported as beneficially owned by the Voting Trust were acquired in the Merger upon the conversion of SICO shares.  These SICO shares, and the shares of Common Stock and Class A Common Stock owned by SICO prior to the Merger, were acquired over a number of years, including prior to the initial public offering of AOS and subsequently as a result of open market purchases and stock dividends.  As previously noted, as a result of the Merger, the SICO shares were converted into shares of the Common Stock and Class A Common Stock.</div></td></tr><tr><td width="8%" class="tableClassValignNoBorder">Item 4.</td><td width="92%" class="tableClassNoBorder">Purpose of Transaction</td></tr><tr><td width="8%" class="tableClassNoBorderAlignCenter"> </td><td width="92%" class="tableClassNoBorder"><div class="largetext">The Merger Agreement contemplated that certain members of the Smith family might form a voting trust to hold their shares of the Common Stock and the Class A Common Stock after the Merger; a form of the Voting Trust Agreement was attached as an exhibit to the Merger Agreement.  The Voting Trust was designed so that the members of the Smith family who chose to join it could work together to preserve their common interests in shares of AOS.  It was also intended to provide a mechanism whereby participants in the Voting Trust could retain their aggregate ownership of Class A Common Stock by means of potential substitutions of Common Stock for Class A Common Stock in the event of a withdrawal from the Voting Trust, all as permitted by the Merger Agreement.  Various descendants of Lloyd R. Smith and certain related parties were invited to deposit shares into the Voting Trust.
+
+See Item 6 hereof for a further, more detailed discussion of the Voting Trust Agreement, a Stockholder Agreement executed by most of the participants in the Voting Trust and a Stipulation executed by the Voting Trust.  Except as set forth in this Schedule 13D, the Voting Trust and the Trustees do not have any plans or proposals that relate to or would result in any of the actions specified in clauses (a) through (j) to Item 4 of Schedule 13D.</div></td></tr><tr><td width="8%" class="tableClassValignNoBorder">Item 5.</td><td width="92%" class="tableClassNoBorder">Interest in Securities of the Issuer</td></tr><tr><td width="8%" class="tableClassNoBorderAlignCenter">(a)</td><td width="92%" class="tableClassNoBorder"><div class="largetext">The Voting Trust reports beneficially owning 26,154,936 shares of Common Stock, or 19.5% of that class of securities, as described below.  As a result of the Merger, shares of the Common Stock and Class A Common Stock that were held indirectly through SICO became directly held by the shareholders of SICO, at the conversion ratio provided in the Merger Agreement; many of these shares were subsequently transferred into the Voting Trust. The percentages of classes herein are based on the number of shares of Common Stock and Class A Common Stock reported as outstanding by AOS on October 27, 2026.
+
+Of the 26,154,936 shares of Common Stock reported as owned by the Voting Trust, 1,077,563 are shares of Common Stock and 25,077,373 shares represent shares of Common Stock that may be acquired upon the conversion, on a one for one basis, of Class A Common Stock into Common Stock.  (Assuming no conversion, those shares represent 1.0% of the outstanding Common Stock and 97.0% of the outstanding Class A Common Stock.)
+
+The number of shares of Common Stock reported as owned by the Voting Trust excludes certain shares of Common Stock, which are held by individuals or in various trusts that are participants in the Voting Trust, but which were not deposited into the Voting Trust.
+
+This filing does not constitute an admission that, by these actions, the Voting Trust, the Trustees or parties to the Voting Trust Agreement constitute or have formed a "group" within the meaning of Regulation 13D under the Securities Exchange Act of 1934.</div></td></tr><tr><td width="8%" class="tableClassNoBorderAlignCenter">(b)</td><td width="92%" class="tableClassNoBorder"><div class="largetext">The Voting Trust has sole voting power, exercised by a majority of the three Trustees, with respect to the shares in the Voting Trust.  However, subject to the provisions of the Voting Trust Agreement, the underlying participants in the Voting Trust have the power to make decisions as to the disposition of their shares indirectly held through the Voting Trust.  To the extent that any of the Trustees have sole or shared dispositive power as to any shares in the Voting Trust in other capacities, the Voting Trust is reporting dispositive power as to such shares.
+
+Of the shares held in the Voting Trust, Bruce M. Smith has sole dispositive power as to 3,412 shares of Common Stock and 99,707 shares of Class A Common Stock held in a trust over which he has the sole power to revoke.
+
+Of the shares held in the Voting Trust, Mark D. Smith has sole dispositive power as to 6,773 shares of Common Stock and 270,776 shares of Class A Common Stock held in a trust of over which he has the sole power to revoke.
+
+In addition to the shares beneficially held through the Voting Trust, Mark D. Smith has sole voting and dispositive power as to 116,242 shares of Common Stock held individually and shared voting and dispositive power as to 8,956 shares of Common Stock and 3,676 shares of Class A Common Stock held by his spouse.  These shares held outside of the Voting Trust are not included in the shares reported in this Schedule 13D.</div></td></tr><tr><td width="8%" class="tableClassNoBorderAlignCenter">(c)</td><td width="92%" class="tableClassNoBorder"><div class="largetext">Except as disclosed below, no other person is known to have the right to receive or the power to direct the receipt of dividends from, or the proceeds from the sale of, any shares of Common Stock beneficially owned by the Voting Trust.
+
+Under the terms of the Voting Trust, except to the extent necessary to pay Voting Trust expenses, all cash dividends are distributed to the beneficiaries of the Voting Trust. The Trustees do not have the power to sell any Common Stock or Class A Common Stock deposited into the Voting Trust without the consent of the depositor.</div></td></tr><tr><td width="8%" class="tableClassNoBorderAlignCenter">(d)</td><td width="92%" class="tableClassNoBorder"><div class="largetext">The Voting Trust has not effected any transactions in the Common Stock or the Class A Common Stock during the past sixty days.</div></td></tr><tr><td width="8%" class="tableClassNoBorderAlignCenter">(e)</td><td width="92%" class="tableClassNoBorder"><div class="largetext">Not applicable.</div></td></tr><tr><td width="8%" class="tableClassValignNoBorder">Item 6.</td><td width="92%" class="tableClassNoBorder">Contracts, Arrangements, Understandings or Relationships With Respect to Securities of the Issuer</td></tr><tr><td width="8%" class="tableClassNoBorderAlignCenter"> </td><td width="92%" class="tableClassNoBorder"><div class="largetext">Prior to the Merger, certain members of the Smith family and trusts for the benefit of certain members of the Smith family (collectively, the "Smith Family Trusts") entered into a relationship for purposes of joint discussions and potential negotiations and agreements, arrangements and understandings, regarding a potential transaction involving SICO and AOS.  Those discussions contributed to the execution of the Merger Agreement and the consummation of the Merger.  As a result of the completion of the Merger on April 22, 2009, the Smith Family Trusts have reported that they ceased acting collectively and disbanded.
+
+The Voting Trust Agreement was entered into as of April 23, 2009.  Pursuant to the Voting Trust Agreement, the parties formed the Voting Trust to hold shares of Common Stock and Class A Common Stock, including the preponderance of the shares they received in the Merger.  Under the Voting Trust Agreement, the Trustees are responsible for the voting of the Common Stock and the Class A Common Stock.  The Voting Trust Agreement also includes restrictions on certain withdrawals from the Voting Trust; for example, the Trustees are permitted to substitute Common Stock for any shares of Class A Common Stock that a participant wishes to withdraw.
+
+The Trustees have invited, and in the future the Trustees may invite, certain other lineal descendants of Lloyd R. Smith, and certain related persons or entities, to deposit shares into the Voting Trust.  However, no further commitments to deposit shares into the Voting Trust have been made.
+
+In connection with the signing of the Merger Agreement and as contemplated thereby, constituents of the Voting Trust entered into a Stockholder Agreement with AOS.  Under the Stockholder Agreement, which continues after the Merger, certain members of the Smith family generally agreed that, for a period of up to three years after the Merger, as shareholders of AOS, they will not engage in certain solicitations of proxies or shareholder consents, solicit approval for a shareholder proposal, make specific acquisition transactions, make certain transfers of their shares of Class A Common Stock to transferees that have not executed the Stockholder Agreement, or enter into certain other agreements, arrangements or understandings that would result in the formation of a "group" within the meaning of Section 13(d)(3) of the Securities Exchange Act with respect to AOS or its Common Stock.  The Stockholder Agreement permits the creation of the Voting Trust described herein.  As a consequence of the transfer of shares to it, the Voting Trust has agreed to comply with the provisions of the Stockholder Agreement, to the extent they apply to the Voting Trust.  The Stockholder Agreement also provides that certain transactions which might otherwise conflict with the Stockholder Agreement are nonetheless permitted, and it also provides that certain of these restrictions will terminate upon the occurrence of specified events.
+
+On July 6, 2011, the Voting Trust entered into a Stipulation and Agreement of Compromise and Settlement (the "Stipulation"), among the plaintiffs and defendants (including the Voting Trust) party thereto, pursuant to which it was agreed that certain individual and class action lawsuits relating to the Merger in the Wisconsin Circuit Court, Milwaukee County were settled (the "Settlement") on the terms set forth in the Stipulation. Pursuant to the Stipulation, the Voting Trust agreed (i) not to support, vote for or consent to any merger, consolidation or business combination of AOS with or into another entity unless the holders of Common Stock are entitled to receive per share consideration that is identical to the per share consideration received by the holders of Class A Common Stock and (ii) to vote against any such transaction in which holders of Common Stock are not entitled to receive per share consideration that is identical to the per share consideration received by holders of Class A Common Stock.  The Voting Trust also agreed not to transfer any share of Class A Common Stock to any person other than one meeting the definition of "Permitted Transferee" as set out in subparts (A) and (B) of paragraph (A)(3)(f)(ii) of Article 4 of the Amended and Restated Certificate of Incorporation of AOS (the "Certificate").  The foregoing will not prohibit the voluntary conversion of Class A Common Stock into Common Stock and will not prohibit a "Non-Permitted Transfer" resulting in conversion of each transferred share of Class A Common Stock into a share of Common Stock as provided in paragraphs (A)(3)(f) and (g) of Article 4 of the Certificate.   In addition, the Voting Trust agreed not to support, vote for or consent to, and to vote against, any amendment to the definition of "Permitted Transferee" in paragraph (a)(3)(f)(ii) of Article 4 of the Certificate and/or the automatic conversion of Class A Common Stock to Common Stock as provided in paragraphs (a)(3)(e), (f) and (g) of Article 4 of the Certificate.
+
+The Voting Trust Agreement, the Stockholder Agreement and the Stipulation are incorporated by reference as exhibits to this Schedule 13D.  The descriptions contained herein are only a summary of the material provisions of those agreements.  The texts of the agreements are incorporated by reference herein and provide further information, detail and limitations as to the specific rights, duties and obligations thereunder.
+
+Except as described herein, the Voting Trust does not have any contract, arrangement, understanding or relationship (legal or otherwise) with any person with respect to securities of AOS, including, but not limited to, transfer or voting of any such securities, finder's fees, joint ventures, loans or option agreements, puts or calls, guarantees of profits, division of profits or losses, or the giving or withholding of proxies.</div></td></tr><tr><td width="8%" class="tableClassValignNoBorder">Item 7.</td><td width="92%" class="tableClassNoBorder">Material to be Filed as Exhibits.</td></tr><tr><td width="8%" class="tableClassNoBorderAlignCenter"> </td><td width="92%" class="tableClassNoBorder"><div class="largetext">1.	Smith Family Voting Trust Agreement, dated as of April 23, 2009, among Bruce M. Smith, Arthur O. Smith and Robert L. Smith as Voting Trustees and the various depositors thereto.  [Incorporated by reference to Exhibit 1 of the Schedule 13D of the Smith Family Voting Trust dated April 23, 2009.] https://www.sec.gov/Archives/edgar/data/1462486/000119312509094688/dsc13d.htm
+
+2.	Stockholder Agreement, dated December 9, 2008, among AOS and the Smith Family Trusts.  [Incorporated by reference to Exhibit 3 of the Schedule 13D/A of the Smith Family Trusts dated December 9, 2008.] https://www.sec.gov/Archives/edgar/data/91142/000119312508250897/dex993.htm
+
+3.	Stipulation and Agreement of Compromise and Settlement, dated July 6, 2011, among the various plaintiffs and defendants (including the Smith Family Voting Trust) party thereto.  [Incorporated by reference to Exhibit 3 of the Schedule 13D/A of the Smith Family Voting Trust dated July 6, 2011.] https://www.sec.gov/Archives/edgar/data/91142/000119312511187618/dex3.htm</div></td></tr></table><br></div><div class="form1"><table role="presentation" id="signatureInfo"><tr><td width="8%" class="tableClassValignNoBorder">    SIGNATURE</td><td width="92%" class="tableClassNoBorder"> </td></tr><tr><td width="8%" class="tableClassNoBorderAlignCenter"> </td><td width="92%" class="tableClassNoBorder"><div class="information" style="text-align:justify">
+						After reasonable inquiry and to the best of my knowledge and belief, I certify that the information set forth in this statement is true, complete and correct.
+						<br><br></div></td></tr></table><table><tr class="tableClass"><td width="50%" class="tableClassNoBorder"> </td><td width="50%" class="tableClassNoBorder"><table><tr class="tableClass"><td width="100%" class="tableClassInnerNoBorderBlue"><div class="text">Smith Family Voting Trust</div></td></tr></table></td></tr></table><table><tr class="tableClass"><td width="50%" class="tableClassNoBorder"> </td><td width="50%" class="tableClassNoBorder"><table><tr class="tableClass"><td width="8%" class="tableClassNoBorderAlignLeft signature">Signature:</td><td width="92%" class="tableClassNoBorderBlue signature">/s/ Bruce M. Smith</td></tr><tr class="tableClass"><td width="8%" class="tableClassNoBorderAlignLeft signature">Name/Title:</td><td width="92%" class="tableClassNoBorderBlue signature">Bruce M. Smith, Trustee</td></tr><tr class="tableClass"><td width="8%" class="tableClassNoBorderAlignLeft signature">Date:</td><td width="92%" class="tableClassNoBorderBlue signature">12/31/2026</td></tr></table></td></tr></table><table><tr class="tableClass"><td width="50%" class="tableClassNoBorder"> </td><td width="50%" class="tableClassNoBorder"><table><tr class="tableClass"><td width="8%" class="tableClassNoBorderAlignLeft signature">Signature:</td><td width="92%" class="tableClassNoBorderBlue signature">/s/ Mark D. Smith</td></tr><tr class="tableClass"><td width="8%" class="tableClassNoBorderAlignLeft signature">Name/Title:</td><td width="92%" class="tableClassNoBorderBlue signature">Mark D. Smith, Trustee</td></tr><tr class="tableClass"><td width="8%" class="tableClassNoBorderAlignLeft signature">Date:</td><td width="92%" class="tableClassNoBorderBlue signature">12/31/2026</td></tr></table></td></tr></table><table><tr class="tableClass"><td width="50%" class="tableClassNoBorder"> </td><td width="50%" class="tableClassNoBorder"><table><tr class="tableClass"><td width="8%" class="tableClassNoBorderAlignLeft signature">Signature:</td><td width="92%" class="tableClassNoBorderBlue signature">/s/ Joshua D. Smith</td></tr><tr class="tableClass"><td width="8%" class="tableClassNoBorderAlignLeft signature">Name/Title:</td><td width="92%" class="tableClassNoBorderBlue signature">Robert L. Smith, Trustee</td></tr><tr class="tableClass"><td width="8%" class="tableClassNoBorderAlignLeft signature">Date:</td><td width="92%" class="tableClassNoBorderBlue signature">12/31/2026</td></tr></table></td></tr></table></div></div>
+<script type="text/javascript"  src="/AyNMdWZnnUZRVo-TgQ/5SapLrkNmSttwX/LwkITClvAg/KUwsIV/stMxQB"></script></body></html>

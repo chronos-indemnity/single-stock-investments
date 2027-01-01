@@ -1,7 +1,7 @@
 # Core compounder review: AXP
 
 Research only; pending human review.
-Proposal: `tci-7263dfd0841a66e7626d`
+Proposal: `tci-7f4ab2da9655babfd5bb`
 
 ## Evidence and underwriting gaps
 
@@ -41,4 +41,4 @@ re_pass: false
 | Internal consistency | pass | lint_adversarial |
 | Disclosure scan | pass | no 8-K scan this batch |
 | Short activist scan | no_hit | No Tier-1 forensic short in `short_scan_2026-05-28 — AXP/research/adversarial_2026-08-21.md (as of 2026-08-21; opinion)
-- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/AXP.json (as of 2026-12-31; inference)
+- Issuer operating periods postdate the model; reconcile them with its assumptions. — _system/reference/market-data/operating_kpis/AXP.json (as of 2027-01-01; inference)

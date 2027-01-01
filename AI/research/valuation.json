@@ -317,7 +317,7 @@
             "assumptions": [
               {
                 "id": "growth_y1_5",
-                "label": "Growth years 1–5",
+                "label": "Growth years 1\u20135",
                 "kind": "judgment",
                 "values": {
                   "low": 0.05,
@@ -333,7 +333,7 @@
               },
               {
                 "id": "growth_y6_10",
-                "label": "Growth years 6–7",
+                "label": "Growth years 6\u20137",
                 "kind": "judgment",
                 "values": {
                   "low": 0.03,
@@ -1132,7 +1132,7 @@
           "assumptions": [
             {
               "id": "growth_y1_5",
-              "label": "Growth years 1–5",
+              "label": "Growth years 1\u20135",
               "kind": "judgment",
               "values": {
                 "low": 0.05,
@@ -1148,7 +1148,7 @@
             },
             {
               "id": "growth_y6_10",
-              "label": "Growth years 6–7",
+              "label": "Growth years 6\u20137",
               "kind": "judgment",
               "values": {
                 "low": 0.03,
@@ -1947,7 +1947,7 @@
               },
               {
                 "id": "growth_y1_5",
-                "label": "Growth years 1–5",
+                "label": "Growth years 1\u20135",
                 "kind": "judgment",
                 "value": 0.05,
                 "unit": "ratio",
@@ -1956,7 +1956,7 @@
               },
               {
                 "id": "growth_y6_10",
-                "label": "Growth years 6–7",
+                "label": "Growth years 6\u20137",
                 "kind": "judgment",
                 "value": 0.03,
                 "unit": "ratio",
@@ -2016,8 +2016,8 @@
                 "value": 0.84,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "normalized_owner_cash × growth_factor_y1",
-                "substituted_formula": "0.8 × 1.05",
+                "formula": "normalized_owner_cash \u00d7 growth_factor_y1",
+                "substituted_formula": "0.8 \u00d7 1.05",
                 "dependencies": [
                   "normalized_owner_cash",
                   "growth_factor_y1"
@@ -2030,8 +2030,8 @@
                 "value": 0.882,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y1 × growth_factor_y1",
-                "substituted_formula": "0.84 × 1.05",
+                "formula": "owner_cash_y1 \u00d7 growth_factor_y1",
+                "substituted_formula": "0.84 \u00d7 1.05",
                 "dependencies": [
                   "owner_cash_y1",
                   "growth_factor_y1"
@@ -2044,8 +2044,8 @@
                 "value": 0.9261,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y2 × growth_factor_y1",
-                "substituted_formula": "0.882 × 1.05",
+                "formula": "owner_cash_y2 \u00d7 growth_factor_y1",
+                "substituted_formula": "0.882 \u00d7 1.05",
                 "dependencies": [
                   "owner_cash_y2",
                   "growth_factor_y1"
@@ -2058,8 +2058,8 @@
                 "value": 0.972405,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y3 × growth_factor_y1",
-                "substituted_formula": "0.9261 × 1.05",
+                "formula": "owner_cash_y3 \u00d7 growth_factor_y1",
+                "substituted_formula": "0.9261 \u00d7 1.05",
                 "dependencies": [
                   "owner_cash_y3",
                   "growth_factor_y1"
@@ -2072,8 +2072,8 @@
                 "value": 1.02102525,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y4 × growth_factor_y1",
-                "substituted_formula": "0.972405 × 1.05",
+                "formula": "owner_cash_y4 \u00d7 growth_factor_y1",
+                "substituted_formula": "0.972405 \u00d7 1.05",
                 "dependencies": [
                   "owner_cash_y4",
                   "growth_factor_y1"
@@ -2086,8 +2086,8 @@
                 "value": 1.05165601,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y5 × growth_factor_y2",
-                "substituted_formula": "1.0210253 × 1.03",
+                "formula": "owner_cash_y5 \u00d7 growth_factor_y2",
+                "substituted_formula": "1.0210253 \u00d7 1.03",
                 "dependencies": [
                   "owner_cash_y5",
                   "growth_factor_y2"
@@ -2100,8 +2100,8 @@
                 "value": 1.08320569,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y6 × growth_factor_y2",
-                "substituted_formula": "1.051656 × 1.03",
+                "formula": "owner_cash_y6 \u00d7 growth_factor_y2",
+                "substituted_formula": "1.051656 \u00d7 1.03",
                 "dependencies": [
                   "owner_cash_y6",
                   "growth_factor_y2"
@@ -2139,8 +2139,8 @@
                 "value": 12.99846825,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y7 × exit_multiple",
-                "substituted_formula": "1.0832057 × 12",
+                "formula": "owner_cash_y7 \u00d7 exit_multiple",
+                "substituted_formula": "1.0832057 \u00d7 12",
                 "dependencies": [
                   "owner_cash_y7",
                   "exit_multiple"
@@ -2194,7 +2194,7 @@
               },
               {
                 "id": "growth_y1_5",
-                "label": "Growth years 1–5",
+                "label": "Growth years 1\u20135",
                 "kind": "judgment",
                 "value": 0.15,
                 "unit": "ratio",
@@ -2203,7 +2203,7 @@
               },
               {
                 "id": "growth_y6_10",
-                "label": "Growth years 6–7",
+                "label": "Growth years 6\u20137",
                 "kind": "judgment",
                 "value": 0.08,
                 "unit": "ratio",
@@ -2263,8 +2263,8 @@
                 "value": 0.92,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "normalized_owner_cash × growth_factor_y1",
-                "substituted_formula": "0.8 × 1.15",
+                "formula": "normalized_owner_cash \u00d7 growth_factor_y1",
+                "substituted_formula": "0.8 \u00d7 1.15",
                 "dependencies": [
                   "normalized_owner_cash",
                   "growth_factor_y1"
@@ -2277,8 +2277,8 @@
                 "value": 1.058,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y1 × growth_factor_y1",
-                "substituted_formula": "0.92 × 1.15",
+                "formula": "owner_cash_y1 \u00d7 growth_factor_y1",
+                "substituted_formula": "0.92 \u00d7 1.15",
                 "dependencies": [
                   "owner_cash_y1",
                   "growth_factor_y1"
@@ -2291,8 +2291,8 @@
                 "value": 1.2167,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y2 × growth_factor_y1",
-                "substituted_formula": "1.058 × 1.15",
+                "formula": "owner_cash_y2 \u00d7 growth_factor_y1",
+                "substituted_formula": "1.058 \u00d7 1.15",
                 "dependencies": [
                   "owner_cash_y2",
                   "growth_factor_y1"
@@ -2305,8 +2305,8 @@
                 "value": 1.399205,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y3 × growth_factor_y1",
-                "substituted_formula": "1.2167 × 1.15",
+                "formula": "owner_cash_y3 \u00d7 growth_factor_y1",
+                "substituted_formula": "1.2167 \u00d7 1.15",
                 "dependencies": [
                   "owner_cash_y3",
                   "growth_factor_y1"
@@ -2319,8 +2319,8 @@
                 "value": 1.60908575,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y4 × growth_factor_y1",
-                "substituted_formula": "1.399205 × 1.15",
+                "formula": "owner_cash_y4 \u00d7 growth_factor_y1",
+                "substituted_formula": "1.399205 \u00d7 1.15",
                 "dependencies": [
                   "owner_cash_y4",
                   "growth_factor_y1"
@@ -2333,8 +2333,8 @@
                 "value": 1.73781261,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y5 × growth_factor_y2",
-                "substituted_formula": "1.6090857 × 1.08",
+                "formula": "owner_cash_y5 \u00d7 growth_factor_y2",
+                "substituted_formula": "1.6090857 \u00d7 1.08",
                 "dependencies": [
                   "owner_cash_y5",
                   "growth_factor_y2"
@@ -2347,8 +2347,8 @@
                 "value": 1.87683762,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y6 × growth_factor_y2",
-                "substituted_formula": "1.7378126 × 1.08",
+                "formula": "owner_cash_y6 \u00d7 growth_factor_y2",
+                "substituted_formula": "1.7378126 \u00d7 1.08",
                 "dependencies": [
                   "owner_cash_y6",
                   "growth_factor_y2"
@@ -2386,8 +2386,8 @@
                 "value": 33.78307714,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y7 × exit_multiple",
-                "substituted_formula": "1.8768376 × 18",
+                "formula": "owner_cash_y7 \u00d7 exit_multiple",
+                "substituted_formula": "1.8768376 \u00d7 18",
                 "dependencies": [
                   "owner_cash_y7",
                   "exit_multiple"
@@ -2441,7 +2441,7 @@
               },
               {
                 "id": "growth_y1_5",
-                "label": "Growth years 1–5",
+                "label": "Growth years 1\u20135",
                 "kind": "judgment",
                 "value": 0.25,
                 "unit": "ratio",
@@ -2450,7 +2450,7 @@
               },
               {
                 "id": "growth_y6_10",
-                "label": "Growth years 6–7",
+                "label": "Growth years 6\u20137",
                 "kind": "judgment",
                 "value": 0.12,
                 "unit": "ratio",
@@ -2510,8 +2510,8 @@
                 "value": 1.0,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "normalized_owner_cash × growth_factor_y1",
-                "substituted_formula": "0.8 × 1.25",
+                "formula": "normalized_owner_cash \u00d7 growth_factor_y1",
+                "substituted_formula": "0.8 \u00d7 1.25",
                 "dependencies": [
                   "normalized_owner_cash",
                   "growth_factor_y1"
@@ -2524,8 +2524,8 @@
                 "value": 1.25,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y1 × growth_factor_y1",
-                "substituted_formula": "1 × 1.25",
+                "formula": "owner_cash_y1 \u00d7 growth_factor_y1",
+                "substituted_formula": "1 \u00d7 1.25",
                 "dependencies": [
                   "owner_cash_y1",
                   "growth_factor_y1"
@@ -2538,8 +2538,8 @@
                 "value": 1.5625,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y2 × growth_factor_y1",
-                "substituted_formula": "1.25 × 1.25",
+                "formula": "owner_cash_y2 \u00d7 growth_factor_y1",
+                "substituted_formula": "1.25 \u00d7 1.25",
                 "dependencies": [
                   "owner_cash_y2",
                   "growth_factor_y1"
@@ -2552,8 +2552,8 @@
                 "value": 1.953125,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y3 × growth_factor_y1",
-                "substituted_formula": "1.5625 × 1.25",
+                "formula": "owner_cash_y3 \u00d7 growth_factor_y1",
+                "substituted_formula": "1.5625 \u00d7 1.25",
                 "dependencies": [
                   "owner_cash_y3",
                   "growth_factor_y1"
@@ -2566,8 +2566,8 @@
                 "value": 2.44140625,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y4 × growth_factor_y1",
-                "substituted_formula": "1.953125 × 1.25",
+                "formula": "owner_cash_y4 \u00d7 growth_factor_y1",
+                "substituted_formula": "1.953125 \u00d7 1.25",
                 "dependencies": [
                   "owner_cash_y4",
                   "growth_factor_y1"
@@ -2580,8 +2580,8 @@
                 "value": 2.734375,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y5 × growth_factor_y2",
-                "substituted_formula": "2.4414062 × 1.12",
+                "formula": "owner_cash_y5 \u00d7 growth_factor_y2",
+                "substituted_formula": "2.4414062 \u00d7 1.12",
                 "dependencies": [
                   "owner_cash_y5",
                   "growth_factor_y2"
@@ -2594,8 +2594,8 @@
                 "value": 3.0625,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y6 × growth_factor_y2",
-                "substituted_formula": "2.734375 × 1.12",
+                "formula": "owner_cash_y6 \u00d7 growth_factor_y2",
+                "substituted_formula": "2.734375 \u00d7 1.12",
                 "dependencies": [
                   "owner_cash_y6",
                   "growth_factor_y2"
@@ -2633,8 +2633,8 @@
                 "value": 76.5625,
                 "unit": "USD_per_share",
                 "operation": "multiply",
-                "formula": "owner_cash_y7 × exit_multiple",
-                "substituted_formula": "3.0625 × 25",
+                "formula": "owner_cash_y7 \u00d7 exit_multiple",
+                "substituted_formula": "3.0625 \u00d7 25",
                 "dependencies": [
                   "owner_cash_y7",
                   "exit_multiple"
@@ -2989,8 +2989,8 @@
                 "value": 3.70184417,
                 "unit": "USD_per_share",
                 "operation": "divide",
-                "formula": "net_claim_m ÷ shares_m",
-                "substituted_formula": "575.449 ÷ 155.44928",
+                "formula": "net_claim_m \u00f7 shares_m",
+                "substituted_formula": "575.449 \u00f7 155.44928",
                 "dependencies": [
                   "net_claim_m",
                   "shares_m"
@@ -3074,8 +3074,8 @@
                 "value": 3.70184417,
                 "unit": "USD_per_share",
                 "operation": "divide",
-                "formula": "net_claim_m ÷ shares_m",
-                "substituted_formula": "575.449 ÷ 155.44928",
+                "formula": "net_claim_m \u00f7 shares_m",
+                "substituted_formula": "575.449 \u00f7 155.44928",
                 "dependencies": [
                   "net_claim_m",
                   "shares_m"
@@ -3159,8 +3159,8 @@
                 "value": 3.70184417,
                 "unit": "USD_per_share",
                 "operation": "divide",
-                "formula": "net_claim_m ÷ shares_m",
-                "substituted_formula": "575.449 ÷ 155.44928",
+                "formula": "net_claim_m \u00f7 shares_m",
+                "substituted_formula": "575.449 \u00f7 155.44928",
                 "dependencies": [
                   "net_claim_m",
                   "shares_m"
@@ -3670,7 +3670,7 @@
       "interpretation": "output_basis states what the proof produced. value_per_share and present_value_today_per_share are intrinsic values today and are withheld while any material additive component is unpriced or dated future economics cannot be discounted at an explicit required return. priced_components_per_share is the raw proof-output sum. A present value is never annualized or discounted again."
     },
     "scenario_contract": {
-      "rule": "Cases must change cited causal operating, capital, probability, timing, or financing drivers—not only a terminal multiple.",
+      "rule": "Cases must change cited causal operating, capital, probability, timing, or financing drivers\u2014not only a terminal multiple.",
       "top_value_drivers": [
         {
           "component_id": "core_engine",
@@ -3968,7 +3968,7 @@
         "hard_to_vary": true,
         "falsifiable": true,
         "not_instrumentalist": true,
-        "reach": "Weights encode evidence tier (A primary → D external), not fitted to hit a target IRR"
+        "reach": "Weights encode evidence tier (A primary \u2192 D external), not fitted to hit a target IRR"
       },
       "qualitative_audit": {
         "flags": [],
@@ -3988,7 +3988,7 @@
       "question": "Material options after scan?",
       "answer": "No",
       "treatment": "n/a",
-      "evidence": "Operating compounder / croupier — Lawrence full cash-flow path sufficient"
+      "evidence": "Operating compounder / croupier \u2014 Lawrence full cash-flow path sufficient"
     }
   ],
   "total_return_panel": {
@@ -11970,7 +11970,7 @@
     }
   },
   "biotech_overlay": {
-    "as_of": "2026-12-29",
+    "as_of": "2027-01-01",
     "source": "biotech_quant",
     "factor_spec_version": 2,
     "ticker": "AI",
@@ -11986,7 +11986,7 @@
     "convergence_flag": true,
     "issuer_size_bucket": "unknown",
     "position_size_bucket": "mid",
-    "notes": "Context overlay only — does not replace Lawrence IRR."
+    "notes": "Context overlay only \u2014 does not replace Lawrence IRR."
   },
   "tci_return_bridge": {
     "schema_version": "1.0",
