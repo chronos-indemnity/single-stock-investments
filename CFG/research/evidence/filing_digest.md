@@ -1,68 +1,82 @@
 # Filing digest — CFG
 
-**Generated:** 2026-08-06  
+**Generated:** 2027-01-01  
 **Agent:** Marvin (`build_filing_evidence.py`)  
 **Inventory:** `CFG/research/evidence/document_inventory.json`  
 
-Documents in folder: **67** (all listed below; Tier 1–3 extracted or keyword-scanned).
+Documents in folder: **81** (all listed below; Tier 1–3 extracted or keyword-scanned).
 
 ## Document inventory
 
 | Tier | Kind | File date | Path | Chars |
 |------|------|-----------|------|-------|
 | full | 424B | 2020-04-27 | `investor-documents/sec-edgar/424B5_20200427_rpt_acc0001193125_20_120400.htm` | 169037 |
-| partial | 10-K | 2022-02-23 | `investor-documents/sec-edgar/10-K_20220223_rpt20211231_acc0000759944_22_000025.htm` | 30000 |
-| partial | 10-K | 2023-02-17 | `investor-documents/sec-edgar/10-K_20230217_rpt20221231_acc0000759944_23_000029.htm` | 30000 |
-| full | 10-K | 2024-02-16 | `investor-documents/sec-edgar/10-K_20240216_rpt20231231_acc0000759944_24_000039.htm` | 300000 |
-| full | 10-K | 2025-02-13 | `investor-documents/sec-edgar/10-K_20250213_rpt20241231_acc0000759944_25_000013.htm` | 300000 |
-| full | 10-K | 2026-02-12 | `investor-documents/sec-edgar/10-K_20260212_rpt20251231_acc0000759944_26_000028.htm` | 300000 |
-| scan | 10-Q | 2021-11-03 | `investor-documents/sec-edgar/10-Q_20211103_rpt20210930_acc0000759944_21_000147.htm` | 8000 |
-| scan | 10-Q | 2022-05-04 | `investor-documents/sec-edgar/10-Q_20220504_rpt20220331_acc0000759944_22_000087.htm` | 8000 |
-| scan | 10-Q | 2022-08-03 | `investor-documents/sec-edgar/10-Q_20220803_rpt20220630_acc0000759944_22_000120.htm` | 8000 |
-| scan | 10-Q | 2022-11-04 | `investor-documents/sec-edgar/10-Q_20221104_rpt20220930_acc0000759944_22_000142.htm` | 8000 |
-| scan | 10-Q | 2023-05-10 | `investor-documents/sec-edgar/10-Q_20230510_rpt20230331_acc0000759944_23_000084.htm` | 8000 |
-| scan | 10-Q | 2023-08-08 | `investor-documents/sec-edgar/10-Q_20230808_rpt20230630_acc0000759944_23_000124.htm` | 8000 |
-| scan | 10-Q | 2023-11-06 | `investor-documents/sec-edgar/10-Q_20231106_rpt20230930_acc0000759944_23_000149.htm` | 8000 |
-| full | 10-Q | 2024-05-06 | `investor-documents/sec-edgar/10-Q_20240506_rpt20240331_acc0000759944_24_000090.htm` | 300000 |
-| partial | 10-Q | 2024-08-06 | `investor-documents/sec-edgar/10-Q_20240806_rpt20240630_acc0000759944_24_000148.htm` | 30000 |
-| partial | 10-Q | 2024-11-04 | `investor-documents/sec-edgar/10-Q_20241104_rpt20240930_acc0000759944_24_000176.htm` | 30000 |
-| full | 10-Q | 2025-05-01 | `investor-documents/sec-edgar/10-Q_20250501_rpt20250331_acc0000759944_25_000070.htm` | 300000 |
-| partial | 10-Q | 2025-08-04 | `investor-documents/sec-edgar/10-Q_20250804_rpt20250630_acc0000759944_25_000108.htm` | 30000 |
-| partial | 10-Q | 2025-11-03 | `investor-documents/sec-edgar/10-Q_20251103_rpt20250930_acc0000759944_25_000153.htm` | 30000 |
-| full | 10-Q | 2026-05-04 | `investor-documents/sec-edgar/10-Q_20260504_rpt20260331_acc0000759944_26_000101.htm` | 300000 |
-| scan | proxy | 2023-03-10 | `investor-documents/sec-edgar/DEF 14A_20230310_rpt_acc0001193125_23_067779.htm` | 8000 |
-| scan | proxy | 2024-03-11 | `investor-documents/sec-edgar/DEF 14A_20240311_rpt20240425_acc0000759944_24_000054.htm` | 8000 |
-| scan | proxy | 2025-03-10 | `investor-documents/sec-edgar/DEF 14A_20250310_rpt20250424_acc0000759944_25_000044.htm` | 8000 |
-| full | proxy | 2026-03-09 | `investor-documents/sec-edgar/DEF 14A_20260309_rpt20260423_acc0000759944_26_000064.htm` | 300000 |
-| scan | 8-K | 2024-07-23 | `investor-documents/sec-edgar/8-K_20240723_rpt20240723_acc0001193125_24_182987.htm` | 6887 |
-| scan | 8-K | 2024-09-16 | `investor-documents/sec-edgar/8-K_20240916_rpt20240911_acc0001193125_24_219657.htm` | 5638 |
-| scan | 8-K | 2024-09-20 | `investor-documents/sec-edgar/8-K_20240920_rpt20240919_acc0000759944_24_000167.htm` | 5408 |
-| scan | 8-K | 2024-10-16 | `investor-documents/sec-edgar/8-K_20241016_rpt20241016_acc0000759944_24_000170.htm` | 4335 |
-| scan | 8-K | 2024-12-10 | `investor-documents/sec-edgar/8-K_20241210_rpt20241210_acc0000759944_24_000198.htm` | 3996 |
-| scan | 8-K | 2025-01-17 | `investor-documents/sec-edgar/8-K_20250117_rpt20250117_acc0000759944_25_000005.htm` | 4371 |
-| scan | 8-K | 2025-03-05 | `investor-documents/sec-edgar/8-K_20250305_rpt20250305_acc0001193125_25_047247.htm` | 6775 |
-| scan | 8-K | 2025-04-16 | `investor-documents/sec-edgar/8-K_20250416_rpt20250416_acc0000759944_25_000051.htm` | 4331 |
-| scan | 8-K | 2025-04-25 | `investor-documents/sec-edgar/8-K_20250425_rpt20250424_acc0000759944_25_000067.htm` | 4868 |
-| scan | 8-K | 2025-04-30 | `investor-documents/sec-edgar/8-K_20250430_rpt20250424_acc0001193125_25_105782.htm` | 4746 |
-| scan | 8-K | 2025-06-13 | `investor-documents/sec-edgar/8-K_20250613_rpt20250613_acc0000759944_25_000093.htm` | 3975 |
-| scan | 8-K | 2025-07-17 | `investor-documents/sec-edgar/8-K_20250717_rpt20250717_acc0000759944_25_000099.htm` | 4326 |
-| scan | 8-K | 2025-07-22 | `investor-documents/sec-edgar/8-K_20250722_rpt20250722_acc0000759944_25_000102.htm` | 5874 |
-| scan | 8-K | 2025-07-31 | `investor-documents/sec-edgar/8-K_20250731_rpt20250725_acc0001193125_25_170524.htm` | 8000 |
-| scan | 8-K | 2025-08-12 | `investor-documents/sec-edgar/8-K_20250812_rpt20250806_acc0001193125_25_178517.htm` | 7247 |
-| scan | 8-K | 2025-10-06 | `investor-documents/sec-edgar/8-K_20251006_rpt20251006_acc0000759944_25_000133.htm` | 4875 |
-| scan | 8-K | 2025-10-07 | `investor-documents/sec-edgar/8-K_20251007_rpt20251007_acc0000759944_25_000135.htm` | 4251 |
-| scan | 8-K | 2025-10-15 | `investor-documents/sec-edgar/8-K_20251015_rpt20251015_acc0000759944_25_000139.htm` | 4620 |
-| scan | 8-K | 2026-01-21 | `investor-documents/sec-edgar/8-K_20260121_rpt20260121_acc0000759944_26_000017.htm` | 4626 |
-| scan | 8-K | 2026-01-22 | `investor-documents/sec-edgar/8-K_20260122_rpt20260122_acc0000759944_26_000020.htm` | 3798 |
-| scan | 8-K | 2026-01-29 | `investor-documents/sec-edgar/8-K_20260129_rpt20260129_acc0001193125_26_029534.htm` | 6946 |
-| scan | 8-K | 2026-04-16 | `investor-documents/sec-edgar/8-K_20260416_rpt20260416_acc0000759944_26_000070.htm` | 4586 |
-| scan | 8-K | 2026-04-24 | `investor-documents/sec-edgar/8-K_20260424_rpt20260423_acc0000759944_26_000073.htm` | 5275 |
-| scan | 8-K | 2026-07-16 | `investor-documents/sec-edgar/8-K_20260716_rpt20260716_acc0000759944_26_000133.htm` | 4582 |
-| scan | 8-K | 2026-07-21 | `investor-documents/sec-edgar/8-K_20260721_rpt20260721_acc0000759944_26_000139.htm` | 6140 |
+| partial | 10-K | 2022-02-23 | `investor-documents/sec-edgar/10-K_20220223_rpt20211231_acc0000759944_22_000025.htm` | 30057 |
+| partial | 10-K | 2023-02-17 | `investor-documents/sec-edgar/10-K_20230217_rpt20221231_acc0000759944_23_000029.htm` | 30057 |
+| full | 10-K | 2024-02-16 | `investor-documents/sec-edgar/10-K_20240216_rpt20231231_acc0000759944_24_000039.htm` | 846350 |
+| full | 10-K | 2025-02-13 | `investor-documents/sec-edgar/10-K_20250213_rpt20241231_acc0000759944_25_000013.htm` | 837263 |
+| full | 10-K | 2026-02-12 | `investor-documents/sec-edgar/10-K_20260212_rpt20251231_acc0000759944_26_000028.htm` | 851219 |
+| scan | 10-Q | 2021-11-03 | `investor-documents/sec-edgar/10-Q_20211103_rpt20210930_acc0000759944_21_000147.htm` | 8056 |
+| scan | 10-Q | 2022-05-04 | `investor-documents/sec-edgar/10-Q_20220504_rpt20220331_acc0000759944_22_000087.htm` | 8056 |
+| scan | 10-Q | 2022-08-03 | `investor-documents/sec-edgar/10-Q_20220803_rpt20220630_acc0000759944_22_000120.htm` | 8056 |
+| scan | 10-Q | 2022-11-04 | `investor-documents/sec-edgar/10-Q_20221104_rpt20220930_acc0000759944_22_000142.htm` | 8056 |
+| scan | 10-Q | 2023-05-10 | `investor-documents/sec-edgar/10-Q_20230510_rpt20230331_acc0000759944_23_000084.htm` | 8056 |
+| scan | 10-Q | 2023-08-08 | `investor-documents/sec-edgar/10-Q_20230808_rpt20230630_acc0000759944_23_000124.htm` | 8056 |
+| scan | 10-Q | 2023-11-06 | `investor-documents/sec-edgar/10-Q_20231106_rpt20230930_acc0000759944_23_000149.htm` | 8056 |
+| full | 10-Q | 2024-05-06 | `investor-documents/sec-edgar/10-Q_20240506_rpt20240331_acc0000759944_24_000090.htm` | 484921 |
+| partial | 10-Q | 2024-08-06 | `investor-documents/sec-edgar/10-Q_20240806_rpt20240630_acc0000759944_24_000148.htm` | 30057 |
+| partial | 10-Q | 2024-11-04 | `investor-documents/sec-edgar/10-Q_20241104_rpt20240930_acc0000759944_24_000176.htm` | 30056 |
+| full | 10-Q | 2025-05-01 | `investor-documents/sec-edgar/10-Q_20250501_rpt20250331_acc0000759944_25_000070.htm` | 481918 |
+| partial | 10-Q | 2025-08-04 | `investor-documents/sec-edgar/10-Q_20250804_rpt20250630_acc0000759944_25_000108.htm` | 30057 |
+| partial | 10-Q | 2025-11-03 | `investor-documents/sec-edgar/10-Q_20251103_rpt20250930_acc0000759944_25_000153.htm` | 30057 |
+| full | 10-Q | 2026-05-04 | `investor-documents/sec-edgar/10-Q_20260504_rpt20260331_acc0000759944_26_000101.htm` | 487028 |
+| scan | proxy | 2023-03-10 | `investor-documents/sec-edgar/DEF 14A_20230310_rpt_acc0001193125_23_067779.htm` | 8056 |
+| scan | proxy | 2024-03-11 | `investor-documents/sec-edgar/DEF 14A_20240311_rpt20240425_acc0000759944_24_000054.htm` | 8056 |
+| scan | proxy | 2025-03-10 | `investor-documents/sec-edgar/DEF 14A_20250310_rpt20250424_acc0000759944_25_000044.htm` | 8056 |
+| full | proxy | 2026-03-09 | `investor-documents/sec-edgar/DEF 14A_20260309_rpt20260423_acc0000759944_26_000064.htm` | 368703 |
+| scan | 8-K | 2024-07-23 | `investor-documents/sec-edgar/8-K_20240723_rpt20240723_acc0001193125_24_182987.htm` | 6912 |
+| scan | 8-K | 2024-09-16 | `investor-documents/sec-edgar/8-K_20240916_rpt20240911_acc0001193125_24_219657.htm` | 5663 |
+| scan | 8-K | 2024-09-20 | `investor-documents/sec-edgar/8-K_20240920_rpt20240919_acc0000759944_24_000167.htm` | 5433 |
+| scan | 8-K | 2024-10-16 | `investor-documents/sec-edgar/8-K_20241016_rpt20241016_acc0000759944_24_000170.htm` | 4360 |
+| scan | 8-K | 2024-12-10 | `investor-documents/sec-edgar/8-K_20241210_rpt20241210_acc0000759944_24_000198.htm` | 4021 |
+| scan | 8-K | 2025-01-17 | `investor-documents/sec-edgar/8-K_20250117_rpt20250117_acc0000759944_25_000005.htm` | 4396 |
+| scan | 8-K | 2025-03-05 | `investor-documents/sec-edgar/8-K_20250305_rpt20250305_acc0001193125_25_047247.htm` | 6800 |
+| scan | 8-K | 2025-04-16 | `investor-documents/sec-edgar/8-K_20250416_rpt20250416_acc0000759944_25_000051.htm` | 4356 |
+| scan | 8-K | 2025-04-25 | `investor-documents/sec-edgar/8-K_20250425_rpt20250424_acc0000759944_25_000067.htm` | 4893 |
+| scan | 8-K | 2025-04-30 | `investor-documents/sec-edgar/8-K_20250430_rpt20250424_acc0001193125_25_105782.htm` | 4771 |
+| scan | 8-K | 2025-06-13 | `investor-documents/sec-edgar/8-K_20250613_rpt20250613_acc0000759944_25_000093.htm` | 4000 |
+| scan | 8-K | 2025-07-17 | `investor-documents/sec-edgar/8-K_20250717_rpt20250717_acc0000759944_25_000099.htm` | 4351 |
+| scan | 8-K | 2025-07-22 | `investor-documents/sec-edgar/8-K_20250722_rpt20250722_acc0000759944_25_000102.htm` | 5899 |
+| scan | 8-K | 2025-07-31 | `investor-documents/sec-edgar/8-K_20250731_rpt20250725_acc0001193125_25_170524.htm` | 8054 |
+| scan | 8-K | 2025-08-12 | `investor-documents/sec-edgar/8-K_20250812_rpt20250806_acc0001193125_25_178517.htm` | 7272 |
+| scan | 8-K | 2025-10-06 | `investor-documents/sec-edgar/8-K_20251006_rpt20251006_acc0000759944_25_000133.htm` | 4900 |
+| scan | 8-K | 2025-10-07 | `investor-documents/sec-edgar/8-K_20251007_rpt20251007_acc0000759944_25_000135.htm` | 4276 |
+| scan | 8-K | 2025-10-15 | `investor-documents/sec-edgar/8-K_20251015_rpt20251015_acc0000759944_25_000139.htm` | 4645 |
+| scan | 8-K | 2026-01-21 | `investor-documents/sec-edgar/8-K_20260121_rpt20260121_acc0000759944_26_000017.htm` | 4651 |
+| scan | 8-K | 2026-01-22 | `investor-documents/sec-edgar/8-K_20260122_rpt20260122_acc0000759944_26_000020.htm` | 3823 |
+| scan | 8-K | 2026-01-29 | `investor-documents/sec-edgar/8-K_20260129_rpt20260129_acc0001193125_26_029534.htm` | 6971 |
+| scan | 8-K | 2026-04-16 | `investor-documents/sec-edgar/8-K_20260416_rpt20260416_acc0000759944_26_000070.htm` | 4611 |
+| scan | 8-K | 2026-04-24 | `investor-documents/sec-edgar/8-K_20260424_rpt20260423_acc0000759944_26_000073.htm` | 5300 |
+| scan | 8-K | 2026-07-16 | `investor-documents/sec-edgar/8-K_20260716_rpt20260716_acc0000759944_26_000133.htm` | 4607 |
+| scan | 8-K | 2026-07-21 | `investor-documents/sec-edgar/8-K_20260721_rpt20260721_acc0000759944_26_000139.htm` | 6165 |
 | inventory | other | 2020-02-28 | `investor-documents/sec-edgar/PRE 14A_20200228_rpt20200423_acc0001193125_20_056739.htm` | 0 |
 | inventory | other | 2022-03-01 | `investor-documents/sec-edgar/PRE 14A_20220301_rpt20220428_acc0001193125_22_061585.htm` | 0 |
 | inventory | other | 2021-10-08 | `investor-documents/sec-edgar/S-3ASR_20211008_rpt_acc0001193125_21_295509.htm` | 0 |
 | inventory | other | 2024-10-04 | `investor-documents/sec-edgar/S-3ASR_20241004_rpt_acc0001193125_24_233090.htm` | 0 |
+| inventory | other | 2020-02-24 | `third-party-analyses/activist_reports/long/DEFA14A_20200224_acc0001193125_20_046681.htm` | 0 |
+| inventory | other | 2020-03-12 | `third-party-analyses/activist_reports/long/DEFA14A_20200312_acc0001193125_20_071276.htm` | 0 |
+| inventory | other | 2020-03-25 | `third-party-analyses/activist_reports/long/DEFA14A_20200325_acc0001564590_20_012845.htm` | 0 |
+| inventory | other | 2020-04-03 | `third-party-analyses/activist_reports/long/DEFA14A_20200403_acc0001564590_20_015242.htm` | 0 |
+| inventory | other | 2021-03-10 | `third-party-analyses/activist_reports/long/DEFA14A_20210310_acc0001193125_21_075767.htm` | 0 |
+| inventory | other | 2021-03-10 | `third-party-analyses/activist_reports/long/DEFA14A_20210310_acc0001193125_21_075793.htm` | 0 |
+| inventory | other | 2021-04-06 | `third-party-analyses/activist_reports/long/DEFA14A_20210406_acc0001193125_21_107601.htm` | 0 |
+| inventory | other | 2022-03-11 | `third-party-analyses/activist_reports/long/DEFA14A_20220311_acc0001193125_22_072917.htm` | 0 |
+| inventory | other | 2022-03-11 | `third-party-analyses/activist_reports/long/DEFA14A_20220311_acc0001193125_22_072980.htm` | 0 |
+| inventory | other | 2023-03-10 | `third-party-analyses/activist_reports/long/DEFA14A_20230310_acc0001193125_23_067786.htm` | 0 |
+| inventory | other | 2024-03-11 | `third-party-analyses/activist_reports/long/DEFA14A_20240311_acc0000759944_24_000055.htm` | 0 |
+| inventory | other | 2025-03-10 | `third-party-analyses/activist_reports/long/DEFA14A_20250310_acc0000759944_25_000045.htm` | 0 |
+| inventory | other | 2025-04-11 | `third-party-analyses/activist_reports/long/DEFA14A_20250411_acc0000759944_25_000047.htm` | 0 |
+| inventory | other | 2026-03-09 | `third-party-analyses/activist_reports/long/DEFA14A_20260309_acc0000759944_26_000065.htm` | 0 |
 | inventory | other | 2020-02-12 | `third-party-analyses/activist_reports/long/SC-13G/A_20200212_acc0001104659_20_016902.htm` | 0 |
 | inventory | other | 2021-02-10 | `third-party-analyses/activist_reports/long/SC-13G/A_20210210_acc0001104659_21_017763.htm` | 0 |
 | inventory | other | 2022-01-31 | `third-party-analyses/activist_reports/long/SC-13G/A_20220131_acc0000914208_22_000094.htm` | 0 |
@@ -120,231 +134,231 @@ Documents in folder: **67** (all listed below; Tier 1–3 extracted or keyword-s
 
 ### `investor-documents/sec-edgar/10-K_20260212_rpt20251231_acc0000759944_26_000028.htm`
 **Keyword snippets (related party, financials, segments):**
-- StockholdersEquity: 26,317
-- StockholdersEquity: 24,254
-- LiabilitiesAndStockholdersEquity: 226,351
-- LiabilitiesAndStockholdersEquity: 217,521
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 7,478
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 7,948
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 8,489
-- StockholdersEquity: 2,014
-- StockholdersEquity: 6
-- StockholdersEquity: 22,142
-- StockholdersEquity: 9,159
-- StockholdersEquity: 5,071
-- StockholdersEquity: 4,560
-- StockholdersEquity: 23,690
-- StockholdersEquity: 26
-- StockholdersEquity: 22,250
-- StockholdersEquity: 9,816
-- StockholdersEquity: 5,986
-- StockholdersEquity: 3,758
-- StockholdersEquity: 24,342
-- StockholdersEquity: 2,113
-- StockholdersEquity: 7
-- StockholdersEquity: 22,364
-- StockholdersEquity: 10,412
-- StockholdersEquity: 7,047
-- StockholdersEquity: 3,595
-- StockholdersEquity: 2,111
-- StockholdersEquity: 22,476
-- StockholdersEquity: 11,345
-- StockholdersEquity: 7,652
-- StockholdersEquity: 1,970
-- NumberOfOperatingSegments: two
-- DirectFinancingLeaseInterestIncome: 45
-- DirectFinancingLeaseInterestIncome: 41
-- DirectFinancingLeaseInterestIncome: 46
+- StockholdersEquity: 26317000000.0
+- StockholdersEquity: 24254000000.0
+- LiabilitiesAndStockholdersEquity: 226351000000.0
+- LiabilitiesAndStockholdersEquity: 217521000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 7478000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 7948000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 8489000000.0
+- StockholdersEquity: 2014000000.0
+- StockholdersEquity: 6000000.0
+- StockholdersEquity: 22142000000.0
+- StockholdersEquity: 9159000000.0
+- StockholdersEquity: -5071000000.0
+- StockholdersEquity: -4560000000.0
+- StockholdersEquity: 23690000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 2000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 81000000.0
+- StockholdersEquity: -26000000.0
+- StockholdersEquity: 22250000000.0
+- StockholdersEquity: 9816000000.0
+- StockholdersEquity: -5986000000.0
+- StockholdersEquity: -3758000000.0
+- StockholdersEquity: 24342000000.0
+- StockGrantedDuringPeriodValueSharebasedCompensation: 1000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 89000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 90000000.0
+- StockholdersEquity: 2113000000.0
+- StockholdersEquity: 7000000.0
+- StockholdersEquity: 22364000000.0
+- StockholdersEquity: 10412000000.0
+- StockholdersEquity: -7047000000.0
+- StockholdersEquity: -3595000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 84000000.0
+- StockholdersEquity: 2111000000.0
+- StockholdersEquity: 22476000000.0
+- StockholdersEquity: 11345000000.0
 
 ### `investor-documents/sec-edgar/10-K_20250213_rpt20241231_acc0000759944_25_000013.htm`
 **Keyword snippets (related party, financials, segments):**
-- StockholdersEquity: 24,254
-- StockholdersEquity: 24,342
-- LiabilitiesAndStockholdersEquity: 217,521
-- LiabilitiesAndStockholdersEquity: 221,964
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 7,948
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 8,489
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 5,968
-- StockholdersEquity: 2,014
-- StockholdersEquity: 6
-- StockholdersEquity: 19,005
-- StockholdersEquity: 7,978
-- StockholdersEquity: 4,918
-- StockholdersEquity: 665
-- StockholdersEquity: 23,420
-- StockholdersEquity: 22,142
-- StockholdersEquity: 9,159
-- StockholdersEquity: 5,071
-- StockholdersEquity: 4,560
-- StockholdersEquity: 23,690
-- StockholdersEquity: 26
-- StockholdersEquity: 22,250
-- StockholdersEquity: 9,816
-- StockholdersEquity: 5,986
-- StockholdersEquity: 3,758
-- StockholdersEquity: 2,113
-- StockholdersEquity: 7
-- StockholdersEquity: 22,364
-- StockholdersEquity: 10,412
-- StockholdersEquity: 7,047
-- StockholdersEquity: 3,595
-- ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod: 259,316
-- DirectFinancingLeaseInterestIncome: 41
-- DirectFinancingLeaseInterestIncome: 46
-- OperatingLeaseCost: 220
-- OperatingLeaseCost: 221
+- StockholdersEquity: 24254000000.0
+- StockholdersEquity: 24342000000.0
+- LiabilitiesAndStockholdersEquity: 217521000000.0
+- LiabilitiesAndStockholdersEquity: 221964000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 7948000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 8489000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 5968000000.0
+- StockholdersEquity: 2014000000.0
+- StockholdersEquity: 6000000.0
+- StockholdersEquity: 19005000000.0
+- StockholdersEquity: 7978000000.0
+- StockholdersEquity: -4918000000.0
+- StockholdersEquity: -665000000.0
+- StockholdersEquity: 23420000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 2000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 77000000.0
+- StockholdersEquity: 22142000000.0
+- StockholdersEquity: 9159000000.0
+- StockholdersEquity: -5071000000.0
+- StockholdersEquity: -4560000000.0
+- StockholdersEquity: 23690000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 81000000.0
+- StockholdersEquity: -26000000.0
+- StockholdersEquity: 22250000000.0
+- StockholdersEquity: 9816000000.0
+- StockholdersEquity: -5986000000.0
+- StockholdersEquity: -3758000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 1000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 89000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 90000000.0
+- StockholdersEquity: 2113000000.0
+- StockholdersEquity: 7000000.0
+- StockholdersEquity: 22364000000.0
+- StockholdersEquity: 10412000000.0
+- StockholdersEquity: -7047000000.0
 
 ### `investor-documents/sec-edgar/10-K_20240216_rpt20231231_acc0000759944_24_000039.htm`
 **Keyword snippets (related party, financials, segments):**
-- StockholdersEquity: 24,342
-- StockholdersEquity: 23,690
-- LiabilitiesAndStockholdersEquity: 221,964
-- LiabilitiesAndStockholdersEquity: 226,733
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 8,489
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 5,968
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 4,253
-- StockholdersEquity: 1,965
-- StockholdersEquity: 6
-- StockholdersEquity: 18,940
-- StockholdersEquity: 6,445
-- StockholdersEquity: 4,623
-- StockholdersEquity: 60
-- StockholdersEquity: 22,673
-- StockholdersEquity: 2,014
-- StockholdersEquity: 19,005
-- StockholdersEquity: 7,978
-- StockholdersEquity: 4,918
-- StockholdersEquity: 665
-- StockholdersEquity: 23,420
-- StockholdersEquity: 22,142
-- StockholdersEquity: 9,159
-- StockholdersEquity: 5,071
-- StockholdersEquity: 4,560
-- StockholdersEquity: 26
-- StockholdersEquity: 22,250
-- StockholdersEquity: 9,816
-- StockholdersEquity: 5,986
-- StockholdersEquity: 3,758
-- ShareBasedCompensationArrangementByShareBasedPaymentAwardEquityInstrumentsOtherThanOptionsGrantsInPeriod: 259,316
-- BusinessCombinationRecognizedIdentifiableAssetsAcquiredAndLiabilitiesAssumedNetLoansAndLeases: 20,139
-- DirectFinancingLeaseInterestIncome: 46
-- DirectFinancingLeaseInterestIncome: 49
-- OperatingLeaseCost: 221
-- OperatingLeaseCost: 216
+- StockholdersEquity: 24342000000.0
+- StockholdersEquity: 23690000000.0
+- LiabilitiesAndStockholdersEquity: 221964000000.0
+- LiabilitiesAndStockholdersEquity: 226733000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 8489000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 5968000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 4253000000.0
+- StockholdersEquity: 1965000000.0
+- StockholdersEquity: 6000000.0
+- StockholdersEquity: 18940000000.0
+- StockholdersEquity: 6445000000.0
+- StockholdersEquity: -4623000000.0
+- StockholdersEquity: -60000000.0
+- StockholdersEquity: 22673000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 1000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 43000000.0
+- StockholdersEquity: 2014000000.0
+- StockholdersEquity: 19005000000.0
+- StockholdersEquity: 7978000000.0
+- StockholdersEquity: -4918000000.0
+- StockholdersEquity: -665000000.0
+- StockholdersEquity: 23420000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 2000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 77000000.0
+- StockholdersEquity: 22142000000.0
+- StockholdersEquity: 9159000000.0
+- StockholdersEquity: -5071000000.0
+- StockholdersEquity: -4560000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 81000000.0
+- StockholdersEquity: -26000000.0
+- StockholdersEquity: 22250000000.0
+- StockholdersEquity: 9816000000.0
+- StockholdersEquity: -5986000000.0
+- StockholdersEquity: -3758000000.0
+- AllocatedShareBasedCompensationExpense: 87000000.0
 
 ### `investor-documents/sec-edgar/10-Q_20260504_rpt20260331_acc0000759944_26_000101.htm`
 **Keyword snippets (related party, financials, segments):**
-- StockholdersEquity: 26,172
-- StockholdersEquity: 26,317
-- LiabilitiesAndStockholdersEquity: 227,918
-- LiabilitiesAndStockholdersEquity: 226,351
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 1,884
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 1,829
-- StockholdersEquity: 2,113
-- StockholdersEquity: 7
-- StockholdersEquity: 22,364
-- StockholdersEquity: 10,412
-- StockholdersEquity: 7,047
-- StockholdersEquity: 3,595
-- StockholdersEquity: 24,254
-- StockholdersEquity: 22,370
-- StockholdersEquity: 10,566
-- StockholdersEquity: 7,249
-- StockholdersEquity: 2,941
-- StockholdersEquity: 24,866
-- StockholdersEquity: 2,111
-- StockholdersEquity: 22,476
-- StockholdersEquity: 11,345
-- StockholdersEquity: 7,652
-- StockholdersEquity: 1,970
-- StockholdersEquity: 22,466
-- StockholdersEquity: 11,631
-- StockholdersEquity: 7,955
-- StockholdersEquity: 2,088
-- DirectFinancingLeaseInterestIncome: 12
-- DirectFinancingLeaseInterestIncome: 11
-- StockholdersEquity: 118
-- StockholdersEquity: 1,603
-- StockholdersEquity: 249
-- StockholdersEquity: 159
-- StockholdersEquity: 1,684
-- StockholdersEquity: 245
+- StockholdersEquity: 26172000000.0
+- StockholdersEquity: 26317000000.0
+- LiabilitiesAndStockholdersEquity: 227918000000.0
+- LiabilitiesAndStockholdersEquity: 226351000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 1884000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 1829000000.0
+- StockholdersEquity: 2113000000.0
+- StockholdersEquity: 7000000.0
+- StockholdersEquity: 22364000000.0
+- StockholdersEquity: 10412000000.0
+- StockholdersEquity: -7047000000.0
+- StockholdersEquity: -3595000000.0
+- StockholdersEquity: 24254000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 1000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: -1000000.0
+- StockholdersEquity: 22370000000.0
+- StockholdersEquity: 10566000000.0
+- StockholdersEquity: -7249000000.0
+- StockholdersEquity: -2941000000.0
+- StockholdersEquity: 24866000000.0
+- StockholdersEquity: 2111000000.0
+- StockholdersEquity: 22476000000.0
+- StockholdersEquity: 11345000000.0
+- StockholdersEquity: -7652000000.0
+- StockholdersEquity: -1970000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 2000000.0
+- StockholdersEquity: 22466000000.0
+- StockholdersEquity: 11631000000.0
+- StockholdersEquity: -7955000000.0
+- StockholdersEquity: -2088000000.0
+- AllocatedShareBasedCompensationExpense: 33000000.0
+- AllocatedShareBasedCompensationExpense: 31000000.0
+- PaymentsForProceedsFromLoansAndLeases: 1144000000.0
+- PaymentsForProceedsFromLoansAndLeases: 319000000.0
+- TransferOfPortfolioLoansAndLeasesToHeldForSale1: 72000000.0
 
 ### `investor-documents/sec-edgar/10-Q_20250501_rpt20250331_acc0000759944_25_000070.htm`
 **Keyword snippets (related party, financials, segments):**
-- StockholdersEquity: 24,866
-- StockholdersEquity: 24,254
-- LiabilitiesAndStockholdersEquity: 220,148
-- LiabilitiesAndStockholdersEquity: 217,521
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 1,829
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 2,051
-- StockholdersEquity: 2,014
-- StockholdersEquity: 6
-- StockholdersEquity: 22,250
-- StockholdersEquity: 9,816
-- StockholdersEquity: 5,986
-- StockholdersEquity: 3,758
-- StockholdersEquity: 24,342
-- StockholdersEquity: 22,272
-- StockholdersEquity: 9,923
-- StockholdersEquity: 6,290
-- StockholdersEquity: 4,164
-- StockholdersEquity: 23,761
-- StockholdersEquity: 2,113
-- StockholdersEquity: 7
-- StockholdersEquity: 22,364
-- StockholdersEquity: 10,412
-- StockholdersEquity: 7,047
-- StockholdersEquity: 3,595
-- StockholdersEquity: 22,370
-- StockholdersEquity: 10,566
-- StockholdersEquity: 7,249
-- StockholdersEquity: 2,941
-- DirectFinancingLeaseInterestIncome: 11
-- StockholdersEquity: 1,087
-- StockholdersEquity: 2,338
-- StockholdersEquity: 333
-- StockholdersEquity: 1,343
-- StockholdersEquity: 2,497
-- StockholdersEquity: 324
+- StockholdersEquity: 24866000000.0
+- StockholdersEquity: 24254000000.0
+- LiabilitiesAndStockholdersEquity: 220148000000.0
+- LiabilitiesAndStockholdersEquity: 217521000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 1829000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 2051000000.0
+- StockholdersEquity: 2014000000.0
+- StockholdersEquity: 6000000.0
+- StockholdersEquity: 22250000000.0
+- StockholdersEquity: 9816000000.0
+- StockholdersEquity: -5986000000.0
+- StockholdersEquity: -3758000000.0
+- StockholdersEquity: 24342000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 1000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 15000000.0
+- StockholdersEquity: 22272000000.0
+- StockholdersEquity: 9923000000.0
+- StockholdersEquity: -6290000000.0
+- StockholdersEquity: -4164000000.0
+- StockholdersEquity: 23761000000.0
+- StockholdersEquity: 2113000000.0
+- StockholdersEquity: 7000000.0
+- StockholdersEquity: 22364000000.0
+- StockholdersEquity: 10412000000.0
+- StockholdersEquity: -7047000000.0
+- StockholdersEquity: -3595000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: -1000000.0
+- StockholdersEquity: 22370000000.0
+- StockholdersEquity: 10566000000.0
+- StockholdersEquity: -7249000000.0
+- StockholdersEquity: -2941000000.0
+- AllocatedShareBasedCompensationExpense: 31000000.0
+- AllocatedShareBasedCompensationExpense: 34000000.0
+- PaymentsForProceedsFromLoansAndLeases: 319000000.0
+- PaymentsForProceedsFromLoansAndLeases: -2873000000.0
 
 ### `investor-documents/sec-edgar/10-Q_20240506_rpt20240331_acc0000759944_24_000090.htm`
 **Keyword snippets (related party, financials, segments):**
-- StockholdersEquity: 23,761
-- StockholdersEquity: 24,342
-- LiabilitiesAndStockholdersEquity: 220,448
-- LiabilitiesAndStockholdersEquity: 221,964
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 2,051
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 2,047
-- StockholdersEquity: 2,014
-- StockholdersEquity: 6
-- StockholdersEquity: 22,142
-- StockholdersEquity: 9,159
-- StockholdersEquity: 5,071
-- StockholdersEquity: 4,560
-- StockholdersEquity: 23,690
-- StockholdersEquity: 26
-- StockholdersEquity: 22,183
-- StockholdersEquity: 9,416
-- StockholdersEquity: 5,475
-- StockholdersEquity: 3,943
-- StockholdersEquity: 24,201
-- StockholdersEquity: 22,250
-- StockholdersEquity: 9,816
-- StockholdersEquity: 5,986
-- StockholdersEquity: 3,758
-- StockholdersEquity: 22,272
-- StockholdersEquity: 9,923
-- StockholdersEquity: 6,290
-- StockholdersEquity: 4,164
-- DirectFinancingLeaseInterestIncome: 11
-- DirectFinancingLeaseInterestIncome: 12
-- StockholdersEquity: 1,416
-- StockholdersEquity: 2,771
-- StockholdersEquity: 373
-- StockholdersEquity: 1,149
-- StockholdersEquity: 2,424
-- StockholdersEquity: 370
+- StockholdersEquity: 23761000000.0
+- StockholdersEquity: 24342000000.0
+- LiabilitiesAndStockholdersEquity: 220448000000.0
+- LiabilitiesAndStockholdersEquity: 221964000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 2051000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 2047000000.0
+- StockholdersEquity: 2014000000.0
+- StockholdersEquity: 6000000.0
+- StockholdersEquity: 22142000000.0
+- StockholdersEquity: 9159000000.0
+- StockholdersEquity: -5071000000.0
+- StockholdersEquity: -4560000000.0
+- StockholdersEquity: 23690000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 2000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 33000000.0
+- StockholdersEquity: -26000000.0
+- StockholdersEquity: 22183000000.0
+- StockholdersEquity: 9416000000.0
+- StockholdersEquity: -5475000000.0
+- StockholdersEquity: -3943000000.0
+- StockholdersEquity: 24201000000.0
+- StockholdersEquity: 22250000000.0
+- StockholdersEquity: 9816000000.0
+- StockholdersEquity: -5986000000.0
+- StockholdersEquity: -3758000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 1000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 15000000.0
+- StockholdersEquity: 22272000000.0
+- StockholdersEquity: 9923000000.0
+- StockholdersEquity: -6290000000.0
+- StockholdersEquity: -4164000000.0
+- AllocatedShareBasedCompensationExpense: 34000000.0
+- AllocatedShareBasedCompensationExpense: 33000000.0
+- PaymentsForProceedsFromLoansAndLeases: -2873000000.0
+- PaymentsForProceedsFromLoansAndLeases: -696000000.0
 
 ### `investor-documents/sec-edgar/DEF 14A_20260309_rpt20260423_acc0000759944_26_000064.htm`
 **Keyword snippets (related party, financials, segments):**
@@ -388,138 +402,138 @@ Documents in folder: **67** (all listed below; Tier 1–3 extracted or keyword-s
 
 ### `investor-documents/sec-edgar/10-K_20230217_rpt20221231_acc0000759944_23_000029.htm`
 **Keyword snippets (related party, financials, segments):**
-- StockholdersEquity: 23,690
-- StockholdersEquity: 23,420
-- LiabilitiesAndStockholdersEquity: 226,733
-- LiabilitiesAndStockholdersEquity: 188,409
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 5,968
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 4,253
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 4,719
-- StockholdersEquity: 1,570
-- StockholdersEquity: 6
-- StockholdersEquity: 18,891
-- StockholdersEquity: 6,498
-- StockholdersEquity: 4,353
-- StockholdersEquity: 411
-- StockholdersEquity: 22,201
-- StockholdersEquity: 331
-- StockholdersEquity: 1,965
-- StockholdersEquity: 18,940
-- StockholdersEquity: 6,445
-- StockholdersEquity: 4,623
-- StockholdersEquity: 60
+- StockholdersEquity: 23690000000.0
+- StockholdersEquity: 23420000000.0
+- LiabilitiesAndStockholdersEquity: 226733000000.0
+- LiabilitiesAndStockholdersEquity: 188409000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 5968000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 4253000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 4719000000.0
+- StockholdersEquity: 1570000000.0
+- StockholdersEquity: 6000000.0
+- StockholdersEquity: 18891000000.0
+- StockholdersEquity: 6498000000.0
+- StockholdersEquity: -4353000000.0
+- StockholdersEquity: -411000000.0
+- StockholdersEquity: 22201000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 1000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 30000000.0
+- StockholdersEquity: -331000000.0
+- StockholdersEquity: 1965000000.0
+- StockholdersEquity: 18940000000.0
+- StockholdersEquity: 6445000000.0
 
 ### `investor-documents/sec-edgar/10-K_20220223_rpt20211231_acc0000759944_22_000025.htm`
 **Keyword snippets (related party, financials, segments):**
-- StockholdersEquity: 23,420
-- StockholdersEquity: 22,673
-- LiabilitiesAndStockholdersEquity: 188,409
-- LiabilitiesAndStockholdersEquity: 183,349
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 4,253
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 4,719
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 5,441
-- StockholdersEquity: 840
-- StockholdersEquity: 6
-- StockholdersEquity: 18,815
-- StockholdersEquity: 5,385
-- StockholdersEquity: 3,133
-- StockholdersEquity: 1,096
-- StockholdersEquity: 20,817
-- StockholdersEquity: 12
-- StockholdersEquity: 5
-- StockholdersEquity: 17
-- StockholdersEquity: 1,570
-- StockholdersEquity: 18,891
-- StockholdersEquity: 6,498
+- StockholdersEquity: 23420000000.0
+- StockholdersEquity: 22673000000.0
+- LiabilitiesAndStockholdersEquity: 188409000000.0
+- LiabilitiesAndStockholdersEquity: 183349000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 4253000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 4719000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 5441000000.0
+- ProvisionForLoanLeaseAndOtherLosses: 1616000000.0
+- ProvisionForLoanLeaseAndOtherLosses: 393000000.0
+- StockholdersEquity: 840000000.0
+- StockholdersEquity: 6000000.0
+- StockholdersEquity: 18815000000.0
+- StockholdersEquity: 5385000000.0
+- StockholdersEquity: -3133000000.0
+- StockholdersEquity: -1096000000.0
+- StockholdersEquity: 20817000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 1000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 59000000.0
+- StockholdersEquity: 12000000.0
+- StockholdersEquity: 5000000.0
 
 ### `investor-documents/sec-edgar/10-Q_20251103_rpt20250930_acc0000759944_25_000153.htm`
 **Keyword snippets (related party, financials, segments):**
-- StockholdersEquity: 25,829
-- StockholdersEquity: 24,254
-- LiabilitiesAndStockholdersEquity: 222,747
-- LiabilitiesAndStockholdersEquity: 217,521
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 1,897
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 1,976
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 5,577
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 6,038
-- StockholdersEquity: 2,112
-- StockholdersEquity: 6
-- StockholdersEquity: 22,299
-- StockholdersEquity: 10,079
-- StockholdersEquity: 6,492
-- StockholdersEquity: 4,135
-- StockholdersEquity: 23,869
-- StockholdersEquity: 22,327
-- StockholdersEquity: 10,233
-- StockholdersEquity: 6,820
-- StockholdersEquity: 2,926
-- StockholdersEquity: 24,932
+- StockholdersEquity: 25829000000.0
+- StockholdersEquity: 24254000000.0
+- LiabilitiesAndStockholdersEquity: 222747000000.0
+- LiabilitiesAndStockholdersEquity: 217521000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 1897000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 1976000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 5577000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 6038000000.0
+- StockholdersEquity: 2112000000.0
+- StockholdersEquity: 6000000.0
+- StockholdersEquity: 22299000000.0
+- StockholdersEquity: 10079000000.0
+- StockholdersEquity: -6492000000.0
+- StockholdersEquity: -4135000000.0
+- StockholdersEquity: 23869000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 21000000.0
+- StockholdersEquity: 22327000000.0
+- StockholdersEquity: 10233000000.0
+- StockholdersEquity: -6820000000.0
+- StockholdersEquity: -2926000000.0
 
 ### `investor-documents/sec-edgar/10-Q_20250804_rpt20250630_acc0000759944_25_000108.htm`
 **Keyword snippets (related party, financials, segments):**
-- StockholdersEquity: 25,234
-- StockholdersEquity: 24,254
-- LiabilitiesAndStockholdersEquity: 218,310
-- LiabilitiesAndStockholdersEquity: 217,521
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 1,851
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 2,011
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 3,680
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 4,062
-- StockholdersEquity: 2,014
-- StockholdersEquity: 6
-- StockholdersEquity: 22,272
-- StockholdersEquity: 9,923
-- StockholdersEquity: 6,290
-- StockholdersEquity: 4,164
-- StockholdersEquity: 23,761
-- StockholdersEquity: 2,112
-- StockholdersEquity: 22,299
-- StockholdersEquity: 10,079
-- StockholdersEquity: 6,492
-- StockholdersEquity: 4,135
+- StockholdersEquity: 25234000000.0
+- StockholdersEquity: 24254000000.0
+- LiabilitiesAndStockholdersEquity: 218310000000.0
+- LiabilitiesAndStockholdersEquity: 217521000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 1851000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 2011000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 3680000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 4062000000.0
+- StockholdersEquity: 2014000000.0
+- StockholdersEquity: 6000000.0
+- StockholdersEquity: 22272000000.0
+- StockholdersEquity: 9923000000.0
+- StockholdersEquity: -6290000000.0
+- StockholdersEquity: -4164000000.0
+- StockholdersEquity: 23761000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 1000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 21000000.0
+- StockholdersEquity: 2112000000.0
+- StockholdersEquity: 22299000000.0
+- StockholdersEquity: 10079000000.0
 
 ### `investor-documents/sec-edgar/10-Q_20241104_rpt20240930_acc0000759944_24_000176.htm`
 **Keyword snippets (related party, financials, segments):**
-- StockholdersEquity: 24,932
-- StockholdersEquity: 24,342
-- LiabilitiesAndStockholdersEquity: 219,706
-- LiabilitiesAndStockholdersEquity: 221,964
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 1,976
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 2,166
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 6,038
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 6,345
-- StockholdersEquity: 2,014
-- StockholdersEquity: 6
-- StockholdersEquity: 22,207
-- StockholdersEquity: 9,655
-- StockholdersEquity: 5,734
-- StockholdersEquity: 4,563
-- StockholdersEquity: 23,585
-- StockholdersEquity: 22,231
-- StockholdersEquity: 9,856
-- StockholdersEquity: 5,986
-- StockholdersEquity: 5,243
-- StockholdersEquity: 22,878
+- StockholdersEquity: 24932000000.0
+- StockholdersEquity: 24342000000.0
+- LiabilitiesAndStockholdersEquity: 219706000000.0
+- LiabilitiesAndStockholdersEquity: 221964000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 1976000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 2166000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 6038000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 6345000000.0
+- StockholdersEquity: 2014000000.0
+- StockholdersEquity: 6000000.0
+- StockholdersEquity: 22207000000.0
+- StockholdersEquity: 9655000000.0
+- StockholdersEquity: -5734000000.0
+- StockholdersEquity: -4563000000.0
+- StockholdersEquity: 23585000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 0.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 17000000.0
+- StockholdersEquity: 22231000000.0
+- StockholdersEquity: 9856000000.0
+- StockholdersEquity: -5986000000.0
 
 ### `investor-documents/sec-edgar/10-Q_20240806_rpt20240630_acc0000759944_24_000148.htm`
 **Keyword snippets (related party, financials, segments):**
-- StockholdersEquity: 23,869
-- StockholdersEquity: 24,342
-- LiabilitiesAndStockholdersEquity: 219,938
-- LiabilitiesAndStockholdersEquity: 221,964
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 2,011
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 2,132
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 4,062
-- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 4,179
-- StockholdersEquity: 2,014
-- StockholdersEquity: 6
-- StockholdersEquity: 22,183
-- StockholdersEquity: 9,416
-- StockholdersEquity: 5,475
-- StockholdersEquity: 3,943
-- StockholdersEquity: 24,201
-- StockholdersEquity: 22,207
-- StockholdersEquity: 9,655
-- StockholdersEquity: 5,734
-- StockholdersEquity: 4,563
-- StockholdersEquity: 23,585
+- StockholdersEquity: 23869000000.0
+- StockholdersEquity: 24342000000.0
+- LiabilitiesAndStockholdersEquity: 219938000000.0
+- LiabilitiesAndStockholdersEquity: 221964000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 2011000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 2132000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 4062000000.0
+- InterestAndFeeIncomeLoansAndLeasesHeldInPortfolio: 4179000000.0
+- StockholdersEquity: 2014000000.0
+- StockholdersEquity: 6000000.0
+- StockholdersEquity: 22183000000.0
+- StockholdersEquity: 9416000000.0
+- StockholdersEquity: -5475000000.0
+- StockholdersEquity: -3943000000.0
+- StockholdersEquity: 24201000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 1000000.0
+- AdjustmentsToAdditionalPaidInCapitalSharebasedCompensationRequisiteServicePeriodRecognitionValue: 18000000.0
+- StockholdersEquity: 22207000000.0
+- StockholdersEquity: 9655000000.0
+- StockholdersEquity: -5734000000.0
