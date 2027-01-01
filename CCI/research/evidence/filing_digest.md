@@ -1,74 +1,111 @@
 # Filing digest — CCI
 
-**Generated:** 2026-08-06  
+**Generated:** 2026-12-31  
 **Agent:** Marvin (`build_filing_evidence.py`)  
 **Inventory:** `CCI/research/evidence/document_inventory.json`  
 
-Documents in folder: **97** (all listed below; Tier 1–3 extracted or keyword-scanned).
+Documents in folder: **134** (all listed below; Tier 1–3 extracted or keyword-scanned).
 
 ## Document inventory
 
 | Tier | Kind | File date | Path | Chars |
 |------|------|-----------|------|-------|
-| partial | 424B | 2023-01-09 | `investor-documents/sec-edgar/424B5_20230109_rpt_acc0001193125_23_004239.htm` | 30000 |
-| partial | 424B | 2023-04-24 | `investor-documents/sec-edgar/424B5_20230424_rpt_acc0001193125_23_111867.htm` | 30000 |
-| partial | 424B | 2023-12-04 | `investor-documents/sec-edgar/424B5_20231204_rpt_acc0001193125_23_288025.htm` | 30000 |
+| partial | 424B | 2023-01-09 | `investor-documents/sec-edgar/424B5_20230109_rpt_acc0001193125_23_004239.htm` | 30058 |
+| partial | 424B | 2023-04-24 | `investor-documents/sec-edgar/424B5_20230424_rpt_acc0001193125_23_111867.htm` | 30058 |
+| partial | 424B | 2023-12-04 | `investor-documents/sec-edgar/424B5_20231204_rpt_acc0001193125_23_288025.htm` | 30058 |
 | full | 424B | 2024-08-01 | `investor-documents/sec-edgar/424B5_20240801_rpt_acc0001193125_24_190758.htm` | 292600 |
-| partial | 10-K | 2022-02-22 | `investor-documents/sec-edgar/10-K_20220222_rpt20211231_acc0001051470_22_000019.htm` | 30000 |
-| partial | 10-K | 2023-02-24 | `investor-documents/sec-edgar/10-K_20230224_rpt20221231_acc0001051470_23_000041.htm` | 30000 |
-| full | 10-K | 2024-02-23 | `investor-documents/sec-edgar/10-K_20240223_rpt20231231_acc0001051470_24_000062.htm` | 300000 |
-| full | 10-K | 2025-03-14 | `investor-documents/sec-edgar/10-K_20250314_rpt20241231_acc0001051470_25_000089.htm` | 300000 |
-| full | 10-K | 2026-02-23 | `investor-documents/sec-edgar/10-K_20260223_rpt20251231_acc0001051470_26_000016.htm` | 300000 |
-| scan | 10-Q | 2021-11-05 | `investor-documents/sec-edgar/10-Q_20211105_rpt20210930_acc0001051470_21_000191.htm` | 8000 |
-| scan | 10-Q | 2022-04-29 | `investor-documents/sec-edgar/10-Q_20220429_rpt20220331_acc0001051470_22_000115.htm` | 8000 |
-| scan | 10-Q | 2022-08-05 | `investor-documents/sec-edgar/10-Q_20220805_rpt20220630_acc0001051470_22_000153.htm` | 8000 |
-| scan | 10-Q | 2022-11-04 | `investor-documents/sec-edgar/10-Q_20221104_rpt20220930_acc0001051470_22_000173.htm` | 8000 |
-| scan | 10-Q | 2023-05-03 | `investor-documents/sec-edgar/10-Q_20230503_rpt20230331_acc0001051470_23_000106.htm` | 8000 |
-| scan | 10-Q | 2023-08-02 | `investor-documents/sec-edgar/10-Q_20230802_rpt20230630_acc0001051470_23_000128.htm` | 8000 |
-| scan | 10-Q | 2023-11-01 | `investor-documents/sec-edgar/10-Q_20231101_rpt20230930_acc0001051470_23_000162.htm` | 8000 |
-| full | 10-Q | 2024-05-01 | `investor-documents/sec-edgar/10-Q_20240501_rpt20240331_acc0001051470_24_000143.htm` | 135899 |
-| scan | 10-Q | 2024-07-30 | `investor-documents/sec-edgar/10-Q_20240730_rpt20240630_acc0001051470_24_000186.htm` | 8000 |
-| scan | 10-Q | 2024-10-30 | `investor-documents/sec-edgar/10-Q_20241030_rpt20240930_acc0001051470_24_000216.htm` | 8000 |
-| full | 10-Q | 2025-05-09 | `investor-documents/sec-edgar/10-Q_20250509_rpt20250331_acc0001051470_25_000141.htm` | 151381 |
-| partial | 10-Q | 2025-08-06 | `investor-documents/sec-edgar/10-Q_20250806_rpt20250630_acc0001051470_25_000168.htm` | 30000 |
-| partial | 10-Q | 2025-11-06 | `investor-documents/sec-edgar/10-Q_20251106_rpt20250930_acc0001051470_25_000194.htm` | 30000 |
-| full | 10-Q | 2026-05-07 | `investor-documents/sec-edgar/10-Q_20260507_rpt20260331_acc0001051470_26_000059.htm` | 168002 |
-| scan | proxy | 2022-04-04 | `investor-documents/sec-edgar/DEF 14A_20220404_rpt20220519_acc0001051470_22_000103.htm` | 8000 |
-| scan | proxy | 2023-04-03 | `investor-documents/sec-edgar/DEF 14A_20230403_rpt_acc0001051470_23_000082.htm` | 8000 |
-| scan | proxy | 2025-04-07 | `investor-documents/sec-edgar/DEF 14A_20250407_rpt20250521_acc0001051470_25_000115.htm` | 8000 |
-| full | proxy | 2026-04-06 | `investor-documents/sec-edgar/DEF 14A_20260406_rpt20260520_acc0001051470_26_000039.htm` | 285297 |
-| scan | 8-K | 2025-03-17 | `investor-documents/sec-edgar/8-K_20250317_rpt20250311_acc0001051470_25_000095.htm` | 4965 |
-| scan | 8-K | 2025-03-17 | `investor-documents/sec-edgar/8-K_20250317_rpt20250312_acc0001051470_25_000093.htm` | 8000 |
-| scan | 8-K | 2025-03-17 | `investor-documents/sec-edgar/8-K_20250317_rpt20250313_acc0000950142_25_000762.htm` | 8000 |
-| scan | 8-K | 2025-03-24 | `investor-documents/sec-edgar/8-K_20250324_rpt20250323_acc0000950142_25_000828.htm` | 8000 |
-| scan | 8-K | 2025-04-02 | `investor-documents/sec-edgar/8-K_20250402_rpt20250402_acc0001051470_25_000111.htm` | 2734 |
-| scan | 8-K | 2025-04-11 | `investor-documents/sec-edgar/8-K_20250411_rpt20250410_acc0001051470_25_000119.htm` | 2800 |
-| scan | 8-K | 2025-04-30 | `investor-documents/sec-edgar/8-K_20250430_rpt20250430_acc0001051470_25_000124.htm` | 3907 |
-| scan | 8-K | 2025-05-21 | `investor-documents/sec-edgar/8-K_20250521_rpt20250521_acc0001051470_25_000145.htm` | 3638 |
-| scan | 8-K | 2025-05-21 | `investor-documents/sec-edgar/8-K_20250521_rpt20250521_acc0001051470_25_000147.htm` | 6234 |
-| scan | 8-K | 2025-07-23 | `investor-documents/sec-edgar/8-K_20250723_rpt20250723_acc0001051470_25_000159.htm` | 3898 |
-| scan | 8-K | 2025-07-30 | `investor-documents/sec-edgar/8-K_20250730_rpt20250730_acc0001051470_25_000162.htm` | 3502 |
-| scan | 8-K | 2025-08-04 | `investor-documents/sec-edgar/8-K_20250804_rpt20250730_acc0000950142_25_002087.htm` | 8000 |
-| scan | 8-K | 2025-08-06 | `investor-documents/sec-edgar/8-K_20250806_rpt20250806_acc0001051470_25_000169.htm` | 3669 |
-| scan | 8-K | 2025-09-15 | `investor-documents/sec-edgar/8-K_20250915_rpt20250915_acc0001051470_25_000176.htm` | 3733 |
-| scan | 8-K | 2025-10-22 | `investor-documents/sec-edgar/8-K_20251022_rpt20251022_acc0001051470_25_000185.htm` | 3922 |
-| scan | 8-K | 2025-11-05 | `investor-documents/sec-edgar/8-K_20251105_rpt20251105_acc0001051470_25_000190.htm` | 3675 |
-| scan | 8-K | 2026-01-12 | `investor-documents/sec-edgar/8-K_20260112_rpt20260112_acc0001051470_26_000003.htm` | 5252 |
-| scan | 8-K | 2026-02-04 | `investor-documents/sec-edgar/8-K_20260204_rpt20260204_acc0001051470_26_000008.htm` | 8000 |
-| scan | 8-K | 2026-02-25 | `investor-documents/sec-edgar/8-K_20260225_rpt20260225_acc0001051470_26_000019.htm` | 5359 |
-| scan | 8-K | 2026-04-22 | `investor-documents/sec-edgar/8-K_20260422_rpt20260422_acc0001051470_26_000046.htm` | 3874 |
-| scan | 8-K | 2026-05-01 | `investor-documents/sec-edgar/8-K_20260501_rpt20260501_acc0001051470_26_000052.htm` | 7788 |
-| scan | 8-K | 2026-05-01 | `investor-documents/sec-edgar/8-K_20260501_rpt20260501_acc0001051470_26_000055.htm` | 8000 |
-| scan | 8-K | 2026-05-20 | `investor-documents/sec-edgar/8-K_20260520_rpt20260520_acc0001051470_26_000064.htm` | 3616 |
-| scan | 8-K | 2026-05-20 | `investor-documents/sec-edgar/8-K_20260520_rpt20260520_acc0001051470_26_000065.htm` | 4366 |
-| scan | 8-K | 2026-07-22 | `investor-documents/sec-edgar/8-K_20260722_rpt20260722_acc0001051470_26_000069.htm` | 3868 |
+| partial | 10-K | 2022-02-22 | `investor-documents/sec-edgar/10-K_20220222_rpt20211231_acc0001051470_22_000019.htm` | 30057 |
+| partial | 10-K | 2023-02-24 | `investor-documents/sec-edgar/10-K_20230224_rpt20221231_acc0001051470_23_000041.htm` | 30057 |
+| full | 10-K | 2024-02-23 | `investor-documents/sec-edgar/10-K_20240223_rpt20231231_acc0001051470_24_000062.htm` | 493240 |
+| full | 10-K | 2025-03-14 | `investor-documents/sec-edgar/10-K_20250314_rpt20241231_acc0001051470_25_000089.htm` | 549103 |
+| full | 10-K | 2026-02-23 | `investor-documents/sec-edgar/10-K_20260223_rpt20251231_acc0001051470_26_000016.htm` | 515851 |
+| scan | 10-Q | 2021-11-05 | `investor-documents/sec-edgar/10-Q_20211105_rpt20210930_acc0001051470_21_000191.htm` | 8056 |
+| scan | 10-Q | 2022-04-29 | `investor-documents/sec-edgar/10-Q_20220429_rpt20220331_acc0001051470_22_000115.htm` | 8056 |
+| scan | 10-Q | 2022-08-05 | `investor-documents/sec-edgar/10-Q_20220805_rpt20220630_acc0001051470_22_000153.htm` | 8056 |
+| scan | 10-Q | 2022-11-04 | `investor-documents/sec-edgar/10-Q_20221104_rpt20220930_acc0001051470_22_000173.htm` | 8056 |
+| scan | 10-Q | 2023-05-03 | `investor-documents/sec-edgar/10-Q_20230503_rpt20230331_acc0001051470_23_000106.htm` | 8056 |
+| scan | 10-Q | 2023-08-02 | `investor-documents/sec-edgar/10-Q_20230802_rpt20230630_acc0001051470_23_000128.htm` | 8056 |
+| scan | 10-Q | 2023-11-01 | `investor-documents/sec-edgar/10-Q_20231101_rpt20230930_acc0001051470_23_000162.htm` | 8056 |
+| full | 10-Q | 2024-05-01 | `investor-documents/sec-edgar/10-Q_20240501_rpt20240331_acc0001051470_24_000143.htm` | 153226 |
+| scan | 10-Q | 2024-07-30 | `investor-documents/sec-edgar/10-Q_20240730_rpt20240630_acc0001051470_24_000186.htm` | 8056 |
+| scan | 10-Q | 2024-10-30 | `investor-documents/sec-edgar/10-Q_20241030_rpt20240930_acc0001051470_24_000216.htm` | 8056 |
+| full | 10-Q | 2025-05-09 | `investor-documents/sec-edgar/10-Q_20250509_rpt20250331_acc0001051470_25_000141.htm` | 168595 |
+| partial | 10-Q | 2025-08-06 | `investor-documents/sec-edgar/10-Q_20250806_rpt20250630_acc0001051470_25_000168.htm` | 30058 |
+| partial | 10-Q | 2025-11-06 | `investor-documents/sec-edgar/10-Q_20251106_rpt20250930_acc0001051470_25_000194.htm` | 30058 |
+| full | 10-Q | 2026-05-07 | `investor-documents/sec-edgar/10-Q_20260507_rpt20260331_acc0001051470_26_000059.htm` | 186080 |
+| scan | proxy | 2022-04-04 | `investor-documents/sec-edgar/DEF 14A_20220404_rpt20220519_acc0001051470_22_000103.htm` | 8056 |
+| scan | proxy | 2023-04-03 | `investor-documents/sec-edgar/DEF 14A_20230403_rpt_acc0001051470_23_000082.htm` | 8056 |
+| scan | proxy | 2025-04-07 | `investor-documents/sec-edgar/DEF 14A_20250407_rpt20250521_acc0001051470_25_000115.htm` | 8056 |
+| full | proxy | 2026-04-06 | `investor-documents/sec-edgar/DEF 14A_20260406_rpt20260520_acc0001051470_26_000039.htm` | 290735 |
+| scan | 8-K | 2025-03-17 | `investor-documents/sec-edgar/8-K_20250317_rpt20250311_acc0001051470_25_000095.htm` | 4990 |
+| scan | 8-K | 2025-03-17 | `investor-documents/sec-edgar/8-K_20250317_rpt20250312_acc0001051470_25_000093.htm` | 8055 |
+| scan | 8-K | 2025-03-17 | `investor-documents/sec-edgar/8-K_20250317_rpt20250313_acc0000950142_25_000762.htm` | 8056 |
+| scan | 8-K | 2025-03-24 | `investor-documents/sec-edgar/8-K_20250324_rpt20250323_acc0000950142_25_000828.htm` | 8055 |
+| scan | 8-K | 2025-04-02 | `investor-documents/sec-edgar/8-K_20250402_rpt20250402_acc0001051470_25_000111.htm` | 2759 |
+| scan | 8-K | 2025-04-11 | `investor-documents/sec-edgar/8-K_20250411_rpt20250410_acc0001051470_25_000119.htm` | 2825 |
+| scan | 8-K | 2025-04-30 | `investor-documents/sec-edgar/8-K_20250430_rpt20250430_acc0001051470_25_000124.htm` | 3932 |
+| scan | 8-K | 2025-05-21 | `investor-documents/sec-edgar/8-K_20250521_rpt20250521_acc0001051470_25_000145.htm` | 3663 |
+| scan | 8-K | 2025-05-21 | `investor-documents/sec-edgar/8-K_20250521_rpt20250521_acc0001051470_25_000147.htm` | 6259 |
+| scan | 8-K | 2025-07-23 | `investor-documents/sec-edgar/8-K_20250723_rpt20250723_acc0001051470_25_000159.htm` | 3923 |
+| scan | 8-K | 2025-07-30 | `investor-documents/sec-edgar/8-K_20250730_rpt20250730_acc0001051470_25_000162.htm` | 3527 |
+| scan | 8-K | 2025-08-04 | `investor-documents/sec-edgar/8-K_20250804_rpt20250730_acc0000950142_25_002087.htm` | 8056 |
+| scan | 8-K | 2025-08-06 | `investor-documents/sec-edgar/8-K_20250806_rpt20250806_acc0001051470_25_000169.htm` | 3694 |
+| scan | 8-K | 2025-09-15 | `investor-documents/sec-edgar/8-K_20250915_rpt20250915_acc0001051470_25_000176.htm` | 3758 |
+| scan | 8-K | 2025-10-22 | `investor-documents/sec-edgar/8-K_20251022_rpt20251022_acc0001051470_25_000185.htm` | 3947 |
+| scan | 8-K | 2025-11-05 | `investor-documents/sec-edgar/8-K_20251105_rpt20251105_acc0001051470_25_000190.htm` | 3700 |
+| scan | 8-K | 2026-01-12 | `investor-documents/sec-edgar/8-K_20260112_rpt20260112_acc0001051470_26_000003.htm` | 5277 |
+| scan | 8-K | 2026-02-04 | `investor-documents/sec-edgar/8-K_20260204_rpt20260204_acc0001051470_26_000008.htm` | 8055 |
+| scan | 8-K | 2026-02-25 | `investor-documents/sec-edgar/8-K_20260225_rpt20260225_acc0001051470_26_000019.htm` | 5384 |
+| scan | 8-K | 2026-04-22 | `investor-documents/sec-edgar/8-K_20260422_rpt20260422_acc0001051470_26_000046.htm` | 3899 |
+| scan | 8-K | 2026-05-01 | `investor-documents/sec-edgar/8-K_20260501_rpt20260501_acc0001051470_26_000052.htm` | 7813 |
+| scan | 8-K | 2026-05-01 | `investor-documents/sec-edgar/8-K_20260501_rpt20260501_acc0001051470_26_000055.htm` | 8054 |
+| scan | 8-K | 2026-05-20 | `investor-documents/sec-edgar/8-K_20260520_rpt20260520_acc0001051470_26_000064.htm` | 3641 |
+| scan | 8-K | 2026-05-20 | `investor-documents/sec-edgar/8-K_20260520_rpt20260520_acc0001051470_26_000065.htm` | 4391 |
+| scan | 8-K | 2026-07-22 | `investor-documents/sec-edgar/8-K_20260722_rpt20260722_acc0001051470_26_000069.htm` | 3893 |
 | inventory | other | 2022-03-25 | `investor-documents/sec-edgar/PRE 14A_20220325_rpt20220519_acc0001051470_22_000097.htm` | 0 |
 | inventory | other | 2023-03-24 | `investor-documents/sec-edgar/PRE 14A_20230324_rpt_acc0001051470_23_000078.htm` | 0 |
 | inventory | other | 2025-03-28 | `investor-documents/sec-edgar/PRE 14A_20250328_rpt20250521_acc0001051470_25_000108.htm` | 0 |
 | inventory | other | 2018-03-26 | `investor-documents/sec-edgar/S-3ASR_20180326_rpt_acc0001193125_18_096001.htm` | 0 |
 | inventory | other | 2021-03-19 | `investor-documents/sec-edgar/S-3ASR_20210319_rpt_acc0001193125_21_087521.htm` | 0 |
 | inventory | other | 2024-03-15 | `investor-documents/sec-edgar/S-3ASR_20240315_rpt_acc0001193125_24_069166.htm` | 0 |
+| inventory | other | 2018-04-02 | `third-party-analyses/activist_reports/long/DEFA14A_20180402_acc0001051470_18_000099.htm` | 0 |
+| inventory | other | 2019-04-01 | `third-party-analyses/activist_reports/long/DEFA14A_20190401_acc0001051470_19_000100.htm` | 0 |
+| inventory | other | 2020-03-30 | `third-party-analyses/activist_reports/long/DEFA14A_20200330_acc0001051470_20_000084.htm` | 0 |
+| inventory | other | 2020-04-16 | `third-party-analyses/activist_reports/long/DEFA14A_20200416_acc0001051470_20_000092.htm` | 0 |
+| inventory | other | 2021-04-05 | `third-party-analyses/activist_reports/long/DEFA14A_20210405_acc0001051470_21_000117.htm` | 0 |
+| inventory | other | 2022-04-04 | `third-party-analyses/activist_reports/long/DEFA14A_20220404_acc0001051470_22_000105.htm` | 0 |
+| inventory | other | 2023-04-03 | `third-party-analyses/activist_reports/long/DEFA14A_20230403_acc0001051470_23_000084.htm` | 0 |
+| inventory | other | 2024-02-14 | `third-party-analyses/activist_reports/long/DEFA14A_20240214_acc0000950142_24_000407.htm` | 0 |
+| inventory | other | 2024-02-20 | `third-party-analyses/activist_reports/long/DEFA14A_20240220_acc0000950142_24_000485.htm` | 0 |
+| inventory | other | 2024-02-20 | `third-party-analyses/activist_reports/long/DEFA14A_20240220_acc0000950142_24_000486.htm` | 0 |
+| inventory | other | 2024-02-28 | `third-party-analyses/activist_reports/long/DEFA14A_20240228_acc0000950142_24_000579.htm` | 0 |
+| inventory | other | 2024-03-04 | `third-party-analyses/activist_reports/long/DEFA14A_20240304_acc0000950142_24_000619.htm` | 0 |
+| inventory | other | 2024-03-05 | `third-party-analyses/activist_reports/long/DEFA14A_20240305_acc0000950142_24_000635.htm` | 0 |
+| inventory | other | 2024-03-25 | `third-party-analyses/activist_reports/long/DEFA14A_20240325_acc0000950142_24_000763.htm` | 0 |
+| inventory | other | 2024-04-10 | `third-party-analyses/activist_reports/long/DEFA14A_20240410_acc0001051470_24_000116.htm` | 0 |
+| inventory | other | 2024-04-11 | `third-party-analyses/activist_reports/long/DEFA14A_20240411_acc0000950142_24_001013.htm` | 0 |
+| inventory | other | 2024-04-11 | `third-party-analyses/activist_reports/long/DEFA14A_20240411_acc0000950142_24_001021.htm` | 0 |
+| inventory | other | 2024-04-11 | `third-party-analyses/activist_reports/long/DEFA14A_20240411_acc0000950142_24_001022.htm` | 0 |
+| inventory | other | 2024-04-11 | `third-party-analyses/activist_reports/long/DEFA14A_20240411_acc0000950142_24_001023.htm` | 0 |
+| inventory | other | 2024-04-11 | `third-party-analyses/activist_reports/long/DEFA14A_20240411_acc0001051470_24_000122.htm` | 0 |
+| inventory | other | 2024-04-15 | `third-party-analyses/activist_reports/long/DEFA14A_20240415_acc0000950142_24_001047.htm` | 0 |
+| inventory | other | 2024-04-15 | `third-party-analyses/activist_reports/long/DEFA14A_20240415_acc0000950142_24_001049.htm` | 0 |
+| inventory | other | 2024-04-19 | `third-party-analyses/activist_reports/long/DEFA14A_20240419_acc0000950142_24_001154.htm` | 0 |
+| inventory | other | 2024-04-19 | `third-party-analyses/activist_reports/long/DEFA14A_20240419_acc0000950142_24_001160.htm` | 0 |
+| inventory | other | 2024-04-19 | `third-party-analyses/activist_reports/long/DEFA14A_20240419_acc0001051470_24_000137.htm` | 0 |
+| inventory | other | 2024-04-22 | `third-party-analyses/activist_reports/long/DEFA14A_20240422_acc0001051470_24_000139.htm` | 0 |
+| inventory | other | 2024-04-24 | `third-party-analyses/activist_reports/long/DEFA14A_20240424_acc0000950142_24_001179.htm` | 0 |
+| inventory | other | 2024-04-25 | `third-party-analyses/activist_reports/long/DEFA14A_20240425_acc0000950142_24_001202.htm` | 0 |
+| inventory | other | 2024-05-03 | `third-party-analyses/activist_reports/long/DEFA14A_20240503_acc0000950142_24_001259.htm` | 0 |
+| inventory | other | 2024-05-03 | `third-party-analyses/activist_reports/long/DEFA14A_20240503_acc0000950142_24_001260.htm` | 0 |
+| inventory | other | 2024-05-07 | `third-party-analyses/activist_reports/long/DEFA14A_20240507_acc0000950142_24_001284.htm` | 0 |
+| inventory | other | 2024-05-13 | `third-party-analyses/activist_reports/long/DEFA14A_20240513_acc0000950142_24_001336.htm` | 0 |
+| inventory | other | 2024-05-13 | `third-party-analyses/activist_reports/long/DEFA14A_20240513_acc0000950142_24_001337.htm` | 0 |
+| inventory | other | 2024-05-20 | `third-party-analyses/activist_reports/long/DEFA14A_20240520_acc0000950142_24_001381.htm` | 0 |
+| inventory | other | 2025-04-07 | `third-party-analyses/activist_reports/long/DEFA14A_20250407_acc0001051470_25_000117.htm` | 0 |
+| inventory | other | 2026-04-06 | `third-party-analyses/activist_reports/long/DEFA14A_20260406_acc0001051470_26_000040.htm` | 0 |
 | inventory | other | 2024-04-11 | `third-party-analyses/activist_reports/long/DEFC14A_20240411_acc0001051470_24_000120.htm` | 0 |
+| inventory | other | 2024-04-22 | `third-party-analyses/activist_reports/long/DEFN14A_20240422_acc0001104659_24_049934.htm` | 0 |
 | inventory | other | 2024-02-20 | `third-party-analyses/activist_reports/long/DFAN14A_20240220_acc0001104659_24_025570.htm` | 0 |
 | inventory | other | 2024-02-20 | `third-party-analyses/activist_reports/long/DFAN14A_20240220_acc0001104659_24_025577.htm` | 0 |
 | inventory | other | 2024-02-21 | `third-party-analyses/activist_reports/long/DFAN14A_20240221_acc0001104659_24_026112.htm` | 0 |
@@ -150,231 +187,231 @@ Documents in folder: **97** (all listed below; Tier 1–3 extracted or keyword-s
 
 ### `investor-documents/sec-edgar/10-K_20260223_rpt20251231_acc0001051470_26_000016.htm`
 **Keyword snippets (related party, financials, segments):**
-- OperatingLeaseRightOfUseAsset: 5,473
-- OperatingLeaseRightOfUseAsset: 5,600
-- DeferredRevenueCurrent: 192
-- DeferredRevenueCurrent: 141
-- OperatingLeaseLiabilityCurrent: 268
-- OperatingLeaseLiabilityCurrent: 264
-- LongTermDebtAndCapitalLeaseObligations: 21,554
-- LongTermDebtAndCapitalLeaseObligations: 23,451
-- OperatingLeaseLiabilityNoncurrent: 4,961
-- OperatingLeaseLiabilityNoncurrent: 5,062
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 1,635
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 133
-- LiabilitiesAndStockholdersEquity: 31,518
-- LiabilitiesAndStockholdersEquity: 32,736
-- RevenueFromContractWithCustomerExcludingAssessedTax: 215
-- RevenueFromContractWithCustomerExcludingAssessedTax: 192
-- RevenueFromContractWithCustomerExcludingAssessedTax: 421
-- Revenues: 4,264
-- Revenues: 4,460
-- Revenues: 4,734
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,116
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 10,666
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,449
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,270
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 11,889
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,381
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,393
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,525
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,527
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 20,161
-- RevenueRemainingPerformanceObligation: 430
-- RevenueRemainingPerformanceObligation: 437
-- ContractWithCustomerLiabilityRevenueRecognized: 121
-- RevenueRemainingPerformanceObligation: 623
+- OperatingLeaseRightOfUseAsset: 5473000000.0
+- OperatingLeaseRightOfUseAsset: 5600000000.0
+- DeferredRevenueCurrent: 192000000.0
+- DeferredRevenueCurrent: 141000000.0
+- OperatingLeaseLiabilityCurrent: 268000000.0
+- OperatingLeaseLiabilityCurrent: 264000000.0
+- LongTermDebtAndCapitalLeaseObligations: 21554000000.0
+- LongTermDebtAndCapitalLeaseObligations: 23451000000.0
+- OperatingLeaseLiabilityNoncurrent: 4961000000.0
+- OperatingLeaseLiabilityNoncurrent: 5062000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -1635000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -133000000.0
+- LiabilitiesAndStockholdersEquity: 31518000000.0
+- LiabilitiesAndStockholdersEquity: 32736000000.0
+- Siterentalrevenues: 4049000000.0
+- Siterentalrevenues: 4268000000.0
+- Siterentalrevenues: 4313000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 215000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 192000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 421000000.0
+- Revenues: 4264000000.0
+- Revenues: 4460000000.0
+- Revenues: 4734000000.0
+- DirectCostsOfLeasedAndRentedPropertyOrEquipment: 992000000.0
+- DirectCostsOfLeasedAndRentedPropertyOrEquipment: 983000000.0
+- DirectCostsOfLeasedAndRentedPropertyOrEquipment: 961000000.0
+- ShareBasedCompensation: 73000000.0
+- ShareBasedCompensation: 84000000.0
+- ShareBasedCompensation: 102000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18116000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -10666000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7449000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 1000000.0
+- StockIssuedDuringPeriodValueShareBasedCompensation: 184000000.0
 
 ### `investor-documents/sec-edgar/10-K_20250314_rpt20241231_acc0001051470_25_000089.htm`
 **Keyword snippets (related party, financials, segments):**
-- OperatingLeaseRightOfUseAsset: 5,797
-- OperatingLeaseRightOfUseAsset: 6,187
-- DeferredRevenueCurrent: 476
-- DeferredRevenueCurrent: 605
-- OperatingLeaseLiabilityCurrent: 296
-- OperatingLeaseLiabilityCurrent: 332
-- LongTermDebtAndCapitalLeaseObligations: 23,471
-- LongTermDebtAndCapitalLeaseObligations: 22,086
-- OperatingLeaseLiabilityNoncurrent: 5,236
-- OperatingLeaseLiabilityNoncurrent: 5,561
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 133
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,381
-- LiabilitiesAndStockholdersEquity: 32,736
-- LiabilitiesAndStockholdersEquity: 38,527
-- RevenueFromContractWithCustomerExcludingAssessedTax: 210
-- RevenueFromContractWithCustomerExcludingAssessedTax: 449
-- RevenueFromContractWithCustomerExcludingAssessedTax: 697
-- Revenues: 6,568
-- Revenues: 6,981
-- Revenues: 6,986
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,011
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 9,753
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8,258
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,116
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 10,666
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,449
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,270
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 11,889
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,393
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,525
-- SiteRentalRevenueRemainingRentalObligation: 5
-- SiteRentalRevenueRemainingRentalObligation: 170
-- RevenueRemainingPerformanceObligation: 2.1
-- RevenueRemainingPerformanceObligation: 2.0
+- OperatingLeaseRightOfUseAsset: 5797000000.0
+- OperatingLeaseRightOfUseAsset: 6187000000.0
+- DeferredRevenueCurrent: 476000000.0
+- DeferredRevenueCurrent: 605000000.0
+- OperatingLeaseLiabilityCurrent: 296000000.0
+- OperatingLeaseLiabilityCurrent: 332000000.0
+- LongTermDebtAndCapitalLeaseObligations: 23471000000.0
+- LongTermDebtAndCapitalLeaseObligations: 22086000000.0
+- OperatingLeaseLiabilityNoncurrent: 5236000000.0
+- OperatingLeaseLiabilityNoncurrent: 5561000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -133000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6381000000.0
+- LiabilitiesAndStockholdersEquity: 32736000000.0
+- LiabilitiesAndStockholdersEquity: 38527000000.0
+- Siterentalrevenues: 6358000000.0
+- Siterentalrevenues: 6532000000.0
+- Siterentalrevenues: 6289000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 210000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 449000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 697000000.0
+- Revenues: 6568000000.0
+- Revenues: 6981000000.0
+- Revenues: 6986000000.0
+- DirectCostsOfLeasedAndRentedPropertyOrEquipment: 1728000000.0
+- DirectCostsOfLeasedAndRentedPropertyOrEquipment: 1664000000.0
+- DirectCostsOfLeasedAndRentedPropertyOrEquipment: 1602000000.0
+- ShareBasedCompensation: 131000000.0
+- ShareBasedCompensation: 157000000.0
+- ShareBasedCompensation: 156000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18011000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -9753000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8258000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 1000000.0
+- StockIssuedDuringPeriodValueShareBasedCompensation: 170000000.0
 
 ### `investor-documents/sec-edgar/10-K_20240223_rpt20231231_acc0001051470_24_000062.htm`
 **Keyword snippets (related party, financials, segments):**
-- OperatingLeaseRightOfUseAsset: 6,187
-- OperatingLeaseRightOfUseAsset: 6,526
-- DeferredRevenueCurrent: 605
-- DeferredRevenueCurrent: 736
-- OperatingLeaseLiabilityCurrent: 332
-- OperatingLeaseLiabilityCurrent: 350
-- LongTermDebtAndCapitalLeaseObligations: 22,086
-- LongTermDebtAndCapitalLeaseObligations: 20,910
-- OperatingLeaseLiabilityNoncurrent: 5,561
-- OperatingLeaseLiabilityNoncurrent: 5,881
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,381
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,449
-- LiabilitiesAndStockholdersEquity: 38,527
-- LiabilitiesAndStockholdersEquity: 38,921
-- RevenueFromContractWithCustomerExcludingAssessedTax: 449
-- RevenueFromContractWithCustomerExcludingAssessedTax: 697
-- RevenueFromContractWithCustomerExcludingAssessedTax: 621
-- Revenues: 6,981
-- Revenues: 6,986
-- Revenues: 6,340
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 17,933
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8,472
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 9,461
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,011
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 9,753
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8,258
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,116
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 10,666
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,270
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 11,889
-- SiteRentalRevenueRemainingRentalObligation: 170
-- RevenueRemainingPerformanceObligation: 2.3
-- RevenueRemainingPerformanceObligation: 2.1
-- ContractWithCustomerLiabilityRevenueRecognized: 631
+- OperatingLeaseRightOfUseAsset: 6187000000.0
+- OperatingLeaseRightOfUseAsset: 6526000000.0
+- DeferredRevenueCurrent: 605000000.0
+- DeferredRevenueCurrent: 736000000.0
+- OperatingLeaseLiabilityCurrent: 332000000.0
+- OperatingLeaseLiabilityCurrent: 350000000.0
+- LongTermDebtAndCapitalLeaseObligations: 22086000000.0
+- LongTermDebtAndCapitalLeaseObligations: 20910000000.0
+- OperatingLeaseLiabilityNoncurrent: 5561000000.0
+- OperatingLeaseLiabilityNoncurrent: 5881000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6381000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7449000000.0
+- LiabilitiesAndStockholdersEquity: 38527000000.0
+- LiabilitiesAndStockholdersEquity: 38921000000.0
+- Siterentalrevenues: 6532000000.0
+- Siterentalrevenues: 6289000000.0
+- Siterentalrevenues: 5719000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 449000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 697000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 621000000.0
+- Revenues: 6981000000.0
+- Revenues: 6986000000.0
+- Revenues: 6340000000.0
+- DirectCostsOfLeasedAndRentedPropertyOrEquipment: 1664000000.0
+- DirectCostsOfLeasedAndRentedPropertyOrEquipment: 1602000000.0
+- DirectCostsOfLeasedAndRentedPropertyOrEquipment: 1554000000.0
+- ShareBasedCompensation: 157000000.0
+- ShareBasedCompensation: 156000000.0
+- ShareBasedCompensation: 129000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 17933000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -8472000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 9461000000.0
+- StockIssuedDuringPeriodSharesShareBasedCompensation: 1000000.0
+- StockIssuedDuringPeriodValueShareBasedCompensation: 148000000.0
 
 ### `investor-documents/sec-edgar/10-Q_20260507_rpt20260331_acc0001051470_26_000059.htm`
 **Keyword snippets (related party, financials, segments):**
-- OperatingLeaseRightOfUseAsset: 5,437
-- OperatingLeaseRightOfUseAsset: 5,473
-- DeferredRevenueCurrent: 194
-- DeferredRevenueCurrent: 192
-- OperatingLeaseLiabilityCurrent: 258
-- OperatingLeaseLiabilityCurrent: 268
-- LongTermDebtAndCapitalLeaseObligations: 21,534
-- LongTermDebtAndCapitalLeaseObligations: 21,554
-- OperatingLeaseLiabilityNoncurrent: 4,939
-- OperatingLeaseLiabilityNoncurrent: 4,961
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 1,920
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 1,635
-- LiabilitiesAndStockholdersEquity: 31,391
-- LiabilitiesAndStockholdersEquity: 31,518
-- RevenueFromContractWithCustomerExcludingAssessedTax: 49
-- RevenueFromContractWithCustomerExcludingAssessedTax: 50
-- Revenues: 1,010
-- Revenues: 1,061
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,527
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 5
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 20,161
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,557
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 20,476
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,393
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,525
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 133
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,423
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 19,675
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 1,253
-- DisposalGroupIncludingDiscontinuedOperationDeferredRevenueCurrent: 387
-- DisposalGroupIncludingDiscontinuedOperationDeferredRevenueCurrent: 355
-- DisposalGroupIncludingDiscontinuedOperationOperatingLeaseLiabilityNoncurrent: 155
-- DisposalGroupIncludingDiscontinuedOperationOperatingLeaseLiabilityNoncurrent: 168
-- DisposalGroupIncludingDiscontinuedOperationRevenue: 565
+- OperatingLeaseRightOfUseAsset: 5437000000.0
+- OperatingLeaseRightOfUseAsset: 5473000000.0
+- DeferredRevenueCurrent: 194000000.0
+- DeferredRevenueCurrent: 192000000.0
+- OperatingLeaseLiabilityCurrent: 258000000.0
+- OperatingLeaseLiabilityCurrent: 268000000.0
+- LongTermDebtAndCapitalLeaseObligations: 21534000000.0
+- LongTermDebtAndCapitalLeaseObligations: 21554000000.0
+- OperatingLeaseLiabilityNoncurrent: 4939000000.0
+- OperatingLeaseLiabilityNoncurrent: 4961000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -1920000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -1635000000.0
+- LiabilitiesAndStockholdersEquity: 31391000000.0
+- LiabilitiesAndStockholdersEquity: 31518000000.0
+- Siterentalrevenues: 961000000.0
+- Siterentalrevenues: 1011000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 49000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 50000000.0
+- Revenues: 1010000000.0
+- Revenues: 1061000000.0
+- DirectCostsOfLeasedAndRentedPropertyOrEquipment: 240000000.0
+- ShareBasedCompensation: 18000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18527000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -5000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -20161000000.0
+- ShareBasedCompensationArrangementByShareBasedPaymentAwardSharesIssuedInPeriod: 1000000.0
+- StockIssuedDuringPeriodValueShareBasedCompensation: 55000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18557000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -20476000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18393000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -18525000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -133000000.0
+- ShareBasedCompensationArrangementByShareBasedPaymentAwardSharesIssuedInPeriod: 0.0
+- StockIssuedDuringPeriodValueShareBasedCompensation: 51000000.0
 
 ### `investor-documents/sec-edgar/10-Q_20250509_rpt20250331_acc0001051470_25_000141.htm`
 **Keyword snippets (related party, financials, segments):**
-- OperatingLeaseRightOfUseAsset: 5,566
-- OperatingLeaseRightOfUseAsset: 5,600
-- DeferredRevenueCurrent: 145
-- DeferredRevenueCurrent: 141
-- OperatingLeaseLiabilityCurrent: 268
-- OperatingLeaseLiabilityCurrent: 264
-- LongTermDebtAndCapitalLeaseObligations: 22,874
-- LongTermDebtAndCapitalLeaseObligations: 23,451
-- OperatingLeaseLiabilityNoncurrent: 5,030
-- OperatingLeaseLiabilityNoncurrent: 5,062
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 1,253
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 133
-- LiabilitiesAndStockholdersEquity: 31,760
-- LiabilitiesAndStockholdersEquity: 32,736
-- RevenueFromContractWithCustomerExcludingAssessedTax: 50
-- RevenueFromContractWithCustomerExcludingAssessedTax: 46
-- Revenues: 1,061
-- Revenues: 1,114
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,393
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 5
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,525
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,423
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 19,675
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,270
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 11,889
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,381
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,310
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 12,261
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,048
-- DisposalGroupIncludingDiscontinuedOperationDeferredRevenueCurrent: 345
-- DisposalGroupIncludingDiscontinuedOperationDeferredRevenueCurrent: 336
-- DisposalGroupIncludingDiscontinuedOperationOperatingLeaseLiabilityNoncurrent: 166
-- DisposalGroupIncludingDiscontinuedOperationOperatingLeaseLiabilityNoncurrent: 173
-- DisposalGroupIncludingDiscontinuedOperationRevenue: 532
+- OperatingLeaseRightOfUseAsset: 5566000000.0
+- OperatingLeaseRightOfUseAsset: 5600000000.0
+- DeferredRevenueCurrent: 145000000.0
+- DeferredRevenueCurrent: 141000000.0
+- OperatingLeaseLiabilityCurrent: 268000000.0
+- OperatingLeaseLiabilityCurrent: 264000000.0
+- LongTermDebtAndCapitalLeaseObligations: 22874000000.0
+- LongTermDebtAndCapitalLeaseObligations: 23451000000.0
+- OperatingLeaseLiabilityNoncurrent: 5030000000.0
+- OperatingLeaseLiabilityNoncurrent: 5062000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -1253000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -133000000.0
+- LiabilitiesAndStockholdersEquity: 31760000000.0
+- LiabilitiesAndStockholdersEquity: 32736000000.0
+- Siterentalrevenues: 1011000000.0
+- Siterentalrevenues: 1068000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 50000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 46000000.0
+- Revenues: 1061000000.0
+- Revenues: 1114000000.0
+- DirectCostsOfLeasedAndRentedPropertyOrEquipment: 240000000.0
+- DirectCostsOfLeasedAndRentedPropertyOrEquipment: 243000000.0
+- ShareBasedCompensation: 18000000.0
+- ShareBasedCompensation: 24000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18393000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -5000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -18525000000.0
+- ShareBasedCompensationArrangementByShareBasedPaymentAwardSharesIssuedInPeriod: 0.0
+- StockIssuedDuringPeriodValueShareBasedCompensation: 51000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18423000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -19675000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18270000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -4000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -11889000000.0
 
 ### `investor-documents/sec-edgar/10-Q_20240501_rpt20240331_acc0001051470_24_000143.htm`
 **Keyword snippets (related party, financials, segments):**
-- OperatingLeaseRightOfUseAsset: 5,990
-- OperatingLeaseRightOfUseAsset: 6,187
-- DeferredRevenueCurrent: 514
-- DeferredRevenueCurrent: 605
-- OperatingLeaseLiabilityCurrent: 313
-- OperatingLeaseLiabilityCurrent: 332
-- LongTermDebtAndCapitalLeaseObligations: 22,560
-- LongTermDebtAndCapitalLeaseObligations: 22,086
-- OperatingLeaseLiabilityNoncurrent: 5,397
-- OperatingLeaseLiabilityNoncurrent: 5,561
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,048
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,381
-- LiabilitiesAndStockholdersEquity: 38,231
-- LiabilitiesAndStockholdersEquity: 38,527
-- RevenueFromContractWithCustomerExcludingAssessedTax: 53
-- RevenueFromContractWithCustomerExcludingAssessedTax: 149
-- Revenues: 1,641
-- Revenues: 1,773
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,270
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 11,889
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,310
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 5
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 12,261
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,116
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 10,666
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,449
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,154
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 10,929
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,223
-- SiteRentalRevenueRemainingRentalObligation: 3
-- SiteRentalRevenueRemainingRentalObligation: 48
-- RevenueRemainingPerformanceObligation: 2.1
-- RevenueRemainingPerformanceObligation: 2.0
+- OperatingLeaseRightOfUseAsset: 5990000000.0
+- OperatingLeaseRightOfUseAsset: 6187000000.0
+- DeferredRevenueCurrent: 514000000.0
+- DeferredRevenueCurrent: 605000000.0
+- OperatingLeaseLiabilityCurrent: 313000000.0
+- OperatingLeaseLiabilityCurrent: 332000000.0
+- LongTermDebtAndCapitalLeaseObligations: 22560000000.0
+- LongTermDebtAndCapitalLeaseObligations: 22086000000.0
+- OperatingLeaseLiabilityNoncurrent: 5397000000.0
+- OperatingLeaseLiabilityNoncurrent: 5561000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6048000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6381000000.0
+- LiabilitiesAndStockholdersEquity: 38231000000.0
+- LiabilitiesAndStockholdersEquity: 38527000000.0
+- Siterentalrevenues: 1588000000.0
+- Siterentalrevenues: 1624000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 53000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 149000000.0
+- Revenues: 1641000000.0
+- Revenues: 1773000000.0
+- DirectCostsOfLeasedAndRentedPropertyOrEquipment: 430000000.0
+- DirectCostsOfLeasedAndRentedPropertyOrEquipment: 415000000.0
+- ShareBasedCompensation: 38000000.0
+- ShareBasedCompensation: 41000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18270000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -4000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -11889000000.0
+- ShareBasedCompensationArrangementByShareBasedPaymentAwardSharesIssuedInPeriod: 1000000.0
+- StockIssuedDuringPeriodValueShareBasedCompensation: 67000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18310000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -5000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -12261000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18116000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -10666000000.0
 
 ### `investor-documents/sec-edgar/DEF 14A_20260406_rpt20260520_acc0001051470_26_000039.htm`
 **Keyword snippets (related party, financials, segments):**
@@ -483,92 +520,92 @@ Documents in folder: **97** (all listed below; Tier 1–3 extracted or keyword-s
 
 ### `investor-documents/sec-edgar/10-K_20230224_rpt20221231_acc0001051470_23_000041.htm`
 **Keyword snippets (related party, financials, segments):**
-- OperatingLeaseRightOfUseAsset: 6,526
-- OperatingLeaseRightOfUseAsset: 6,682
-- DeferredRevenueCurrent: 736
-- DeferredRevenueCurrent: 776
-- OperatingLeaseLiabilityCurrent: 350
-- OperatingLeaseLiabilityCurrent: 349
-- LongTermDebtAndCapitalLeaseObligations: 20,910
-- LongTermDebtAndCapitalLeaseObligations: 20,557
-- OperatingLeaseLiabilityNoncurrent: 5,881
-- OperatingLeaseLiabilityNoncurrent: 6,031
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,449
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8,258
-- LiabilitiesAndStockholdersEquity: 38,921
-- LiabilitiesAndStockholdersEquity: 39,040
-- RevenueFromContractWithCustomerExcludingAssessedTax: 697
-- RevenueFromContractWithCustomerExcludingAssessedTax: 621
-- RevenueFromContractWithCustomerExcludingAssessedTax: 520
-- Revenues: 6,986
-- Revenues: 6,340
-- Revenues: 5,840
+- PortionofCompanySiteRentalCostsThatAreGroundLeaseExpenses: 0.5
+- OperatingLeaseRightOfUseAsset: 6526000000.0
+- OperatingLeaseRightOfUseAsset: 6682000000.0
+- DeferredRevenueCurrent: 736000000.0
+- DeferredRevenueCurrent: 776000000.0
+- OperatingLeaseLiabilityCurrent: 350000000.0
+- OperatingLeaseLiabilityCurrent: 349000000.0
+- LongTermDebtAndCapitalLeaseObligations: 20910000000.0
+- LongTermDebtAndCapitalLeaseObligations: 20557000000.0
+- OperatingLeaseLiabilityNoncurrent: 5881000000.0
+- OperatingLeaseLiabilityNoncurrent: 6031000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7449000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8258000000.0
+- LiabilitiesAndStockholdersEquity: 38921000000.0
+- LiabilitiesAndStockholdersEquity: 39040000000.0
+- Siterentalrevenues: 6289000000.0
+- Siterentalrevenues: 5719000000.0
+- Siterentalrevenues: 5320000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 697000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 621000000.0
 
 ### `investor-documents/sec-edgar/10-K_20220222_rpt20211231_acc0001051470_22_000019.htm`
 **Keyword snippets (related party, financials, segments):**
-- OperatingLeaseRightOfUseAsset: 6,682
-- OperatingLeaseRightOfUseAsset: 6,464
-- DeferredRevenueCurrent: 776
-- DeferredRevenueCurrent: 704
-- OperatingLeaseLiabilityCurrent: 349
-- OperatingLeaseLiabilityCurrent: 329
-- LongTermDebtAndCapitalLeaseObligations: 20,557
-- LongTermDebtAndCapitalLeaseObligations: 19,151
-- OperatingLeaseLiabilityNoncurrent: 6,031
-- OperatingLeaseLiabilityNoncurrent: 5,808
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8,258
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 9,461
-- LiabilitiesAndStockholdersEquity: 39,040
-- LiabilitiesAndStockholdersEquity: 38,768
-- RevenueFromContractWithCustomerExcludingAssessedTax: 621
-- RevenueFromContractWithCustomerExcludingAssessedTax: 520
-- RevenueFromContractWithCustomerExcludingAssessedTax: 670
-- Revenues: 6,340
-- Revenues: 5,840
-- Revenues: 5,763
+- PortionofCompanySiteRentalCostsThatAreGroundLeaseExpenses: 0.5
+- OperatingLeaseRightOfUseAsset: 6682000000.0
+- OperatingLeaseRightOfUseAsset: 6464000000.0
+- DeferredRevenueCurrent: 776000000.0
+- DeferredRevenueCurrent: 704000000.0
+- OperatingLeaseLiabilityCurrent: 349000000.0
+- OperatingLeaseLiabilityCurrent: 329000000.0
+- LongTermDebtAndCapitalLeaseObligations: 20557000000.0
+- LongTermDebtAndCapitalLeaseObligations: 19151000000.0
+- OperatingLeaseLiabilityNoncurrent: 6031000000.0
+- OperatingLeaseLiabilityNoncurrent: 5808000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8258000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 9461000000.0
+- LiabilitiesAndStockholdersEquity: 39040000000.0
+- LiabilitiesAndStockholdersEquity: 38768000000.0
+- Siterentalrevenues: 5719000000.0
+- Siterentalrevenues: 5320000000.0
+- Siterentalrevenues: 5093000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 621000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 520000000.0
 
 ### `investor-documents/sec-edgar/10-Q_20251106_rpt20250930_acc0001051470_25_000194.htm`
 **Keyword snippets (related party, financials, segments):**
-- OperatingLeaseRightOfUseAsset: 5,513
-- OperatingLeaseRightOfUseAsset: 5,600
-- DeferredRevenueCurrent: 147
-- DeferredRevenueCurrent: 141
-- OperatingLeaseLiabilityCurrent: 268
-- OperatingLeaseLiabilityCurrent: 264
-- LongTermDebtAndCapitalLeaseObligations: 21,550
-- LongTermDebtAndCapitalLeaseObligations: 23,451
-- OperatingLeaseLiabilityNoncurrent: 4,988
-- OperatingLeaseLiabilityNoncurrent: 5,062
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 1,493
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 133
-- LiabilitiesAndStockholdersEquity: 31,501
-- LiabilitiesAndStockholdersEquity: 32,736
-- RevenueFromContractWithCustomerExcludingAssessedTax: 60
-- RevenueFromContractWithCustomerExcludingAssessedTax: 54
-- RevenueFromContractWithCustomerExcludingAssessedTax: 162
-- RevenueFromContractWithCustomerExcludingAssessedTax: 143
-- Revenues: 1,072
-- Revenues: 1,120
+- OperatingLeaseRightOfUseAsset: 5513000000.0
+- OperatingLeaseRightOfUseAsset: 5600000000.0
+- DeferredRevenueCurrent: 147000000.0
+- DeferredRevenueCurrent: 141000000.0
+- OperatingLeaseLiabilityCurrent: 268000000.0
+- OperatingLeaseLiabilityCurrent: 264000000.0
+- LongTermDebtAndCapitalLeaseObligations: 21550000000.0
+- LongTermDebtAndCapitalLeaseObligations: 23451000000.0
+- OperatingLeaseLiabilityNoncurrent: 4988000000.0
+- OperatingLeaseLiabilityNoncurrent: 5062000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -1493000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -133000000.0
+- LiabilitiesAndStockholdersEquity: 31501000000.0
+- LiabilitiesAndStockholdersEquity: 32736000000.0
+- Siterentalrevenues: 1012000000.0
+- Siterentalrevenues: 1066000000.0
+- Siterentalrevenues: 3031000000.0
+- Siterentalrevenues: 3198000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 60000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 54000000.0
 
 ### `investor-documents/sec-edgar/10-Q_20250806_rpt20250630_acc0001051470_25_000168.htm`
 **Keyword snippets (related party, financials, segments):**
-- OperatingLeaseRightOfUseAsset: 5,562
-- OperatingLeaseRightOfUseAsset: 5,600
-- DeferredRevenueCurrent: 139
-- DeferredRevenueCurrent: 141
-- OperatingLeaseLiabilityCurrent: 267
-- OperatingLeaseLiabilityCurrent: 264
-- LongTermDebtAndCapitalLeaseObligations: 22,039
-- LongTermDebtAndCapitalLeaseObligations: 23,451
-- OperatingLeaseLiabilityNoncurrent: 5,009
-- OperatingLeaseLiabilityNoncurrent: 5,062
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 1,382
-- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 133
-- LiabilitiesAndStockholdersEquity: 31,636
-- LiabilitiesAndStockholdersEquity: 32,736
-- RevenueFromContractWithCustomerExcludingAssessedTax: 52
-- RevenueFromContractWithCustomerExcludingAssessedTax: 43
-- RevenueFromContractWithCustomerExcludingAssessedTax: 102
-- RevenueFromContractWithCustomerExcludingAssessedTax: 89
-- Revenues: 1,060
-- Revenues: 1,107
+- OperatingLeaseRightOfUseAsset: 5562000000.0
+- OperatingLeaseRightOfUseAsset: 5600000000.0
+- DeferredRevenueCurrent: 139000000.0
+- DeferredRevenueCurrent: 141000000.0
+- OperatingLeaseLiabilityCurrent: 267000000.0
+- OperatingLeaseLiabilityCurrent: 264000000.0
+- LongTermDebtAndCapitalLeaseObligations: 22039000000.0
+- LongTermDebtAndCapitalLeaseObligations: 23451000000.0
+- OperatingLeaseLiabilityNoncurrent: 5009000000.0
+- OperatingLeaseLiabilityNoncurrent: 5062000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -1382000000.0
+- StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -133000000.0
+- LiabilitiesAndStockholdersEquity: 31636000000.0
+- LiabilitiesAndStockholdersEquity: 32736000000.0
+- Siterentalrevenues: 1008000000.0
+- Siterentalrevenues: 1064000000.0
+- Siterentalrevenues: 2019000000.0
+- Siterentalrevenues: 2132000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 52000000.0
+- RevenueFromContractWithCustomerExcludingAssessedTax: 43000000.0

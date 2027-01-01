@@ -4,28 +4,79 @@
   "classification": {
     "archetype": "compounder"
   },
-  "evidence_citations": [],
+  "evidence_citations": [
+    "CCI/third-party-analyses/references.md",
+    "CCI/investor-documents/sec-edgar/424B5_20240801_rpt_acc0001193125_24_190758.htm",
+    "investor-documents/sec-edgar/10-K_20260223_rpt20251231_acc0001051470_26_000016.htm",
+    "investor-documents/sec-edgar/10-Q_20260507_rpt20260331_acc0001051470_26_000059.htm",
+    "investor-documents/sec-edgar/10-K_20250223_rpt20241231_acc0001051470_25_000089.htm"
+  ],
   "filing_digest": "CCI/research/evidence/filing_digest.md",
-  "generated_at": "2026-10-17T08:43:15+00:00",
+  "generated_at": "2026-12-31T22:23:17+00:00",
   "irr_label": "",
-  "key_assumptions": [],
+  "key_assumptions": [
+    {
+      "input": "Price today",
+      "source": "Yahoo CCI close 2026-12-29",
+      "value": "**$90.98**"
+    },
+    {
+      "input": "Normalized owner earnings",
+      "source": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0001051470-26-000016; form 10-K",
+      "value": "**$2,875M**"
+    },
+    {
+      "input": "Cash",
+      "source": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0001051470-26-000059; form 10-Q",
+      "value": "**$325M**"
+    },
+    {
+      "input": "Debt",
+      "source": "us-gaap:LongTermDebt; accession 0001051470-26-000016; form 10-K",
+      "value": "**$24,337M**"
+    },
+    {
+      "input": "Diluted shares",
+      "source": "dei:EntityCommonStockSharesOutstanding; accession 0001051470-26-000059; form 10-Q",
+      "value": "**436.5M**"
+    },
+    {
+      "input": "Reinvestment rate",
+      "source": "Versioned initial bounds; refresh from the issuer reinvestment ledger.",
+      "value": "**35.0%**"
+    },
+    {
+      "input": "Incremental after-tax ROIC",
+      "source": "Conservative bounded starting cases pending a longer primary-source capital bridge.",
+      "value": "**18.0%**"
+    },
+    {
+      "input": "Discount rate",
+      "source": "Approved risk bounds for the automated first pass.",
+      "value": "**10.0%**"
+    }
+  ],
   "last_verified": {
-    "deep_dive": null,
+    "deep_dive": "2026-12-31",
     "human_approved": null,
     "valuation_as_of": "2026-07-29"
   },
-  "open_questions": [],
+  "open_questions": [
+    "Promote screening-grade `owner_earnings_reinvestment_dcf` to stock-specific reinvestment ledger tied to FY2025 10-K capital allocation narrative.",
+    "Independent review of falsifier draft `24b7b7c2b5207b5a6cdad639.json` before publication.",
+    "Activist materials remain **[PENDING APPROVAL]** for base IRR."
+  ],
   "returns": {
     "base_irr_pct": null,
+    "unit": "percent_per_year",
+    "label": null,
     "display": null,
-    "label": "",
-    "scenarios_pct": {},
-    "unit": "percent_per_year"
+    "scenarios_pct": {}
   },
   "scenarios": {},
   "schema_version": "2.0",
   "stance": null,
-  "thesis": "",
+  "thesis": "Crown Castle owns, operates, and leases shared wireless communications infrastructure across the United States, mainly macro towers and related site rentals, plus a fiber and small-cell solutions segment. **[Fact]** The company reports two operating segments, Towers and Fiber, and site rental revenue represented about 97% of consolidated net revenues for the six months ended June 30, 2024, per `CCI/investor-documents/sec-edgar/424B5_20240801_rpt_acc0001193125_24_190758.htm`. **[Fact]** T-Mobile, AT&T, and Verizon Wireless collectively accounted for roughly three-fourths of consolidated site rental revenues over that period. Crown Castle is structured as a REIT and returns a large share of cash as dividends, while carrying substantial secured and unsecured debt against tower cash flows.",
   "ticker": "CCI",
-  "why_market_wrong": ""
+  "why_market_wrong": "The market may be treating Crown Castle like a stable, pure-play tower compounder while the portfolio and capital structure are in transition. **[Inference]** Fiber divestiture and strategic review (disclosed in 2024 offering materials in `CCI/investor-documents/sec-edgar/424B5_20240801_rpt_acc0001193125_24_190758.htm`) change reinvestment needs and segment risk, but headline multiples still embed pre-transition growth. **[Inference]** Trailing normalized owner earnings can sit well below the latest annual anchor when capital spending and working-capital timing move (see Q3 FY2025 trailing-twelve-month replay at 1,843 million USD in admitted `sec_companyfacts` extracts), yet equity value is highly sensitive to owner-cash disappointments because long-term debt near 24.3 billion USD (FY2025 10-K) leaves a thin equity stub. Activist and governance pressure (ValueAct and Elliott filings under `CCI/third-party-analyses/activist_reports/`) may accelerate capital allocation fixes that the base automated model does not yet credit."
 }
