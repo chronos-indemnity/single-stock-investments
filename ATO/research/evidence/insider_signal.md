@@ -1,8 +1,8 @@
-# ATO — Insider conviction (2026-08-12)
+# ATO — Insider conviction (2026-12-16)
 
 > Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].
 
-**ICS:** 1.96 (negligible) · **Bull case support:** none
+**ICS:** 1.71 (negligible) · **Bull case support:** none
 
 | Scenario | Prior weight | Tilted weight |
 |----------|--------------|---------------|
@@ -13,6 +13,10 @@
 | Insider | Date | Shares | Price | Value | Contrib |
 |---------|------|--------|-------|-------|---------|
 | WARE WILLIAM JAMES | 2026-08-11 | 300 | $167.5945 | $50278.35 | 1.701 |
+
+**Routine / planned sales (context):**
+
+- Ale John C.: 444 @ $166.72 on 2026-12-14
 
 Source: `_system/reference/market-data/insider/ATO_transactions.csv`.
 Lawrence base IRR unchanged (`in_base_irr: False`).

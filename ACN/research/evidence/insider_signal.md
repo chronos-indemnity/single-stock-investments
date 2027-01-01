@@ -2,7 +2,7 @@
 
 > Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].
 
-**ICS:** 9.9 (exceptional) · **Bull case support:** moderate
+**ICS:** 9.82 (exceptional) · **Bull case support:** moderate
 
 | Scenario | Prior weight | Tilted weight |
 |----------|--------------|---------------|
@@ -12,9 +12,9 @@
 
 | Insider | Date | Shares | Price | Value | Contrib |
 |---------|------|--------|-------|-------|---------|
-| Sweet Julie Spellman | 2026-10-26 | 10100 | $246.1701 | $2486318.01 | 3.261 |
-| Sweet Julie Spellman | 2026-10-26 | 2100 | $245.1063 | $514723.23 | 2.76 |
-| Price Paula A | 2026-10-26 | 800 | $249.8097 | $199847.76 | 2.406 |
+| Sweet Julie Spellman | 2026-10-26 | 10100 | $246.1701 | $2486318.01 | 3.234 |
+| Sweet Julie Spellman | 2026-10-26 | 2100 | $245.1063 | $514723.23 | 2.737 |
+| Price Paula A | 2026-10-26 | 800 | $249.8097 | $199847.76 | 2.386 |
 
 **Routine / planned sales (context):**
 

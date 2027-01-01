@@ -2,7 +2,7 @@
 
 > Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].
 
-**ICS:** 1.45 (negligible) · **Bull case support:** none
+**ICS:** 1.43 (negligible) · **Bull case support:** none
 
 | Scenario | Prior weight | Tilted weight |
 |----------|--------------|---------------|
@@ -12,7 +12,7 @@
 
 | Insider | Date | Shares | Price | Value | Contrib |
 |---------|------|--------|-------|-------|---------|
-| Inglis John C | 2026-11-09 | 127 | $78.4123 | $9958.36 | 1.335 |
+| Inglis John C | 2026-11-09 | 127 | $78.4123 | $9958.36 | 1.324 |
 
 **Routine / planned sales (context):**
 

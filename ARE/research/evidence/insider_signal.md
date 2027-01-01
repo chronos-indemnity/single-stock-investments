@@ -1,4 +1,4 @@
-# ARE — Insider conviction (2026-09-15)
+# ARE — Insider conviction (2026-12-21)
 
 > Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].
 
@@ -20,9 +20,9 @@
 
 **Routine / planned sales (context):**
 
-- Fukuzaki-Carlson Kristina: 16810 @ $50.51 on 2026-09-11
-- Gavinet Andres: 10000 @ $50.93 on 2026-08-31
-- Gossett Bret E.: 4702 @ $53.55 on 2026-02-27
+- Alsbrook Madeleine Thorp: 2558 @ $38.68 on 2026-12-17
+- Lee Orraparn C.: 7452 @ $38.48 on 2026-12-15
+- Kass Hunter: 44290 @ $38.75 on 2026-12-15
 
 Source: `_system/reference/market-data/insider/ARE_transactions.csv`.
 Lawrence base IRR unchanged (`in_base_irr: False`).

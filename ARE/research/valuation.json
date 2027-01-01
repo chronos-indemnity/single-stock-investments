@@ -19,7 +19,7 @@
     "live_price_confirmed": false
   },
   "context_overlay": {
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-01",
     "disclaimer": "Context only. Tailwinds inform stance and overlay sizing; they do not auto-inflate Lawrence base IRR. Promotion to base case requires [HUMAN REVIEW].",
     "themes": [
       {
@@ -29,9 +29,9 @@
           {
             "id": "hy_oas",
             "label": "High-yield OAS credit spread (%)",
-            "latest": 0.45,
+            "latest": 0.38,
             "as_of": "2026-12-31",
-            "yoy_pct": -43.0,
+            "yoy_pct": -51.9,
             "direction": "down",
             "good_for": "risk_regime",
             "source": "spread:HYG-LQD:21d (HYG-LQD 1m spread proxy, not OAS)",
@@ -65,7 +65,7 @@
           {
             "id": "dxy_broad",
             "label": "Trade-weighted USD index (broad)",
-            "latest": 107.44999694824219,
+            "latest": 107.44000244140625,
             "as_of": "2026-12-31",
             "yoy_pct": 9.3,
             "direction": "up",
@@ -77,9 +77,9 @@
           {
             "id": "vix_level",
             "label": "VIX index level",
-            "latest": 18.139999389648438,
+            "latest": 17.690000534057617,
             "as_of": "2026-12-31",
-            "yoy_pct": 21.3,
+            "yoy_pct": 18.3,
             "direction": "up",
             "good_for": "vol_regime",
             "source": "yahoo:^VIX",
@@ -89,9 +89,9 @@
           {
             "id": "credit_impulse_1m",
             "label": "HYG vs TLT 1-month return spread (%)",
-            "latest": 1.72,
+            "latest": 1.75,
             "as_of": "2026-12-31",
-            "yoy_pct": -14.4,
+            "yoy_pct": -12.9,
             "direction": "down",
             "good_for": "credit_impulse",
             "source": "spread:HYG-TLT:21d",
@@ -101,9 +101,9 @@
           {
             "id": "spy_20d_realized_vol",
             "label": "SPY 20-day realized vol (annualized %)",
-            "latest": 20.05,
+            "latest": 19.98,
             "as_of": "2026-12-31",
-            "yoy_pct": 139.0,
+            "yoy_pct": 138.1,
             "direction": "up",
             "good_for": "equity_vol",
             "source": "realized_vol:SPY:20d",
@@ -139,9 +139,9 @@
     ]
   },
   "insider_signal": {
-    "as_of": "2026-09-15",
+    "as_of": "2026-12-21",
     "disclaimer": "Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].",
-    "processed_at": "2026-12-31",
+    "processed_at": "2027-01-01",
     "constituent_identity_verified": true,
     "score_version": 2,
     "in_base_irr": false,
@@ -166,10 +166,10 @@
     },
     "factors": {
       "buy_score": 14.881,
-      "sell_score": -0.127,
+      "sell_score": -0.388,
       "cluster_bonus": 0.0,
       "net_buy_usd": 3049362.95,
-      "net_sell_usd": 1744000.4,
+      "net_sell_usd": 4355661.8,
       "price_today": 48.87
     },
     "top_buys": [
@@ -221,6 +221,42 @@
     ],
     "top_sells": [
       {
+        "insider": "Alsbrook Madeleine Thorp",
+        "date": "2026-12-17",
+        "shares": 2558,
+        "price": 38.68,
+        "value_usd": 98943.44,
+        "is_10b5_1": false,
+        "contrib": -0.066
+      },
+      {
+        "insider": "Lee Orraparn C.",
+        "date": "2026-12-15",
+        "shares": 7452,
+        "price": 38.48,
+        "value_usd": 286752.96,
+        "is_10b5_1": false,
+        "contrib": -0.065
+      },
+      {
+        "insider": "Kass Hunter",
+        "date": "2026-12-15",
+        "shares": 44290,
+        "price": 38.75,
+        "value_usd": 1716237.5,
+        "is_10b5_1": false,
+        "contrib": -0.065
+      },
+      {
+        "insider": "Hakman Joseph",
+        "date": "2026-12-14",
+        "shares": 13250,
+        "price": 38.47,
+        "value_usd": 509727.5,
+        "is_10b5_1": false,
+        "contrib": -0.065
+      },
+      {
         "insider": "Fukuzaki-Carlson Kristina",
         "date": "2026-09-11",
         "shares": 16810,
@@ -228,46 +264,10 @@
         "value_usd": 849073.1,
         "is_10b5_1": false,
         "contrib": -0.034
-      },
-      {
-        "insider": "Gavinet Andres",
-        "date": "2026-08-31",
-        "shares": 10000,
-        "price": 50.93,
-        "value_usd": 509300.0,
-        "is_10b5_1": false,
-        "contrib": -0.034
-      },
-      {
-        "insider": "Gossett Bret E.",
-        "date": "2026-02-27",
-        "shares": 4702,
-        "price": 53.55,
-        "value_usd": 251792.1,
-        "is_10b5_1": false,
-        "contrib": -0.034
-      },
-      {
-        "insider": "Binda Marc E",
-        "date": "2026-06-09",
-        "shares": 2000,
-        "price": 54.0,
-        "value_usd": 108000.0,
-        "is_10b5_1": true,
-        "contrib": -0.019
-      },
-      {
-        "insider": "Kuhn Hallie E.",
-        "date": "2026-04-17",
-        "shares": 536,
-        "price": 48.2,
-        "value_usd": 25835.2,
-        "is_10b5_1": true,
-        "contrib": -0.007
       }
     ],
     "narrative_hooks": [],
-    "transaction_count": 16
+    "transaction_count": 20
   },
   "valuation_mode": "economic_value",
   "valuation_methodology": {

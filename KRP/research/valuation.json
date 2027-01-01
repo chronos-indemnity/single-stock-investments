@@ -259,7 +259,7 @@
   },
   "overlay_results": [],
   "context_overlay": {
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-01",
     "disclaimer": "Context only. Tailwinds inform stance and overlay sizing; they do not auto-inflate Lawrence base IRR. Promotion to base case requires [HUMAN REVIEW].",
     "themes": [
       {
@@ -269,9 +269,9 @@
           {
             "id": "hy_oas",
             "label": "High-yield OAS credit spread (%)",
-            "latest": 0.45,
+            "latest": 0.38,
             "as_of": "2026-12-31",
-            "yoy_pct": -43.0,
+            "yoy_pct": -51.9,
             "direction": "down",
             "good_for": "risk_regime",
             "source": "spread:HYG-LQD:21d (HYG-LQD 1m spread proxy, not OAS)",
@@ -305,7 +305,7 @@
           {
             "id": "dxy_broad",
             "label": "Trade-weighted USD index (broad)",
-            "latest": 107.44999694824219,
+            "latest": 107.44000244140625,
             "as_of": "2026-12-31",
             "yoy_pct": 9.3,
             "direction": "up",
@@ -317,9 +317,9 @@
           {
             "id": "vix_level",
             "label": "VIX index level",
-            "latest": 18.139999389648438,
+            "latest": 17.690000534057617,
             "as_of": "2026-12-31",
-            "yoy_pct": 21.3,
+            "yoy_pct": 18.3,
             "direction": "up",
             "good_for": "vol_regime",
             "source": "yahoo:^VIX",
@@ -329,9 +329,9 @@
           {
             "id": "credit_impulse_1m",
             "label": "HYG vs TLT 1-month return spread (%)",
-            "latest": 1.72,
+            "latest": 1.75,
             "as_of": "2026-12-31",
-            "yoy_pct": -14.4,
+            "yoy_pct": -12.9,
             "direction": "down",
             "good_for": "credit_impulse",
             "source": "spread:HYG-TLT:21d",
@@ -341,9 +341,9 @@
           {
             "id": "spy_20d_realized_vol",
             "label": "SPY 20-day realized vol (annualized %)",
-            "latest": 20.05,
+            "latest": 19.98,
             "as_of": "2026-12-31",
-            "yoy_pct": 139.0,
+            "yoy_pct": 138.1,
             "direction": "up",
             "good_for": "equity_vol",
             "source": "realized_vol:SPY:20d",
@@ -383,9 +383,9 @@
           {
             "id": "msb_close_usd",
             "label": "Mesabi Trust close (USD per unit)",
-            "latest": 13.510000228881836,
-            "as_of": "2026-12-30",
-            "yoy_pct": -64.7,
+            "latest": 13.640000343322754,
+            "as_of": "2026-12-31",
+            "yoy_pct": -64.6,
             "direction": "down",
             "good_for": "listing",
             "source": "yahoo_close:MSB",
@@ -395,9 +395,9 @@
           {
             "id": "wti_crude",
             "label": "WTI crude (USD/bbl)",
-            "latest": 80.9800033569336,
+            "latest": 80.87000274658203,
             "as_of": "2026-12-31",
-            "yoy_pct": 41.0,
+            "yoy_pct": 40.8,
             "direction": "up",
             "good_for": "royalty_price",
             "source": "yahoo:CL=F",
@@ -407,9 +407,9 @@
           {
             "id": "henry_hub_gas",
             "label": "Natural gas (USD/MMBtu; spot or futures fallback)",
-            "latest": 2.684999942779541,
+            "latest": 2.688999891281128,
             "as_of": "2026-12-31",
-            "yoy_pct": -27.2,
+            "yoy_pct": -27.0,
             "direction": "down",
             "good_for": "gas_royalty_price",
             "source": "yahoo:NG=F",
@@ -425,7 +425,7 @@
             "direction": "up",
             "good_for": "royalty_volume",
             "source": "fred:IPN213111S (US oil and gas extraction IP proxy)",
-            "stale": false,
+            "stale": true,
             "in_base_irr": false
           }
         ]
