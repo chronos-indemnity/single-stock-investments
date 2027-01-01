@@ -4,25 +4,35 @@
   "workflow_file": "dashboard-pages.yml",
   "job": "build",
   "work_step": "Verify production dashboard snapshot",
-  "last_success_at": "2027-01-01T06:16:04Z",
-  "run_id": 53076032048,
-  "head_sha": "3613ef90370e602f775929918ca44fb0b05b610e",
-  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53076032048",
+  "last_success_at": "2027-01-01T10:55:54Z",
+  "run_id": 53115721818,
+  "head_sha": "5426bf241b4372f7902be0e27c7ffc32734b84d7",
+  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53115721818",
   "conclusion": "success",
   "latest": {
-    "run_id": 53076032048,
-    "at": "2027-01-01T06:16:04Z",
-    "outcome": "success",
-    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53076032048",
-    "event": "workflow_dispatch",
-    "job_id": 164354555038,
-    "failed_step": null
+    "run_id": 53128517245,
+    "at": "2027-01-01T11:31:37Z",
+    "outcome": "failure",
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53128517245",
+    "event": "workflow_run",
+    "job_id": 164519633412,
+    "failed_step": "Check valuation coverage before modifying D1 or Pages"
   },
-  "failures": [],
-  "scanned_through": 53085361250,
+  "failures": [
+    {
+      "run_id": 53128517245,
+      "at": "2027-01-01T11:31:37Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53128517245",
+      "event": "workflow_run",
+      "job_id": 164519633412,
+      "failed_step": "Check valuation coverage before modifying D1 or Pages"
+    }
+  ],
+  "scanned_through": 53128517245,
   "scan_low": 50274895280,
   "history_complete": true,
-  "scan_floor_at": "2026-12-27T19:39:21Z",
+  "scan_floor_at": "2026-12-28T00:17:21Z",
   "in_flight": false,
   "workflow_state": "active"
 }
