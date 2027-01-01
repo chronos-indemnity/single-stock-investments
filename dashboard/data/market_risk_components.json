@@ -1056,7 +1056,7 @@
       "value": -40543512915.34
     },
     {
-      "as_of": "2026-12-30T21:00:00+00:00",
+      "as_of": "2026-12-31T21:00:00+00:00",
       "available": 966,
       "cadence": "daily",
       "component": "market_breadth",
@@ -1065,41 +1065,41 @@
       "failed": 32,
       "fear_states": {
         "capitulation_candidate": 2,
-        "normal": 498,
-        "panic": 20,
-        "stress_building": 446
+        "normal": 414,
+        "panic": 11,
+        "stress_building": 539
       },
-      "interpretation": "Persistent weakness, but selling is not climactic",
+      "interpretation": "Selling pressure is extreme for this stock; expect higher volatility",
       "label": "Single-stock stress breadth",
       "market_scores": {
         "confidence": 100.0,
-        "exhaustion": 8.0,
-        "panic": 69.7,
-        "pressure": 79.6
+        "exhaustion": 13.5,
+        "panic": 74.6,
+        "pressure": 83.1
       },
-      "market_state": "stress_building",
+      "market_state": "panic",
       "model_version": "market-risk-components-v1",
       "quality_state": "ready",
       "requested": 983,
       "scope": "market",
-      "score": 30.75,
-      "session_date": "2026-12-30",
+      "score": 33.85,
+      "session_date": "2026-12-31",
       "setups": {
         "deteriorating": 219,
-        "extended": 7,
-        "improving": 181,
-        "neutral": 536,
-        "washed_out": 23
+        "extended": 9,
+        "improving": 161,
+        "neutral": 551,
+        "washed_out": 26
       },
-      "severe_share": 0.0228,
+      "severe_share": 0.0135,
       "source": "single-stock-investments:dashboard/data/technical_summary.json",
-      "stress_share": 0.4845,
+      "stress_share": 0.5714,
       "symbol": "SSI_UNIVERSE",
       "unit": "share_of_universe",
-      "value": 0.484472
+      "value": 0.571429
     },
     {
-      "as_of": "2026-12-31T22:34:11.843259+00:00",
+      "as_of": "2027-01-01T02:54:17.344879+00:00",
       "cadence": "daily",
       "component": "observed_vol_target_flows",
       "description": "Observed vol-control and risk-parity holdings are not public; current vol-target output remains a scenario estimate.",
@@ -1124,7 +1124,7 @@
     "unavailable": 1
   },
   "expected_session": "2026-12-31",
-  "generated_at": "2026-12-31T22:34:11.843313+00:00",
+  "generated_at": "2027-01-01T02:54:17.344923+00:00",
   "model_version": "market-risk-components-v1",
   "reconciliation": {
     "basis": "Matching trading session and underlying universe only; both legs are modeled estimates.",
@@ -1151,7 +1151,7 @@
       }
     ]
   },
-  "release_stage": "provisional",
+  "release_stage": "settled",
   "research_only": true,
   "schema_version": 1,
   "source": "single-stock-investments:market-risk-component-builder",
