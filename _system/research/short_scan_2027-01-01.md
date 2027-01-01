@@ -80,7 +80,7 @@
 | ANET | no_hit | — | — | No activist index hits |
 | ANOD-B.ST | no_hit | — | — | No activist index hits |
 | AON | no_hit | — | — | No activist index hits |
-| AOS | indexed | L1/S1 | 2019-05-16 | 1 long, 1 short indexed; 1 short feed-eligible |
+| AOS | indexed | L2/S1 | 2026-12-31 | 2 long, 1 short indexed; 1 short feed-eligible |
 | APA | indexed | L6/S0 | 2024-03-20 | 6 long, 0 short indexed; 0 short feed-eligible |
 | APD | indexed | L63/S0 | 2025-01-22 | 63 long, 0 short indexed; 0 short feed-eligible |
 | APG | indexed | L15/S0 | 2026-05-06 | 15 long, 0 short indexed; 0 short feed-eligible |

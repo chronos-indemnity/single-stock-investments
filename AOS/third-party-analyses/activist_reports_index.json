@@ -25,7 +25,7 @@
       "side": "short",
       "source": "publisher_site",
       "source_url": "https://sprucepointcap.com/research/a-o-smith-corp",
-      "status": "new",
+      "status": "triaged_auto",
       "target_match_confidence": 0.98,
       "target_match_evidence": "company_name",
       "target_verified": true,
@@ -75,6 +75,9 @@
     },
     {
       "accession": "0000897069-26-002102",
+      "activist_intent": false,
+      "campaign_freshness_floor": null,
+      "campaign_group_size": 1,
       "confidence": 0.97,
       "cusip": "831865209",
       "date_precision": "day",
@@ -88,6 +91,8 @@
       "include_in_feed": true,
       "local_file": "AOS/third-party-analyses/activist_reports/long/SC-13D/A_20261231_acc0000897069_26_002102.xml",
       "local_pdf": null,
+      "materiality_floor": 40,
+      "milly_verdict": "context",
       "report_date": "2026-12-31",
       "reporting_person_ciks": [
         "1462486"
@@ -99,11 +104,16 @@
       "source": "sec_edgar",
       "source_url": "https://www.sec.gov/Archives/edgar/data/91142/000089706926002102/xslSCHEDULE_13D_X02/primary_doc.xml",
       "stake_percent": 19.5,
-      "status": "new",
+      "status": "triaged_auto",
       "tier": "context",
-      "title": "Smith Family Voting Trust \u2014 SC 13D/A"
+      "title": "Smith Family Voting Trust \u2014 SC 13D/A",
+      "triage_confidence": 0.97,
+      "triage_rules": [
+        "default_recent_filing"
+      ],
+      "triage_verdict": "auto_context"
     }
   ],
   "ticker": "AOS",
-  "updated_at": "2027-01-01T15:18:36Z"
+  "updated_at": "2027-01-01T15:33:39Z"
 }
