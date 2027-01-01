@@ -1,4 +1,4 @@
-# CFG — Insider conviction (2026-10-15)
+# CFG — Insider conviction (2026-07-28)
 
 > Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].
 
@@ -15,9 +15,9 @@
 
 **Routine / planned sales (context):**
 
-- VAN SAUN BRUCE: 79315 @ $60.19 on 2026-03-01
-- MCCREE DONALD H III: 31099 @ $60.19 on 2026-03-01
-- VAN SAUN BRUCE: 4580 @ $58.35 on 2025-12-11
+- VAN SAUN BRUCE: 129369 @ $72.07 on 2026-07-24
+- Moosally Michelle: 6050 @ $62.16 on 2026-05-12
+- LaMonica Susan: 13258 @ $58.04 on 2026-03-11
 
 Source: `_system/reference/market-data/insider/CFG_transactions.csv`.
 Lawrence base IRR unchanged (`in_base_irr: False`).
