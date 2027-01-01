@@ -1,0 +1,279 @@
+{
+  "ticker": "CSCO",
+  "source_text": "evidence/_text/10-K_20250903_rpt20250726_acc0000858877_25_000111.htm.txt",
+  "source_filing_ref": "CSCO/investor-documents/sec-edgar/10-K_20250903_rpt20250726_acc0000858877_25_000111.htm",
+  "filing_meta": {
+    "filing_form": "10-K",
+    "filing_date": "2025-09-03",
+    "source_filename": "10-K_20250903_rpt20250726_acc0000858877_25_000111.htm",
+    "period_end": "2025-07-26"
+  },
+  "metrics": {
+    "revenues": {
+      "current": 56654000000.0,
+      "prior": 53803000000.0,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": "2024-07-28",
+        "end": "2025-07-26"
+      },
+      "prior_period": {
+        "start": "2023-07-30",
+        "end": "2024-07-27"
+      },
+      "scope": "consolidated",
+      "parser_confidence": "high",
+      "parser_flags": [],
+      "comparison": "YoY annual",
+      "extract_snippet": "RevenueFromContractWithCustomerExcludingAssessedTax [2025-07-26, USD]: 5.665e+10\nRevenueFromContractWithCustomerExcludingAssessedTax [2024-07-27, USD]: 5.38e+10",
+      "all_values": [
+        56654000000.0,
+        53803000000.0
+      ]
+    },
+    "operating_income": {
+      "current": 11760000000.0,
+      "prior": 12181000000.0,
+      "tag": "OperatingIncomeLoss",
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": "2024-07-28",
+        "end": "2025-07-26"
+      },
+      "prior_period": {
+        "start": "2023-07-30",
+        "end": "2024-07-27"
+      },
+      "scope": "consolidated",
+      "parser_confidence": "high",
+      "parser_flags": [],
+      "comparison": "YoY annual",
+      "extract_snippet": "OperatingIncomeLoss [2025-07-26, USD]: 1.176e+10\nOperatingIncomeLoss [2024-07-27, USD]: 1.218e+10",
+      "all_values": [
+        11760000000.0,
+        12181000000.0
+      ]
+    },
+    "net_income": {
+      "current": 10180000000.0,
+      "prior": 10320000000.0,
+      "tag": "NetIncomeLoss",
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": "2024-07-28",
+        "end": "2025-07-26"
+      },
+      "prior_period": {
+        "start": "2023-07-30",
+        "end": "2024-07-27"
+      },
+      "scope": "consolidated",
+      "parser_confidence": "high",
+      "parser_flags": [],
+      "comparison": "YoY annual",
+      "extract_snippet": "NetIncomeLoss [2025-07-26, USD]: 1.018e+10\nNetIncomeLoss [2024-07-27, USD]: 1.032e+10",
+      "all_values": [
+        10180000000.0,
+        10320000000.0
+      ]
+    },
+    "eps_basic": {
+      "current": 2.56,
+      "prior": 2.55,
+      "tag": "EarningsPerShareBasic",
+      "unit": "USD/shares",
+      "context_verified": true,
+      "current_period": {
+        "start": "2024-07-28",
+        "end": "2025-07-26"
+      },
+      "prior_period": {
+        "start": "2023-07-30",
+        "end": "2024-07-27"
+      },
+      "scope": "consolidated",
+      "parser_confidence": "high",
+      "parser_flags": [],
+      "comparison": "YoY annual",
+      "extract_snippet": "EarningsPerShareBasic [2025-07-26, USD/shares]: 2.56\nEarningsPerShareBasic [2024-07-27, USD/shares]: 2.55",
+      "all_values": [
+        2.56,
+        2.55
+      ]
+    },
+    "total_assets": {
+      "current": 122291000000.0,
+      "prior": 124413000000.0,
+      "tag": "Assets",
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": null,
+        "end": "2025-07-26"
+      },
+      "prior_period": {
+        "start": null,
+        "end": "2024-07-27"
+      },
+      "scope": "consolidated",
+      "parser_confidence": "high",
+      "parser_flags": [],
+      "comparison": "YoY balance",
+      "extract_snippet": "Assets [2025-07-26, USD]: 1.223e+11\nAssets [2024-07-27, USD]: 1.244e+11",
+      "all_values": [
+        122291000000.0,
+        124413000000.0
+      ]
+    },
+    "stockholders_equity": {
+      "current": 46843000000.0,
+      "prior": 45457000000.0,
+      "tag": "StockholdersEquity",
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": null,
+        "end": "2025-07-26"
+      },
+      "prior_period": {
+        "start": null,
+        "end": "2024-07-27"
+      },
+      "scope": "consolidated",
+      "parser_confidence": "high",
+      "parser_flags": [],
+      "comparison": "YoY balance",
+      "extract_snippet": "StockholdersEquity [2025-07-26, USD]: 4.684e+10\nStockholdersEquity [2024-07-27, USD]: 4.546e+10",
+      "all_values": [
+        46843000000.0,
+        45457000000.0
+      ]
+    },
+    "long_term_debt": {
+      "current": 24600000000.0,
+      "prior": 20100000000.0,
+      "tag": "LongTermDebt",
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": null,
+        "end": "2025-07-26"
+      },
+      "prior_period": {
+        "start": null,
+        "end": "2024-07-27"
+      },
+      "scope": "consolidated",
+      "parser_confidence": "medium",
+      "parser_flags": [
+        "conflicting_context_values",
+        "conflicting_context_values"
+      ],
+      "comparison": "YoY balance",
+      "extract_snippet": "LongTermDebt [2025-07-26, USD]: 2.46e+10\nLongTermDebt [2024-07-27, USD]: 2.01e+10",
+      "all_values": [
+        24600000000.0,
+        20100000000.0
+      ]
+    },
+    "cash": {
+      "current": 8346000000.0,
+      "prior": 7508000000.0,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": null,
+        "end": "2025-07-26"
+      },
+      "prior_period": {
+        "start": null,
+        "end": "2024-07-27"
+      },
+      "scope": "consolidated",
+      "parser_confidence": "high",
+      "parser_flags": [],
+      "comparison": "YoY balance",
+      "extract_snippet": "CashAndCashEquivalentsAtCarryingValue [2025-07-26, USD]: 8.346e+09\nCashAndCashEquivalentsAtCarryingValue [2024-07-27, USD]: 7.508e+09",
+      "all_values": [
+        8346000000.0,
+        7508000000.0
+      ]
+    },
+    "operating_cash_flow": {
+      "current": 14193000000.0,
+      "prior": 10880000000.0,
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": "2024-07-28",
+        "end": "2025-07-26"
+      },
+      "prior_period": {
+        "start": "2023-07-30",
+        "end": "2024-07-27"
+      },
+      "scope": "consolidated",
+      "parser_confidence": "high",
+      "parser_flags": [],
+      "comparison": "YoY annual",
+      "extract_snippet": "NetCashProvidedByUsedInOperatingActivities [2025-07-26, USD]: 1.419e+10\nNetCashProvidedByUsedInOperatingActivities [2024-07-27, USD]: 1.088e+10",
+      "all_values": [
+        14193000000.0,
+        10880000000.0
+      ]
+    },
+    "capital_expenditures": {
+      "current": 905000000.0,
+      "prior": 670000000.0,
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "unit": "USD",
+      "context_verified": true,
+      "current_period": {
+        "start": "2024-07-28",
+        "end": "2025-07-26"
+      },
+      "prior_period": {
+        "start": "2023-07-30",
+        "end": "2024-07-27"
+      },
+      "scope": "consolidated",
+      "parser_confidence": "high",
+      "parser_flags": [],
+      "comparison": "YoY annual",
+      "extract_snippet": "PaymentsToAcquirePropertyPlantAndEquipment [2025-07-26, USD]: 9.05e+08\nPaymentsToAcquirePropertyPlantAndEquipment [2024-07-27, USD]: 6.7e+08",
+      "all_values": [
+        905000000.0,
+        670000000.0
+      ]
+    },
+    "shares_outstanding": {
+      "current": 3953196953.0,
+      "prior": null,
+      "tag": "EntityCommonStockSharesOutstanding",
+      "unit": "shares",
+      "context_verified": true,
+      "current_period": {
+        "start": null,
+        "end": "2025-08-28"
+      },
+      "prior_period": null,
+      "scope": "consolidated",
+      "parser_confidence": "medium",
+      "parser_flags": [],
+      "comparison": "YoY balance",
+      "extract_snippet": "EntityCommonStockSharesOutstanding [2025-08-28, shares]: 3.953e+09",
+      "all_values": [
+        3953196953.0
+      ]
+    }
+  },
+  "raw_tag_count": 441,
+  "parser": "contextual_ix_facts",
+  "as_of": "2027-01-01"
+}
