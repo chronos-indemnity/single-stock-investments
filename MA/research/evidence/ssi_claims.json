@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "ticker": "MA",
+  "as_of": "2027-01-01",
+  "pack_hash": "6db4d5d9d309461e685d8d7942aade7fca0e339e5c034e599b1c42fda822d699",
+  "pack_as_of": "2027-01-01",
+  "claims": [],
+  "claim_count": 0,
+  "severity_histogram": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0
+  },
+  "concept_tier_histogram": {
+    "primary": 0,
+    "secondary": 0,
+    "footnote_detail": 0
+  },
+  "management_ledger": {
+    "as_of": "2027-01-01",
+    "pack_hash": "6db4d5d9d309461e685d8d7942aade7fca0e339e5c034e599b1c42fda822d699",
+    "promise_count": 0,
+    "statement_count": 0,
+    "resolved_count": 0,
+    "hit_rate": null,
+    "unresolvable_count": 0,
+    "observed_buybacks": {
+      "window": "latest_fy",
+      "value": 11727000000,
+      "periods": [
+        "2025-12-31"
+      ],
+      "tag": "us-gaap:PaymentsForRepurchaseOfCommonStock",
+      "accn": "0001141391-26-000013"
+    },
+    "rows": []
+  },
+  "spawner": {
+    "pack_hash": "6db4d5d9d309461e685d8d7942aade7fca0e339e5c034e599b1c42fda822d699",
+    "components": {
+      "capex_intensity": {
+        "capex_to_ocf": 0.028,
+        "capex_to_ocf_median": 0.046,
+        "years_observed": 12,
+        "period_end": "2025-12-31",
+        "read": "capital_light",
+        "negative_ocf_years": 0,
+        "evidence_ref": {
+          "capex_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "ocf_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities"
+        }
+      },
+      "shareholder_returns": {
+        "buybacks_3y": [
+          9032000000,
+          10954000000,
+          11727000000
+        ],
+        "dividends_3y": [
+          2158000000,
+          2448000000,
+          2756000000
+        ],
+        "total_payout_ratio_latest": null,
+        "evidence_ref": {
+          "buybacks_tag": "us-gaap:PaymentsForRepurchaseOfCommonStock",
+          "dividends_tag": "us-gaap:PaymentsOfDividends"
+        }
+      }
+    },
+    "abstentions": [
+      "buyback_trajectory:missing_share_count_pair",
+      "small_bet_discipline:requires_segment_history",
+      "kill_discipline:requires_segment_history"
+    ],
+    "basis": "xbrl_series"
+  },
+  "dropped_modalities": {
+    "unrouted_delta_rows": 0,
+    "market_mechanics": "requires borrow/days-to-cover feed (see refresh_short_alpha_borrow.py)"
+  }
+}

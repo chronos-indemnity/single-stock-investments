@@ -1,6 +1,6 @@
 {
   "schema_version": "desk_briefs.v1",
-  "generated_at": "2026-12-31T15:32:26Z",
+  "generated_at": "2027-01-01T15:45:18Z",
   "caption": "Ranked output from the Magis desk bots, one brief per desk per day, filed by pull request and checked by schema. A brief is research only: it carries no authority, sizes nothing, and never enters a base IRR. The one number on each row is the dashboard's or the filing's, not the bot's.",
   "desks": [
     {
@@ -9,7 +9,7 @@
       "owner": "drew",
       "author": "grok-drew-special-situations",
       "as_of": "2026-10-29",
-      "age_hours": 1527.5,
+      "age_hours": 1551.8,
       "stale": true,
       "path": "_system/data/desk_briefs/special_situations/2026-10-29.json",
       "items": [
@@ -142,7 +142,7 @@
       "owner": "drew",
       "author": "grok-drew-activism",
       "as_of": "2026-12-30",
-      "age_hours": 39.5,
+      "age_hours": 63.8,
       "stale": false,
       "path": "_system/data/desk_briefs/activism/2026-12-30.json",
       "items": [
@@ -202,20 +202,20 @@
       "desk_label": "Fundamentals",
       "owner": "drew",
       "author": "codex-core-compounders",
-      "as_of": "2026-12-31",
-      "age_hours": 15.5,
+      "as_of": "2027-01-01",
+      "age_hours": 15.8,
       "stale": false,
-      "path": "_system/data/desk_briefs/fundamentals/2026-12-31.json",
+      "path": "_system/data/desk_briefs/fundamentals/2027-01-01.json",
       "items": [
         {
-          "ticker": "ASML",
-          "headline": "ASML: model stale changed; research review required",
+          "ticker": "TPL",
+          "headline": "TPL: what missing changed; research review required",
           "one_number": "1 changed research condition",
-          "lane": "model_stale",
+          "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "ASML/research/valuation_workbench.json",
+              "ref": "TPL/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -224,14 +224,62 @@
           "handoff": null
         },
         {
-          "ticker": "ASML",
-          "headline": "ASML: what missing changed; research review required",
+          "ticker": "DRR.AX",
+          "headline": "DRR.AX: what missing changed; research review required",
           "one_number": "1 changed research condition",
           "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "ASML/research/valuation_contract.json",
+              "ref": "DRR.AX/research/valuation_contract.json",
+              "url": null
+            }
+          ],
+          "confidence": "provider",
+          "next": "Review sources and pending model proposal; no capital action authorized.",
+          "handoff": null
+        },
+        {
+          "ticker": "AMZN",
+          "headline": "AMZN: what missing changed; research review required",
+          "one_number": "1 changed research condition",
+          "lane": "what_missing",
+          "evidence": [
+            {
+              "kind": "dashboard",
+              "ref": "AMZN/research/valuation_contract.json",
+              "url": null
+            }
+          ],
+          "confidence": "provider",
+          "next": "Review sources and pending model proposal; no capital action authorized.",
+          "handoff": null
+        },
+        {
+          "ticker": "COST",
+          "headline": "COST: what missing changed; research review required",
+          "one_number": "1 changed research condition",
+          "lane": "what_missing",
+          "evidence": [
+            {
+              "kind": "dashboard",
+              "ref": "COST/research/valuation_contract.json",
+              "url": null
+            }
+          ],
+          "confidence": "provider",
+          "next": "Review sources and pending model proposal; no capital action authorized.",
+          "handoff": null
+        },
+        {
+          "ticker": "CPRT",
+          "headline": "CPRT: what missing changed; research review required",
+          "one_number": "1 changed research condition",
+          "lane": "what_missing",
+          "evidence": [
+            {
+              "kind": "dashboard",
+              "ref": "CPRT/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -336,62 +384,14 @@
           "handoff": null
         },
         {
-          "ticker": "FRMO",
-          "headline": "FRMO: what missing changed; research review required",
+          "ticker": "TOI.V",
+          "headline": "TOI.V: what missing changed; research review required",
           "one_number": "1 changed research condition",
           "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "FRMO/research/valuation_contract.json",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "Review sources and pending model proposal; no capital action authorized.",
-          "handoff": null
-        },
-        {
-          "ticker": "FNV",
-          "headline": "FNV: what missing changed; research review required",
-          "one_number": "1 changed research condition",
-          "lane": "what_missing",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "FNV/research/valuation_contract.json",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "Review sources and pending model proposal; no capital action authorized.",
-          "handoff": null
-        },
-        {
-          "ticker": "WPM",
-          "headline": "WPM: what missing changed; research review required",
-          "one_number": "1 changed research condition",
-          "lane": "what_missing",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "WPM/research/valuation_contract.json",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "Review sources and pending model proposal; no capital action authorized.",
-          "handoff": null
-        },
-        {
-          "ticker": "RGLD",
-          "headline": "RGLD: what missing changed; research review required",
-          "one_number": "1 changed research condition",
-          "lane": "what_missing",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "RGLD/research/valuation_contract.json",
+              "ref": "TOI.V/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -403,7 +403,7 @@
       "inputs_read": [
         {
           "path": "_system/data/core_compounder_state.json",
-          "generated_at": "2026-12-31",
+          "generated_at": "2027-01-01",
           "age_hours_at_read": 24.0,
           "exists": true
         }
@@ -417,7 +417,7 @@
       "owner": "drew",
       "author": "grok-drew-nol-tax-assets",
       "as_of": "2026-10-30",
-      "age_hours": 1503.5,
+      "age_hours": 1527.8,
       "stale": true,
       "path": "_system/data/desk_briefs/nol_tax_assets/2026-10-30.json",
       "items": [
@@ -659,8 +659,8 @@
       "owner": "drew",
       "author": "grok-drew-tape-index",
       "as_of": "2026-12-25",
-      "age_hours": 159.5,
-      "stale": false,
+      "age_hours": 183.8,
+      "stale": true,
       "path": "_system/data/desk_briefs/tape_index/2026-12-25.json",
       "items": [
         {
@@ -986,35 +986,14 @@
       "stale": false
     },
     {
-      "ticker": "ASML",
-      "headline": "ASML: model stale changed; research review required",
-      "one_number": "1 changed research condition",
-      "lane": "model_stale",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "ASML/research/valuation_workbench.json",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "Review sources and pending model proposal; no capital action authorized.",
-      "handoff": null,
-      "desk": "fundamentals",
-      "owner": "drew",
-      "as_of": "2026-12-31",
-      "author": "codex-core-compounders",
-      "stale": false
-    },
-    {
-      "ticker": "ASML",
-      "headline": "ASML: what missing changed; research review required",
+      "ticker": "TPL",
+      "headline": "TPL: what missing changed; research review required",
       "one_number": "1 changed research condition",
       "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "ASML/research/valuation_contract.json",
+          "ref": "TPL/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1023,7 +1002,91 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
+      "author": "codex-core-compounders",
+      "stale": false
+    },
+    {
+      "ticker": "DRR.AX",
+      "headline": "DRR.AX: what missing changed; research review required",
+      "one_number": "1 changed research condition",
+      "lane": "what_missing",
+      "evidence": [
+        {
+          "kind": "dashboard",
+          "ref": "DRR.AX/research/valuation_contract.json",
+          "url": null
+        }
+      ],
+      "confidence": "provider",
+      "next": "Review sources and pending model proposal; no capital action authorized.",
+      "handoff": null,
+      "desk": "fundamentals",
+      "owner": "drew",
+      "as_of": "2027-01-01",
+      "author": "codex-core-compounders",
+      "stale": false
+    },
+    {
+      "ticker": "AMZN",
+      "headline": "AMZN: what missing changed; research review required",
+      "one_number": "1 changed research condition",
+      "lane": "what_missing",
+      "evidence": [
+        {
+          "kind": "dashboard",
+          "ref": "AMZN/research/valuation_contract.json",
+          "url": null
+        }
+      ],
+      "confidence": "provider",
+      "next": "Review sources and pending model proposal; no capital action authorized.",
+      "handoff": null,
+      "desk": "fundamentals",
+      "owner": "drew",
+      "as_of": "2027-01-01",
+      "author": "codex-core-compounders",
+      "stale": false
+    },
+    {
+      "ticker": "COST",
+      "headline": "COST: what missing changed; research review required",
+      "one_number": "1 changed research condition",
+      "lane": "what_missing",
+      "evidence": [
+        {
+          "kind": "dashboard",
+          "ref": "COST/research/valuation_contract.json",
+          "url": null
+        }
+      ],
+      "confidence": "provider",
+      "next": "Review sources and pending model proposal; no capital action authorized.",
+      "handoff": null,
+      "desk": "fundamentals",
+      "owner": "drew",
+      "as_of": "2027-01-01",
+      "author": "codex-core-compounders",
+      "stale": false
+    },
+    {
+      "ticker": "CPRT",
+      "headline": "CPRT: what missing changed; research review required",
+      "one_number": "1 changed research condition",
+      "lane": "what_missing",
+      "evidence": [
+        {
+          "kind": "dashboard",
+          "ref": "CPRT/research/valuation_contract.json",
+          "url": null
+        }
+      ],
+      "confidence": "provider",
+      "next": "Review sources and pending model proposal; no capital action authorized.",
+      "handoff": null,
+      "desk": "fundamentals",
+      "owner": "drew",
+      "as_of": "2027-01-01",
       "author": "codex-core-compounders",
       "stale": false
     },
@@ -1044,7 +1107,7 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "author": "codex-core-compounders",
       "stale": false
     },
@@ -1065,7 +1128,7 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "author": "codex-core-compounders",
       "stale": false
     },
@@ -1086,7 +1149,7 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "author": "codex-core-compounders",
       "stale": false
     },
@@ -1107,7 +1170,7 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "author": "codex-core-compounders",
       "stale": false
     },
@@ -1128,7 +1191,7 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "author": "codex-core-compounders",
       "stale": false
     },
@@ -1149,19 +1212,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "author": "codex-core-compounders",
       "stale": false
     },
     {
-      "ticker": "FRMO",
-      "headline": "FRMO: what missing changed; research review required",
+      "ticker": "TOI.V",
+      "headline": "TOI.V: what missing changed; research review required",
       "one_number": "1 changed research condition",
       "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "FRMO/research/valuation_contract.json",
+          "ref": "TOI.V/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1170,70 +1233,7 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-12-31",
-      "author": "codex-core-compounders",
-      "stale": false
-    },
-    {
-      "ticker": "FNV",
-      "headline": "FNV: what missing changed; research review required",
-      "one_number": "1 changed research condition",
-      "lane": "what_missing",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "FNV/research/valuation_contract.json",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "Review sources and pending model proposal; no capital action authorized.",
-      "handoff": null,
-      "desk": "fundamentals",
-      "owner": "drew",
-      "as_of": "2026-12-31",
-      "author": "codex-core-compounders",
-      "stale": false
-    },
-    {
-      "ticker": "WPM",
-      "headline": "WPM: what missing changed; research review required",
-      "one_number": "1 changed research condition",
-      "lane": "what_missing",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "WPM/research/valuation_contract.json",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "Review sources and pending model proposal; no capital action authorized.",
-      "handoff": null,
-      "desk": "fundamentals",
-      "owner": "drew",
-      "as_of": "2026-12-31",
-      "author": "codex-core-compounders",
-      "stale": false
-    },
-    {
-      "ticker": "RGLD",
-      "headline": "RGLD: what missing changed; research review required",
-      "one_number": "1 changed research condition",
-      "lane": "what_missing",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "RGLD/research/valuation_contract.json",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "Review sources and pending model proposal; no capital action authorized.",
-      "handoff": null,
-      "desk": "fundamentals",
-      "owner": "drew",
-      "as_of": "2026-12-31",
+      "as_of": "2027-01-01",
       "author": "codex-core-compounders",
       "stale": false
     },
@@ -1518,7 +1518,7 @@
       "owner": "drew",
       "as_of": "2026-12-25",
       "author": "grok-drew-tape-index",
-      "stale": false
+      "stale": true
     },
     {
       "ticker": "AXTI",
@@ -1544,7 +1544,7 @@
       "owner": "drew",
       "as_of": "2026-12-25",
       "author": "grok-drew-tape-index",
-      "stale": false
+      "stale": true
     },
     {
       "ticker": "COHR",
@@ -1570,7 +1570,7 @@
       "owner": "drew",
       "as_of": "2026-12-25",
       "author": "grok-drew-tape-index",
-      "stale": false
+      "stale": true
     },
     {
       "ticker": "TPL",
@@ -1596,7 +1596,7 @@
       "owner": "drew",
       "as_of": "2026-12-25",
       "author": "grok-drew-tape-index",
-      "stale": false
+      "stale": true
     },
     {
       "ticker": "IBIT",
@@ -1622,7 +1622,7 @@
       "owner": "drew",
       "as_of": "2026-12-25",
       "author": "grok-drew-tape-index",
-      "stale": false
+      "stale": true
     },
     {
       "ticker": "AXP",
@@ -1648,7 +1648,7 @@
       "owner": "drew",
       "as_of": "2026-12-25",
       "author": "grok-drew-tape-index",
-      "stale": false
+      "stale": true
     },
     {
       "ticker": "BRK.B",
@@ -1674,7 +1674,7 @@
       "owner": "drew",
       "as_of": "2026-12-25",
       "author": "grok-drew-tape-index",
-      "stale": false
+      "stale": true
     },
     {
       "ticker": "MCO",
@@ -1700,7 +1700,7 @@
       "owner": "drew",
       "as_of": "2026-12-25",
       "author": "grok-drew-tape-index",
-      "stale": false
+      "stale": true
     },
     {
       "ticker": "RMS.PA",
@@ -1726,7 +1726,7 @@
       "owner": "drew",
       "as_of": "2026-12-25",
       "author": "grok-drew-tape-index",
-      "stale": false
+      "stale": true
     }
   ],
   "desks_without_brief": [
@@ -1745,7 +1745,7 @@
   "counts": {
     "briefs": 5,
     "items": 38,
-    "files": 63,
+    "files": 64,
     "by_desk": {
       "special_situations": 4,
       "activism": 1,
@@ -1761,8 +1761,9 @@
     "status": "degraded",
     "structural_errors": [],
     "problems": [
-      "special_situations brief is 64 days old (2026-10-29)",
-      "nol_tax_assets brief is 63 days old (2026-10-30)"
+      "special_situations brief is 65 days old (2026-10-29)",
+      "nol_tax_assets brief is 64 days old (2026-10-30)",
+      "tape_index brief is 8 days old (2026-12-25)"
     ],
     "warnings": [
       "_system/data/desk_briefs/activism/2026-10-29.json: items[0].evidence[2] (MGM): filing without a URL",
@@ -1814,7 +1815,7 @@
       "_system/data/desk_briefs/tape_index/2026-10-29.json: inputs_read[5] (_system/data/desk_briefs/schema.json) carries no stamp"
     ],
     "stale_days": 7,
-    "checked_at": "2026-12-31T15:32:26Z"
+    "checked_at": "2027-01-01T15:45:18Z"
   },
   "research_only": true,
   "in_base_irr": false,
@@ -1822,9 +1823,9 @@
   "_envelope": {
     "schema_version": "magis.feed.v2",
     "feed_id": "dashboard-desk-briefs",
-    "generated_at": "2026-12-31T15:32:26Z",
-    "as_of": "2026-12-31",
-    "content_sha256": "sha256:bea9179a0b12576604be9d81e5dfe49b939d39b7bc94110723e0c2d1cc0473c1",
+    "generated_at": "2027-01-01T15:45:18Z",
+    "as_of": "2027-01-01",
+    "content_sha256": "sha256:e72cb615cdc5796fb7d7a776003771d233af75ce916b0d5168c837bee74c6cc3",
     "row_count": 38,
     "upstream_inputs": [],
     "health": {

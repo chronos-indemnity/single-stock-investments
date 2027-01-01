@@ -1,10 +1,10 @@
 {
   "ticker": "AOS",
-  "scan_date": "2026-10-25",
-  "source_count": 2,
+  "scan_date": "2027-01-01",
+  "source_count": 3,
   "approved_count": 0,
   "pending_count": 0,
-  "context_count": 2,
+  "context_count": 3,
   "sources": [
     {
       "source_id": "activist_short",
@@ -17,6 +17,13 @@
       "source_id": "activist_long",
       "title": "Smith Family Voting Trust 26-6901000 — SC 13D/A",
       "path": "AOS/third-party-analyses/activist_reports/long/SC-13D/A_20190225_acc0001193125_19_049949.htm",
+      "status": "context",
+      "use": "activist/long — sec_edgar"
+    },
+    {
+      "source_id": "activist_long",
+      "title": "Smith Family Voting Trust — SC 13D/A",
+      "path": "AOS/third-party-analyses/activist_reports/long/SC-13D/A_20261231_acc0000897069_26_002102.xml",
       "status": "context",
       "use": "activist/long — sec_edgar"
     }

@@ -1,7 +1,7 @@
 {
   "ticker": "CCI",
-  "as_of": "2026-08-06",
-  "document_count": 97,
+  "as_of": "2026-12-31",
+  "document_count": 134,
   "documents": [
     {
       "path": "investor-documents/sec-edgar/424B5_20240801_rpt_acc0001193125_24_190758.htm",
@@ -64,7 +64,25 @@
         "&#147;Capital Lease Obligation&#148; means, at the time any determination thereof is to be made, the",
         "amount of the liability in respect of a capital lease that would at such time be required to be capitalized on a balance sheet in accordance with GAAP."
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 292600,
+        "extracted_chars": 292600,
+        "char_cap": 1500000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/424B5_20231204_rpt_acc0001193125_23_288025.htm",
@@ -74,7 +92,7 @@
       "kind": "424B",
       "file_date": "2023-12-04",
       "tier": "partial",
-      "chars": 30000,
+      "chars": 30058,
       "snippets": [
         "&#147; Risk Factors &#148; beginning on page S-8 of this prospectus supplement, page 3 of the accompanying prospectus and page 12 of our Annual Report on Form 10-K for the fiscal year ended December 31, 2022, as updated",
         "RISK FACTORS",
@@ -97,7 +115,25 @@
         "New technologies may reduce demand for our communications infrastructure or negatively impact our revenues.",
         "demonstrated to cause negative health effects, potential future claims could adversely affect our operations, costs or revenues."
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 285892,
+        "extracted_chars": 30058,
+        "char_cap": 30000,
+        "truncated": true,
+        "coverage_pct": 10.5,
+        "sections_present": [
+          "debt_covenants",
+          "income_taxes"
+        ],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "derivatives_hedging"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/424B5_20230424_rpt_acc0001193125_23_111867.htm",
@@ -107,7 +143,7 @@
       "kind": "424B",
       "file_date": "2023-04-24",
       "tier": "partial",
-      "chars": 30000,
+      "chars": 30058,
       "snippets": [
         "&#147; Risk Factors &#148; beginning on page S-9 of this prospectus supplement, page 3 of the accompanying prospectus and page 12 of our Annual Report on Form 10-K for the",
         "RISK FACTORS",
@@ -130,7 +166,25 @@
         "A substantial portion of our revenues is derived from a small number of tenants, and the loss, consolidation or",
         "financial instability of any of such tenants may materially decrease revenues, reduce demand for our communications infrastructure and services and impact our dividend per share growth."
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 289699,
+        "extracted_chars": 30058,
+        "char_cap": 30000,
+        "truncated": true,
+        "coverage_pct": 10.4,
+        "sections_present": [
+          "debt_covenants",
+          "income_taxes"
+        ],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "derivatives_hedging"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/424B5_20230109_rpt_acc0001193125_23_004239.htm",
@@ -140,7 +194,7 @@
       "kind": "424B",
       "file_date": "2023-01-09",
       "tier": "partial",
-      "chars": 30000,
+      "chars": 30058,
       "snippets": [
         "RISK FACTORS",
         "PLAN OF DISTRIBUTION",
@@ -159,7 +213,25 @@
         "New technologies may reduce demand for our communications infrastructure or negatively impact our revenues.",
         "demonstrated to cause negative health effects, potential future claims could adversely affect our operations, costs or revenues."
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 283626,
+        "extracted_chars": 30058,
+        "char_cap": 30000,
+        "truncated": true,
+        "coverage_pct": 10.6,
+        "sections_present": [
+          "debt_covenants",
+          "income_taxes"
+        ],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "derivatives_hedging"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-K_20260223_rpt20251231_acc0001051470_26_000016.htm",
@@ -169,60 +241,77 @@
       "kind": "10-K",
       "file_date": "2026-02-23",
       "tier": "full",
-      "chars": 300000,
+      "chars": 515851,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 5,473",
-        "OperatingLeaseRightOfUseAsset: 5,600",
-        "DeferredRevenueCurrent: 192",
-        "DeferredRevenueCurrent: 141",
-        "OperatingLeaseLiabilityCurrent: 268",
-        "OperatingLeaseLiabilityCurrent: 264",
-        "LongTermDebtAndCapitalLeaseObligations: 21,554",
-        "LongTermDebtAndCapitalLeaseObligations: 23,451",
-        "OperatingLeaseLiabilityNoncurrent: 4,961",
-        "OperatingLeaseLiabilityNoncurrent: 5,062",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 1,635",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 133",
-        "LiabilitiesAndStockholdersEquity: 31,518",
-        "LiabilitiesAndStockholdersEquity: 32,736",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 215",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 192",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 421",
-        "Revenues: 4,264",
-        "Revenues: 4,460",
-        "Revenues: 4,734",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,116",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 10,666",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,449",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,270",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 11,889",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,381",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,393",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,525",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,527",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 20,161",
-        "RevenueRemainingPerformanceObligation: 430",
-        "RevenueRemainingPerformanceObligation: 437",
-        "ContractWithCustomerLiabilityRevenueRecognized: 121",
-        "RevenueRemainingPerformanceObligation: 623",
-        "ContractWithCustomerLiabilityRevenueRecognized: 185",
-        "DisposalGroupIncludingDiscontinuedOperationDeferredRevenueCurrent: 355",
-        "DisposalGroupIncludingDiscontinuedOperationDeferredRevenueCurrent: 336",
-        "DisposalGroupIncludingDiscontinuedOperationOperatingLeaseLiabilityNoncurrent: 168",
-        "DisposalGroupIncludingDiscontinuedOperationOperatingLeaseLiabilityNoncurrent: 173",
-        "DisposalGroupIncludingDiscontinuedOperationRevenue: 2,173",
-        "DisposalGroupIncludingDiscontinuedOperationRevenue: 2,110",
-        "DisposalGroupIncludingDiscontinuedOperationRevenue: 2,247",
-        "LessorOperatingLeasePaymentsToBeReceivedRemainderOfFiscalYear: 3,777",
-        "LessorOperatingLeasePaymentsToBeReceivedNextTwelveMonths: 3,810",
-        "LessorOperatingLeasePaymentsToBeReceivedTwoYears: 3,668",
-        "LessorOperatingLeasePaymentsToBeReceivedThreeYears: 2,961",
-        "LessorOperatingLeasePaymentsToBeReceivedFourYears: 2,778",
-        "LessorOperatingLeasePaymentsToBeReceivedThereafter: 6,661",
-        "LessorOperatingLeasePaymentsToBeReceived: 23,655"
+        "OperatingLeaseRightOfUseAsset: 5473000000.0",
+        "OperatingLeaseRightOfUseAsset: 5600000000.0",
+        "DeferredRevenueCurrent: 192000000.0",
+        "DeferredRevenueCurrent: 141000000.0",
+        "OperatingLeaseLiabilityCurrent: 268000000.0",
+        "OperatingLeaseLiabilityCurrent: 264000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 21554000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 23451000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 4961000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5062000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -1635000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -133000000.0",
+        "LiabilitiesAndStockholdersEquity: 31518000000.0",
+        "LiabilitiesAndStockholdersEquity: 32736000000.0",
+        "Siterentalrevenues: 4049000000.0",
+        "Siterentalrevenues: 4268000000.0",
+        "Siterentalrevenues: 4313000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 215000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 192000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 421000000.0",
+        "Revenues: 4264000000.0",
+        "Revenues: 4460000000.0",
+        "Revenues: 4734000000.0",
+        "DirectCostsOfLeasedAndRentedPropertyOrEquipment: 992000000.0",
+        "DirectCostsOfLeasedAndRentedPropertyOrEquipment: 983000000.0",
+        "DirectCostsOfLeasedAndRentedPropertyOrEquipment: 961000000.0",
+        "ShareBasedCompensation: 73000000.0",
+        "ShareBasedCompensation: 84000000.0",
+        "ShareBasedCompensation: 102000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18116000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -10666000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7449000000.0",
+        "StockIssuedDuringPeriodSharesShareBasedCompensation: 1000000.0",
+        "StockIssuedDuringPeriodValueShareBasedCompensation: 184000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18270000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -11889000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6381000000.0",
+        "StockIssuedDuringPeriodValueShareBasedCompensation: 156000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18393000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -18525000000.0",
+        "StockIssuedDuringPeriodSharesShareBasedCompensation: 0.0",
+        "StockIssuedDuringPeriodValueShareBasedCompensation: 157000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18527000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -20161000000.0",
+        "RevenueRemainingPerformanceObligation: 430000000.0",
+        "RevenueRemainingPerformanceObligation: 437000000.0",
+        "ContractWithCustomerLiabilityRevenueRecognized: 121000000.0",
+        "RevenueRemainingPerformanceObligation: 623000000.0",
+        "ContractWithCustomerLiabilityRevenueRecognized: 185000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 515851,
+        "extracted_chars": 515851,
+        "char_cap": 1500000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ],
+        "sections_missing": []
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-K_20250314_rpt20241231_acc0001051470_25_000089.htm",
@@ -232,60 +321,77 @@
       "kind": "10-K",
       "file_date": "2025-03-14",
       "tier": "full",
-      "chars": 300000,
+      "chars": 549103,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 5,797",
-        "OperatingLeaseRightOfUseAsset: 6,187",
-        "DeferredRevenueCurrent: 476",
-        "DeferredRevenueCurrent: 605",
-        "OperatingLeaseLiabilityCurrent: 296",
-        "OperatingLeaseLiabilityCurrent: 332",
-        "LongTermDebtAndCapitalLeaseObligations: 23,471",
-        "LongTermDebtAndCapitalLeaseObligations: 22,086",
-        "OperatingLeaseLiabilityNoncurrent: 5,236",
-        "OperatingLeaseLiabilityNoncurrent: 5,561",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 133",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,381",
-        "LiabilitiesAndStockholdersEquity: 32,736",
-        "LiabilitiesAndStockholdersEquity: 38,527",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 210",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 449",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 697",
-        "Revenues: 6,568",
-        "Revenues: 6,981",
-        "Revenues: 6,986",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,011",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 9,753",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8,258",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,116",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 10,666",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,449",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,270",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 11,889",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,393",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,525",
-        "SiteRentalRevenueRemainingRentalObligation: 5",
-        "SiteRentalRevenueRemainingRentalObligation: 170",
-        "RevenueRemainingPerformanceObligation: 2.1",
-        "RevenueRemainingPerformanceObligation: 2.0",
-        "ContractWithCustomerLiabilityRevenueRecognized: 490",
-        "RevenueRemainingPerformanceObligation: 2.3",
-        "ContractWithCustomerLiabilityRevenueRecognized: 631",
-        "LessorOperatingLeasePaymentsToBeReceivedNextRollingTwelveMonths: 5,056",
-        "LessorOperatingLeasePaymentsToBeReceivedRollingYearTwo: 4,882",
-        "LessorOperatingLeasePaymentsToBeReceivedRollingYearThree: 4,733",
-        "LessorOperatingLeasePaymentsToBeReceivedRollingYearFour: 4,474",
-        "LessorOperatingLeasePaymentsToBeReceivedRollingYearFive: 3,661",
-        "LessorOperatingLeasePaymentsToBeReceivedAfterRollingYearFive: 13,126",
-        "LessorOperatingLeasePaymentsToBeReceived: 35,932",
-        "BelowMarketTenantLeasesAmortizationIncomeYear1: 34",
-        "BelowMarketTenantLeasesAmortizationIncomeYear2: 25",
-        "BelowMarketTenantLeasesAmortizationIncomeYear3: 20",
-        "BelowMarketTenantLeasesAmortizationIncomeYear4: 18",
-        "BelowMarketTenantLeasesAmortizationIncomeYear5: 16"
+        "OperatingLeaseRightOfUseAsset: 5797000000.0",
+        "OperatingLeaseRightOfUseAsset: 6187000000.0",
+        "DeferredRevenueCurrent: 476000000.0",
+        "DeferredRevenueCurrent: 605000000.0",
+        "OperatingLeaseLiabilityCurrent: 296000000.0",
+        "OperatingLeaseLiabilityCurrent: 332000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 23471000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 22086000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5236000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5561000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -133000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6381000000.0",
+        "LiabilitiesAndStockholdersEquity: 32736000000.0",
+        "LiabilitiesAndStockholdersEquity: 38527000000.0",
+        "Siterentalrevenues: 6358000000.0",
+        "Siterentalrevenues: 6532000000.0",
+        "Siterentalrevenues: 6289000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 210000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 449000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 697000000.0",
+        "Revenues: 6568000000.0",
+        "Revenues: 6981000000.0",
+        "Revenues: 6986000000.0",
+        "DirectCostsOfLeasedAndRentedPropertyOrEquipment: 1728000000.0",
+        "DirectCostsOfLeasedAndRentedPropertyOrEquipment: 1664000000.0",
+        "DirectCostsOfLeasedAndRentedPropertyOrEquipment: 1602000000.0",
+        "ShareBasedCompensation: 131000000.0",
+        "ShareBasedCompensation: 157000000.0",
+        "ShareBasedCompensation: 156000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18011000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -9753000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8258000000.0",
+        "StockIssuedDuringPeriodSharesShareBasedCompensation: 1000000.0",
+        "StockIssuedDuringPeriodValueShareBasedCompensation: 170000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18116000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -10666000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7449000000.0",
+        "StockIssuedDuringPeriodValueShareBasedCompensation: 184000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18270000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -11889000000.0",
+        "StockIssuedDuringPeriodValueShareBasedCompensation: 156000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18393000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -18525000000.0",
+        "SiteRentalRevenueRemainingRentalObligation: 5000000.0",
+        "SiteRentalRevenueRemainingRentalObligation: 170000000.0",
+        "RevenueRemainingPerformanceObligation: 2100000000.0",
+        "RevenueRemainingPerformanceObligation: 2000000000.0",
+        "ContractWithCustomerLiabilityRevenueRecognized: 490000000.0",
+        "RevenueRemainingPerformanceObligation: 2300000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 549103,
+        "extracted_chars": 549103,
+        "char_cap": 1500000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ],
+        "sections_missing": []
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-K_20240223_rpt20231231_acc0001051470_24_000062.htm",
@@ -295,60 +401,77 @@
       "kind": "10-K",
       "file_date": "2024-02-23",
       "tier": "full",
-      "chars": 300000,
+      "chars": 493240,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 6,187",
-        "OperatingLeaseRightOfUseAsset: 6,526",
-        "DeferredRevenueCurrent: 605",
-        "DeferredRevenueCurrent: 736",
-        "OperatingLeaseLiabilityCurrent: 332",
-        "OperatingLeaseLiabilityCurrent: 350",
-        "LongTermDebtAndCapitalLeaseObligations: 22,086",
-        "LongTermDebtAndCapitalLeaseObligations: 20,910",
-        "OperatingLeaseLiabilityNoncurrent: 5,561",
-        "OperatingLeaseLiabilityNoncurrent: 5,881",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,381",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,449",
-        "LiabilitiesAndStockholdersEquity: 38,527",
-        "LiabilitiesAndStockholdersEquity: 38,921",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 449",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 697",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 621",
-        "Revenues: 6,981",
-        "Revenues: 6,986",
-        "Revenues: 6,340",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 17,933",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8,472",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 9,461",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,011",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 9,753",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8,258",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,116",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 10,666",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,270",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 11,889",
-        "SiteRentalRevenueRemainingRentalObligation: 170",
-        "RevenueRemainingPerformanceObligation: 2.3",
-        "RevenueRemainingPerformanceObligation: 2.1",
-        "ContractWithCustomerLiabilityRevenueRecognized: 631",
-        "RevenueRemainingPerformanceObligation: 2.6",
-        "ContractWithCustomerLiabilityRevenueRecognized: 668",
-        "LessorOperatingLeasePaymentsToBeReceivedNextRollingTwelveMonths: 5,020",
-        "LessorOperatingLeasePaymentsToBeReceivedRollingYearTwo: 4,668",
-        "LessorOperatingLeasePaymentsToBeReceivedRollingYearThree: 4,523",
-        "LessorOperatingLeasePaymentsToBeReceivedRollingYearFour: 4,440",
-        "LessorOperatingLeasePaymentsToBeReceivedRollingYearFive: 4,225",
-        "LessorOperatingLeasePaymentsToBeReceivedAfterRollingYearFive: 15,778",
-        "LessorOperatingLeasePaymentsToBeReceived: 38,654",
-        "BelowMarketTenantLeasesAmortizationIncomeYear1: 41",
-        "BelowMarketTenantLeasesAmortizationIncomeYear2: 33",
-        "BelowMarketTenantLeasesAmortizationIncomeYear3: 25",
-        "BelowMarketTenantLeasesAmortizationIncomeYear4: 20",
-        "BelowMarketTenantLeasesAmortizationIncomeYear5: 18",
-        "DebtAndCapitalLeaseObligations: 40"
+        "OperatingLeaseRightOfUseAsset: 6187000000.0",
+        "OperatingLeaseRightOfUseAsset: 6526000000.0",
+        "DeferredRevenueCurrent: 605000000.0",
+        "DeferredRevenueCurrent: 736000000.0",
+        "OperatingLeaseLiabilityCurrent: 332000000.0",
+        "OperatingLeaseLiabilityCurrent: 350000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 22086000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 20910000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5561000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5881000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6381000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7449000000.0",
+        "LiabilitiesAndStockholdersEquity: 38527000000.0",
+        "LiabilitiesAndStockholdersEquity: 38921000000.0",
+        "Siterentalrevenues: 6532000000.0",
+        "Siterentalrevenues: 6289000000.0",
+        "Siterentalrevenues: 5719000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 449000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 697000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 621000000.0",
+        "Revenues: 6981000000.0",
+        "Revenues: 6986000000.0",
+        "Revenues: 6340000000.0",
+        "DirectCostsOfLeasedAndRentedPropertyOrEquipment: 1664000000.0",
+        "DirectCostsOfLeasedAndRentedPropertyOrEquipment: 1602000000.0",
+        "DirectCostsOfLeasedAndRentedPropertyOrEquipment: 1554000000.0",
+        "ShareBasedCompensation: 157000000.0",
+        "ShareBasedCompensation: 156000000.0",
+        "ShareBasedCompensation: 129000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 17933000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -8472000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 9461000000.0",
+        "StockIssuedDuringPeriodSharesShareBasedCompensation: 1000000.0",
+        "StockIssuedDuringPeriodValueShareBasedCompensation: 148000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18011000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -9753000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8258000000.0",
+        "StockIssuedDuringPeriodValueShareBasedCompensation: 170000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18116000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -10666000000.0",
+        "StockIssuedDuringPeriodValueShareBasedCompensation: 184000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18270000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -11889000000.0",
+        "SiteRentalRevenueRemainingRentalObligation: 170000000.0",
+        "RevenueRemainingPerformanceObligation: 2300000000.0",
+        "RevenueRemainingPerformanceObligation: 2100000000.0",
+        "ContractWithCustomerLiabilityRevenueRecognized: 631000000.0",
+        "RevenueRemainingPerformanceObligation: 2600000000.0",
+        "ContractWithCustomerLiabilityRevenueRecognized: 668000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 493240,
+        "extracted_chars": 493240,
+        "char_cap": 1500000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ],
+        "sections_missing": []
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-K_20230224_rpt20221231_acc0001051470_23_000041.htm",
@@ -358,30 +481,47 @@
       "kind": "10-K",
       "file_date": "2023-02-24",
       "tier": "partial",
-      "chars": 30000,
+      "chars": 30057,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 6,526",
-        "OperatingLeaseRightOfUseAsset: 6,682",
-        "DeferredRevenueCurrent: 736",
-        "DeferredRevenueCurrent: 776",
-        "OperatingLeaseLiabilityCurrent: 350",
-        "OperatingLeaseLiabilityCurrent: 349",
-        "LongTermDebtAndCapitalLeaseObligations: 20,910",
-        "LongTermDebtAndCapitalLeaseObligations: 20,557",
-        "OperatingLeaseLiabilityNoncurrent: 5,881",
-        "OperatingLeaseLiabilityNoncurrent: 6,031",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,449",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8,258",
-        "LiabilitiesAndStockholdersEquity: 38,921",
-        "LiabilitiesAndStockholdersEquity: 39,040",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 697",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 621",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 520",
-        "Revenues: 6,986",
-        "Revenues: 6,340",
-        "Revenues: 5,840"
+        "PortionofCompanySiteRentalCostsThatAreGroundLeaseExpenses: 0.5",
+        "OperatingLeaseRightOfUseAsset: 6526000000.0",
+        "OperatingLeaseRightOfUseAsset: 6682000000.0",
+        "DeferredRevenueCurrent: 736000000.0",
+        "DeferredRevenueCurrent: 776000000.0",
+        "OperatingLeaseLiabilityCurrent: 350000000.0",
+        "OperatingLeaseLiabilityCurrent: 349000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 20910000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 20557000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5881000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 6031000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7449000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8258000000.0",
+        "LiabilitiesAndStockholdersEquity: 38921000000.0",
+        "LiabilitiesAndStockholdersEquity: 39040000000.0",
+        "Siterentalrevenues: 6289000000.0",
+        "Siterentalrevenues: 5719000000.0",
+        "Siterentalrevenues: 5320000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 697000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 621000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 474248,
+        "extracted_chars": 30057,
+        "char_cap": 30000,
+        "truncated": true,
+        "coverage_pct": 6.3,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-K_20220222_rpt20211231_acc0001051470_22_000019.htm",
@@ -391,30 +531,47 @@
       "kind": "10-K",
       "file_date": "2022-02-22",
       "tier": "partial",
-      "chars": 30000,
+      "chars": 30057,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 6,682",
-        "OperatingLeaseRightOfUseAsset: 6,464",
-        "DeferredRevenueCurrent: 776",
-        "DeferredRevenueCurrent: 704",
-        "OperatingLeaseLiabilityCurrent: 349",
-        "OperatingLeaseLiabilityCurrent: 329",
-        "LongTermDebtAndCapitalLeaseObligations: 20,557",
-        "LongTermDebtAndCapitalLeaseObligations: 19,151",
-        "OperatingLeaseLiabilityNoncurrent: 6,031",
-        "OperatingLeaseLiabilityNoncurrent: 5,808",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8,258",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 9,461",
-        "LiabilitiesAndStockholdersEquity: 39,040",
-        "LiabilitiesAndStockholdersEquity: 38,768",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 621",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 520",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 670",
-        "Revenues: 6,340",
-        "Revenues: 5,840",
-        "Revenues: 5,763"
+        "PortionofCompanySiteRentalCostsThatAreGroundLeaseExpenses: 0.5",
+        "OperatingLeaseRightOfUseAsset: 6682000000.0",
+        "OperatingLeaseRightOfUseAsset: 6464000000.0",
+        "DeferredRevenueCurrent: 776000000.0",
+        "DeferredRevenueCurrent: 704000000.0",
+        "OperatingLeaseLiabilityCurrent: 349000000.0",
+        "OperatingLeaseLiabilityCurrent: 329000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 20557000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 19151000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 6031000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5808000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8258000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 9461000000.0",
+        "LiabilitiesAndStockholdersEquity: 39040000000.0",
+        "LiabilitiesAndStockholdersEquity: 38768000000.0",
+        "Siterentalrevenues: 5719000000.0",
+        "Siterentalrevenues: 5320000000.0",
+        "Siterentalrevenues: 5093000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 621000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 520000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 480401,
+        "extracted_chars": 30057,
+        "char_cap": 30000,
+        "truncated": true,
+        "coverage_pct": 6.2,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-Q_20260507_rpt20260331_acc0001051470_26_000059.htm",
@@ -424,60 +581,78 @@
       "kind": "10-Q",
       "file_date": "2026-05-07",
       "tier": "full",
-      "chars": 168002,
+      "chars": 186080,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 5,437",
-        "OperatingLeaseRightOfUseAsset: 5,473",
-        "DeferredRevenueCurrent: 194",
-        "DeferredRevenueCurrent: 192",
-        "OperatingLeaseLiabilityCurrent: 258",
-        "OperatingLeaseLiabilityCurrent: 268",
-        "LongTermDebtAndCapitalLeaseObligations: 21,534",
-        "LongTermDebtAndCapitalLeaseObligations: 21,554",
-        "OperatingLeaseLiabilityNoncurrent: 4,939",
-        "OperatingLeaseLiabilityNoncurrent: 4,961",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 1,920",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 1,635",
-        "LiabilitiesAndStockholdersEquity: 31,391",
-        "LiabilitiesAndStockholdersEquity: 31,518",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 49",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 50",
-        "Revenues: 1,010",
-        "Revenues: 1,061",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,527",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 5",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 20,161",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,557",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 20,476",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,393",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,525",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 133",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,423",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 19,675",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 1,253",
-        "DisposalGroupIncludingDiscontinuedOperationDeferredRevenueCurrent: 387",
-        "DisposalGroupIncludingDiscontinuedOperationDeferredRevenueCurrent: 355",
-        "DisposalGroupIncludingDiscontinuedOperationOperatingLeaseLiabilityNoncurrent: 155",
-        "DisposalGroupIncludingDiscontinuedOperationOperatingLeaseLiabilityNoncurrent: 168",
-        "DisposalGroupIncludingDiscontinuedOperationRevenue: 565",
-        "DisposalGroupIncludingDiscontinuedOperationRevenue: 532",
-        "RevenueRemainingPerformanceObligation: 437",
-        "ContractWithCustomerLiabilityRevenueRecognized: 32",
-        "RevenueRemainingPerformanceObligation: 430",
-        "ContractWithCustomerLiabilityRevenueRecognized: 37",
-        "LessorOperatingLeasePaymentsToBeReceivedRemainderOfFiscalYear: 2,888",
-        "LessorOperatingLeasePaymentsToBeReceivedNextTwelveMonths: 3,862",
-        "LessorOperatingLeasePaymentsToBeReceivedTwoYears: 3,719",
-        "LessorOperatingLeasePaymentsToBeReceivedThreeYears: 3,013",
-        "LessorOperatingLeasePaymentsToBeReceivedFourYears: 2,831",
-        "LessorOperatingLeasePaymentsToBeReceivedThereafter: 6,866",
-        "LessorOperatingLeasePaymentsToBeReceived: 23,179",
-        "LessorOperatingLeasePaymentsToBeReceivedDISH: 3.5",
-        "DebtAndCapitalLeaseObligations: 24",
-        "DebtAndCapitalLeaseObligations: 26"
+        "OperatingLeaseRightOfUseAsset: 5437000000.0",
+        "OperatingLeaseRightOfUseAsset: 5473000000.0",
+        "DeferredRevenueCurrent: 194000000.0",
+        "DeferredRevenueCurrent: 192000000.0",
+        "OperatingLeaseLiabilityCurrent: 258000000.0",
+        "OperatingLeaseLiabilityCurrent: 268000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 21534000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 21554000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 4939000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 4961000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -1920000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -1635000000.0",
+        "LiabilitiesAndStockholdersEquity: 31391000000.0",
+        "LiabilitiesAndStockholdersEquity: 31518000000.0",
+        "Siterentalrevenues: 961000000.0",
+        "Siterentalrevenues: 1011000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 49000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 50000000.0",
+        "Revenues: 1010000000.0",
+        "Revenues: 1061000000.0",
+        "DirectCostsOfLeasedAndRentedPropertyOrEquipment: 240000000.0",
+        "ShareBasedCompensation: 18000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18527000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -5000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -20161000000.0",
+        "ShareBasedCompensationArrangementByShareBasedPaymentAwardSharesIssuedInPeriod: 1000000.0",
+        "StockIssuedDuringPeriodValueShareBasedCompensation: 55000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18557000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -20476000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18393000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -18525000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -133000000.0",
+        "ShareBasedCompensationArrangementByShareBasedPaymentAwardSharesIssuedInPeriod: 0.0",
+        "StockIssuedDuringPeriodValueShareBasedCompensation: 51000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18423000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -19675000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -1253000000.0",
+        "DisposalGroupIncludingDiscontinuedOperationDeferredRevenueCurrent: 387000000.0",
+        "DisposalGroupIncludingDiscontinuedOperationDeferredRevenueCurrent: 355000000.0",
+        "DisposalGroupIncludingDiscontinuedOperationOperatingLeaseLiabilityNoncurrent: 155000000.0",
+        "DisposalGroupIncludingDiscontinuedOperationOperatingLeaseLiabilityNoncurrent: 168000000.0",
+        "DisposalGroupIncludingDiscontinuedOperationRevenue: 565000000.0",
+        "DisposalGroupIncludingDiscontinuedOperationRevenue: 532000000.0",
+        "RevenueRemainingPerformanceObligation: 437000000.0",
+        "ContractWithCustomerLiabilityRevenueRecognized: 32000000.0",
+        "RevenueRemainingPerformanceObligation: 430000000.0",
+        "ContractWithCustomerLiabilityRevenueRecognized: 37000000.0",
+        "LessorOperatingLeasePaymentsToBeReceivedRemainderOfFiscalYear: 2888000000.0",
+        "LessorOperatingLeasePaymentsToBeReceivedNextTwelveMonths: 3862000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 186080,
+        "extracted_chars": 186080,
+        "char_cap": 1500000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "debt_covenants",
+          "income_taxes"
+        ],
+        "sections_missing": [
+          "notes_to_financial_statements",
+          "derivatives_hedging"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-Q_20251106_rpt20250930_acc0001051470_25_000194.htm",
@@ -487,30 +662,47 @@
       "kind": "10-Q",
       "file_date": "2025-11-06",
       "tier": "partial",
-      "chars": 30000,
+      "chars": 30058,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 5,513",
-        "OperatingLeaseRightOfUseAsset: 5,600",
-        "DeferredRevenueCurrent: 147",
-        "DeferredRevenueCurrent: 141",
-        "OperatingLeaseLiabilityCurrent: 268",
-        "OperatingLeaseLiabilityCurrent: 264",
-        "LongTermDebtAndCapitalLeaseObligations: 21,550",
-        "LongTermDebtAndCapitalLeaseObligations: 23,451",
-        "OperatingLeaseLiabilityNoncurrent: 4,988",
-        "OperatingLeaseLiabilityNoncurrent: 5,062",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 1,493",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 133",
-        "LiabilitiesAndStockholdersEquity: 31,501",
-        "LiabilitiesAndStockholdersEquity: 32,736",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 60",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 54",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 162",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 143",
-        "Revenues: 1,072",
-        "Revenues: 1,120"
+        "OperatingLeaseRightOfUseAsset: 5513000000.0",
+        "OperatingLeaseRightOfUseAsset: 5600000000.0",
+        "DeferredRevenueCurrent: 147000000.0",
+        "DeferredRevenueCurrent: 141000000.0",
+        "OperatingLeaseLiabilityCurrent: 268000000.0",
+        "OperatingLeaseLiabilityCurrent: 264000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 21550000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 23451000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 4988000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5062000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -1493000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -133000000.0",
+        "LiabilitiesAndStockholdersEquity: 31501000000.0",
+        "LiabilitiesAndStockholdersEquity: 32736000000.0",
+        "Siterentalrevenues: 1012000000.0",
+        "Siterentalrevenues: 1066000000.0",
+        "Siterentalrevenues: 3031000000.0",
+        "Siterentalrevenues: 3198000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 60000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 54000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 203197,
+        "extracted_chars": 30058,
+        "char_cap": 30000,
+        "truncated": true,
+        "coverage_pct": 14.8,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-Q_20250806_rpt20250630_acc0001051470_25_000168.htm",
@@ -520,30 +712,47 @@
       "kind": "10-Q",
       "file_date": "2025-08-06",
       "tier": "partial",
-      "chars": 30000,
+      "chars": 30058,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 5,562",
-        "OperatingLeaseRightOfUseAsset: 5,600",
-        "DeferredRevenueCurrent: 139",
-        "DeferredRevenueCurrent: 141",
-        "OperatingLeaseLiabilityCurrent: 267",
-        "OperatingLeaseLiabilityCurrent: 264",
-        "LongTermDebtAndCapitalLeaseObligations: 22,039",
-        "LongTermDebtAndCapitalLeaseObligations: 23,451",
-        "OperatingLeaseLiabilityNoncurrent: 5,009",
-        "OperatingLeaseLiabilityNoncurrent: 5,062",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 1,382",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 133",
-        "LiabilitiesAndStockholdersEquity: 31,636",
-        "LiabilitiesAndStockholdersEquity: 32,736",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 52",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 43",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 102",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 89",
-        "Revenues: 1,060",
-        "Revenues: 1,107"
+        "OperatingLeaseRightOfUseAsset: 5562000000.0",
+        "OperatingLeaseRightOfUseAsset: 5600000000.0",
+        "DeferredRevenueCurrent: 139000000.0",
+        "DeferredRevenueCurrent: 141000000.0",
+        "OperatingLeaseLiabilityCurrent: 267000000.0",
+        "OperatingLeaseLiabilityCurrent: 264000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 22039000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 23451000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5009000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5062000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -1382000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -133000000.0",
+        "LiabilitiesAndStockholdersEquity: 31636000000.0",
+        "LiabilitiesAndStockholdersEquity: 32736000000.0",
+        "Siterentalrevenues: 1008000000.0",
+        "Siterentalrevenues: 1064000000.0",
+        "Siterentalrevenues: 2019000000.0",
+        "Siterentalrevenues: 2132000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 52000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 43000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 198927,
+        "extracted_chars": 30058,
+        "char_cap": 30000,
+        "truncated": true,
+        "coverage_pct": 15.1,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-Q_20250509_rpt20250331_acc0001051470_25_000141.htm",
@@ -553,60 +762,78 @@
       "kind": "10-Q",
       "file_date": "2025-05-09",
       "tier": "full",
-      "chars": 151381,
+      "chars": 168595,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 5,566",
-        "OperatingLeaseRightOfUseAsset: 5,600",
-        "DeferredRevenueCurrent: 145",
-        "DeferredRevenueCurrent: 141",
-        "OperatingLeaseLiabilityCurrent: 268",
-        "OperatingLeaseLiabilityCurrent: 264",
-        "LongTermDebtAndCapitalLeaseObligations: 22,874",
-        "LongTermDebtAndCapitalLeaseObligations: 23,451",
-        "OperatingLeaseLiabilityNoncurrent: 5,030",
-        "OperatingLeaseLiabilityNoncurrent: 5,062",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 1,253",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 133",
-        "LiabilitiesAndStockholdersEquity: 31,760",
-        "LiabilitiesAndStockholdersEquity: 32,736",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 50",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 46",
-        "Revenues: 1,061",
-        "Revenues: 1,114",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,393",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 5",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,525",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,423",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 19,675",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,270",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 11,889",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,381",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,310",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 12,261",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,048",
-        "DisposalGroupIncludingDiscontinuedOperationDeferredRevenueCurrent: 345",
-        "DisposalGroupIncludingDiscontinuedOperationDeferredRevenueCurrent: 336",
-        "DisposalGroupIncludingDiscontinuedOperationOperatingLeaseLiabilityNoncurrent: 166",
-        "DisposalGroupIncludingDiscontinuedOperationOperatingLeaseLiabilityNoncurrent: 173",
-        "DisposalGroupIncludingDiscontinuedOperationRevenue: 532",
-        "DisposalGroupIncludingDiscontinuedOperationRevenue: 526",
-        "RevenueRemainingPerformanceObligation: 430",
-        "RevenueRemainingPerformanceObligation: 423",
-        "ContractWithCustomerLiabilityRevenueRecognized: 37",
-        "RevenueRemainingPerformanceObligation: 623",
-        "ContractWithCustomerLiabilityRevenueRecognized: 55",
-        "LessorOperatingLeasePaymentsToBeReceivedRemainderOfFiscalYear: 2,928",
-        "LessorOperatingLeasePaymentsToBeReceivedNextTwelveMonths: 3,955",
-        "LessorOperatingLeasePaymentsToBeReceivedTwoYears: 4,033",
-        "LessorOperatingLeasePaymentsToBeReceivedThreeYears: 3,911",
-        "LessorOperatingLeasePaymentsToBeReceivedFourYears: 3,212",
-        "LessorOperatingLeasePaymentsToBeReceivedThereafter: 11,546",
-        "LessorOperatingLeasePaymentsToBeReceived: 29,585",
-        "DebtAndCapitalLeaseObligations: 31",
-        "DebtAndCapitalLeaseObligations: 32"
+        "OperatingLeaseRightOfUseAsset: 5566000000.0",
+        "OperatingLeaseRightOfUseAsset: 5600000000.0",
+        "DeferredRevenueCurrent: 145000000.0",
+        "DeferredRevenueCurrent: 141000000.0",
+        "OperatingLeaseLiabilityCurrent: 268000000.0",
+        "OperatingLeaseLiabilityCurrent: 264000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 22874000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 23451000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5030000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5062000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -1253000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -133000000.0",
+        "LiabilitiesAndStockholdersEquity: 31760000000.0",
+        "LiabilitiesAndStockholdersEquity: 32736000000.0",
+        "Siterentalrevenues: 1011000000.0",
+        "Siterentalrevenues: 1068000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 50000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 46000000.0",
+        "Revenues: 1061000000.0",
+        "Revenues: 1114000000.0",
+        "DirectCostsOfLeasedAndRentedPropertyOrEquipment: 240000000.0",
+        "DirectCostsOfLeasedAndRentedPropertyOrEquipment: 243000000.0",
+        "ShareBasedCompensation: 18000000.0",
+        "ShareBasedCompensation: 24000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18393000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -5000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -18525000000.0",
+        "ShareBasedCompensationArrangementByShareBasedPaymentAwardSharesIssuedInPeriod: 0.0",
+        "StockIssuedDuringPeriodValueShareBasedCompensation: 51000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18423000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -19675000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18270000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -4000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -11889000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6381000000.0",
+        "ShareBasedCompensationArrangementByShareBasedPaymentAwardSharesIssuedInPeriod: 1000000.0",
+        "StockIssuedDuringPeriodValueShareBasedCompensation: 67000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18310000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -12261000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6048000000.0",
+        "DisposalGroupIncludingDiscontinuedOperationDeferredRevenueCurrent: 345000000.0",
+        "DisposalGroupIncludingDiscontinuedOperationDeferredRevenueCurrent: 336000000.0",
+        "DisposalGroupIncludingDiscontinuedOperationOperatingLeaseLiabilityNoncurrent: 166000000.0",
+        "DisposalGroupIncludingDiscontinuedOperationOperatingLeaseLiabilityNoncurrent: 173000000.0",
+        "DisposalGroupIncludingDiscontinuedOperationRevenue: 532000000.0",
+        "DisposalGroupIncludingDiscontinuedOperationRevenue: 526000000.0",
+        "RevenueRemainingPerformanceObligation: 430000000.0",
+        "RevenueRemainingPerformanceObligation: 423000000.0",
+        "ContractWithCustomerLiabilityRevenueRecognized: 37000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 168595,
+        "extracted_chars": 168595,
+        "char_cap": 1500000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "debt_covenants",
+          "income_taxes"
+        ],
+        "sections_missing": [
+          "notes_to_financial_statements",
+          "derivatives_hedging"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-Q_20241030_rpt20240930_acc0001051470_24_000216.htm",
@@ -616,30 +843,37 @@
       "kind": "10-Q",
       "file_date": "2024-10-30",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8056,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 5,843",
-        "OperatingLeaseRightOfUseAsset: 6,187",
-        "DeferredRevenueCurrent: 483",
-        "DeferredRevenueCurrent: 605",
-        "OperatingLeaseLiabilityCurrent: 301",
-        "OperatingLeaseLiabilityCurrent: 332",
-        "LongTermDebtAndCapitalLeaseObligations: 23,452",
-        "LongTermDebtAndCapitalLeaseObligations: 22,086",
-        "OperatingLeaseLiabilityNoncurrent: 5,272",
-        "OperatingLeaseLiabilityNoncurrent: 5,561",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 5,296",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,381",
-        "LiabilitiesAndStockholdersEquity: 38,043",
-        "LiabilitiesAndStockholdersEquity: 38,527",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 59",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 90",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 158",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 378",
-        "Revenues: 1,652",
-        "Revenues: 1,667"
+        "OperatingLeaseRightOfUseAsset: 5843000000.0",
+        "OperatingLeaseRightOfUseAsset: 6187000000.0",
+        "DeferredRevenueCurrent: 483000000.0",
+        "DeferredRevenueCurrent: 605000000.0",
+        "OperatingLeaseLiabilityCurrent: 301000000.0",
+        "OperatingLeaseLiabilityCurrent: 332000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 23452000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 22086000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5272000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5561000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 194129,
+        "extracted_chars": 8056,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 4.1,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-Q_20240730_rpt20240630_acc0001051470_24_000186.htm",
@@ -649,30 +883,37 @@
       "kind": "10-Q",
       "file_date": "2024-07-30",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8056,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 5,930",
-        "OperatingLeaseRightOfUseAsset: 6,187",
-        "DeferredRevenueCurrent: 509",
-        "DeferredRevenueCurrent: 605",
-        "OperatingLeaseLiabilityCurrent: 308",
-        "OperatingLeaseLiabilityCurrent: 332",
-        "LongTermDebtAndCapitalLeaseObligations: 22,854",
-        "LongTermDebtAndCapitalLeaseObligations: 22,086",
-        "OperatingLeaseLiabilityNoncurrent: 5,354",
-        "OperatingLeaseLiabilityNoncurrent: 5,561",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 5,652",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,381",
-        "LiabilitiesAndStockholdersEquity: 38,246",
-        "LiabilitiesAndStockholdersEquity: 38,527",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 46",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 139",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 99",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 288",
-        "Revenues: 1,626",
-        "Revenues: 1,867"
+        "OperatingLeaseRightOfUseAsset: 5930000000.0",
+        "OperatingLeaseRightOfUseAsset: 6187000000.0",
+        "DeferredRevenueCurrent: 509000000.0",
+        "DeferredRevenueCurrent: 605000000.0",
+        "OperatingLeaseLiabilityCurrent: 308000000.0",
+        "OperatingLeaseLiabilityCurrent: 332000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 22854000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 22086000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5354000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5561000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 186012,
+        "extracted_chars": 8056,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 4.3,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-Q_20240501_rpt20240331_acc0001051470_24_000143.htm",
@@ -682,60 +923,78 @@
       "kind": "10-Q",
       "file_date": "2024-05-01",
       "tier": "full",
-      "chars": 135899,
+      "chars": 153226,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 5,990",
-        "OperatingLeaseRightOfUseAsset: 6,187",
-        "DeferredRevenueCurrent: 514",
-        "DeferredRevenueCurrent: 605",
-        "OperatingLeaseLiabilityCurrent: 313",
-        "OperatingLeaseLiabilityCurrent: 332",
-        "LongTermDebtAndCapitalLeaseObligations: 22,560",
-        "LongTermDebtAndCapitalLeaseObligations: 22,086",
-        "OperatingLeaseLiabilityNoncurrent: 5,397",
-        "OperatingLeaseLiabilityNoncurrent: 5,561",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,048",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,381",
-        "LiabilitiesAndStockholdersEquity: 38,231",
-        "LiabilitiesAndStockholdersEquity: 38,527",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 53",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 149",
-        "Revenues: 1,641",
-        "Revenues: 1,773",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,270",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 11,889",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,310",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 5",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 12,261",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,116",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 10,666",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,449",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,154",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 10,929",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,223",
-        "SiteRentalRevenueRemainingRentalObligation: 3",
-        "SiteRentalRevenueRemainingRentalObligation: 48",
-        "RevenueRemainingPerformanceObligation: 2.1",
-        "RevenueRemainingPerformanceObligation: 2.0",
-        "ContractWithCustomerLiabilityRevenueRecognized: 139",
-        "RevenueRemainingPerformanceObligation: 2.3",
-        "ContractWithCustomerLiabilityRevenueRecognized: 166",
-        "LessorOperatingLeasePaymentsToBeReceivedRemainderOfFiscalYear: 3,826",
-        "LessorOperatingLeasePaymentsToBeReceivedNextTwelveMonths: 4,804",
-        "LessorOperatingLeasePaymentsToBeReceivedTwoYears: 4,653",
-        "LessorOperatingLeasePaymentsToBeReceivedThreeYears: 4,545",
-        "LessorOperatingLeasePaymentsToBeReceivedFourYears: 4,330",
-        "LessorOperatingLeasePaymentsToBeReceivedThereafter: 15,966",
-        "LessorOperatingLeasePaymentsToBeReceived: 38,124",
-        "DebtAndCapitalLeaseObligations: 38",
-        "DebtAndCapitalLeaseObligations: 40",
-        "DebtAndCapitalLeaseObligations: 699",
-        "DebtAndCapitalLeaseObligations: 698",
-        "DebtAndCapitalLeaseObligations: 746"
+        "OperatingLeaseRightOfUseAsset: 5990000000.0",
+        "OperatingLeaseRightOfUseAsset: 6187000000.0",
+        "DeferredRevenueCurrent: 514000000.0",
+        "DeferredRevenueCurrent: 605000000.0",
+        "OperatingLeaseLiabilityCurrent: 313000000.0",
+        "OperatingLeaseLiabilityCurrent: 332000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 22560000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 22086000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5397000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5561000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6048000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6381000000.0",
+        "LiabilitiesAndStockholdersEquity: 38231000000.0",
+        "LiabilitiesAndStockholdersEquity: 38527000000.0",
+        "Siterentalrevenues: 1588000000.0",
+        "Siterentalrevenues: 1624000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 53000000.0",
+        "RevenueFromContractWithCustomerExcludingAssessedTax: 149000000.0",
+        "Revenues: 1641000000.0",
+        "Revenues: 1773000000.0",
+        "DirectCostsOfLeasedAndRentedPropertyOrEquipment: 430000000.0",
+        "DirectCostsOfLeasedAndRentedPropertyOrEquipment: 415000000.0",
+        "ShareBasedCompensation: 38000000.0",
+        "ShareBasedCompensation: 41000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18270000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -4000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -11889000000.0",
+        "ShareBasedCompensationArrangementByShareBasedPaymentAwardSharesIssuedInPeriod: 1000000.0",
+        "StockIssuedDuringPeriodValueShareBasedCompensation: 67000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18310000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -5000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -12261000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18116000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -10666000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7449000000.0",
+        "StockIssuedDuringPeriodValueShareBasedCompensation: 66000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18154000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -6000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: -10929000000.0",
+        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7223000000.0",
+        "SiteRentalRevenueRemainingRentalObligation: 3000000.0",
+        "SiteRentalRevenueRemainingRentalObligation: 48000000.0",
+        "RevenueRemainingPerformanceObligation: 2100000000.0",
+        "RevenueRemainingPerformanceObligation: 2000000000.0",
+        "ContractWithCustomerLiabilityRevenueRecognized: 139000000.0",
+        "RevenueRemainingPerformanceObligation: 2300000000.0",
+        "ContractWithCustomerLiabilityRevenueRecognized: 166000000.0",
+        "LessorOperatingLeasePaymentsToBeReceivedRemainderOfFiscalYear: 3826000000.0",
+        "LessorOperatingLeasePaymentsToBeReceivedNextTwelveMonths: 4804000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 153226,
+        "extracted_chars": 153226,
+        "char_cap": 1500000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "debt_covenants",
+          "income_taxes"
+        ],
+        "sections_missing": [
+          "notes_to_financial_statements",
+          "derivatives_hedging"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-Q_20231101_rpt20230930_acc0001051470_23_000162.htm",
@@ -745,30 +1004,37 @@
       "kind": "10-Q",
       "file_date": "2023-11-01",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8056,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 6,309",
-        "OperatingLeaseRightOfUseAsset: 6,526",
-        "DeferredRevenueCurrent: 650",
-        "DeferredRevenueCurrent: 736",
-        "OperatingLeaseLiabilityCurrent: 339",
-        "OperatingLeaseLiabilityCurrent: 350",
-        "LongTermDebtAndCapitalLeaseObligations: 21,903",
-        "LongTermDebtAndCapitalLeaseObligations: 20,910",
-        "OperatingLeaseLiabilityNoncurrent: 5,660",
-        "OperatingLeaseLiabilityNoncurrent: 5,881",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 6,669",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,449",
-        "LiabilitiesAndStockholdersEquity: 38,699",
-        "LiabilitiesAndStockholdersEquity: 38,921",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 90",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 178",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 378",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 511",
-        "Revenues: 1,667",
-        "Revenues: 1,746"
+        "OperatingLeaseRightOfUseAsset: 6309000000.0",
+        "OperatingLeaseRightOfUseAsset: 6526000000.0",
+        "DeferredRevenueCurrent: 650000000.0",
+        "DeferredRevenueCurrent: 736000000.0",
+        "OperatingLeaseLiabilityCurrent: 339000000.0",
+        "OperatingLeaseLiabilityCurrent: 350000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 21903000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 20910000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5660000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5881000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 179393,
+        "extracted_chars": 8056,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 4.5,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-Q_20230802_rpt20230630_acc0001051470_23_000128.htm",
@@ -778,30 +1044,37 @@
       "kind": "10-Q",
       "file_date": "2023-08-02",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8056,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 6,385",
-        "OperatingLeaseRightOfUseAsset: 6,526",
-        "DeferredRevenueCurrent: 793",
-        "DeferredRevenueCurrent: 736",
-        "OperatingLeaseLiabilityCurrent: 342",
-        "OperatingLeaseLiabilityCurrent: 350",
-        "LongTermDebtAndCapitalLeaseObligations: 21,599",
-        "LongTermDebtAndCapitalLeaseObligations: 20,910",
-        "OperatingLeaseLiabilityNoncurrent: 5,750",
-        "OperatingLeaseLiabilityNoncurrent: 5,881",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,046",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,449",
-        "LiabilitiesAndStockholdersEquity: 39,042",
-        "LiabilitiesAndStockholdersEquity: 38,921",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 139",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 167",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 288",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 333",
-        "Revenues: 1,867",
-        "Revenues: 1,734"
+        "OperatingLeaseRightOfUseAsset: 6385000000.0",
+        "OperatingLeaseRightOfUseAsset: 6526000000.0",
+        "DeferredRevenueCurrent: 793000000.0",
+        "DeferredRevenueCurrent: 736000000.0",
+        "OperatingLeaseLiabilityCurrent: 342000000.0",
+        "OperatingLeaseLiabilityCurrent: 350000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 21599000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 20910000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5750000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5881000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 172114,
+        "extracted_chars": 8056,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 4.6,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-Q_20230503_rpt20230331_acc0001051470_23_000106.htm",
@@ -811,30 +1084,37 @@
       "kind": "10-Q",
       "file_date": "2023-05-03",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8056,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 6,482",
-        "OperatingLeaseRightOfUseAsset: 6,526",
-        "DeferredRevenueCurrent: 721",
-        "DeferredRevenueCurrent: 736",
-        "OperatingLeaseLiabilityCurrent: 330",
-        "OperatingLeaseLiabilityCurrent: 350",
-        "LongTermDebtAndCapitalLeaseObligations: 21,513",
-        "LongTermDebtAndCapitalLeaseObligations: 20,910",
-        "OperatingLeaseLiabilityNoncurrent: 5,856",
-        "OperatingLeaseLiabilityNoncurrent: 5,881",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,223",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,449",
-        "LiabilitiesAndStockholdersEquity: 39,054",
-        "LiabilitiesAndStockholdersEquity: 38,921",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 149",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 166",
-        "Revenues: 1,773",
-        "Revenues: 1,742",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,116"
+        "OperatingLeaseRightOfUseAsset: 6482000000.0",
+        "OperatingLeaseRightOfUseAsset: 6526000000.0",
+        "DeferredRevenueCurrent: 721000000.0",
+        "DeferredRevenueCurrent: 736000000.0",
+        "OperatingLeaseLiabilityCurrent: 330000000.0",
+        "OperatingLeaseLiabilityCurrent: 350000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 21513000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 20910000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5856000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5881000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 144121,
+        "extracted_chars": 8056,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 5.6,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-Q_20221104_rpt20220930_acc0001051470_22_000173.htm",
@@ -844,30 +1124,37 @@
       "kind": "10-Q",
       "file_date": "2022-11-04",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8056,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 6,613",
-        "OperatingLeaseRightOfUseAsset: 6,682",
-        "DeferredRevenueCurrent: 686",
-        "DeferredRevenueCurrent: 776",
-        "OperatingLeaseLiabilityCurrent: 344",
-        "OperatingLeaseLiabilityCurrent: 349",
-        "LongTermDebtAndCapitalLeaseObligations: 20,664",
-        "LongTermDebtAndCapitalLeaseObligations: 20,557",
-        "OperatingLeaseLiabilityNoncurrent: 5,941",
-        "OperatingLeaseLiabilityNoncurrent: 6,031",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,679",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8,258",
-        "LiabilitiesAndStockholdersEquity: 38,861",
-        "LiabilitiesAndStockholdersEquity: 39,040",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 178",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 167",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 511",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 441",
-        "Revenues: 1,746",
-        "Revenues: 1,618"
+        "OperatingLeaseRightOfUseAsset: 6613000000.0",
+        "OperatingLeaseRightOfUseAsset: 6682000000.0",
+        "DeferredRevenueCurrent: 686000000.0",
+        "DeferredRevenueCurrent: 776000000.0",
+        "OperatingLeaseLiabilityCurrent: 344000000.0",
+        "OperatingLeaseLiabilityCurrent: 349000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 20664000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 20557000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5941000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 6031000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 180317,
+        "extracted_chars": 8056,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 4.4,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-Q_20220805_rpt20220630_acc0001051470_22_000153.htm",
@@ -877,30 +1164,37 @@
       "kind": "10-Q",
       "file_date": "2022-08-05",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8056,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 6,663",
-        "OperatingLeaseRightOfUseAsset: 6,682",
-        "DeferredRevenueCurrent: 701",
-        "DeferredRevenueCurrent: 776",
-        "OperatingLeaseLiabilityCurrent: 348",
-        "OperatingLeaseLiabilityCurrent: 349",
-        "LongTermDebtAndCapitalLeaseObligations: 21,212",
-        "LongTermDebtAndCapitalLeaseObligations: 20,557",
-        "OperatingLeaseLiabilityNoncurrent: 6,017",
-        "OperatingLeaseLiabilityNoncurrent: 6,031",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 7,861",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8,258",
-        "LiabilitiesAndStockholdersEquity: 39,013",
-        "LiabilitiesAndStockholdersEquity: 39,040",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 167",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 158",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 333",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 274",
-        "Revenues: 1,734",
-        "Revenues: 1,583"
+        "OperatingLeaseRightOfUseAsset: 6663000000.0",
+        "OperatingLeaseRightOfUseAsset: 6682000000.0",
+        "DeferredRevenueCurrent: 701000000.0",
+        "DeferredRevenueCurrent: 776000000.0",
+        "OperatingLeaseLiabilityCurrent: 348000000.0",
+        "OperatingLeaseLiabilityCurrent: 349000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 21212000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 20557000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 6017000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 6031000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 180422,
+        "extracted_chars": 8056,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 4.4,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-Q_20220429_rpt20220331_acc0001051470_22_000115.htm",
@@ -910,30 +1204,39 @@
       "kind": "10-Q",
       "file_date": "2022-04-29",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8056,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 6,739",
-        "OperatingLeaseRightOfUseAsset: 6,682",
-        "DeferredRevenueCurrent: 721",
-        "DeferredRevenueCurrent: 776",
-        "OperatingLeaseLiabilityCurrent: 355",
-        "OperatingLeaseLiabilityCurrent: 349",
-        "LongTermDebtAndCapitalLeaseObligations: 21,055",
-        "LongTermDebtAndCapitalLeaseObligations: 20,557",
-        "OperatingLeaseLiabilityNoncurrent: 6,078",
-        "OperatingLeaseLiabilityNoncurrent: 6,031",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8,036",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8,258",
-        "LiabilitiesAndStockholdersEquity: 39,051",
-        "LiabilitiesAndStockholdersEquity: 39,040",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 166",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 116",
-        "Revenues: 1,742",
-        "Revenues: 1,485",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 4",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 18,011"
+        "AmortizationOfPrepaidLeasePurchasePriceAdjustments: 4000000.0",
+        "AmortizationOfPrepaidLeasePurchasePriceAdjustments: 5000000.0",
+        "OperatingLeaseRightOfUseAsset: 6739000000.0",
+        "OperatingLeaseRightOfUseAsset: 6682000000.0",
+        "DeferredRevenueCurrent: 721000000.0",
+        "DeferredRevenueCurrent: 776000000.0",
+        "OperatingLeaseLiabilityCurrent: 355000000.0",
+        "OperatingLeaseLiabilityCurrent: 349000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 21055000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 20557000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 6078000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 6031000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 151394,
+        "extracted_chars": 8056,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 5.3,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/10-Q_20211105_rpt20210930_acc0001051470_21_000191.htm",
@@ -943,30 +1246,37 @@
       "kind": "10-Q",
       "file_date": "2021-11-05",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8056,
       "snippets": [
-        "OperatingLeaseRightOfUseAsset: 6,659",
-        "OperatingLeaseRightOfUseAsset: 6,464",
-        "DeferredRevenueCurrent: 822",
-        "DeferredRevenueCurrent: 704",
-        "OperatingLeaseLiabilityCurrent: 345",
-        "OperatingLeaseLiabilityCurrent: 329",
-        "LongTermDebtAndCapitalLeaseObligations: 20,293",
-        "LongTermDebtAndCapitalLeaseObligations: 19,151",
-        "OperatingLeaseLiabilityNoncurrent: 6,000",
-        "OperatingLeaseLiabilityNoncurrent: 5,808",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 8,516",
-        "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest: 9,461",
-        "LiabilitiesAndStockholdersEquity: 39,004",
-        "LiabilitiesAndStockholdersEquity: 38,768",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 167",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 147",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 441",
-        "RevenueFromContractWithCustomerExcludingAssessedTax: 379",
-        "Revenues: 1,618",
-        "Revenues: 1,486"
+        "OperatingLeaseRightOfUseAsset: 6659000000.0",
+        "OperatingLeaseRightOfUseAsset: 6464000000.0",
+        "DeferredRevenueCurrent: 822000000.0",
+        "DeferredRevenueCurrent: 704000000.0",
+        "OperatingLeaseLiabilityCurrent: 345000000.0",
+        "OperatingLeaseLiabilityCurrent: 329000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 20293000000.0",
+        "LongTermDebtAndCapitalLeaseObligations: 19151000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 6000000000.0",
+        "OperatingLeaseLiabilityNoncurrent: 5808000000.0"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 196732,
+        "extracted_chars": 8056,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 4.1,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/DEF 14A_20260406_rpt20260520_acc0001051470_26_000039.htm",
@@ -976,7 +1286,7 @@
       "kind": "proxy",
       "file_date": "2026-04-06",
       "tier": "full",
-      "chars": 285297,
+      "chars": 290735,
       "snippets": [
         "Chair of the Board of Directors",
         "&#8226; the election of nine (9) director nominees for a one-year term;",
@@ -1029,7 +1339,25 @@
         "Age: 52 Director Since: 2025",
         "&#8226; Director, Institute of Management Accountants - National and European Board (2007 - 2009; 2016 - 2018)"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 290735,
+        "extracted_chars": 290735,
+        "char_cap": 1500000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [
+          "controls_and_procedures",
+          "derivatives_hedging",
+          "income_taxes"
+        ],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "notes_to_financial_statements",
+          "debt_covenants"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/DEF 14A_20250407_rpt20250521_acc0001051470_25_000115.htm",
@@ -1039,9 +1367,26 @@
       "kind": "proxy",
       "file_date": "2025-04-07",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8056,
       "snippets": [],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 357764,
+        "extracted_chars": 8056,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 2.2,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/DEF 14A_20230403_rpt_acc0001051470_23_000082.htm",
@@ -1051,9 +1396,26 @@
       "kind": "proxy",
       "file_date": "2023-04-03",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8056,
       "snippets": [],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 214438,
+        "extracted_chars": 8056,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 3.7,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/DEF 14A_20220404_rpt20220519_acc0001051470_22_000103.htm",
@@ -1063,7 +1425,7 @@
       "kind": "proxy",
       "file_date": "2022-04-04",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8056,
       "snippets": [
         "&#8226; the election of 10 director nominees for a one-year term&#59;",
         "&#8226; a non-binding, advisory vote to approve the compensation of our named executive officers&#59; and",
@@ -1076,7 +1438,24 @@
         "Summary Compensation Table",
         "All Other Compensation Table"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 327770,
+        "extracted_chars": 8056,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 2.4,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20260722_rpt20260722_acc0001051470_26_000069.htm",
@@ -1086,14 +1465,31 @@
       "kind": "8-K",
       "file_date": "2026-07-22",
       "tier": "scan",
-      "chars": 3868,
+      "chars": 3893,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "On July 22, 2026, Crown Castle Inc. (\"Company\") issued a press release disclosing its financial results for the second quarter ended June 30, 2026. A copy of the press release is furnished herewith as Exhibit 99.1.",
         "99.1 Press Release dated July 22, 2026",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 3893,
+        "extracted_chars": 3893,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20260520_rpt20260520_acc0001051470_26_000065.htm",
@@ -1103,14 +1499,31 @@
       "kind": "8-K",
       "file_date": "2026-05-20",
       "tier": "scan",
-      "chars": 4366,
+      "chars": 4391,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "1) Election of Directors:",
         "3) The non-binding, advisory vote to approve the compensation of the Company's named executive officers:",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 4391,
+        "extracted_chars": 4391,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20260520_rpt20260520_acc0001051470_26_000064.htm",
@@ -1120,13 +1533,30 @@
       "kind": "8-K",
       "file_date": "2026-05-20",
       "tier": "scan",
-      "chars": 3616,
+      "chars": 3641,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "99.1 Press Release dated May 20, 2026",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 3641,
+        "extracted_chars": 3641,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20260501_rpt20260501_acc0001051470_26_000055.htm",
@@ -1136,11 +1566,29 @@
       "kind": "8-K",
       "file_date": "2026-05-01",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8054,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 8383,
+        "extracted_chars": 8054,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 95.4,
+        "sections_present": [
+          "debt_covenants",
+          "derivatives_hedging"
+        ],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20260501_rpt20260501_acc0001051470_26_000052.htm",
@@ -1150,7 +1598,7 @@
       "kind": "8-K",
       "file_date": "2026-05-01",
       "tier": "scan",
-      "chars": 7788,
+      "chars": 7813,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "On May 1, 2026, the Company issued a press release updating the Company's outlook for full year 2026. A copy of the press release is furnished herewith as Exhibit 99.1 and is incorporated by reference herein.",
@@ -1159,7 +1607,24 @@
         "99.1 Press Release dated May 1, 2026",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 7813,
+        "extracted_chars": 7813,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20260422_rpt20260422_acc0001051470_26_000046.htm",
@@ -1169,14 +1634,31 @@
       "kind": "8-K",
       "file_date": "2026-04-22",
       "tier": "scan",
-      "chars": 3874,
+      "chars": 3899,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "On April 22, 2026, Crown Castle Inc. (\"Company\") issued a press release disclosing its financial results for the first quarter ended March 31, 2026. A copy of the press release is furnished herewith as Exhibit 99.1.",
         "99.1 Press Release dated April 22 , 2026",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 3899,
+        "extracted_chars": 3899,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20260225_rpt20260225_acc0001051470_26_000019.htm",
@@ -1186,14 +1668,31 @@
       "kind": "8-K",
       "file_date": "2026-02-25",
       "tier": "scan",
-      "chars": 5359,
+      "chars": 5384,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "ITEM 5.02--DEPARTURE OF DIRECTORS OR CERTAIN OFFICERS; ELECTION OF DIRECTORS; APPOINTMENT OF CERTAIN OFFICERS; COMPENSATORY ARRANGEMENTS OF CERTAIN OFFICERS",
         "99.1 Press Release dated February 25, 2026",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 5384,
+        "extracted_chars": 5384,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20260204_rpt20260204_acc0001051470_26_000008.htm",
@@ -1203,12 +1702,29 @@
       "kind": "8-K",
       "file_date": "2026-02-04",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8055,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "99.1 Press Release dated February 4, 2026"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 8271,
+        "extracted_chars": 8055,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 96.7,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20260112_rpt20260112_acc0001051470_26_000003.htm",
@@ -1218,13 +1734,30 @@
       "kind": "8-K",
       "file_date": "2026-01-12",
       "tier": "scan",
-      "chars": 5252,
+      "chars": 5277,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "99.1 Press Release dated January 12, 2026",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 5277,
+        "extracted_chars": 5277,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20251105_rpt20251105_acc0001051470_25_000190.htm",
@@ -1234,13 +1767,30 @@
       "kind": "8-K",
       "file_date": "2025-11-05",
       "tier": "scan",
-      "chars": 3675,
+      "chars": 3700,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "99.1 Press Release date November 5, 2025",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 3700,
+        "extracted_chars": 3700,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20251022_rpt20251022_acc0001051470_25_000185.htm",
@@ -1250,13 +1800,30 @@
       "kind": "8-K",
       "file_date": "2025-10-22",
       "tier": "scan",
-      "chars": 3922,
+      "chars": 3947,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "99.1 Press Release dated October 22, 2025",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 3947,
+        "extracted_chars": 3947,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20250915_rpt20250915_acc0001051470_25_000176.htm",
@@ -1266,13 +1833,30 @@
       "kind": "8-K",
       "file_date": "2025-09-15",
       "tier": "scan",
-      "chars": 3733,
+      "chars": 3758,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "ITEM 5.02--DEPARTURE OF DIRECTORS OR CERTAIN OFFICERS; ELECTION OF DIRECTORS; APPOINTMENT OF CERTAIN OFFICERS; COMPENSATORY ARRANGEMENTS OF CERTAIN OFFICERS",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 3758,
+        "extracted_chars": 3758,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20250806_rpt20250806_acc0001051470_25_000169.htm",
@@ -1282,13 +1866,30 @@
       "kind": "8-K",
       "file_date": "2025-08-06",
       "tier": "scan",
-      "chars": 3669,
+      "chars": 3694,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "99.1 Press Release date August 6, 2025",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 3694,
+        "extracted_chars": 3694,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20250804_rpt20250730_acc0000950142_25_002087.htm",
@@ -1298,7 +1899,7 @@
       "kind": "8-K",
       "file_date": "2025-08-04",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8056,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "ITEM 5.02-DEPARTURE OF DIRECTORS OR CERTAIN OFFICERS;",
@@ -1313,7 +1914,24 @@
         "of which will be in the form of performance RSUs, vesting, to the extent earned, on February 19, 2028. For the 2026 compensation cycle,",
         "Agreement are substantially similar to those described in \"IV. Executive Compensation-Potential Payments Upon Termination of"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 13776,
+        "extracted_chars": 8056,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 58.1,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20250730_rpt20250730_acc0001051470_25_000162.htm",
@@ -1323,13 +1941,30 @@
       "kind": "8-K",
       "file_date": "2025-07-30",
       "tier": "scan",
-      "chars": 3502,
+      "chars": 3527,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "99.1 Press Release dated July 30, 2025",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 3527,
+        "extracted_chars": 3527,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20250723_rpt20250723_acc0001051470_25_000159.htm",
@@ -1339,14 +1974,31 @@
       "kind": "8-K",
       "file_date": "2025-07-23",
       "tier": "scan",
-      "chars": 3898,
+      "chars": 3923,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "On July 23, 2025, Crown Castle Inc. (\"Company\") issued a press release disclosing its financial results for the second quarter ended June 30, 2025. A copy of the press release is furnished herewith as Exhibit 99.1.",
         "99.1 Press Release dated Ju ly 23 , 2025",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 3923,
+        "extracted_chars": 3923,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20250521_rpt20250521_acc0001051470_25_000147.htm",
@@ -1356,14 +2008,31 @@
       "kind": "8-K",
       "file_date": "2025-05-21",
       "tier": "scan",
-      "chars": 6234,
+      "chars": 6259,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "1) Election of Directors:",
         "3) The non-binding, advisory vote to approve the compensation of the Company's named executive officers:",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 6259,
+        "extracted_chars": 6259,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20250521_rpt20250521_acc0001051470_25_000145.htm",
@@ -1373,13 +2042,30 @@
       "kind": "8-K",
       "file_date": "2025-05-21",
       "tier": "scan",
-      "chars": 3638,
+      "chars": 3663,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "99.1 Press Release dated May 21, 2025",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 3663,
+        "extracted_chars": 3663,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20250430_rpt20250430_acc0001051470_25_000124.htm",
@@ -1389,14 +2075,31 @@
       "kind": "8-K",
       "file_date": "2025-04-30",
       "tier": "scan",
-      "chars": 3907,
+      "chars": 3932,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "On April 30, 2025, Crown Castle Inc. (\"Company\") issued a press release disclosing its financial results for the first quarter ended March 31, 2025. A copy of the press release is furnished herewith as Exhibit 99.1.",
         "99.1 Press Release dated Apr il 30 , 2025",
         "Title: Executive Vice President and General Counsel"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 3932,
+        "extracted_chars": 3932,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20250411_rpt20250410_acc0001051470_25_000119.htm",
@@ -1406,14 +2109,31 @@
       "kind": "8-K",
       "file_date": "2025-04-11",
       "tier": "scan",
-      "chars": 2800,
+      "chars": 2825,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "ITEM 5.02--DEPARTURE OF DIRECTORS OR CERTAIN OFFICERS; ELECTION OF DIRECTORS; APPOINTMENT OF CERTAIN OFFICERS; COMPENSATORY ARRANGEMENTS OF CERTAIN OFFICERS",
         "(b) On April 10, 2025, Steven J. Moskowitz, former President and Chief Executive Officer of Crown Castle Inc. (\"Company\"), effectuated his resignation from the Board of Directors of the Company, effective immediately.",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 2825,
+        "extracted_chars": 2825,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20250402_rpt20250402_acc0001051470_25_000111.htm",
@@ -1423,14 +2143,31 @@
       "kind": "8-K",
       "file_date": "2025-04-02",
       "tier": "scan",
-      "chars": 2734,
+      "chars": 2759,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "ITEM 5.02--DEPARTURE OF DIRECTORS OR CERTAIN OFFICERS; ELECTION OF DIRECTORS; APPOINTMENT OF CERTAIN OFFICERS; COMPENSATORY ARRANGEMENTS OF CERTAIN OFFICERS",
         "(b) Edmond Chan will, effective April 18, 2025, cease serving as Executive Vice President and Chief Information Officer of Crown Castle Inc. (\"Company\").",
         "Title: Executive Vice President"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 2759,
+        "extracted_chars": 2759,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20250324_rpt20250323_acc0000950142_25_000828.htm",
@@ -1440,7 +2177,7 @@
       "kind": "8-K",
       "file_date": "2025-03-24",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8055,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "ITEM 5.02-DEPARTURE OF DIRECTORS OR CERTAIN OFFICERS;",
@@ -1454,7 +2191,24 @@
         "plan that applied in his role as EVP and CFO. In addition, the Compensation and Human Capital Committee of the Board recommended, and",
         "the Board approved, the following additional compensation package for Mr. Schlanger, effective as of March 23, 2025:"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 9828,
+        "extracted_chars": 8055,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 81.4,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20250317_rpt20250313_acc0000950142_25_000762.htm",
@@ -1464,12 +2218,30 @@
       "kind": "8-K",
       "file_date": "2025-03-17",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8056,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "CCS&E LLC, a Delaware limited liability company, Crown Castle Investment II Corp., a Delaware corporation, and, solely for the purposes"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 11347,
+        "extracted_chars": 8056,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 70.5,
+        "sections_present": [
+          "debt_covenants"
+        ],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20250317_rpt20250312_acc0001051470_25_000093.htm",
@@ -1479,7 +2251,7 @@
       "kind": "8-K",
       "file_date": "2025-03-17",
       "tier": "scan",
-      "chars": 8000,
+      "chars": 8055,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "ITEM 5.02--DEPARTURE OF DIRECTORS OR CERTAIN OFFICERS; ELECTION OF DIRECTORS; APPOINTMENT OF CERTAIN OFFICERS; COMPENSATORY ARRANGEMENTS OF CERTAIN OFFICERS",
@@ -1488,7 +2260,24 @@
         "On March 17, 2025, the Company issued a press release announcing the appointment of Mr. Patel as the Company's EVP and CFO. The March 17, 2025 press release is furnished herewith as Exhibit 99.1.",
         "99.1 Press Release dated March 17, 2025"
       ],
-      "error": null
+      "error": null,
+      "coverage": {
+        "source_chars": 8343,
+        "extracted_chars": 8055,
+        "char_cap": 8000,
+        "truncated": true,
+        "coverage_pct": 95.9,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
     },
     {
       "path": "investor-documents/sec-edgar/8-K_20250317_rpt20250311_acc0001051470_25_000095.htm",
@@ -1498,7 +2287,7 @@
       "kind": "8-K",
       "file_date": "2025-03-17",
       "tier": "scan",
-      "chars": 4965,
+      "chars": 4990,
       "snippets": [
         "(Address of principal executive offices) (Zip Code)",
         "ITEM 5.02--DEPARTURE OF DIRECTORS OR CERTAIN OFFICERS; ELECTION OF DIRECTORS; APPOINTMENT OF CERTAIN OFFICERS; COMPENSATORY ARRANGEMENTS OF CERTAIN OFFICERS",
@@ -1506,6 +2295,47 @@
         "99.1 Press Release dated March 17, 2025",
         "Title: Executive Vice President"
       ],
+      "error": null,
+      "coverage": {
+        "source_chars": 4990,
+        "extracted_chars": 4990,
+        "char_cap": 8000,
+        "truncated": false,
+        "coverage_pct": 100.0,
+        "sections_present": [],
+        "sections_missing": [
+          "mdna",
+          "liquidity_and_capital_resources",
+          "controls_and_procedures",
+          "notes_to_financial_statements",
+          "debt_covenants",
+          "derivatives_hedging",
+          "income_taxes"
+        ]
+      }
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20260406_acc0001051470_26_000040.htm",
+      "filename": "DEFA14A_20260406_acc0001051470_26_000040.htm",
+      "bytes": 12362,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2026-04-06",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20250407_acc0001051470_25_000117.htm",
+      "filename": "DEFA14A_20250407_acc0001051470_25_000117.htm",
+      "bytes": 12469,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2025-04-07",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
       "error": null
     },
     {
@@ -1527,6 +2357,18 @@
       "score": 10,
       "kind": "other",
       "file_date": "2024-11-14",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240520_acc0000950142_24_001381.htm",
+      "filename": "DEFA14A_20240520_acc0000950142_24_001381.htm",
+      "bytes": 27551,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-05-20",
       "tier": "inventory",
       "chars": 0,
       "snippets": [],
@@ -1581,6 +2423,30 @@
       "error": null
     },
     {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240513_acc0000950142_24_001337.htm",
+      "filename": "DEFA14A_20240513_acc0000950142_24_001337.htm",
+      "bytes": 25005,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-05-13",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240513_acc0000950142_24_001336.htm",
+      "filename": "DEFA14A_20240513_acc0000950142_24_001336.htm",
+      "bytes": 23382,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-05-13",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
       "path": "third-party-analyses/activist_reports/long/DFAN14A_20240509_acc0001104659_24_059313.htm",
       "filename": "DFAN14A_20240509_acc0001104659_24_059313.htm",
       "bytes": 17287,
@@ -1617,6 +2483,18 @@
       "error": null
     },
     {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240507_acc0000950142_24_001284.htm",
+      "filename": "DEFA14A_20240507_acc0000950142_24_001284.htm",
+      "bytes": 58048,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-05-07",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
       "path": "third-party-analyses/activist_reports/long/DFAN14A_20240506_acc0001104659_24_057500.htm",
       "filename": "DFAN14A_20240506_acc0001104659_24_057500.htm",
       "bytes": 18784,
@@ -1641,12 +2519,60 @@
       "error": null
     },
     {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240503_acc0000950142_24_001260.htm",
+      "filename": "DEFA14A_20240503_acc0000950142_24_001260.htm",
+      "bytes": 155833,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-05-03",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240503_acc0000950142_24_001259.htm",
+      "filename": "DEFA14A_20240503_acc0000950142_24_001259.htm",
+      "bytes": 40371,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-05-03",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
       "path": "third-party-analyses/activist_reports/long/DFAN14A_20240501_acc0001104659_24_055833.htm",
       "filename": "DFAN14A_20240501_acc0001104659_24_055833.htm",
       "bytes": 26627,
       "score": 10,
       "kind": "other",
       "file_date": "2024-05-01",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240425_acc0000950142_24_001202.htm",
+      "filename": "DEFA14A_20240425_acc0000950142_24_001202.htm",
+      "bytes": 62161,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-04-25",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240424_acc0000950142_24_001179.htm",
+      "filename": "DEFA14A_20240424_acc0000950142_24_001179.htm",
+      "bytes": 76335,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-04-24",
       "tier": "inventory",
       "chars": 0,
       "snippets": [],
@@ -1701,12 +2627,96 @@
       "error": null
     },
     {
+      "path": "third-party-analyses/activist_reports/long/DEFN14A_20240422_acc0001104659_24_049934.htm",
+      "filename": "DEFN14A_20240422_acc0001104659_24_049934.htm",
+      "bytes": 701439,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-04-22",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240422_acc0001051470_24_000139.htm",
+      "filename": "DEFA14A_20240422_acc0001051470_24_000139.htm",
+      "bytes": 68995,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-04-22",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240419_acc0001051470_24_000137.htm",
+      "filename": "DEFA14A_20240419_acc0001051470_24_000137.htm",
+      "bytes": 51068,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-04-19",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240419_acc0000950142_24_001160.htm",
+      "filename": "DEFA14A_20240419_acc0000950142_24_001160.htm",
+      "bytes": 20069,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-04-19",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240419_acc0000950142_24_001154.htm",
+      "filename": "DEFA14A_20240419_acc0000950142_24_001154.htm",
+      "bytes": 18862,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-04-19",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
       "path": "third-party-analyses/activist_reports/long/DFAN14A_20240416_acc0001104659_24_047761.htm",
       "filename": "DFAN14A_20240416_acc0001104659_24_047761.htm",
       "bytes": 35166,
       "score": 10,
       "kind": "other",
       "file_date": "2024-04-16",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240415_acc0000950142_24_001049.htm",
+      "filename": "DEFA14A_20240415_acc0000950142_24_001049.htm",
+      "bytes": 26755,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-04-15",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240415_acc0000950142_24_001047.htm",
+      "filename": "DEFA14A_20240415_acc0000950142_24_001047.htm",
+      "bytes": 13937,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-04-15",
       "tier": "inventory",
       "chars": 0,
       "snippets": [],
@@ -1731,6 +2741,78 @@
       "score": 10,
       "kind": "other",
       "file_date": "2024-04-11",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240411_acc0001051470_24_000122.htm",
+      "filename": "DEFA14A_20240411_acc0001051470_24_000122.htm",
+      "bytes": 12512,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-04-11",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240411_acc0000950142_24_001023.htm",
+      "filename": "DEFA14A_20240411_acc0000950142_24_001023.htm",
+      "bytes": 14017,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-04-11",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240411_acc0000950142_24_001022.htm",
+      "filename": "DEFA14A_20240411_acc0000950142_24_001022.htm",
+      "bytes": 14622,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-04-11",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240411_acc0000950142_24_001021.htm",
+      "filename": "DEFA14A_20240411_acc0000950142_24_001021.htm",
+      "bytes": 31993,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-04-11",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240411_acc0000950142_24_001013.htm",
+      "filename": "DEFA14A_20240411_acc0000950142_24_001013.htm",
+      "bytes": 59721,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-04-11",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240410_acc0001051470_24_000116.htm",
+      "filename": "DEFA14A_20240410_acc0001051470_24_000116.htm",
+      "bytes": 46440,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-04-10",
       "tier": "inventory",
       "chars": 0,
       "snippets": [],
@@ -1764,6 +2846,18 @@
       "path": "third-party-analyses/activist_reports/long/PREC14A_20240325_acc0001051470_24_000103.htm",
       "filename": "PREC14A_20240325_acc0001051470_24_000103.htm",
       "bytes": 1815883,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-03-25",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240325_acc0000950142_24_000763.htm",
+      "filename": "DEFA14A_20240325_acc0000950142_24_000763.htm",
+      "bytes": 50693,
       "score": 10,
       "kind": "other",
       "file_date": "2024-03-25",
@@ -1821,6 +2915,18 @@
       "error": null
     },
     {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240305_acc0000950142_24_000635.htm",
+      "filename": "DEFA14A_20240305_acc0000950142_24_000635.htm",
+      "bytes": 23858,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-03-05",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
       "path": "third-party-analyses/activist_reports/long/DFAN14A_20240304_acc0001104659_24_030486.htm",
       "filename": "DFAN14A_20240304_acc0001104659_24_030486.htm",
       "bytes": 24749,
@@ -1833,9 +2939,33 @@
       "error": null
     },
     {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240304_acc0000950142_24_000619.htm",
+      "filename": "DEFA14A_20240304_acc0000950142_24_000619.htm",
+      "bytes": 27708,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-03-04",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
       "path": "third-party-analyses/activist_reports/long/DFAN14A_20240228_acc0001104659_24_028697.htm",
       "filename": "DFAN14A_20240228_acc0001104659_24_028697.htm",
       "bytes": 31532,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-02-28",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240228_acc0000950142_24_000579.htm",
+      "filename": "DEFA14A_20240228_acc0000950142_24_000579.htm",
+      "bytes": 12939,
       "score": 10,
       "kind": "other",
       "file_date": "2024-02-28",
@@ -1893,12 +3023,60 @@
       "error": null
     },
     {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240220_acc0000950142_24_000486.htm",
+      "filename": "DEFA14A_20240220_acc0000950142_24_000486.htm",
+      "bytes": 10614,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-02-20",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240220_acc0000950142_24_000485.htm",
+      "filename": "DEFA14A_20240220_acc0000950142_24_000485.htm",
+      "bytes": 35405,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-02-20",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20240214_acc0000950142_24_000407.htm",
+      "filename": "DEFA14A_20240214_acc0000950142_24_000407.htm",
+      "bytes": 17097,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2024-02-14",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
       "path": "third-party-analyses/activist_reports/long/SC-13G/A_20240213_acc0001104659_24_020042.htm",
       "filename": "A_20240213_acc0001104659_24_020042.htm",
       "bytes": 11448,
       "score": 10,
       "kind": "other",
       "file_date": "2024-02-13",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20230403_acc0001051470_23_000084.htm",
+      "filename": "DEFA14A_20230403_acc0001051470_23_000084.htm",
+      "bytes": 22614,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2023-04-03",
       "tier": "inventory",
       "chars": 0,
       "snippets": [],
@@ -1929,6 +3107,18 @@
       "error": null
     },
     {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20220404_acc0001051470_22_000105.htm",
+      "filename": "DEFA14A_20220404_acc0001051470_22_000105.htm",
+      "bytes": 22630,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2022-04-04",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
       "path": "investor-documents/sec-edgar/PRE 14A_20220325_rpt20220519_acc0001051470_22_000097.htm",
       "filename": "PRE 14A_20220325_rpt20220519_acc0001051470_22_000097.htm",
       "bytes": 1384851,
@@ -1947,6 +3137,18 @@
       "score": 10,
       "kind": "other",
       "file_date": "2022-02-09",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20210405_acc0001051470_21_000117.htm",
+      "filename": "DEFA14A_20210405_acc0001051470_21_000117.htm",
+      "bytes": 22699,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2021-04-05",
       "tier": "inventory",
       "chars": 0,
       "snippets": [],
@@ -1989,12 +3191,48 @@
       "error": null
     },
     {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20200416_acc0001051470_20_000092.htm",
+      "filename": "DEFA14A_20200416_acc0001051470_20_000092.htm",
+      "bytes": 40356,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2020-04-16",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20200330_acc0001051470_20_000084.htm",
+      "filename": "DEFA14A_20200330_acc0001051470_20_000084.htm",
+      "bytes": 67530,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2020-03-30",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
       "path": "third-party-analyses/activist_reports/long/SC-13G/A_20200211_acc0001104659_20_016649.htm",
       "filename": "A_20200211_acc0001104659_20_016649.htm",
       "bytes": 12178,
       "score": 10,
       "kind": "other",
       "file_date": "2020-02-11",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20190401_acc0001051470_19_000100.htm",
+      "filename": "DEFA14A_20190401_acc0001051470_19_000100.htm",
+      "bytes": 67372,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2019-04-01",
       "tier": "inventory",
       "chars": 0,
       "snippets": [],
@@ -2019,6 +3257,18 @@
       "score": 10,
       "kind": "other",
       "file_date": "2018-06-11",
+      "tier": "inventory",
+      "chars": 0,
+      "snippets": [],
+      "error": null
+    },
+    {
+      "path": "third-party-analyses/activist_reports/long/DEFA14A_20180402_acc0001051470_18_000099.htm",
+      "filename": "DEFA14A_20180402_acc0001051470_18_000099.htm",
+      "bytes": 66734,
+      "score": 10,
+      "kind": "other",
+      "file_date": "2018-04-02",
       "tier": "inventory",
       "chars": 0,
       "snippets": [],

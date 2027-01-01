@@ -4,17 +4,68 @@
   "classification": {
     "archetype": "compounder"
   },
-  "evidence_citations": [],
+  "evidence_citations": [
+    "CFG/third-party-analyses/references.md",
+    "CFG/investor-documents/sec-edgar/10-K_20260212_rpt20251231_acc0000759944_26_000028.htm",
+    "CFG/investor-documents/sec-edgar/10-Q_20260504_rpt20260331_acc0000759944_26_000101.htm",
+    "investor-documents/sec-edgar/10-K_20260212_rpt20251231_acc0000759944_26_000028.htm",
+    "investor-documents/sec-edgar/10-Q_20260504_rpt20260331_acc0000759944_26_000101.htm"
+  ],
   "filing_digest": "CFG/research/evidence/filing_digest.md",
-  "generated_at": "2026-10-17T08:43:15+00:00",
+  "generated_at": "2027-01-01T13:00:07+00:00",
   "irr_label": "",
-  "key_assumptions": [],
+  "key_assumptions": [
+    {
+      "input": "Price today",
+      "source": "Yahoo CFG close 2026-12-30",
+      "value": "**$55.0**"
+    },
+    {
+      "input": "Normalized owner earnings",
+      "source": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0000759944-26-000028; form 10-K",
+      "value": "**$2,085M**"
+    },
+    {
+      "input": "Cash",
+      "source": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0000759944-26-000101; form 10-Q",
+      "value": "**$12,330M**"
+    },
+    {
+      "input": "Debt",
+      "source": "us-gaap:LongTermDebt; accession 0000759944-26-000101; form 10-Q",
+      "value": "**$12,260M**"
+    },
+    {
+      "input": "Diluted shares",
+      "source": "dei:EntityCommonStockSharesOutstanding; accession 0000759944-26-000101; form 10-Q",
+      "value": "**422.9M**"
+    },
+    {
+      "input": "Reinvestment rate",
+      "source": "Versioned initial bounds; refresh from the issuer reinvestment ledger.",
+      "value": "**35.0%**"
+    },
+    {
+      "input": "Incremental after-tax ROIC",
+      "source": "Conservative bounded starting cases pending a longer primary-source capital bridge.",
+      "value": "**18.0%**"
+    },
+    {
+      "input": "Discount rate",
+      "source": "Approved risk bounds for the automated first pass.",
+      "value": "**10.0%**"
+    }
+  ],
   "last_verified": {
-    "deep_dive": null,
+    "deep_dive": "2027-01-01",
     "human_approved": null,
     "valuation_as_of": "2026-07-29"
   },
-  "open_questions": [],
+  "open_questions": [
+    "Stock-specific reinvestment ledger from FY2025 10-K capital deployment (buybacks vs loan growth).",
+    "Independent review of falsifier draft `3c1b37e86a147fd95fd65a70.json` before publication.",
+    "Activist and third-party files remain **[PENDING APPROVAL]** for base IRR."
+  ],
   "returns": {
     "base_irr_pct": null,
     "display": null,
@@ -25,7 +76,7 @@
   "scenarios": {},
   "schema_version": "2.0",
   "stance": null,
-  "thesis": "",
+  "thesis": "Citizens Financial Group is a U.S. regional bank holding company headquartered in Providence, Rhode Island, serving consumer and commercial banking, wealth management, and capital markets through Citizens Bank, N.A. **[Fact]** At December 31, 2025 the company reported about **226.4 billion USD** in total assets, **183.3 billion USD** in deposits, and **26.3 billion USD** in stockholders' equity, per `CFG/investor-documents/sec-edgar/10-K_20260212_rpt20251231_acc0000759944_26_000028.htm` (extract in `CFG/research/evidence/ssi_evidence_pack_2026-08-07.json`). Revenue economics are **net-interest-income-centric**: for the quarter ended March 31, 2026 net interest income was about **1.56 billion USD** and non-interest income about **606 million USD** (operating revenue about **2.17 billion USD**), per `CFG/investor-documents/sec-edgar/10-Q_20260504_rpt20260331_acc0000759944_26_000101.htm`. The stock is routed on the **quality reinvestment** Power Zone with an automated owner-earnings reinvestment model.",
   "ticker": "CFG",
-  "why_market_wrong": ""
+  "why_market_wrong": "The market may be pricing CFG as a steady regional compounder while **operating cash flow has been volatile and downward from the 2022 peak** (about **4.12 billion USD** FY2022 to about **2.21 billion USD** FY2025 per admitted companyfacts extracts summarized in `CFG/research/ssi_report.md`). **[Inference]** Rate-cut and credit-cycle narratives can move the multiple faster than the automated owner-earnings anchor updates, so the gap between **price today** and the **base screening value** can look like a bargain without a durable owner-cash recovery. **[Inference]** Buybacks (about **600 million USD** in FY2025 per the same KPI table) flatter per-share metrics while net income CAGR trailed EPS, which can mask operating pressure. Activist 13G filings under `CFG/third-party-analyses/activist_reports/long/` suggest outside shareholders care about capital returns, but those materials are not in the approved third-party base."
 }

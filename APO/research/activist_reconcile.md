@@ -1,7 +1,7 @@
 # APO — Activist reconciliation (Milly mechanical)
 
-**Date:** 2026-12-31
-**Reports processed:** 11
+**Date:** 2027-01-01
+**Reports processed:** 3
 **Human review:** 3
 
 ## Summary
@@ -11,14 +11,6 @@
 | Heritage Trust u/a/d 11/12/2018 | long | 2022-05-27 | activist_13d | human_review | needs_human | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20220527_acc0000950142_22_001762.htm` |
 | Heritage Trust u/a/d 11/12/2018 | long | 2022-01-11 | activist_13d | human_review | needs_human | `APO/third-party-analyses/activist_reports/long/SC-13D_20220111_acc0000950142_22_000252.htm` |
 | Heritage Trust u/a/d 11/12/2018 | long | 2022-03-03 | activist_13d | human_review | needs_human | `APO/third-party-analyses/activist_reports/long/SC-13D_20220303_acc0000950142_22_000879.htm` |
-| LB 2018 GST Trust | long | 2026-12-30 | activist_13d | auto_context | context | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003406.xml` |
-| LDB C LLC | long | 2026-12-30 | activist_13d | auto_context | context | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003405.xml` |
-| LDB 2014 LLC | long | 2026-12-30 | activist_13d | auto_context | context | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003404.xml` |
-| LDB 2025 LLC | long | 2026-12-30 | activist_13d | auto_context | context | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003403.xml` |
-| Socrates Trust | long | 2026-12-30 | activist_13d | auto_context | context | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003402.xml` |
-| BLACK, LEON D | long | 2026-12-30 | activist_13d | auto_context | context | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003401.xml` |
-| MJR Foundation LLC | long | 2026-12-30 | activist_13d | auto_context | context | `APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0001011438_26_000767.xml` |
-| Stockholders Agreement ProxyCo LLC | long | 2026-12-30 | activist_13d | auto_context | context | `APO/third-party-analyses/activist_reports/long/SC-13D_20261230_acc0000950142_26_003394.xml` |
 
 ## Notes (human review)
 

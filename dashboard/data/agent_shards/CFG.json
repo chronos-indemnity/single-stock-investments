@@ -4,6 +4,7 @@
   "company": "Citizens Financial Group",
   "book": "holdings",
   "shard_status": "built",
+  "compounder_monitor": null,
   "as_of": "2026-07-29",
   "registry": {
     "market": "US",
@@ -21,24 +22,69 @@
     "scenarios_pct": {}
   },
   "thesis_summary": {
-    "thesis": "",
-    "why_market_wrong": "",
+    "thesis": "Citizens Financial Group is a U.S. regional bank holding company headquartered in Providence, Rhode Island, serving consumer and commercial banking, wealth management, and capital markets through Citizens Bank, N.A. **[Fact]** At December 31, 2025 the company reported about **226.4 billion USD** in total assets, **183.3 billion USD** in deposits, and **26.3 billion USD** in stockholders' equity, per `CFG/investor-documents/sec-edgar/10-K_20260212_rpt20251231_acc0000759944_26_000028.htm` (extract in `CFG/research/evidence/ssi_evidence_pack_2026-08-07.json`). Revenue economics are **net-interest-income-centric**: for the quarter ended March 31, 2026 net interest income was about **1.56 billion USD** and non-interest income about **606 million USD** (operating revenue about **2.17 billion USD**), per `CFG/investor-documents/sec-edgar/10-Q_20260504_rpt20260331_acc0000759944_26_000101.htm`. The stock is routed on the **quality reinvestment** Power Zone with an automated owner-earnings reinvestment model.",
+    "why_market_wrong": "The market may be pricing CFG as a steady regional compounder while **operating cash flow has been volatile and downward from the 2022 peak** (about **4.12 billion USD** FY2022 to about **2.21 billion USD** FY2025 per admitted companyfacts extracts summarized in `CFG/research/ssi_report.md`). **[Inference]** Rate-cut and credit-cycle narratives can move the multiple faster than the automated owner-earnings anchor updates, so the gap between **price today** and the **base screening value** can look like a bargain without a durable owner-cash recovery. **[Inference]** Buybacks (about **600 million USD** in FY2025 per the same KPI table) flatter per-share metrics while net income CAGR trailed EPS, which can mask operating pressure. Activist 13G filings under `CFG/third-party-analyses/activist_reports/long/` suggest outside shareholders care about capital returns, but those materials are not in the approved third-party base.",
     "stance": "watch",
     "archetype": "compounder",
     "base_irr_pct": null,
     "base_irr_unit": "percent_per_year",
     "scenarios": {},
-    "key_assumptions": [],
-    "open_questions": []
+    "key_assumptions": [
+      {
+        "input": "Price today",
+        "source": "Yahoo CFG close 2026-12-30",
+        "value": "**$55.0**"
+      },
+      {
+        "input": "Normalized owner earnings",
+        "source": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0000759944-26-000028; form 10-K",
+        "value": "**$2,085M**"
+      },
+      {
+        "input": "Cash",
+        "source": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0000759944-26-000101; form 10-Q",
+        "value": "**$12,330M**"
+      },
+      {
+        "input": "Debt",
+        "source": "us-gaap:LongTermDebt; accession 0000759944-26-000101; form 10-Q",
+        "value": "**$12,260M**"
+      },
+      {
+        "input": "Diluted shares",
+        "source": "dei:EntityCommonStockSharesOutstanding; accession 0000759944-26-000101; form 10-Q",
+        "value": "**422.9M**"
+      },
+      {
+        "input": "Reinvestment rate",
+        "source": "Versioned initial bounds; refresh from the issuer reinvestment ledger.",
+        "value": "**35.0%**"
+      },
+      {
+        "input": "Incremental after-tax ROIC",
+        "source": "Conservative bounded starting cases pending a longer primary-source capital bridge.",
+        "value": "**18.0%**"
+      },
+      {
+        "input": "Discount rate",
+        "source": "Approved risk bounds for the automated first pass.",
+        "value": "**10.0%**"
+      }
+    ],
+    "open_questions": [
+      "Stock-specific reinvestment ledger from FY2025 10-K capital deployment (buybacks vs loan growth).",
+      "Independent review of falsifier draft `3c1b37e86a147fd95fd65a70.json` before publication.",
+      "Activist and third-party files remain **[PENDING APPROVAL]** for base IRR."
+    ]
   },
   "truncation": {
     "key_assumptions": {
-      "shown": 0,
-      "total": 0
+      "shown": 8,
+      "total": 8
     },
     "open_questions": {
-      "shown": 0,
-      "total": 0
+      "shown": 3,
+      "total": 3
     },
     "kpi_series": {
       "shown": 9,
@@ -51,128 +97,112 @@
   },
   "kpi_series": [
     {
-      "metric": "cash",
-      "label": "Cash",
-      "direction": "steady",
-      "signal_tier": "steady",
-      "latest": 4074000000.0,
-      "growth_latest": 0.3437,
-      "strength": 3.627,
-      "period": "2018-12-31",
-      "human_summary": "Cash growth is steady around +34% YoY (recent periods)"
-    },
-    {
       "metric": "cfo",
       "label": "Operating cash flow",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 726000000.0,
-      "growth_latest": -0.1806,
-      "strength": 0.284,
-      "period": "2026-06-30",
-      "human_summary": "Cash from operations growth move looks extreme (+211% → -18% YoY). Large percentages usually mean a thin or sign-changing base. Treat cautiously (recent periods)."
+      "latest": 453000000.0,
+      "growth_latest": -0.7329,
+      "strength": null,
+      "period": "2026-09-30",
+      "human_summary": "Cash from operations growth is steady around -73% YoY (recent periods)"
     },
     {
       "metric": "cfo_margin",
       "label": "Cash conversion (CFO/revenue)",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 0.3180026281208936,
-      "growth_latest": -0.2689,
-      "strength": 0.409,
-      "period": "2026-06-30",
-      "human_summary": "Cash conversion growth move looks extreme (+199% → -27% YoY). Large percentages usually mean a thin or sign-changing base. Treat cautiously (recent periods)."
+      "latest": 0.19509043927648578,
+      "growth_latest": -0.7564,
+      "strength": null,
+      "period": "2026-09-30",
+      "human_summary": "Cash conversion growth is steady around -76% YoY (recent periods)"
     },
     {
       "metric": "eps_basic",
       "label": "EPS (basic)",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 1.31,
-      "growth_latest": 0.4086,
-      "strength": 0.157,
-      "period": "2026-06-30",
-      "human_summary": "EPS growth is steady around +41% YoY (recent periods)"
+      "latest": 1.42,
+      "growth_latest": 0.3396,
+      "strength": null,
+      "period": "2026-09-30",
+      "human_summary": "EPS growth is steady around +34% YoY (recent periods)"
     },
     {
       "metric": "long_term_debt",
       "label": "Long-term debt",
       "direction": "accelerating",
-      "signal_tier": "emerging",
-      "latest": 15190000000.0,
-      "growth_latest": 0.2127,
-      "strength": 1.056,
-      "period": "2026-06-30",
-      "human_summary": "Long-term debt growth sped up: -0.1% → +21% YoY (one quarter so far — not confirmed)"
+      "signal_tier": "confirmed",
+      "latest": 17013000000.0,
+      "growth_latest": 0.6294,
+      "strength": 2.03,
+      "period": "2026-09-30",
+      "human_summary": "Long-term debt growth sped up: +21% → +63% YoY (two quarters) Trailing-twelve-month growth agrees."
     },
     {
       "metric": "net_income",
       "label": "Net income",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 587000000.0,
-      "growth_latest": 0.3463,
-      "strength": 0.592,
-      "period": "2026-06-30",
-      "human_summary": "Net income growth is steady around +35% YoY (recent periods)"
+      "latest": 636000000.0,
+      "growth_latest": 0.2874,
+      "strength": null,
+      "period": "2026-09-30",
+      "human_summary": "Net income growth is steady around +29% YoY (recent periods)"
     },
     {
       "metric": "revenues",
       "label": "Revenue",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 2283000000.0,
-      "growth_latest": 0.1208,
-      "strength": 0.19,
-      "period": "2026-06-30",
-      "human_summary": "Revenue growth is steady around +12% YoY (recent periods)"
+      "latest": 2322000000.0,
+      "growth_latest": 0.0963,
+      "strength": null,
+      "period": "2026-09-30",
+      "human_summary": "Revenue growth is steady around +9.6% YoY (recent periods)"
     },
     {
       "metric": "stockholders_equity",
       "label": "Stockholders' equity",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 26183000000.0,
-      "growth_latest": 0.0376,
-      "strength": null,
-      "period": "2026-06-30",
-      "human_summary": "Stockholders' equity growth is steady around +3.8% YoY (recent periods)"
+      "latest": 25162000000.0,
+      "growth_latest": -0.0258,
+      "strength": 0.497,
+      "period": "2026-09-30",
+      "human_summary": "Stockholders' equity growth is steady around -2.6% YoY (recent periods)"
     },
     {
       "metric": "total_assets",
       "label": "Total assets",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 233836000000.0,
-      "growth_latest": 0.0711,
-      "strength": 0.177,
-      "period": "2026-06-30",
-      "human_summary": "Total assets growth is steady around +7.1% YoY (recent periods)"
+      "latest": 234464000000.0,
+      "growth_latest": 0.0526,
+      "strength": 0.4,
+      "period": "2026-09-30",
+      "human_summary": "Total assets growth is steady around +5.3% YoY (recent periods)"
+    },
+    {
+      "metric": "news_flow",
+      "label": "News flow",
+      "direction": "decelerating",
+      "signal_tier": "emerging",
+      "latest": null,
+      "growth_latest": -5.0,
+      "strength": 3.0,
+      "period": "2026-11-01",
+      "human_summary": "News flow growth move looks extreme (+4 to -5 per period). Large percentages usually mean a thin or sign-changing base. Treat cautiously (one quarter so far — not confirmed)."
     }
   ],
   "recent_news": [
     {
-      "title": "Citizens Financial Group (CFG) Raises Quarterly Dividend by 13% to $0.52, Yielding 3.28% - GuruFocus",
-      "published_utc": "2026-10-16T12:28:55+00:00",
-      "category": "dividend_policy",
-      "confidence": 0.88,
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTTZlT1dyRW81cGpuVWs2VXFhQ1VNMENiQzl3Ym5hNDNXZU9HbTd5dl9pN3FjYmFoVlJhV0VvM0VGZFpxaFM1N29POG04dEFlUkVJTkZ1MXhLN2lXX3JKaldNUjB3M0lqLXVEYjYtaWVRcWhVTlpCYnJoNTFkbjlIdGQtMmVUYk4tdldyaGh4M29iaDJQalRUWTZWdVZsNkdrZ00zV1lrS2I0ellDb3Npblk4cUs4NktraUJV?oc=5",
-      "linked_filing": null
-    },
-    {
-      "title": "Citizens Financial Group (CFG) Beats Q3 Earnings Estimates",
-      "published_utc": "2026-10-16T10:30:01+00:00",
-      "category": "earnings_material",
-      "confidence": 0.88,
-      "url": "https://www.zacks.com/stock/news/3009257/citizens-financial-group-cfg-beats-q3-earnings-estimates?cid=CS-ZC-FT-fundamental_analysis|yseop_template_4-3009257",
-      "linked_filing": null
-    },
-    {
-      "title": "Citizens Financial Group (CFG) On CFO Conference Spotlight And A Fair Value Debate - Simply Wall Street",
-      "published_utc": "2026-10-08T12:57:35+00:00",
-      "category": "management",
-      "confidence": 0.88,
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPdWt1RmZlZDdSckttaDBBOEliaVpmcFcyMllkUkxPUHVKaWc5UEY3NUlHbHhPbUpkSTdNcWVzMkhlejhIUUNjYm53ajdJZ0FUYXMwSVJQaHJFOWY3Z2tOQkQ5bmtqdF9wYmNFUzA3bEl4Wk9qM3hjcGR1R3V0c2Y4b3hQcXlLXzdKTWxkUG9wLVhxOUd2b0hkeS1GTWphT3hHdktLN1JJX043emRqWTd0SmVJYlpIN3pDX1NrWU9uRUMwaHJkNUFydlhZUTd0X1ROYzRv0gHYAUFVX3lxTE5Ycmt4NlpXVUNfWmoyWHFfMjNXbDBwSnpmbHFwRHhSX0Y0YnpWZFpvOUNfa0NGTFp4WV94ZlRtMkQ0ZDRndFFpOTYwQmlyWWc0aDZMTlEyS1Y3bEZzeW1paTQtZVNteDFOcEZfV0JaNTlIYTZaRTAwc1VjbGpkNUlicHo5TjAzTVpQaFFxY1RrZjF2M2lHRy1jckJSVExIcmpPS1AzMmZCUVYtaU1FbmhzZ3ZIekF0bFpSTGhhRmNDREw5bWRrcVR1dHMxbmdudHdCbE1IQXNqZQ?oc=5",
+      "title": "How Investors Are Reacting To Citizens Financial Group Stock Buyback Expansion - Yahoo Finance",
+      "published_utc": "2026-12-24T06:11:17+00:00",
+      "category": "buyback",
+      "confidence": 0.83,
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPaXNMTWZoYWIyMHo3ekREb01KOV9rLW56RTlIVWhqaXBqcjBUYVdUTGRLTXEwNUJzaXNfZTJ6Yk1LeEJTTHg5QzRBSmhpd0VwM1FmcklyVFpTcHprbkNnNDU4QzE1cDBhX0t4NmxDWlBvdFFueGxsZ0hvR3ZlcXRmOHBBamQzUnJMY0tQSW9KMHFwYkd5OFY2ZTVxd3FEaWFQNjVMTTlqNnpXb1Bp?oc=5",
       "linked_filing": null
     }
   ],
@@ -188,20 +218,6 @@
     "latest_json": "CFG/research/latest.json",
     "context_pack_md": "dashboard/data/context_packs/CFG.md"
   },
-  "generated_at": "2026-10-16T20:26:21Z",
-  "_envelope": {
-    "schema_version": "magis.feed.v2",
-    "feed_id": "agent-shard-cfg",
-    "generated_at": "2026-10-16T20:26:21Z",
-    "as_of": "2026-07-29",
-    "content_sha256": "sha256:d31f52a324cbb03283f65b7c0c43d5d2567c40b6fc4ed1ed02363023fec5e454",
-    "row_count": 12,
-    "upstream_inputs": [],
-    "health": {
-      "status": "healthy",
-      "structural_errors": 0
-    }
-  },
   "buyback": {
     "schema_version": "buyback.v2",
     "issuer_id": "cik:759944",
@@ -212,14 +228,14 @@
     "aliases": [
       "CFG"
     ],
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "shares_end": "2026-10-23",
     "data_status": "verified",
     "data_reason": null,
     "confidence": "high",
     "rank_eligible": true,
-    "share_age_days": 68,
-    "price_as_of": "2026-12-30",
+    "share_age_days": 69,
+    "price_as_of": "2026-12-31",
     "price_age_business_days": 0,
     "price_age_trading_sessions": 0,
     "price_calendar": "US_EQUITIES_2025_2028",
@@ -230,10 +246,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 23370122867,
+    "market_value_usd": 23055726595,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 55.75,
+    "price": 55.0,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 419195029.0,
@@ -361,7 +377,7 @@
         "formula_version": "buyback.v2"
       },
       "gross_cash_ratio": {
-        "value": 3.3162,
+        "value": 3.3614,
         "unit": "percent",
         "status": "derived",
         "reason": null,
@@ -412,8 +428,8 @@
             "url": "https://finance.yahoo.com/quote/CFG",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "CFG",
-            "end": "2026-12-30",
-            "value": 55.75,
+            "end": "2026-12-31",
+            "value": 55.0,
             "unit": "USD_per_share"
           }
         ],
@@ -444,7 +460,7 @@
     "retired_since_peak_pct": 25.1435,
     "change_1y_pct": -2.3962,
     "change_5y_pct": -1.6435,
-    "buyback_yield_pct": 3.3162,
+    "buyback_yield_pct": 3.3614,
     "yield_period": "TTM",
     "repurchase_fy_usd": 775000000,
     "repurchase_end": "2026-09-30",
@@ -532,9 +548,23 @@
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-12-30"
+      "as_of": "2026-12-31"
     },
-    "detail_ref": "buyback_snapshots/fe73a7ab592c6e7d1b9f/details/cik_759944.json",
-    "snapshot_id": "fe73a7ab592c6e7d1b9f"
+    "detail_ref": "buyback_snapshots/e35c1790fe593cab9e7e/details/cik_759944.json",
+    "snapshot_id": "e35c1790fe593cab9e7e"
+  },
+  "generated_at": "2027-01-01T01:48:18Z",
+  "_envelope": {
+    "schema_version": "magis.feed.v2",
+    "feed_id": "agent-shard-cfg",
+    "generated_at": "2027-01-01T01:48:18Z",
+    "as_of": "2026-07-29",
+    "content_sha256": "sha256:53baa95fc21fb5a0a102dd29f38f6e137e735aa02dcf1fcdcb4c9851f1b90cdd",
+    "row_count": 10,
+    "upstream_inputs": [],
+    "health": {
+      "status": "healthy",
+      "structural_errors": 0
+    }
   }
 }

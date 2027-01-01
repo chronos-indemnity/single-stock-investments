@@ -1,7 +1,7 @@
 # Core compounder review: BN
 
 Research only; pending human review.
-Proposal: `tci-466acca3a6a36c3c2df1`
+Proposal: `tci-28f97df48bd6c05b4176`
 
 ## Evidence and underwriting gaps
 

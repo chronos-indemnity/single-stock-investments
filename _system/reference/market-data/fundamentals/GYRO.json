@@ -2,33 +2,9 @@
  "ticker": "GYRO",
  "cik": "0001589061",
  "source": "sec_companyfacts",
- "fetched_at": "2026-10-09T03:26:00Z",
+ "taxonomy": "us-gaap",
+ "fetched_at": "2027-01-01T12:37:48Z",
  "metrics": {
-  "revenues": [
-   {
-    "period": "2014-09-30",
-    "value": 638503.0,
-    "fy": 2015,
-    "fp": "Q3",
-    "form": "10-Q",
-    "filed": "2015-11-23",
-    "tag": "Revenues"
-   },
-   {
-    "period": "2014-12-31",
-    "value": 796421.0,
-    "fy": 2015,
-    "fp": "FY",
-    "form": "10-K",
-    "filed": "2016-03-30",
-    "tag": "Revenues",
-    "derived": "ytd_difference",
-    "from_periods": [
-     "2014-09-30",
-     "2014-12-31"
-    ]
-   }
-  ],
   "cash": [
    {
     "period": "2013-12-31",
@@ -124,9 +100,9 @@
     "period": "2025-12-31",
     "value": 4529597.0,
     "fy": 2026,
-    "fp": "Q2",
+    "fp": "Q3",
     "form": "10-Q",
-    "filed": "2026-08-13",
+    "filed": "2026-11-13",
     "tag": "CashAndCashEquivalentsAtCarryingValue"
    },
    {
@@ -145,6 +121,15 @@
     "fp": "Q2",
     "form": "10-Q",
     "filed": "2026-08-13",
+    "tag": "CashAndCashEquivalentsAtCarryingValue"
+   },
+   {
+    "period": "2026-09-30",
+    "value": 3346118.0,
+    "fy": 2026,
+    "fp": "Q3",
+    "form": "10-Q",
+    "filed": "2026-11-13",
     "tag": "CashAndCashEquivalentsAtCarryingValue"
    }
   ],
@@ -207,9 +192,9 @@
     "period": "2025-12-31",
     "value": 58690701.0,
     "fy": 2026,
-    "fp": "Q2",
+    "fp": "Q3",
     "form": "10-Q",
-    "filed": "2026-08-13",
+    "filed": "2026-11-13",
     "tag": "Assets"
    },
    {
@@ -229,47 +214,18 @@
     "form": "10-Q",
     "filed": "2026-08-13",
     "tag": "Assets"
-   }
-  ],
-  "stockholders_equity": [
-   {
-    "period": "2013-12-31",
-    "value": 27997481.0,
-    "fy": 2015,
-    "fp": "FY",
-    "form": "10-K",
-    "filed": "2016-03-30",
-    "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
    },
    {
-    "period": "2014-12-31",
-    "value": 23457611.0,
-    "fy": 2015,
-    "fp": "FY",
-    "form": "10-K",
-    "filed": "2016-03-30",
-    "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
-   },
-   {
-    "period": "2015-08-31",
-    "value": 43916720.0,
-    "fy": 2015,
-    "fp": "FY",
-    "form": "10-K",
-    "filed": "2016-03-30",
-    "tag": "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest"
+    "period": "2026-09-30",
+    "value": 50069518.0,
+    "fy": 2026,
+    "fp": "Q3",
+    "form": "10-Q",
+    "filed": "2026-11-13",
+    "tag": "Assets"
    }
   ],
   "long_term_debt": [
-   {
-    "period": "2020-06-30",
-    "value": 4280068.0,
-    "fy": 2020,
-    "fp": "Q2",
-    "form": "10-Q",
-    "filed": "2020-08-14",
-    "tag": "LongTermDebt"
-   },
    {
     "period": "2020-09-30",
     "value": 4659833.0,
@@ -475,6 +431,15 @@
     "fp": "Q2",
     "form": "10-Q",
     "filed": "2026-08-13",
+    "tag": "LongTermDebt"
+   },
+   {
+    "period": "2026-09-30",
+    "value": 10634946.0,
+    "fy": 2026,
+    "fp": "Q3",
+    "form": "10-Q",
+    "filed": "2026-11-13",
     "tag": "LongTermDebt"
    }
   ]
