@@ -46940,10 +46940,11 @@
     "status": "routed",
     "profile_id": "quality_reinvestment",
     "label": "High-return compounder",
-    "score": 7.0,
+    "score": 17.0,
     "reasons": [
       "archetype=compounder",
-      "component categories=operating_business"
+      "component categories=operating_business",
+      "explicit reviewed profile"
     ],
     "primary_methods": [
       "owner_earnings_reinvestment_dcf"
@@ -47004,10 +47005,11 @@
         "reasons": []
       },
       "quality_reinvestment": {
-        "score": 7.0,
+        "score": 17.0,
         "reasons": [
           "archetype=compounder",
-          "component categories=operating_business"
+          "component categories=operating_business",
+          "explicit reviewed profile"
         ]
       },
       "capital_cycle": {
@@ -47037,12 +47039,12 @@
     },
     "decision_rule": "Power Zones select the fitting economic method and eligible independent reviewers; they never choose the valuation answer or capital decision.",
     "ticker": "MA",
-    "as_of": "2026-12-22",
+    "as_of": "2027-01-01",
     "route_source": "canonical_power_zone_router",
     "config_path": "_system/frameworks/power_zones.json",
     "config_updated": "2026-07-14",
     "classification": {
-      "archetype": "unknown",
+      "archetype": "compounder",
       "moat": "unproven",
       "dhando": "pending",
       "stance": "watch",
@@ -47075,8 +47077,8 @@
         }
       ]
     },
-    "input_hash": "0efe7ab3ad7f2c878f937d2bc06e217f544fd427b8556333d2e2af0fb57c6b67",
-    "generated_at": "2026-12-22T19:40:28.472525+00:00"
+    "input_hash": "77dc25be5c7f8a39bfd5c2347395e78c823ecc670c34d3313ea7e2c5c57b7dfe",
+    "generated_at": "2027-01-01T10:28:11.443073+00:00"
   },
   "market": {
     "price_per_share": null,
