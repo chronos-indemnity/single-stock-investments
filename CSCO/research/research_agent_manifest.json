@@ -1,1 +1,54 @@
-{"schema_version":"2.0","ticker":"CSCO","evidence":[{"path":"CSCO/investor-documents/DOWNLOAD_MANIFEST.json","sha256":"1d918d139ef51ff4e91d7e48f2819e414127313555928ecdfdf8117e280a665d","bytes":19096}],"reason":"epistemic_review_forecast:79ee54014f46402052137dc4:operating_business_and_net_assets","evidence_hash":"bcd7cf7e760968e8bfc134de77bf4331f4646587a8734ca75a9f9b3b57ad0f1b","primary_evidence_hash":"762d277ecd83e78def096728514cf9a65a04aca1351d9b6ec9b0ab56f5a3ef75","artifact_count":1,"ready":true,"primary_evidence_ready":true,"epistemic_work_item":{"work_id":"79ee54014f46402052137dc4","task_type":"review_forecast","ticker":"CSCO","component_id":"operating_business_and_net_assets","component_fingerprint":"590c7e00aeae584c85e240358f7ff1060c1c9a5202d41acb0267751703ddbf44","draft_ref":"CSCO/research/falsifier_drafts/03df290ce01c5b0678e15d5f.json","priority":85,"reason":"forecast_draft_awaiting_review","acceptance_tests":["reviewer differs from author and authoring run","threshold materiality and source replay are challenged","approve or reject with a typed reason"],"state":"queued","attempts":0,"lease_owner":null,"lease_expires_at":null,"input_sha":"4926fdb782e80dc371c10186cd2fbf14e696a74d"},"epistemic_input_sha":"4926fdb782e80dc371c10186cd2fbf14e696a74d","calibration_release_hash":null,"routed_memory_observations":[{"content":"CSCO FY2026 10-K appears in DOWNLOAD_MANIFEST but FY2026 normalized owner earnings TTM remains adapter-blocked in sec_companyfacts at 2026-10-17 cutoff; owner-earnings falsifier stays ex ante on adapter observability.","delivered_on":"2026-10-18","destination":"CSCO/research","observation_id":"06b22c8bf05e5160a342009a","proposal_id":"d406862dc614","routed_on":"2026-10-17","schema_version":"1.0","source_ref":"_system/memory/daily/2026-10-17.md","status":"proposed_observation","ticker":"CSCO"}],"routed_memory_warning":"Proposed leads only: verify against primary evidence before changing research."}
+{
+  "schema_version": "2.0",
+  "ticker": "CSCO",
+  "evidence": [
+    {
+      "path": "CSCO/investor-documents/DOWNLOAD_MANIFEST.json",
+      "sha256": "1d918d139ef51ff4e91d7e48f2819e414127313555928ecdfdf8117e280a665d",
+      "bytes": 19096
+    }
+  ],
+  "reason": "epistemic_review_forecast:79ee54014f46402052137dc4:operating_business_and_net_assets",
+  "evidence_hash": "84657f1fa5f3c59eff0f5cbe440e81da8cacdccb0d5daeac8c3ec59d8a7ff405",
+  "primary_evidence_hash": "762d277ecd83e78def096728514cf9a65a04aca1351d9b6ec9b0ab56f5a3ef75",
+  "artifact_count": 1,
+  "ready": true,
+  "primary_evidence_ready": true,
+  "epistemic_work_item": {
+    "work_id": "79ee54014f46402052137dc4",
+    "task_type": "review_forecast",
+    "ticker": "CSCO",
+    "component_id": "operating_business_and_net_assets",
+    "component_fingerprint": "590c7e00aeae584c85e240358f7ff1060c1c9a5202d41acb0267751703ddbf44",
+    "draft_ref": "CSCO/research/falsifier_drafts/03df290ce01c5b0678e15d5f.json",
+    "priority": 85,
+    "reason": "forecast_draft_awaiting_review",
+    "acceptance_tests": [
+      "reviewer differs from author and authoring run",
+      "threshold materiality and source replay are challenged",
+      "approve or reject with a typed reason"
+    ],
+    "state": "queued",
+    "attempts": 0,
+    "lease_owner": null,
+    "lease_expires_at": null,
+    "input_sha": "ca446827962e1e5bf8a34c65b075f4b7725c9a35"
+  },
+  "epistemic_input_sha": "ca446827962e1e5bf8a34c65b075f4b7725c9a35",
+  "calibration_release_hash": null,
+  "routed_memory_observations": [
+    {
+      "content": "CSCO FY2026 10-K appears in DOWNLOAD_MANIFEST but FY2026 normalized owner earnings TTM remains adapter-blocked in sec_companyfacts at 2026-10-17 cutoff; owner-earnings falsifier stays ex ante on adapter observability.",
+      "delivered_on": "2026-10-18",
+      "destination": "CSCO/research",
+      "observation_id": "06b22c8bf05e5160a342009a",
+      "proposal_id": "d406862dc614",
+      "routed_on": "2026-10-17",
+      "schema_version": "1.0",
+      "source_ref": "_system/memory/daily/2026-10-17.md",
+      "status": "proposed_observation",
+      "ticker": "CSCO"
+    }
+  ],
+  "routed_memory_warning": "Proposed leads only: verify against primary evidence before changing research."
+}

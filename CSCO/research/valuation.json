@@ -406,7 +406,7 @@
     "validation_errors": []
   },
   "context_overlay": {
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-01",
     "disclaimer": "Context only. Tailwinds inform stance and overlay sizing; they do not auto-inflate Lawrence base IRR. Promotion to base case requires [HUMAN REVIEW].",
     "themes": [
       {
@@ -416,9 +416,9 @@
           {
             "id": "hy_oas",
             "label": "High-yield OAS credit spread (%)",
-            "latest": 0.42,
+            "latest": 0.38,
             "as_of": "2026-12-31",
-            "yoy_pct": -46.8,
+            "yoy_pct": -51.9,
             "direction": "down",
             "good_for": "risk_regime",
             "source": "spread:HYG-LQD:21d (HYG-LQD 1m spread proxy, not OAS)",
@@ -452,7 +452,7 @@
           {
             "id": "dxy_broad",
             "label": "Trade-weighted USD index (broad)",
-            "latest": 107.46900177001953,
+            "latest": 107.44000244140625,
             "as_of": "2026-12-31",
             "yoy_pct": 9.3,
             "direction": "up",
@@ -464,9 +464,9 @@
           {
             "id": "vix_level",
             "label": "VIX index level",
-            "latest": 17.8700008392334,
+            "latest": 17.690000534057617,
             "as_of": "2026-12-31",
-            "yoy_pct": 19.5,
+            "yoy_pct": 18.3,
             "direction": "up",
             "good_for": "vol_regime",
             "source": "yahoo:^VIX",
@@ -476,9 +476,9 @@
           {
             "id": "credit_impulse_1m",
             "label": "HYG vs TLT 1-month return spread (%)",
-            "latest": 1.67,
+            "latest": 1.75,
             "as_of": "2026-12-31",
-            "yoy_pct": -16.9,
+            "yoy_pct": -12.9,
             "direction": "down",
             "good_for": "credit_impulse",
             "source": "spread:HYG-TLT:21d",
@@ -488,9 +488,9 @@
           {
             "id": "spy_20d_realized_vol",
             "label": "SPY 20-day realized vol (annualized %)",
-            "latest": 20.02,
+            "latest": 19.98,
             "as_of": "2026-12-31",
-            "yoy_pct": 138.6,
+            "yoy_pct": 138.1,
             "direction": "up",
             "good_for": "equity_vol",
             "source": "realized_vol:SPY:20d",
@@ -528,7 +528,7 @@
   "insider_signal": {
     "as_of": "2026-12-14",
     "disclaimer": "Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].",
-    "processed_at": "2026-12-31",
+    "processed_at": "2027-01-01",
     "constituent_identity_verified": true,
     "score_version": 2,
     "in_base_irr": false,
@@ -679,13 +679,13 @@
     },
     "cumulative_distributions_per_share": 24.2082,
     "start_price": 0.0773,
-    "end_price": 134.39,
-    "price_index_end": 173951.87,
-    "total_return_index_end": 272215.07,
-    "cumulative_price_return_pct": 173851.87,
-    "cumulative_total_return_pct": 272115.07,
+    "end_price": 134.31,
+    "price_index_end": 173848.32,
+    "total_return_index_end": 272053.02,
+    "cumulative_price_return_pct": 173748.32,
+    "cumulative_total_return_pct": 271953.02,
     "price_only_annualized_pct": 22.43,
-    "total_return_annualized_pct": 23.93,
+    "total_return_annualized_pct": 23.92,
     "market_cap_m": 529768.23,
     "shares_outstanding": 3941434665.0,
     "price_for_market_cap": 134.41,
@@ -47132,8 +47132,8 @@
         ],
         [
           "2026-12-31",
-          173951.874324,
-          272215.070744
+          173848.321466,
+          272053.022197
         ]
       ]
     },
