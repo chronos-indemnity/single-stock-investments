@@ -46,10 +46,10 @@
     }
   },
   "review_receipt": {
-    "reviewed_at": "2026-12-31T19:15:00+00:00",
+    "reviewed_at": "2027-01-01T19:13:00+00:00",
     "reviewer": "cursor-cloud-agent",
-    "model_id": "grok-4.7",
-    "prompt_version": "cloud_marvin_runbook_2026-12-31",
+    "model_id": "composer-2.5",
+    "prompt_version": "cloud_marvin_runbook_2027-01-01",
     "analysis_run_id": "epistemic_review_forecast:0c541678e25f0c8e27071c42",
     "author_independent": true,
     "decision": "approved",
@@ -79,10 +79,10 @@
       "metric_definition_id": "normalized_owner_earnings_ttm_m_v2",
       "contract_low_owner_earnings_usd_millions": 2393.338
     },
-    "review_notes": "Threshold matches valuation_contract low-case owner_earnings node (2393.338 USD millions). Q3 FY2026 TTM replay 2339.477M and interim Q2 FY2027 TTM 2010.656M independently reproduced via _resolve_owner_earnings_ttm / normalized_owner_earnings_ttm_m_v2 on admitted sec_companyfacts.json. Q3 FY2027 TTM (period end 2026-10-31) remains adapter-blocked (ttm_period_inputs_missing) at review date, consistent with outcome_unavailable_at_registration. Author registration_commit f8de33b6… frozen; gate packet input_sha bed479d5… and evidence_hash a9ecc08a… do not change spec economics. calibration_eligible=false on draft is appropriate (registration after observable_after).",
+    "review_notes": "Threshold matches valuation_contract low-case owner_earnings node (2393.338 USD millions). Q3 FY2026 TTM replay 2339.477M and interim Q2 FY2027 TTM 2010.656M independently reproduced via resolve_spec / normalized_owner_earnings_ttm_m_v2 on sec_companyfacts.json (2027-01-01 review). Q3 FY2027 TTM (period end 2026-10-31) remains adapter-blocked (ttm_period_inputs_missing) at review date, consistent with outcome_unavailable_at_registration. Author registration_commit f8de33b6 frozen; gate packet input_sha 11dcfc918f and evidence_hash d49be2ca do not change spec economics. Admitted primary evidence is normalized DOWNLOAD_MANIFEST only. calibration_eligible=false on draft is appropriate (registration after observable_after).",
     "review_work_id": "0c541678e25f0c8e27071c42",
-    "evidence_hash": "a9ecc08a4b0644f2ba785f1e658f4a30fd21eab460d16b9feccdc99e4ff4c624",
-    "epistemic_input_sha": "bed479d5c01513b3ea3a4ec52a71bb4c133bad60",
+    "evidence_hash": "d49be2ca46c476009fe1f24f8378a19fce6c07e25a37cf1c89acbad7aee3f6b2",
+    "epistemic_input_sha": "11dcfc918f1a5e07a377530033548a0ce7441d7f",
     "calibration_release_hash": null,
     "route": "quality_reinvestment",
     "named_challenge": null,
@@ -92,7 +92,7 @@
       "work_id": "0c541678e25f0c8e27071c42",
       "task_type": "review_forecast",
       "disposition": "success",
-      "published_input_sha": "bed479d5c01513b3ea3a4ec52a71bb4c133bad60"
+      "published_input_sha": "11dcfc918f1a5e07a377530033548a0ce7441d7f"
     }
   },
   "rejection_reasons": [],
@@ -160,7 +160,7 @@
     "review": {
       "status": "approved",
       "reviewer": "cursor-cloud-agent",
-      "reviewed_at": "2026-12-31T19:15:00+00:00",
+      "reviewed_at": "2027-01-01T19:13:00+00:00",
       "reason_codes": []
     },
     "probability_fires": 0.68,
