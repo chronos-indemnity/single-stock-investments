@@ -1,8 +1,8 @@
 {
- "run_date": "2027-01-01",
- "git_head": "11dcfc918f1a5e07a377530033548a0ce7441d7f",
- "nodes": 9103,
- "edges": 7909,
+ "run_date": "2027-01-02",
+ "git_head": "d258b56bf436562fb4e2fbda110417b09271321b",
+ "nodes": 9107,
+ "edges": 7908,
  "exit_code": 0,
  "ratchet": {
   "armed": [
@@ -22,7 +22,7 @@
    "severity": "report",
    "base_severity": "report",
    "count": 18,
-   "delta": "+1",
+   "delta": "0",
    "status": "VIOLATIONS",
    "note": "14/32 corrections guarded",
    "violations": [
@@ -128,7 +128,7 @@
    "count": 0,
    "delta": "0",
    "status": "OK",
-   "note": "14/14 feeds fresh (buyback_radar 19h, capitulation_daily 8h, criticality_summary 8h, desk_briefs 2h, market_risk_components_committed 15h, podcast_catalog 91h, reverse_splits 2h, separations 2h, short_alpha 18h, special_situations 2h, spx_surface 8h, technical_summary 8h, vol_metrics 8h, warrant_monitor 2h)",
+   "note": "14/14 feeds fresh (buyback_radar 18h, capitulation_daily 7h, criticality_summary 7h, desk_briefs 2h, market_risk_components_committed 14h, podcast_catalog 113h, reverse_splits 2h, separations 2h, short_alpha 17h, special_situations 2h, spx_surface 7h, technical_summary 7h, vol_metrics 7h, warrant_monitor 2h)",
    "violations": [],
    "violations_total": 0,
    "waived": []
@@ -149,26 +149,28 @@
    "id": "P8",
    "severity": "report",
    "base_severity": "report",
-   "count": 3,
-   "delta": "-1",
+   "count": 5,
+   "delta": "+2",
    "status": "VIOLATIONS",
-   "note": "44 lanes fresh; stale lanes alert through the repository-health supervisor, never through this gate",
+   "note": "42 lanes fresh; stale lanes alert through the repository-health supervisor, never through this gate",
    "violations": [
-    "company-underwriting: last work-done receipt 162.6h old (window 96h)",
-    "dashboard-d1-maintenance: last work-done receipt 59.1h old (window 54h)",
-    "dashboard-d1-usage: last work-done receipt 342.4h old (window 7h)"
+    "company-underwriting: last work-done receipt 185.4h old (window 96h)",
+    "dashboard-d1-maintenance: last work-done receipt 82.0h old (window 54h)",
+    "dashboard-d1-usage: last work-done receipt 365.2h old (window 7h)",
+    "ls-algo: last work-done receipt 54.1h old (window 54h)",
+    "valuation: last work-done receipt 63.0h old (window 56h)"
    ],
-   "violations_total": 3,
+   "violations_total": 5,
    "waived": []
   },
   {
    "id": "E1",
    "severity": "report",
    "base_severity": "report",
-   "count": 365,
-   "delta": "0",
+   "count": 362,
+   "delta": "-3",
    "status": "VIOLATIONS",
-   "note": "typed coverage 23/388 (5.9%) -- net_asset_value 3/93; owner_cash_or_dividend_discount 4/43; owner_earnings_reinvestment_dcf 15/123; reinvestment_return_dcf 1/1; 57 methods 0/128",
+   "note": "typed coverage 22/384 (5.7%) -- net_asset_value 2/91; owner_cash_or_dividend_discount 4/42; owner_earnings_reinvestment_dcf 15/123; reinvestment_return_dcf 1/1; 57 methods 0/127",
    "violations": [
     "0388.HK:core_engine [owner_cash_or_dividend_discount]",
     "0388.HK:downside_reserve [midcycle_capacity_value]",
@@ -191,7 +193,7 @@
     "9984.T:investment_portfolio_uplift [net_asset_value]",
     "AAL:aadvantage_co_brand_option [risk_adjusted_milestone_value]"
    ],
-   "violations_total": 365,
+   "violations_total": 362,
    "waived": []
   },
   {
