@@ -1,207 +1,97 @@
 {
-  "base_irr_pct": 14,
+  "base_irr_pct": 14.0,
   "base_irr_unit": "percent_per_year",
   "classification": {
     "archetype": "turnaround",
     "cycle": "-",
     "dhando": "partial",
+    "event_window_end": "2027-02-10",
     "lawrence_bucket": "pricing_power",
     "moat": "unproven",
     "payoff_lens": "event"
   },
   "evidence_citations": [
-    "Q3 2026 Form 10-Q (filed 2026-11-04, acc. 0001906324-26-000042)",
-    "Q3 2026 Earnings Release 8-K EX-99.1 (filed 2026-11-03, acc. 0001906324-26-000040)",
-    "Credit Agreement Amendment No. 1 8-K (filed 2026-09-23, acc. 0001906324-26-000036)",
-    "QDEL/research/respiratory_model.json (n=15 thru 2026Q3)",
-    "QDEL/research/flu_season_bridge_2027-01-01.json (CDC FluView wk 50, NREVSS rgnm-fkqb, NHSN ua7e-t2fy)"
+    "QDEL/third-party-analyses/references.md",
+    "QDEL/investor-documents/sec-edgar/10-K_20260219_rpt20251228_acc0001906324_26_000008.htm",
+    "QDEL/research/deep_dive_2026-07-21.md",
+    "QDEL/research/evidence/filing_digest.md",
+    "QDEL/research/adversarial_2027-01-01.md"
   ],
   "filing_digest": "QDEL/research/evidence/filing_digest.md",
-  "generated_at": "2027-01-01T17:10:00+00:00",
-  "irr_label": "7yr IRR (owner cash)",
+  "generated_at": "2027-01-02T12:25:48+00:00",
+  "irr_label": "7yr IRR (total synthesis)",
   "key_assumptions": [
     {
       "input": "Price today",
-      "source": "Yahoo Finance close 2026-12-31",
+      "source": "December 31, 2026 close",
       "value": "**$7.94**"
     },
     {
-      "input": "Starting normalized owner cash per share",
-      "source": "FY27E normalized owner cash $65.2M (12.0% of FY26E guided Adj EBITDA midpoint $542.5M) / 68.61M shares",
+      "input": "Starting free cash flow per share",
+      "source": "$65.2 million normalized 2027 owner cash / 68.61 million shares. **[Assumption]** 12.0% of the $542.5 million FY2026 adjusted EBITDA midpoint",
       "value": "**$0.95**"
     },
     {
+      "input": "Shares",
+      "source": "Q3 2026 10-Q cover, October 28, 2026",
+      "value": "**68,612,588**"
+    },
+    {
       "input": "Growth in years 1 through 5",
-      "source": "Base case: ex-China Labs/IH +3% + $80M restructuring offsetting China drop (8%->4-5% rev)",
+      "source": "**[Assumption]** ex-China Labs and Immunohematology growth, with cost savings offsetting China",
       "value": "**3.0%** per year"
     },
     {
       "input": "Growth in years 6 through 7",
-      "source": "Scenario base",
+      "source": "Scenario base in `valuation.json`",
       "value": "**2.0%** per year"
     },
     {
-      "input": "Exit multiple in year 7",
-      "source": "Scenario base (haircut for 5.1x unadj / 4.5x credit-agreement leverage)",
-      "value": "**7.5x** FCF"
+      "input": "Selling multiple in year 7",
+      "source": "**[Assumption]** haircut for leverage",
+      "value": "**7.5 times cash flow**"
     },
     {
-      "input": "Buy zones (12% / 15% / 18% IRR)",
-      "source": "7-year owner-cash base case",
-      "value": "**$8.70 / $7.60 / $6.69**"
+      "input": "Time horizon",
+      "source": "7-year owner-cash model",
+      "value": "**7 years**"
+    },
+    {
+      "input": "Cost program",
+      "source": "Q3 2026 8-K EX-99.1; cash conversion is **[Assumption]**",
+      "value": "**more than $80 million** annual savings in 2027"
     }
   ],
   "last_verified": {
-    "deep_dive": "2026-07-21",
-    "flu_season_update": "2027-01-01",
+    "deep_dive": "2027-01-01",
     "human_approved": null,
     "valuation_as_of": "2027-01-01"
   },
   "open_questions": [
-    "Confirm POC divestiture with company 8-K or IR statement",
-    "Reconcile segment EBITDA allocation to your own model",
-    "Size: watch vs small accumulate if sale confirmed"
+    "Confirm the February 2027 earnings date when the company announces it",
+    "Decide whether the $0.95 starting owner cash is the right 2027 normalization",
+    "Refresh the stale insider signal dated 2026-10-19",
+    "Local archive still lacks the Q3 2026 10-Q and earnings release files"
   ],
   "returns": {
-    "base_irr_pct": 14,
-    "display": "14% (7yr owner cash)",
-    "label": "7yr IRR (owner cash)",
+    "base_irr_pct": 14.0,
+    "display": "14.0% (total synthesis)",
+    "label": "7yr IRR (total synthesis)",
     "scenarios_pct": {
-      "bear": 0,
-      "base": 14,
+      "base": 14.0,
+      "bear": 0.0,
       "bull": 20.5
     },
     "unit": "percent_per_year"
   },
   "scenarios": {
-    "bear": 0,
-    "base": 14,
+    "base": 14.0,
+    "bear": 0.0,
     "bull": 20.5
   },
   "schema_version": "2.0",
   "stance": null,
-  "thesis": "QuidelOrtho is a post-merger diagnostics company (Quidel + Ortho Clinical Diagnostics, 2022) selling clinical lab analyzers/reagents (Labs), blood-bank transfusion tests (Immunohematology), point-of-care rapid assays (Sofia, QuickVue, Triage, early-launch NULEXA/LEX), and molecular diagnostics. **[Fact]** Q3 2026 revenue was **$618.9M** (-11.6% YoY), with Labs ($353.2M) and Immunohematology ($142.0M) representing **80%** of sales and growing **+3.8% / +3.0% constant currency ex-China** (8-K EX-99.1, Nov 3, 2026). **[Fact]** Respiratory fell **-38.7% YoY to $68.8M** (11.1% of Q3 revenue; 9.9% of 9M26), and China fell **-45% YoY** on IVD pricing guidelines (expected to shrink from ~8% of FY26 rev to 4–5% in FY27). **[Fact]** Narrowed FY2026 guidance: **$2.52–$2.54B** revenue and **$540–$545M** Adj EBITDA, with a new **>$80M** 2027 cost transformation ($30–$35M Q4 2026 cash cost). **[Fact]** 9M 2026 FCF was **-$202.8M**; net debt is **$2,770.9M** carrying (5.1x FY26E Adj EBITDA; 4.5x credit-agreement pro forma vs 5.50x max covenant through Jul 2028 under Amendment No. 1).",
+  "thesis": "QuidelOrtho sells diagnostic tests and the instruments that run them to hospitals, labs, clinics, and blood centers. **[Fact]** The company was formed in 2022 by combining Quidel and Ortho Clinical Diagnostics. **[Fact]** Labs and Immunohematology are the recurring core: in the third quarter of 2026 they produced $353.2 million and $142.0 million of revenue, together 80% of the $618.9 million total. **[Fact]** Point of Care, including respiratory tests, is the volatile piece; respiratory revenue was $68.8 million, 11.1% of that quarter. **[Fact]** Molecular Diagnostics was $2.4 million.",
   "ticker": "QDEL",
-  "why_market_wrong": "At **$7.94** (Dec 31, 2026 close, following Dec 21 S&P SmallCap 600 deletion), QDEL trades at **$545M** market cap and **$3.32B** EV (**~6.1x FY26E Adj EBITDA**). **[Inference]** The market prices heavy leverage and negative 2026 FCF as permanent distress, while the core ex-China Labs and Immunohematology franchises (~73% of revenue) continue growing low-to-mid single digits. **[Inference]** The 2026–27 US flu season is tracking strong through Week 50 (flu positives 3.45x LY, wILI 5.50%, adenovirus 4.12% supporting rule-out testing), providing a modest Q4/Q1 tailwind (+$19M EBITDA / +$13M FCF in a Strong season), though respiratory is only ~10–11% of sales and cannot fix leverage alone. Base IRR of **14.0%** sits just below the 15% hurdle ($7.60 entry); clearing the hurdle requires proving positive FY2027 FCF and deleveraging ahead of the Oct 2028 5.0x covenant step-down.",
-  "buy_zones": {
-    "method": "7yr_owner_cash_base_case",
-    "hurdle_irr_pct": 15,
-    "current_price": 7.94,
-    "price_as_of": "2026-12-31",
-    "zones": [
-      {
-        "label": "12% IRR (watch / starter)",
-        "target_irr_pct": 12,
-        "entry_price_usd": 8.7,
-        "pct_from_current": 9.6
-      },
-      {
-        "label": "15% IRR (hurdle / core buy)",
-        "target_irr_pct": 15,
-        "entry_price_usd": 7.6,
-        "pct_from_current": -4.3
-      },
-      {
-        "label": "18% IRR (high conviction)",
-        "target_irr_pct": 18,
-        "entry_price_usd": 6.69,
-        "pct_from_current": -15.7
-      }
-    ]
-  },
-  "next_earnings_date": "2027-02-10",
-  "next_earnings_note": "Estimated Q4 / FY2026 release (based on FY2025 Q4 release Feb 11, 2026; exact date not yet announced as of Jan 1, 2027).",
-  "kpis": {
-    "weekly_flu_season_oct_to_apr": [
-      {
-        "metric": "CDC FluView National wILI %",
-        "latest": "5.50% (wk 50, ending 2026-12-19; 1.18x 5-yr avg)",
-        "source": "pull_flu.py / Delphi v5",
-        "threshold_strong": ">6.0% sustained into Jan",
-        "threshold_weak": "<3.5% by mid-Jan"
-      },
-      {
-        "metric": "Clinical-Lab Flu % Positive & QTD Positives",
-        "latest": "19.4% wk 50; 115.3k QTD positives (1.40x 5-yr avg, 3.45x LY)",
-        "source": "pull_flu.py / Delphi v5",
-        "threshold_strong": "QTD >1.35x 5-yr avg",
-        "threshold_weak": "QTD <0.70x 5-yr avg"
-      },
-      {
-        "metric": "NHSN Weekly Flu Hospital Admissions (USA)",
-        "latest": "23,019 (wk 50; 1.75x 5-yr avg)",
-        "source": "CDC ua7e-t2fy",
-        "threshold_strong": ">25,000/wk",
-        "threshold_weak": "<12,000/wk"
-      },
-      {
-        "metric": "NREVSS Adenovirus / RSV / SARS-CoV-2 NAAT % Pos",
-        "latest": "Adeno 4.12% (+149 bps YoY), RSV 4.20%, COVID 6.80% (wk 50)",
-        "source": "CDC rgnm-fkqb",
-        "note": "Adenovirus is a rule-out volume proxy only; direct QDEL adenovirus revenue is immaterial."
-      }
-    ],
-    "quarterly_fundamental": [
-      {
-        "metric": "Ex-China Labs + Immunohematology constant-currency growth",
-        "latest": "Labs +3.8% cc, IH +3.0% cc (Q3 2026)",
-        "target": ">= +3% cc/yr"
-      },
-      {
-        "metric": "Free Cash Flow (OCF - CapEx + disposals)",
-        "latest": "+$0.3M Q3 2026; -$202.8M 9M 2026",
-        "target": "Positive FY2027 FCF >= $65M"
-      },
-      {
-        "metric": "Net Debt & Credit-Agreement Leverage",
-        "latest": "$2,770.9M carrying net debt; 4.5x credit-agreement pro forma (5.1x unadj) vs 5.50x max covenant",
-        "target": "<4.5x before Oct 2028 step-down to 5.00x"
-      },
-      {
-        "metric": "Cost Transformation Realization",
-        "latest": ">$80M annual savings targeted for 2027 ($30-$35M Q4 2026 cash cost)",
-        "target": "Visible OpEx/COGS run-rate reduction by Q2 2027"
-      },
-      {
-        "metric": "China Revenue Share",
-        "latest": "~8% of FY26E rev; guided 4-5% in FY27",
-        "target": "Stabilize >= 4% of rev without further gross margin collapse"
-      },
-      {
-        "metric": "Sofia Combo FDA 510(k) Post-EUA Transition",
-        "latest": "HHS COVID IVD EUA terminated Dec 26, 2026",
-        "target": "Smooth 510(k) continuity with no Q1 2027 stockout/air pocket"
-      }
-    ]
-  },
-  "thesis_breaks": [
-    "FY2027 free cash flow remains negative (< $0M) or restructuring savings (<$50M realized) fail to offset China IVD pricing pressure.",
-    "Ex-China Labs + Immunohematology constant-currency growth turns negative (< 0% YoY for two consecutive quarters), breaking the core recurring-consumables thesis.",
-    "Credit-agreement net leverage breaches 5.25x (approaching the 5.50x max covenant through Jul 2, 2028) or fails to trend below 4.75x ahead of the Oct 1, 2028 step-down to 5.00x.",
-    "Dilutive equity issuance or distressed debt exchange at depressed share prices (< $8) to address leverage.",
-    "Post-EUA Sofia Combo 510(k) disruption causes a permanent loss of Point-of-Care clinic share beyond seasonal volatility."
-  ],
-  "catalysts": [
-    {
-      "date": "2027-02-10 (est.)",
-      "event": "Q4 / FY2026 earnings & FY2027 guidance: first read on strong Q4 flu season revenue, Q4 $30-$35M cash restructuring, Sofia Combo post-EUA transition, and 2027 FCF/EBITDA guide."
-    },
-    {
-      "date": "2027-01 to 2027-03",
-      "event": "Peak 2026-27 US respiratory season (FluView weeks 51-12): determines whether Q1 2027 respiratory tracks Strong ($80M) vs Baseline ($61M) vs Weak ($52M)."
-    },
-    {
-      "date": "2027-05 (est.)",
-      "event": "Q1 2027 earnings: first quarter showing initial $80M restructuring savings run-rate, China provincial IVD pricing impact, and NULEXA launch placements."
-    },
-    {
-      "date": "2027-H1/H2",
-      "event": "Potential non-core asset monetization (e.g., Point of Care / strategic options) to accelerate deleveraging — upside optionality only, not in base case."
-    },
-    {
-      "date": "2028-10-01",
-      "event": "Credit Agreement Amendment No. 1 leverage covenant steps down from 5.50x to 5.00x (then 4.50x Apr 2029, 4.25x Sep 2029); TLA/Revolver mature Aug 2030, TLB Aug 2032."
-    }
-  ],
-  "flu_season_bridge_ref": "QDEL/research/flu_season_bridge_2027-01-01.json"
+  "why_market_wrong": "At **$7.94** the stock prices the company as if cash burn and leverage are permanent. **[Inference]** Labs and Immunohematology outside China still grew 3.8% and 3.0% in constant currency in the third quarter of 2026, so the core franchise is not the part that broke. **[Inference]** A stronger 2026-27 flu season can lift near-term test volume, but respiratory is only about one-tenth of sales, so the thesis still depends on positive 2027 free cash flow and deleveraging before the October 2028 covenant step-down."
 }

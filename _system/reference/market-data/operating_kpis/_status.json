@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2027-01-01T12:38:09Z",
+  "fetched_at": "2027-01-02T12:04:22Z",
   "adapters": [
     {
       "ticker": "MIAX",
@@ -88,8 +88,51 @@
     },
     {
       "ticker": "OCC",
+      "status": "ok",
+      "source_url": "https://marketdata.theocc.com/monthly-volume-reports",
+      "note": "38 class-months"
+    },
+    {
+      "ticker": "OCC",
       "status": "blocked",
-      "note": "No answer within 240 seconds."
+      "source_url": "https://marketdata.theocc.com/monthly-volume-reports?reportDate=20250531&reportType=options&reportClass=index&format=csv",
+      "http_status": 200,
+      "note": "no OCC-TOTL in index 2025-05"
+    },
+    {
+      "ticker": "OCC",
+      "status": "blocked",
+      "source_url": "https://marketdata.theocc.com/monthly-volume-reports?reportDate=20250630&reportType=options&reportClass=index&format=csv",
+      "http_status": 200,
+      "note": "no OCC-TOTL in index 2025-06"
+    },
+    {
+      "ticker": "OCC",
+      "status": "blocked",
+      "source_url": "https://marketdata.theocc.com/monthly-volume-reports?reportDate=20250731&reportType=options&reportClass=index&format=csv",
+      "http_status": 200,
+      "note": "no OCC-TOTL in index 2025-07"
+    },
+    {
+      "ticker": "OCC",
+      "status": "blocked",
+      "source_url": "https://marketdata.theocc.com/monthly-volume-reports?reportDate=20250831&reportType=options&reportClass=index&format=csv",
+      "http_status": 200,
+      "note": "no OCC-TOTL in index 2025-08"
+    },
+    {
+      "ticker": "OCC",
+      "status": "blocked",
+      "source_url": "https://marketdata.theocc.com/monthly-volume-reports?reportDate=20250930&reportType=options&reportClass=index&format=csv",
+      "http_status": 200,
+      "note": "no OCC-TOTL in index 2025-09"
+    },
+    {
+      "ticker": "OCC",
+      "status": "blocked",
+      "source_url": "https://marketdata.theocc.com/monthly-volume-reports?reportDate=20251031&reportType=options&reportClass=index&format=csv",
+      "http_status": 200,
+      "note": "no OCC-TOTL in index 2025-10"
     },
     {
       "ticker": "FNV",
