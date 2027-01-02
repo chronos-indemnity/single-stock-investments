@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "ticker": "KEWL",
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-02",
   "proof_status": "decision_grade",
   "model_level": "stock_specific",
   "model_level_reason": "The proof-complete model uses stock-specific components and assumptions.",
@@ -81,7 +81,7 @@
     "unvalued_component_count": 0,
     "unresolved_evidence_count": 0,
     "proof_complete_pct": 100.0,
-    "model_hash": "de9647eccb780665418ba56906f1cd2108a44f9af8cc59dc808566a45f28fe00",
+    "model_hash": "4dd6f77cc6bef7be7464f55e242c25c06f5ba7183db09b3b4ec3269793537725",
     "dates": {
       "model_as_of": "2026-07-23",
       "latest_fact_as_of": "2025-12-31",
@@ -113,7 +113,7 @@
     "primary_power_zone": "High-return compounder",
     "owner_decision": null,
     "next_action": "Freeze the evidence packet and select three method-independent raters.",
-    "forecast_id": "d87d7bd2c793884d7ce1ea1fb6988a10f20d98ec368bb97297caabf6532f2ecf",
+    "forecast_id": "c1693eb6dd39f29e9e629c7cbb493c21f9a91864e7b22363907af4445d6f620e",
     "calculation_status": "sync_gap",
     "economic_review_status": null,
     "research_return_available": false,
@@ -3126,7 +3126,7 @@
       }
     ],
     "change_control": {
-      "model_hash": "de9647eccb780665418ba56906f1cd2108a44f9af8cc59dc808566a45f28fe00",
+      "model_hash": "4dd6f77cc6bef7be7464f55e242c25c06f5ba7183db09b3b4ec3269793537725",
       "method_versions": [
         "net_asset_value@1.0",
         "owner_cash_reinvestment_dcf@1.0",
@@ -3766,7 +3766,7 @@
   },
   "freshness": {
     "status": "stale",
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-02",
     "dates": {
       "model_as_of": "2026-07-23",
       "latest_fact_as_of": "2025-12-31",
@@ -3779,9 +3779,9 @@
       "share_basis_as_of": null
     },
     "age_days": {
-      "model_as_of": 161,
-      "latest_fact_as_of": 365,
-      "price_as_of": 161
+      "model_as_of": 163,
+      "latest_fact_as_of": 367,
+      "price_as_of": 163
     },
     "review_threshold_days": {
       "model_as_of": 365,
@@ -3789,7 +3789,7 @@
       "price_as_of": 7
     },
     "warnings": [
-      "price_as_of is 161 days old (review threshold 7)"
+      "price_as_of is 163 days old (review threshold 7)"
     ],
     "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
   }

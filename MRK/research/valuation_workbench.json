@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "ticker": "MRK",
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-02",
   "proof_status": "evidence_blocked",
   "model_level": "evidence_blocked",
   "model_level_reason": "Curated primary-evidence follow-ups remain open.",
@@ -81,7 +81,7 @@
     "unvalued_component_count": 1,
     "unresolved_evidence_count": 0,
     "proof_complete_pct": 0.0,
-    "model_hash": "3b525c8b6a2bfcce8c24b4f44b9c6d8d1e39e1d347bc225a56f53a35565fc9ee",
+    "model_hash": "fb316e790bf2881747705762b79adbfa1a9f9934cc402c3af30f6ed13326c3be",
     "dates": {
       "model_as_of": "2026-07-20",
       "latest_fact_as_of": null,
@@ -113,7 +113,7 @@
     "primary_power_zone": "High-return compounder",
     "owner_decision": null,
     "next_action": "Freeze the evidence packet and select three method-independent raters.",
-    "forecast_id": "7ba31ad724dc4cf448b4cffc151006af7704ce8f3b6af30323404e19379f948e",
+    "forecast_id": "d6cb7025039f6c2d4869e2c949062e174f86a71ae795c532d7d86e899333786d",
     "calculation_status": "sync_gap",
     "economic_review_status": null,
     "research_return_available": false,
@@ -298,7 +298,7 @@
     },
     "source_lineage": [],
     "change_control": {
-      "model_hash": "3b525c8b6a2bfcce8c24b4f44b9c6d8d1e39e1d347bc225a56f53a35565fc9ee",
+      "model_hash": "fb316e790bf2881747705762b79adbfa1a9f9934cc402c3af30f6ed13326c3be",
       "method_versions": [],
       "change_log": [],
       "rule": "A source fact is locked. Every assumption change requires a reason, author, timestamp, and before/after value."
@@ -491,7 +491,7 @@
   },
   "freshness": {
     "status": "stale",
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-02",
     "dates": {
       "model_as_of": "2026-07-20",
       "latest_fact_as_of": null,
@@ -504,9 +504,9 @@
       "share_basis_as_of": null
     },
     "age_days": {
-      "model_as_of": 164,
+      "model_as_of": 166,
       "latest_fact_as_of": null,
-      "price_as_of": 164
+      "price_as_of": 166
     },
     "review_threshold_days": {
       "model_as_of": 365,
@@ -515,7 +515,7 @@
     },
     "warnings": [
       "latest_fact_as_of is not dated",
-      "price_as_of is 164 days old (review threshold 7)"
+      "price_as_of is 166 days old (review threshold 7)"
     ],
     "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
   }

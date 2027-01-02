@@ -1,30 +1,30 @@
 {
   "schema_version": "3.0",
-  "status": "decision_grade",
-  "proof_status": "decision_grade",
-  "model_level": "stock_specific",
-  "model_level_reason": "The proof-complete model uses stock-specific components and assumptions.",
+  "status": "evidence_blocked",
+  "proof_status": "evidence_blocked",
+  "model_level": "evidence_blocked",
+  "model_level_reason": "Prospective falsifier coverage is incomplete.",
   "decision_eligibility": {
-    "committee_eligible": true,
+    "committee_eligible": false,
     "capital_actionable": false,
     "capital_authority_required": "human_decision",
-    "reason": "Stock-specific proof is eligible for independent committee review."
+    "reason": "Close prospective falsifier coverage before committee review."
   },
   "ticker": "QDEL",
-  "as_of": "2026-07-21",
+  "as_of": "2027-01-01",
   "dates": {
-    "model_as_of": "2026-07-21",
+    "model_as_of": "2027-01-01",
     "latest_fact_as_of": "2026-03-29",
     "oldest_fact_as_of": "2025-12-28",
-    "price_as_of": "2026-08-31"
+    "price_as_of": "2026-12-31"
   },
   "legacy_audit": {
     "actionable": false,
     "status": "audit_only",
     "annualized_return_at_price_pct": {
-      "low": -25.78,
-      "base": -7.0,
-      "high": 1.61
+      "low": -19.17,
+      "base": 1.28,
+      "high": 10.66
     },
     "formula": "((present_value_or_output + undated_distributions) / price) ** (1 / horizon_years) - 1",
     "reason_non_actionable": "This legacy calculation treated a present value as a future payoff and cannot be used as a forward return, hurdle entry price, ranking signal, or capital decision."
@@ -1239,7 +1239,7 @@
           "passed": true,
           "errors": []
         },
-        "proof_hash": "c4372d4fe270cc2adae347d32b8ee15b3c4234fed4f6c6fba8fc0901306cfd16"
+        "proof_hash": "94ea660ed523fc098ea381020399bdd75f169bb1dbe62125a5f47f4d573b13db"
       },
       "evidence_tier": "primary_derived",
       "evidence_level": "primary_derived",
@@ -1600,7 +1600,7 @@
           "passed": true,
           "errors": []
         },
-        "proof_hash": "48b053c497280ffcee0197c4fb91670317559ff77974c675500fa7edd43fe64d"
+        "proof_hash": "565a814540318ae58551e063534570106c324ab02bc760657668007157e37145"
       },
       "evidence_tier": "primary_derived",
       "evidence_level": "primary_derived",
@@ -1952,7 +1952,7 @@
           "passed": true,
           "errors": []
         },
-        "proof_hash": "0fb335eea71932f0015d3188a4991107e7216473fe823eeea6b6694da79b4d5d"
+        "proof_hash": "5eacd297fd02bcb6575537a96969dac14843c7e7b79e4193ebcd299cc73c76af"
       },
       "evidence_tier": "primary_derived",
       "evidence_level": "primary_derived",
@@ -2347,7 +2347,7 @@
           "passed": true,
           "errors": []
         },
-        "proof_hash": "d6e026f940eef019f4c59dfae70976252096d6ab3d47107074cabf512c99a976"
+        "proof_hash": "ed3a024b31436e3cee4c731dd89b2996c715d42ea1900f26ffb8153480fc61a1"
       },
       "evidence_tier": "primary_derived",
       "evidence_level": "primary_derived",
@@ -2528,7 +2528,7 @@
     },
     "decision_rule": "Power Zones select the fitting economic method and eligible independent reviewers; they never choose the valuation answer or capital decision.",
     "ticker": "QDEL",
-    "as_of": "2026-08-25",
+    "as_of": "2027-01-02",
     "route_source": "canonical_power_zone_router",
     "config_path": "_system/frameworks/power_zones.json",
     "config_updated": "2026-07-14",
@@ -2539,7 +2539,8 @@
       "stance": "hold",
       "cycle": "-",
       "investment_sleeve": "healthcare_pharma",
-      "payoff_lens": "event"
+      "payoff_lens": "event",
+      "event_window_end": "2027-02-10"
     },
     "specialist_power_zones": [
       {
@@ -2582,16 +2583,16 @@
         }
       ]
     },
-    "input_hash": "e1c7ad3df94fb72042781e6dfc811467dd0598f42c20153cb8bdcb3a568d5dd7",
-    "generated_at": "2026-08-25T01:59:58.520084+00:00"
+    "input_hash": "b5816a9f3d3f6c56a1aebac65ea365ea6a03fc74c86cf816646a97f38bde425c",
+    "generated_at": "2027-01-02T16:00:48.395255+00:00"
   },
   "market": {
-    "price_per_share": 14.43,
-    "fully_diluted_shares": 67800000,
-    "market_cap_m": 978.35,
+    "price_per_share": 7.94,
+    "fully_diluted_shares": 68612588,
+    "market_cap_m": 544.78,
     "enterprise_value_m": null,
-    "price_source": "Yahoo QDEL close 2026-08-31",
-    "price_as_of": "2026-08-31"
+    "price_source": "Yahoo Finance QDEL close 2026-12-31",
+    "price_as_of": "2026-12-31"
   },
   "valuation": {
     "output_basis": "present_value_today",
@@ -2646,17 +2647,17 @@
     "annualized_return_field_status": "compatibility_alias_of_forward_return",
     "required_return_pct": 10.0,
     "margin_of_safety_pct": {
-      "low": -706.28,
-      "base": -66.24,
-      "high": 10.59
+      "low": -343.65,
+      "base": 8.53,
+      "high": 50.8
     },
     "margin_of_safety_definition": "(intrinsic_value_today - market_price) / intrinsic_value_today; positive means the quote is below intrinsic value",
     "upside_to_value_pct": {
-      "low": -87.6,
-      "base": -39.85,
-      "high": 11.84
+      "low": -77.46,
+      "base": 9.32,
+      "high": 103.26
     },
-    "downside_to_low_pct": -87.6,
+    "downside_to_low_pct": -77.46,
     "horizon_years": 7,
     "equity_liability_floor": 0.0,
     "interpretation": "output_basis states what the proof produced. value_per_share and present_value_today_per_share are intrinsic values today and are withheld while any material additive component is unpriced or dated future economics cannot be discounted at an explicit required return. priced_components_per_share is the raw proof-output sum. A present value is never annualized or discounted again."
@@ -2715,7 +2716,7 @@
     },
     "all_material_components_priced": true,
     "calculation_errors": [],
-    "aggregate_proof_hash": "492e2d6aa2f151a142f75925407615e4224a332c341a4cd435863dab6bb86b79"
+    "aggregate_proof_hash": "217f6ef95b9297905af8fb325faf266125bf8a473a3bac9f98d42f18a13275e5"
   },
   "source_lineage": [
     {
@@ -2869,8 +2870,10 @@
     "present_value_is_not_treated_as_future_payoff": true
   },
   "evidence": {
-    "unresolved_count": 0,
-    "blockers": [],
+    "unresolved_count": 1,
+    "blockers": [
+      "prospective_falsifier_gate: new/materially changed components lack eligible, source-preflighted v3 forecasts or typed v3 untestable dispositions: core_diagnostics_engine, downside_reserve, net_financial_claims, product_and_pipeline_options"
+    ],
     "validation_errors": []
   },
   "monitoring": {
@@ -2888,7 +2891,7 @@
     ]
   },
   "change_control": {
-    "model_hash": "92fce7a9070bb8ced0bd496a48dc9cb23230abf817354d03c877a282f46c6210",
+    "model_hash": "2e847b10cdecbcff4d4c006415233a058cd28c7557252ec4c24cfaae01b98b76",
     "method_versions": [
       "net_asset_value@1.0",
       "owner_cash_or_dividend_discount@1.0",
@@ -2906,12 +2909,12 @@
     "research_only": true,
     "requires_human_review": false,
     "capital_actionable": false,
-    "as_of": "2026-08-31",
-    "model_as_of": "2026-07-21",
+    "as_of": "2026-12-31",
+    "model_as_of": "2027-01-01",
     "quote": {
-      "value": 14.43,
-      "as_of": "2026-08-31",
-      "source_url": "Yahoo QDEL close 2026-08-31"
+      "value": 7.94,
+      "as_of": "2026-12-31",
+      "source_url": "Yahoo Finance QDEL close 2026-12-31"
     },
     "forecast_hash": null,
     "forward_irr_pct": {
@@ -2942,6 +2945,9 @@
         "code": "listing_calendar_or_completed_close_unverified"
       },
       {
+        "code": "model_assumptions_expired"
+      },
+      {
         "code": "corporate_action_history_unverified"
       }
     ],
@@ -2955,15 +2961,15 @@
     "financial_period": "2026-03-29",
     "market_sync": {
       "status": "updating",
-      "price_as_of": "2026-08-31",
+      "price_as_of": "2026-12-31",
       "financial_period": "2026-03-29",
-      "model_as_of": "2026-07-21",
+      "model_as_of": "2027-01-01",
       "price_policy": "latest_completed_exchange_session",
       "basis_id": null,
       "latest_report": {}
     },
-    "assumptions_as_of": "2026-07-21",
-    "calculation_id": "1c5fcaa9da60fe3c1ab362214fc72158dc78fa1c459c5c00628c2d395a2949e6"
+    "assumptions_as_of": "2027-01-01",
+    "calculation_id": "ed94225859c75cbe1b6e54fd9b8b945efda3e1c251ccdef93b111ddb128b0784"
   },
   "authority": "universal_valuation_contract",
   "legacy_reference_present": true,
@@ -2978,6 +2984,24 @@
     "calibration_eligible": 0,
     "diagnostic_only": 1,
     "spec_ref": "QDEL/research/falsifier_specs.json",
-    "enforcement_enabled": false
+    "enforcement_enabled": false,
+    "prospective_gate": {
+      "since": "2026-08-12",
+      "changed_components": [
+        "core_diagnostics_engine",
+        "downside_reserve",
+        "net_financial_claims",
+        "product_and_pipeline_options"
+      ],
+      "covered_components": [],
+      "eligible_components": [],
+      "untestable_dispositions": [],
+      "missing_components": [
+        "core_diagnostics_engine",
+        "downside_reserve",
+        "net_financial_claims",
+        "product_and_pipeline_options"
+      ]
+    }
   }
 }

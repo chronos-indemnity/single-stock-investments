@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "ticker": "AMD",
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "proof_status": "decision_grade",
   "model_level": "stock_specific",
   "model_level_reason": "The proof-complete model uses stock-specific components and assumptions.",
@@ -81,7 +81,7 @@
     "unvalued_component_count": 0,
     "unresolved_evidence_count": 0,
     "proof_complete_pct": 100.0,
-    "model_hash": "73ecfe66fb43b2d1924191191740391bf5078f84919135007495d9bf86bc4eff",
+    "model_hash": "189d3f24346e0ba75759ae6718ce64e4b7ac34b4229f99d8b1e0e390365ea5e6",
     "dates": {
       "model_as_of": "2026-07-24",
       "latest_fact_as_of": "2025-12-27",
@@ -113,7 +113,7 @@
     "primary_power_zone": "High-return compounder",
     "owner_decision": null,
     "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
-    "forecast_id": "f09d91722a663f9a1062be50650c62670c41f9abcd1ee093dbdd74b5446f69b3",
+    "forecast_id": "4e0660aec6cebbc63934cb1fbbd71bbefc69a50a8823119146b216efccb59c36",
     "calculation_status": "sync_gap",
     "economic_review_status": null,
     "research_return_available": false,
@@ -7253,7 +7253,7 @@
       }
     ],
     "change_control": {
-      "model_hash": "73ecfe66fb43b2d1924191191740391bf5078f84919135007495d9bf86bc4eff",
+      "model_hash": "189d3f24346e0ba75759ae6718ce64e4b7ac34b4229f99d8b1e0e390365ea5e6",
       "method_versions": [
         "net_asset_value@1.0",
         "owner_cash_or_dividend_discount@1.0"
@@ -7484,7 +7484,7 @@
   },
   "freshness": {
     "status": "stale",
-    "as_of": "2027-01-01",
+    "as_of": "2027-01-02",
     "dates": {
       "model_as_of": "2026-07-24",
       "latest_fact_as_of": "2025-12-27",
@@ -7497,9 +7497,9 @@
       "share_basis_as_of": null
     },
     "age_days": {
-      "model_as_of": 161,
-      "latest_fact_as_of": 370,
-      "price_as_of": 123
+      "model_as_of": 162,
+      "latest_fact_as_of": 371,
+      "price_as_of": 124
     },
     "review_threshold_days": {
       "model_as_of": 365,
@@ -7507,7 +7507,7 @@
       "price_as_of": 7
     },
     "warnings": [
-      "price_as_of is 123 days old (review threshold 7)"
+      "price_as_of is 124 days old (review threshold 7)"
     ],
     "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
   }

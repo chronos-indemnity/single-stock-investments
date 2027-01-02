@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-02",
   "scope": "all",
   "dry_run": false,
   "ticker_count": 986,
@@ -127,10 +127,10 @@
     },
     "routes": {
       "processed": 986,
-      "unchanged": 986,
+      "unchanged": 985,
       "statuses": {
-        "routed": 640,
-        "default_needs_review": 346
+        "routed": 639,
+        "default_needs_review": 347
       },
       "errors": []
     },
@@ -3016,7 +3016,7 @@
         },
         {
           "ticker": "QDEL",
-          "status": "decision_grade"
+          "status": "evidence_blocked"
         },
         {
           "ticker": "QNT",
@@ -5491,7 +5491,6 @@
         "NVR",
         "NXPI",
         "PSK.TO",
-        "QDEL",
         "RGLD",
         "SEVN",
         "SPGI",
@@ -5582,6 +5581,7 @@
         "OR",
         "PBT",
         "PLWN",
+        "QDEL",
         "RACE",
         "RMS.PA",
         "TDG",
@@ -6152,6 +6152,7 @@
         "Q",
         "QBTS",
         "QCOM",
+        "QDEL",
         "QNT",
         "QQQ",
         "QS",
@@ -6412,7 +6413,7 @@
     "core_compounders": {
       "status": "updated",
       "tickers": 46,
-      "new_events": 34
+      "new_events": 10
     },
     "committees": {
       "initiated": [],
@@ -6468,13 +6469,6 @@
           ]
         },
         {
-          "ticker": "QDEL",
-          "reason": "committee already independent_review_open",
-          "triggers": [
-            "material portfolio stance: hold"
-          ]
-        },
-        {
           "ticker": "SPGI",
           "reason": "committee already independent_review_open",
           "triggers": [
@@ -6514,6 +6508,15 @@
           "model_level": "evidence_blocked",
           "triggers": [
             "material portfolio stance: core"
+          ],
+          "reason": "A stock-specific, evidence-clear model is required before committee review."
+        },
+        {
+          "ticker": "QDEL",
+          "decision": "evidence_blocked",
+          "model_level": "evidence_blocked",
+          "triggers": [
+            "material portfolio stance: hold"
           ],
           "reason": "A stock-specific, evidence-clear model is required before committee review."
         }
@@ -11285,16 +11288,16 @@
         "action_required_count": 40,
         "owner_approved_count": 0,
         "committee_ready_count": 0,
-        "research_blocked_count": 5,
+        "research_blocked_count": 6,
         "model_deepening_required_count": 0,
-        "freshness_refresh_required_count": 35,
+        "freshness_refresh_required_count": 34,
         "readiness_state_counts": {
-          "freshness_refresh_required": 35,
-          "research_blocked": 5
+          "freshness_refresh_required": 34,
+          "research_blocked": 6
         },
         "priority_bucket_counts": {
-          "freshness_refresh": 35,
-          "proof_completion": 5
+          "freshness_refresh": 34,
+          "proof_completion": 6
         }
       },
       "validation": {

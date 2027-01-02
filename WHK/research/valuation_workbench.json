@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "ticker": "WHK",
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-02",
   "proof_status": "decision_grade",
   "model_level": "stock_specific",
   "model_level_reason": "The proof-complete model uses stock-specific components and assumptions.",
@@ -3993,7 +3993,7 @@
   },
   "freshness": {
     "status": "stale",
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-02",
     "dates": {
       "model_as_of": "2026-08-11",
       "latest_fact_as_of": "2026-06-09",
@@ -4006,9 +4006,9 @@
       "share_basis_as_of": null
     },
     "age_days": {
-      "model_as_of": 142,
-      "latest_fact_as_of": 205,
-      "price_as_of": 122
+      "model_as_of": 144,
+      "latest_fact_as_of": 207,
+      "price_as_of": 124
     },
     "review_threshold_days": {
       "model_as_of": 365,
@@ -4016,7 +4016,7 @@
       "price_as_of": 7
     },
     "warnings": [
-      "price_as_of is 122 days old (review threshold 7)"
+      "price_as_of is 124 days old (review threshold 7)"
     ],
     "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
   }
