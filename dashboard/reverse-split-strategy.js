@@ -3,7 +3,7 @@
   const ROOT = 'data/reverse_split_strategy/';
   const sections = [
     ['overview','Results'],['execution','Live trading'],['live','Announcements'],
-    ['shadow','Shadow'],['backtest','Backtest'],['replay','Short portfolio'],['trades','Trades'],['research','Studies'],
+    ['shadow','Shadow'],['backtest','Backtest'],['replay','Short portfolio'],['priorities','Priorities 1–5'],['trades','Trades'],['research','Studies'],
     ['metrics','Metrics'],['assumptions','Rules'],['comparisons','Timing & costs'],
     ['screen','Screening'],['provenance','Sources']
   ];
@@ -12,10 +12,10 @@
     const groups = [
       { id: 'live', label: 'Live & Feed', items: [['live','Announcements'],['execution','Live trading'],['shadow','Shadow']] },
       { id: 'overview', label: 'Results & Trades', items: [['overview','Results'],['trades','Trades']] },
-      { id: 'backtest', label: 'Research & Backtest', items: [['backtest','Backtest'],['replay','Short portfolio'],['research','Studies'],['metrics','Metrics'],['assumptions','Rules'],['comparisons','Timing & costs'],['screen','Screening'],['provenance','Sources']] },
+      { id: 'backtest', label: 'Research & Backtest', items: [['backtest','Backtest'],['replay','Short portfolio'],['priorities','Priorities 1–5'],['research','Studies'],['metrics','Metrics'],['assumptions','Rules'],['comparisons','Timing & costs'],['screen','Screening'],['provenance','Sources']] },
     ];
     const shortcut = ['overview','backtest'].includes(section)
-      ? '<p class="rss-clock-note"><button type="button" data-rss-section="replay">Explore the short portfolio →</button> Compare entry timing, costs and position limits across historical simulations.</p>'
+      ? '<p class="rss-clock-note"><button type="button" data-rss-section="replay">Explore the short portfolio →</button> · <button type="button" data-rss-section="priorities">Priorities 1–5 (next steps) →</button> Compare entry timing, borrow availability, distressed catalysts and position limits across historical simulations.</p>'
       : '';
     const activeGroup = groups.find(g => g.items.some(([id]) => id === section)) || groups[1];
     return `<nav class="rss-tabs" aria-label="Reverse-split strategy groups">
@@ -134,25 +134,41 @@
       global.ReverseSplitLiveViz?.dispose(host);
       global.ReverseSplitShadowViz?.dispose(host);
       global.ReverseSplitExecutionViz?.dispose(host);
-      if(state.section==='replay'){
+      if(state.section==='replay'||state.section==='priorities'){
         ++generation;
         host.removeAttribute('aria-busy');
         delete host.dataset.scenario;
         host.dataset.rssReady='true';
-        const downloads = [
+        const isPriorities = state.section==='priorities';
+        const folder = isPriorities ? 'short-priorities' : 'short-replay';
+        const downloads = isPriorities ? [
+          ['comparisons','Scenarios (28)'],['years','Annual results'],['daily','Daily equity'],
+          ['trades','Trades'],['decisions','Decisions'],['covers','Covers'],['loans','Borrow costs'],
+          ['p1_security_borrow_ledger','P1 security & borrow ledger'],
+          ['p1_monte_carlo_locate_stress','P1 locate rejection stress'],
+          ['p2_intraday_window_diagnostics','P2 intraday window diagnostics'],
+          ['p34_n4_catalyst_signals','P3–P4 distressed catalyst signals'],
+          ['p34_n4_regime_outcomes','P3–P4 regime outcomes'],
+          ['p5_post_oct12_bridge_candidates','P5 Oct–Dec live borrow bridge'],
+          ['p5_preopen_20270104_decisions','P5 2027-01-04 pre-open ledger']
+        ] : [
           ['comparisons','Scenarios'],['years','Annual results'],['daily','Daily equity'],
           ['trades','Trades'],['decisions','Decisions'],['covers','Covers'],['loans','Borrow costs']
         ];
-        host.innerHTML=`${navigation('replay')}
+        const switcher = isPriorities
+          ? '<button type="button" data-rss-section="replay">← Opening-minute replay (71 scenarios)</button>'
+          : '<button type="button" data-rss-section="priorities">Next steps: Priorities 1–5 →</button>';
+        host.innerHTML=`${navigation(state.section)}
           <div class="rss-header"><div>
             <p class="rss-kicker">Historical simulation · Research only</p>
-            <h2>Short portfolio</h2>
-            <a href="short-replay/" target="_blank" rel="noopener">Open full screen ↗</a> ·
-            <a href="short-replay/research" target="_blank" rel="noopener">Read the study guide ↗</a>
+            <h2>${isPriorities?'Short portfolio · Priorities 1–5':'Short portfolio'}</h2>
+            <a href="${folder}/" target="_blank" rel="noopener">Open full screen ↗</a> ·
+            <a href="${folder}/research${isPriorities?'.html':''}" target="_blank" rel="noopener">Read the study guide ↗</a> ·
+            ${switcher}
           </div><details><summary>Download CSV files</summary>
-            ${downloads.map(([file,label])=>`<div><a href="short-replay/${file}.csv" download>${label}</a></div>`).join('')}
+            ${downloads.map(([file,label])=>`<div><a href="${folder}/${file}.csv" download>${label}</a></div>`).join('')}
           </details></div>
-          <iframe title="Short portfolio backtest and trade explorer" src="short-replay/"
+          <iframe title="${isPriorities?'Short portfolio Priorities 1-5 explorer':'Short portfolio backtest and trade explorer'}" src="${folder}/"
             style="display:block;width:100%;height:82vh;min-height:560px;border:1px solid var(--rss-line)"></iframe>`;
         return true;
       }
