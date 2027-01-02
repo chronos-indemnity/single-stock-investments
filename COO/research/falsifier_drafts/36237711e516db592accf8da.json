@@ -5,7 +5,7 @@
   "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d",
   "component_fingerprint": "85434665b4c6a1ba645f9e08f2eededa4d2d8ee9d47832792533f2e7dbfd71c5",
   "contract_hash": "072c7827c6dd79ce435d054e6dc93783966fe62d90d8e4cf4acd5682c1c3ff62",
-  "status": "awaiting_review",
+  "status": "approved",
   "author_receipt": {
     "authored_at": "2026-12-31T23:55:00Z",
     "author": "marvin-cloud-agent",
@@ -45,7 +45,52 @@
       "published_input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     }
   },
-  "review_receipt": null,
+  "review_receipt": {
+    "reviewed_at": "2027-01-02T02:10:00Z",
+    "reviewer": "cursor-cloud-agent",
+    "author_independent": true,
+    "decision": "approved",
+    "checks": {
+      "component_fingerprint_matches_work_item": true,
+      "threshold_economically_material": true,
+      "historical_replay_independently_verified": true,
+      "forward_source_recipe_current": true,
+      "period_semantics_ttm_vs_fy_anchor": true,
+      "look_ahead_guard_at_registration": true,
+      "probability_consistent_with_known_trailing_data": true,
+      "target_unobservable_at_registration": true
+    },
+    "evidence": {
+      "threshold_m": 433.7,
+      "low_case_per_share": 14.2713,
+      "base_case_per_share": 31.5252,
+      "replay_q3_fy2025_ttm_m": 411.9,
+      "forward_q3_fy2026_resolution": "ttm_period_inputs_missing",
+      "forecast_probability_fires": 0.36,
+      "draft_contract_hash": "072c7827c6dd79ce435d054e6dc93783966fe62d90d8e4cf4acd5682c1c3ff62",
+      "draft_component_fingerprint": "85434665b4c6a1ba645f9e08f2eededa4d2d8ee9d47832792533f2e7dbfd71c5",
+      "source_ref": "COO/research/evidence/sec_companyfacts.json",
+      "metric_definition_id": "normalized_owner_earnings_ttm_m_v2"
+    },
+    "review_work_id": "83888f5768a6134fe985b48f",
+    "calibration_release_hash": null,
+    "route": "quality_reinvestment",
+    "named_challenge": null,
+    "calibration_response": "not_applicable",
+    "calibration_note": "Epistemic loop health_state=COLLECTING; calibration global_status=insufficient_outcomes with release_hash=null; quality_reinvestment / owner_earnings_reinvestment_dcf has eligible_scored_outcomes=6 (minimum 20) and named_challenge=null. Calibration cannot change this analysis.",
+    "epistemic_work_receipt": {
+      "work_id": "83888f5768a6134fe985b48f",
+      "task_type": "review_forecast",
+      "disposition": "success",
+      "published_input_sha": "ca446827962e1e5bf8a34c65b075f4b7725c9a35",
+      "evidence_hash": "1067a2fb2bc9ec29e4ff64750bfffc818f45d25144cda57121915e75e9b7873a"
+    },
+    "notes": [
+      "Review frozen author draft at registration; did not rebind author epistemic_input_sha 4926fdb782e80dc371c10186cd2fbf14e696a74d or evidence_hash 4c20e7c7d3f07a90b076f2bc255515d701a88ff1923a4deae18fe0eb72beb273.",
+      "Low-case proof node owner_earnings remains 433.7 USD millions on live valuation_contract.json traces.",
+      "Q3 FY2025 TTM replay 411.9M is below the FY2025 point anchor by design; 36% fire probability assumes TTM can recover above anchor by Q3 FY2026."
+    ]
+  },
   "rejection_reasons": [],
   "spec": {
     "spec_id": "coo-operating-owner-earnings-2026q3-v1",
@@ -106,9 +151,10 @@
       }
     },
     "review": {
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "cursor-cloud-agent",
+      "reviewed_at": "2027-01-02T02:10:00Z",
+      "reason_codes": []
     },
     "probability_fires": 0.36,
     "severity": 4,

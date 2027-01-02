@@ -17,7 +17,7 @@
 | **Payoff lens** | pending |
 | **MOI bucket** | pending |
 
-**Deep dive:** `COO/research/deep_dive_2026-12-31.md` (auto-sync)
+**Deep dive:** `COO/research/deep_dive_2027-01-02.md` (auto-sync)
 
 ## One-line thesis
 

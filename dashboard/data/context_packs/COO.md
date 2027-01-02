@@ -106,12 +106,12 @@ Documents in folder: **71** (all listed below; Tier 1–3 extracted or keyword-s
 | scan | 8-K | 2026-04-08 | `investor-documents/sec-edgar/8-K_20260408_rpt20260407_acc000162
 
 ## Canonical pointers (open only when needed)
-- deep_dive: COO/research/deep_dive_2026-12-31.md (sha256 sha256:76f96e30b8b889ab...)
+- deep_dive: COO/research/deep_dive_2027-01-02.md (sha256 sha256:3ae8f6f3140cbcd7...)
 - filing_digest: COO/research/evidence/filing_digest.md (sha256 sha256:886f56deb2942b97...)
-- adversarial: COO/research/adversarial_2026-12-31.md (sha256 sha256:69d89b1b1960d6ea...)
-- valuation: COO/research/valuation.json (sha256 sha256:10a059202f2a3d96...)
-- thesis_card: COO/research/thesis_card.json (sha256 sha256:8bf73312801a3094...)
-- cross_check: COO/research/cross_check_third_party_2026-12-31.md (sha256 sha256:905e781fc26c8093...)
+- adversarial: COO/research/adversarial_2027-01-02.md (sha256 sha256:3a06fa3611ff9126...)
+- valuation: COO/research/valuation.json (sha256 sha256:45826815b6137d71...)
+- thesis_card: COO/research/thesis_card.json (sha256 sha256:b4a6379b61cd8319...)
+- cross_check: COO/research/cross_check_third_party_2027-01-02.md (sha256 sha256:62f014a3ed2ccce1...)
 
 ## Excluded from this pack
 - COO/research/valuation.json (full; returns block included, open only for assumption audit)
