@@ -32,7 +32,7 @@
 
 ## Disposition
 
-**Approved** — spec `coo-operating-owner-earnings-2026q3-v1` (v3, revision 1). Fires if Q3 FY2026 TTM normalized owner earnings resolve below **433.7 USD millions** (FY2025 low-case proof anchor). Scheduled promoter may append after promotion gates.
+**Approved** — spec `coo-operating-owner-earnings-2026q3-v1` (v3, revision 1). Fires if Q3 FY2026 TTM normalized owner earnings resolve below **433.7 USD millions** (FY2025 low-case proof anchor). `calibration_eligible` set **false** because `registered_at` (2026-12-31) is after `observable_after` (2026-08-28); forecast remains typed and promotable. Scheduled promoter may append after promotion gates.
 
 ## Facts
 
