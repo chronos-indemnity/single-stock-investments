@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-07-21",
+  "as_of": "2027-01-01",
   "consensus": {
     "agreement_pct": 0,
     "dissents": [],
@@ -34,7 +34,7 @@
       "key_metrics": [
         {
           "name": "fcf_yield",
-          "value": 11.43
+          "value": 11.96
         },
         {
           "name": "base_return_pct",
@@ -42,7 +42,7 @@
         },
         {
           "name": "growth_y1_5",
-          "value": 2.5
+          "value": 3.0
         }
       ],
       "label": "Chris Hohn / TCI",
@@ -184,7 +184,7 @@
       "verdict": "pending"
     },
     {
-      "conviction": 0.054,
+      "conviction": 0.002,
       "criteria_audit": [
         {
           "check": "fcf_yield_percentile_gte",
@@ -204,7 +204,7 @@
       "key_metrics": [
         {
           "name": "earnings_yield",
-          "value": 11.43
+          "value": 11.96
         },
         {
           "name": "roic_proxy",
@@ -220,7 +220,7 @@
       "metric_count": 3,
       "persona": "greenblatt",
       "relevance": 0.5,
-      "return_pct": 13.93,
+      "return_pct": 14.96,
       "source": "_system/reference/investment-wisdom/greenblatt/",
       "verdict": "pass"
     },
@@ -250,7 +250,7 @@
       "key_metrics": [
         {
           "name": "owner_earnings_yield",
-          "value": 11.43
+          "value": 11.96
         },
         {
           "name": "moat",
@@ -522,20 +522,20 @@
       "verdict": "pending"
     }
   ],
-  "shared_inputs_ref": "valuation.json@2026-07-21",
+  "shared_inputs_ref": "valuation.json@2027-01-01",
   "ticker": "QDEL",
   "valuation_blend": {
     "band_pct": [
-      13.93,
-      13.93
+      14.96,
+      14.96
     ],
-    "blended_return_pct": 13.93,
+    "blended_return_pct": 14.96,
     "contributors": [
       {
         "label": "Joel Greenblatt",
         "persona": "greenblatt",
         "relevance": 0.5,
-        "return_pct": 13.93,
+        "return_pct": 14.96,
         "verdict": "pass"
       }
     ],
@@ -545,7 +545,7 @@
     "low_coverage": true,
     "median_mean_flag": false,
     "unit": "expected_annual_return_at_price",
-    "weighted_median_pct": 13.93
+    "weighted_median_pct": 14.96
   },
   "valuation_richness": 0.0
 }

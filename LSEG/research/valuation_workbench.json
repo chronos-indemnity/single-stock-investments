@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "ticker": "LSEG",
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-02",
   "proof_status": "decision_grade",
   "model_level": "stock_specific",
   "model_level_reason": "Valuation methodology explicitly declares this reviewed maturity level.",
@@ -1716,7 +1716,7 @@
   },
   "freshness": {
     "status": "stale",
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-02",
     "dates": {
       "model_as_of": "2026-09-01",
       "latest_fact_as_of": "2025-12-31",
@@ -1729,9 +1729,9 @@
       "share_basis_as_of": null
     },
     "age_days": {
-      "model_as_of": 121,
-      "latest_fact_as_of": 365,
-      "price_as_of": 125
+      "model_as_of": 123,
+      "latest_fact_as_of": 367,
+      "price_as_of": 127
     },
     "review_threshold_days": {
       "model_as_of": 365,
@@ -1739,7 +1739,7 @@
       "price_as_of": 7
     },
     "warnings": [
-      "price_as_of is 125 days old (review threshold 7)"
+      "price_as_of is 127 days old (review threshold 7)"
     ],
     "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
   }

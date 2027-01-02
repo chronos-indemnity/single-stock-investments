@@ -21,7 +21,26 @@ SKIP_DIRS = {"oauth-proxy", "functions", "cloudflare"}
 REPLAY_INPUT = "short-replay/snapshot.json"
 REPLAY_FILES = ("index.html", "research.html", "comparisons.csv", "years.csv",
                 "daily.csv", "trades.csv", "decisions.csv", "covers.csv", "loans.csv")
-BUILD_INTERMEDIATES = {"data/dashboard_data.json", "data/insights.json", REPLAY_INPUT}
+PRIORITIES_INPUT = "short-priorities/snapshot.json"
+PRIORITIES_FILES = (
+    "index.html",
+    "research.html",
+    "comparisons.csv",
+    "years.csv",
+    "daily.csv",
+    "trades.csv",
+    "decisions.csv",
+    "covers.csv",
+    "loans.csv",
+    "p1_security_borrow_ledger.csv",
+    "p1_monte_carlo_locate_stress.csv",
+    "p2_intraday_window_diagnostics.csv",
+    "p34_n4_catalyst_signals.csv",
+    "p34_n4_regime_outcomes.csv",
+    "p5_post_oct12_bridge_candidates.csv",
+    "p5_preopen_20270104_decisions.csv",
+)
+BUILD_INTERMEDIATES = {"data/dashboard_data.json", "data/insights.json", REPLAY_INPUT, PRIORITIES_INPUT}
 SKIP_SUFFIXES = {".parquet", ".arrow"}
 ALLOWED_SUFFIXES = {".html", ".js", ".css", ".json", ".jsonl", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".csv", ".xml"}
 PRIVATE_STATIC_PATHS = {
@@ -357,22 +376,43 @@ def _compact_data_asset(rel_posix: str, copy_source: Path, size: int, max_file_b
     return None, size
 
 
-def replay_assets(source: Path, restored: dict[str, Path], limit: int) -> dict[str, bytes]:
-    """Expand only the fixed owner report files from one verified private snapshot."""
-    if REPLAY_INPUT not in restored:
-        if (source / REPLAY_INPUT).exists():
-            raise RuntimeError("Missing private receipt for the short portfolio replay")
+def _snapshot_bundle_assets(
+    source: Path,
+    restored: dict[str, Path],
+    limit: int,
+    input_rel: str,
+    expected_files: tuple[str, ...],
+    out_prefix: str,
+    label: str,
+) -> dict[str, bytes]:
+    if input_rel not in restored:
+        if (source / input_rel).exists():
+            raise RuntimeError(f"Missing private receipt for the {label}")
         return {}
-    payload = json.loads(restored[REPLAY_INPUT].read_bytes())
-    if not isinstance(payload, dict) or set(payload) != set(REPLAY_FILES):
-        raise ValueError("Incomplete or unexpected short portfolio replay files")
+    payload = json.loads(restored[input_rel].read_bytes())
+    if not isinstance(payload, dict) or set(payload) != set(expected_files):
+        raise ValueError(f"Incomplete or unexpected {label} files")
     result = {}
-    for name in REPLAY_FILES:
+    for name in expected_files:
         content = payload[name]
         if not isinstance(content, str) or not content.strip() or len(content.encode()) > limit:
-            raise ValueError(f"Invalid or oversized replay file: {name}")
-        result["short-replay/" + name] = content.encode()
+            raise ValueError(f"Invalid or oversized {label} file: {name}")
+        result[out_prefix + "/" + name] = content.encode()
     return result
+
+
+def replay_assets(source: Path, restored: dict[str, Path], limit: int) -> dict[str, bytes]:
+    """Expand only the fixed owner report files from one verified private snapshot."""
+    return _snapshot_bundle_assets(
+        source, restored, limit, REPLAY_INPUT, REPLAY_FILES, "short-replay", "short portfolio replay"
+    )
+
+
+def priorities_assets(source: Path, restored: dict[str, Path], limit: int) -> dict[str, bytes]:
+    """Expand only the fixed owner Priorities 1-5 files from one verified private snapshot."""
+    return _snapshot_bundle_assets(
+        source, restored, limit, PRIORITIES_INPUT, PRIORITIES_FILES, "short-priorities", "short portfolio priorities"
+    )
 
 
 def build(source: Path, output: Path, max_file_bytes: int = MAX_FILE_BYTES) -> dict:
@@ -384,7 +424,10 @@ def build(source: Path, output: Path, max_file_bytes: int = MAX_FILE_BYTES) -> d
     private_manifest = overlay_manifest(source)
     # Validate private snapshots before removing any previous deploy artifact.
     restored = {name: private_source(source, name, private_manifest) for name in private_manifest.get("assets", {})}
-    replay = replay_assets(source, restored, max_file_bytes)
+    replay = {
+        **replay_assets(source, restored, max_file_bytes),
+        **priorities_assets(source, restored, max_file_bytes),
+    }
     _clean_output(output)
 
     included: list[str] = []

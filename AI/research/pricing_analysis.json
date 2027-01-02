@@ -1,12 +1,12 @@
 {
   "schema_version": "3.1",
   "ticker": "AI",
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-02",
   "model_as_of": "2026-12-31",
   "authority": "valuation_contract",
   "contract_source": "valuation_contract.json",
   "contract_status": "evidence_blocked",
-  "contract_model_hash": "f27f4460429a94c1d1a12c0a0e14f3754e27b790d4c9192e5e85ce457b384983",
+  "contract_model_hash": "111106ef9cd3c8e5ec2ef448a3537df0fa5a66bf8900e408ef712d31fbd732c8",
   "proof_status": "evidence_blocked",
   "model_level": "evidence_blocked",
   "price": 4.77,
@@ -97,7 +97,7 @@
     "input_hash": "0c629b6beac96b907a4236f6878f7060a357d88971319609f81aa403cf76989d"
   },
   "evidence_blockers": [
-    "prospective_falsifier_gate: new/materially changed components lack eligible, source-preflighted v3 forecasts or typed v3 untestable dispositions: cycle_reserve, net_financial_claims, reinvestment_runway"
+    "prospective_falsifier_gate: new/materially changed components lack eligible, source-preflighted v3 forecasts or typed v3 untestable dispositions: core_engine, cycle_reserve, net_financial_claims, reinvestment_runway"
   ],
   "buy_zones": {
     "schema_version": "1.0",
@@ -108,7 +108,7 @@
     "model_level": "evidence_blocked",
     "blockers": [
       "The valuation workbench is evidence-blocked; hurdle prices are withheld until proof is decision-grade.",
-      "prospective_falsifier_gate: new/materially changed components lack eligible, source-preflighted v3 forecasts or typed v3 untestable dispositions: cycle_reserve, net_financial_claims, reinvestment_runway"
+      "prospective_falsifier_gate: new/materially changed components lack eligible, source-preflighted v3 forecasts or typed v3 untestable dispositions: core_engine, cycle_reserve, net_financial_claims, reinvestment_runway"
     ],
     "zones": [],
     "deepest_active_zone": null,

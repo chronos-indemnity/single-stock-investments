@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "ticker": "ACLS",
-  "as_of": "2027-01-01",
+  "as_of": "2027-01-02",
   "proof_status": "decision_grade",
   "model_level": "stock_specific",
   "model_level_reason": "The proof-complete model uses stock-specific components and assumptions.",
@@ -81,7 +81,7 @@
     "unvalued_component_count": 0,
     "unresolved_evidence_count": 0,
     "proof_complete_pct": 100.0,
-    "model_hash": "6f0912091f53bcbf9747cf93656e504ecb0e200a773609712d8bd62fa98c46e7",
+    "model_hash": "39d178ec7cfd0bd88a0eeb0dd3957d5f478e13deb14b94416c43dc141b29028b",
     "dates": {
       "model_as_of": "2026-07-22",
       "latest_fact_as_of": "2025-12-31",
@@ -113,7 +113,7 @@
     "primary_power_zone": "Capital cycle and normalized industry economics",
     "owner_decision": null,
     "next_action": "Freeze the evidence packet and select three method-independent raters.",
-    "forecast_id": "2e9eca70a7256cc0726f7b2be0b1d81c74fbb8a62f292e809e1f3765104166fd",
+    "forecast_id": "276a66fced8f7ef2786952197068cc1a13b1a8364209b03fed4135e411e3f8a2",
     "calculation_status": "sync_gap",
     "economic_review_status": null,
     "research_return_available": false,
@@ -4351,7 +4351,7 @@
       }
     ],
     "change_control": {
-      "model_hash": "6f0912091f53bcbf9747cf93656e504ecb0e200a773609712d8bd62fa98c46e7",
+      "model_hash": "39d178ec7cfd0bd88a0eeb0dd3957d5f478e13deb14b94416c43dc141b29028b",
       "method_versions": [
         "net_asset_value@1.0",
         "owner_cash_or_dividend_discount@1.0",
@@ -4902,7 +4902,7 @@
   },
   "freshness": {
     "status": "stale",
-    "as_of": "2027-01-01",
+    "as_of": "2027-01-02",
     "dates": {
       "model_as_of": "2026-07-22",
       "latest_fact_as_of": "2025-12-31",
@@ -4915,9 +4915,9 @@
       "share_basis_as_of": null
     },
     "age_days": {
-      "model_as_of": 163,
-      "latest_fact_as_of": 366,
-      "price_as_of": 165
+      "model_as_of": 164,
+      "latest_fact_as_of": 367,
+      "price_as_of": 166
     },
     "review_threshold_days": {
       "model_as_of": 365,
@@ -4925,7 +4925,7 @@
       "price_as_of": 7
     },
     "warnings": [
-      "price_as_of is 165 days old (review threshold 7)"
+      "price_as_of is 166 days old (review threshold 7)"
     ],
     "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
   }
