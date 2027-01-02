@@ -109,8 +109,8 @@ Documents in folder: **134** (all listed below; Tier 1–3 extracted or keyword-
 - deep_dive: CCI/research/deep_dive_2026-12-31.md (sha256 sha256:23d30be3558c79a1...)
 - filing_digest: CCI/research/evidence/filing_digest.md (sha256 sha256:440dfbd24168c0fc...)
 - adversarial: CCI/research/adversarial_2026-12-31.md (sha256 sha256:7ba8e67f96265d2d...)
-- valuation: CCI/research/valuation.json (sha256 sha256:2d20443ba13c0457...)
-- thesis_card: CCI/research/thesis_card.json (sha256 sha256:364c4b712f1f8dc8...)
+- valuation: CCI/research/valuation.json (sha256 sha256:b543750ef1f1a9d8...)
+- thesis_card: CCI/research/thesis_card.json (sha256 sha256:a0b2d63d78eb0967...)
 - cross_check: CCI/research/cross_check_third_party_2026-12-31.md (sha256 sha256:6d8f66e8ef7cb486...)
 
 ## Excluded from this pack
