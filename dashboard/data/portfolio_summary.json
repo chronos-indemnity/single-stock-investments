@@ -1,7 +1,7 @@
 {
   "schema_version": "magis.portfolio_summary.v1",
-  "generated_at": "2027-01-01T00:02:10Z",
-  "as_of": "2026-12-31T20:29:03Z",
+  "generated_at": "2027-01-02T00:28:45Z",
+  "as_of": "2027-01-01T20:38:04Z",
   "description": "L0 progressive-disclosure summary of active/classified portfolio tickers (< 100 KB). Read this file first before opening L1 dashboard/data/agent_shards/{TICKER}.json.",
   "counts": {
     "active_book": 357,
@@ -446,7 +446,7 @@
       "ticker": "APD",
       "company": "Air Products",
       "archetype": "infrastructure",
-      "base_irr_pct": 1,
+      "base_irr_pct": 1.0,
       "as_of": "2026-07-25"
     },
     {
@@ -617,7 +617,7 @@
       "company": "Bullish Global Limited",
       "sleeve": "ls_algo_underlying",
       "archetype": "croupier",
-      "base_irr_pct": -20,
+      "base_irr_pct": -20.0,
       "as_of": "2026-07-17"
     },
     {
@@ -1125,7 +1125,7 @@
       "market": "AU",
       "sleeve": "real_assets_lt",
       "archetype": "optionality",
-      "base_irr_pct": 8,
+      "base_irr_pct": 8.0,
       "as_of": "2026-06-02"
     },
     {
@@ -2161,7 +2161,7 @@
       "sleeve": "healthcare_pharma",
       "archetype": "turnaround",
       "stance": "hold",
-      "base_irr_pct": 14,
+      "base_irr_pct": 14.0,
       "as_of": "2027-01-01"
     },
     {
@@ -2629,14 +2629,14 @@
   "_envelope": {
     "schema_version": "magis.feed.v2",
     "feed_id": "dashboard-portfolio-summary",
-    "generated_at": "2027-01-01T00:02:10Z",
-    "as_of": "2026-12-31T20:29:03Z",
-    "content_sha256": "sha256:6bef3bee4888cc9bc589731ee4c7fa7d95b03efd7a35b4788e85488bde41e6c4",
+    "generated_at": "2027-01-02T00:28:45Z",
+    "as_of": "2027-01-01T20:38:04Z",
+    "content_sha256": "sha256:1aaf769e071c1dce0b764ea017dadb6a0a4f6f0d53c4dcf6968cfb3a5082533f",
     "row_count": 357,
     "upstream_inputs": [
       {
         "path": "_system/portfolio/registry.json",
-        "generated_at": "2026-12-31T20:29:03Z"
+        "generated_at": "2027-01-01T20:38:04Z"
       }
     ],
     "health": {

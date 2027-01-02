@@ -8,29 +8,33 @@
       "bytes": 20054
     }
   ],
-  "reason": "epistemic_author_forecast:3c1b37e86a147fd95fd65a70:operating_business_and_net_assets",
-  "evidence_hash": "83b1c5016f065d46dd0eaaf2770027d5820f49d2405436be2a81883421f83797",
+  "reason": "epistemic_review_forecast:7e3b10e7125014bdea3c5687:operating_business_and_net_assets",
+  "evidence_hash": "475194b54eb5840425bf6859fbed2ce8347c56d67370bd6b5c8eb311c54ee0bd",
   "primary_evidence_hash": "62556d44e32c8747c7bcfc66d25a747a44ce084395ddc0afab8de9ed2c1505f8",
   "artifact_count": 1,
   "ready": true,
   "primary_evidence_ready": true,
   "epistemic_work_item": {
-    "work_id": "3c1b37e86a147fd95fd65a70",
-    "task_type": "author_forecast",
+    "work_id": "7e3b10e7125014bdea3c5687",
+    "task_type": "review_forecast",
     "ticker": "CFG",
     "component_id": "operating_business_and_net_assets",
     "component_fingerprint": "79868cd18ad7b355d9a483048e745fae6ecf626cef3ef81e2f2643f5d33d1072",
-    "contract_hash": "97c58f96f3b8929a27cfff453a5328bf80a3c24e7d435c60e6283356c1b57f11",
-    "method_id": "owner_earnings_reinvestment_dcf",
-    "power_zone": "quality_reinvestment",
-    "metric_definition_id": "normalized_owner_earnings_ttm_m_v2",
-    "priority": 75,
-    "source_preflight_candidate": true,
-    "reason": "first_route_cohort_deficit",
-    "source_ref": "CFG/research/valuation_contract.json",
-    "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
+    "draft_ref": "CFG/research/falsifier_drafts/3c1b37e86a147fd95fd65a70.json",
+    "priority": 85,
+    "reason": "forecast_draft_awaiting_review",
+    "acceptance_tests": [
+      "reviewer differs from author and authoring run",
+      "threshold materiality and source replay are challenged",
+      "approve or reject with a typed reason"
+    ],
+    "state": "queued",
+    "attempts": 0,
+    "lease_owner": null,
+    "lease_expires_at": null,
+    "input_sha": "ca446827962e1e5bf8a34c65b075f4b7725c9a35"
   },
-  "epistemic_input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d",
+  "epistemic_input_sha": "ca446827962e1e5bf8a34c65b075f4b7725c9a35",
   "calibration_release_hash": null,
   "routed_memory_observations": [],
   "routed_memory_warning": null

@@ -5,7 +5,7 @@
   "input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d",
   "component_fingerprint": "79868cd18ad7b355d9a483048e745fae6ecf626cef3ef81e2f2643f5d33d1072",
   "contract_hash": "97c58f96f3b8929a27cfff453a5328bf80a3c24e7d435c60e6283356c1b57f11",
-  "status": "awaiting_review",
+  "status": "rejected",
   "author_receipt": {
     "authored_at": "2027-01-01T12:00:00Z",
     "author": "marvin-cloud-agent",
@@ -53,8 +53,61 @@
       "published_input_sha": "4926fdb782e80dc371c10186cd2fbf14e696a74d"
     }
   },
-  "review_receipt": null,
-  "rejection_reasons": [],
+  "review_receipt": {
+    "reviewed_at": "2027-01-02T00:30:00Z",
+    "reviewer": "cursor-cloud-agent",
+    "model_id": "grok-4.7",
+    "prompt_version": "cloud_marvin_runbook_2027-01-02",
+    "analysis_run_id": "epistemic_review_forecast:7e3b10e7125014bdea3c5687",
+    "author_independent": true,
+    "decision": "rejected",
+    "checks": {
+      "component_fingerprint_matches": true,
+      "target_unobservable_at_registration": true,
+      "threshold_economically_material": true,
+      "historical_replay_present": true,
+      "forward_source_recipe_current": false,
+      "period_semantics_q3_fy2026": false,
+      "lookahead_controls_respected": true,
+      "probability_consistent_with_known_trailing_data": true
+    },
+    "evidence": {
+      "threshold_usd_millions": 2085.0,
+      "low_case_per_share": 51.3667,
+      "base_case_per_share": 89.6218,
+      "high_case_per_share": 167.4187,
+      "replay_fy2025_fact_ledger_usd_millions": 2085.0,
+      "replay_verified_via_resolve_spec": true,
+      "forward_resolve_q3_blocker": "fiscal_period_mismatch",
+      "forward_resolve_ttm_blocker": "ttm_period_inputs_missing",
+      "forecast_probability_fires": 0.32,
+      "component_value_impact_pct": 42.7,
+      "total_equity_value_impact_pct": 42.7,
+      "source_ref": "CFG/research/valuation_fact_ledger.json",
+      "metric_definition_id": "normalized_owner_earnings_ttm_m_v2",
+      "contract_low_owner_earnings_usd_millions": 2085.0
+    },
+    "review_notes": "Threshold 2,085M matches valuation_contract low-case owner_earnings node; independent resolve_spec replay on FY2025-12-31 with fact_ledger and fiscal_period ANY returns 2,085M. Forward Q3 FY2026 plan cannot resolve: fact_ledger rejects every candidate with fiscal_period_mismatch because locked normalized_owner_earnings_m rows carry no fiscal_period/fp metadata matching Q3, and no Q3 ledger lock exists at registration. sec_companyfacts_ttm also fails on CFG (ttm_period_inputs_missing; capex concepts stale through 2019). Re-author should follow ASML fact_ledger FY pattern (measurement_period_end FY2026-12-31, fiscal_period ANY, normalized_owner_cash_usd_m or normalized_owner_earnings_m, expected FY2027 10-K) rather than Q3 with TTM metric id and FY duration_basis.",
+    "review_work_id": "7e3b10e7125014bdea3c5687",
+    "evidence_hash": "475194b54eb5840425bf6859fbed2ce8347c56d67370bd6b5c8eb311c54ee0bd",
+    "epistemic_input_sha": "ca446827962e1e5bf8a34c65b075f4b7725c9a35",
+    "calibration_release_hash": null,
+    "route": "quality_reinvestment",
+    "named_challenge": null,
+    "calibration_response": "not_applicable",
+    "calibration_note": "Epistemic loop health_state=COLLECTING; calibration_status=insufficient_outcomes; release_hash=null; owner_earnings_reinvestment_dcf eligible_scored_outcomes=6 below minimum 20. Calibration cannot change this analysis.",
+    "epistemic_work_receipt": {
+      "work_id": "7e3b10e7125014bdea3c5687",
+      "task_type": "review_forecast",
+      "disposition": "success",
+      "published_input_sha": "ca446827962e1e5bf8a34c65b075f4b7725c9a35"
+    }
+  },
+  "rejection_reasons": [
+    "forward_source_recipe_not_resolvable: observation_plan uses fact_ledger with fiscal_period Q3 but locked normalized_owner_earnings_m facts lack matching fiscal_period/fp; independent resolve_spec as-of 2026-11-10 returns fiscal_period_mismatch rather than outcome_unavailable",
+    "metric_period_mismatch: metric_definition_id normalized_owner_earnings_ttm_m_v2 is TTM-based while observation_plan duration_basis FY and threshold anchor is FY2025 full-year; Q3 FY2026 measurement compares unlike periods without a working TTM adapter on CFG",
+    "sec_ttm_blocked: sec_companyfacts_ttm returns ttm_period_inputs_missing on admitted CFG companyfacts (operating cash flow current through 2026-Q1 but capital expenditure tags stop in 2019), so the author bypass to fact_ledger must use FY/ANY ledger semantics per ASML/research/falsifier_drafts/757a61e81f740aade46766d0 pattern, not Q3 fiscal_period"
+  ],
   "spec": {
     "spec_id": "cfg-operating-owner-earnings-2026q3-v1",
     "spec_revision": 1,
@@ -117,9 +170,9 @@
       }
     },
     "review": {
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "rejected",
+      "reviewer": "cursor-cloud-agent",
+      "reviewed_at": "2027-01-02T00:30:00Z"
     },
     "probability_fires": 0.32,
     "severity": 4,
