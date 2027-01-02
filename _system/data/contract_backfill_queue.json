@@ -1,19 +1,19 @@
 {
-  "updated": "2026-11-02T20:27:54.916025Z",
+  "updated": "2027-01-02T15:38:09.873553Z",
   "source": "build_contract_backfill_queue.py",
   "reason": "contract_backfill",
   "max_parallel": 1,
-  "total_pending": 690,
-  "almost_there_count": 74,
-  "unmapped_count": 616,
+  "total_pending": 811,
+  "almost_there_count": 75,
+  "unmapped_count": 736,
   "wave_size": 5,
   "authorized_packets": 5,
   "tickers": [
     "AI",
+    "CPRT",
     "MA",
-    "BRKN.SW",
-    "BRO",
-    "BSM"
+    "V",
+    "0700.HK"
   ],
   "almost_there": [
     "A",
@@ -50,9 +50,9 @@
     "ARE",
     "ARES",
     "BN",
+    "CPRT",
     "D",
     "DE",
-    "DG",
     "DNN",
     "DNP.WA",
     "DXCM",
@@ -89,6 +89,7 @@
     "UPS",
     "UROY",
     "USLM",
+    "V",
     "XOM"
   ],
   "dispatch_attempts": {
@@ -168,7 +169,6 @@
     "ARE": 3,
     "ARES": 3,
     "BN": 3,
-    "DG": 3,
     "DNP.WA": 3,
     "EXP": 3,
     "GDRZF": 3,
@@ -209,10 +209,13 @@
     "AENA.MC": 3,
     "AIR.PA": 3,
     "BRKN.SW": 3,
-    "AI": 2,
-    "MA": 2,
+    "AI": 3,
+    "MA": 3,
     "BRO": 1,
-    "BSM": 1
+    "BSM": 1,
+    "CPRT": 1,
+    "V": 1,
+    "0700.HK": 1
   },
   "stall_breaker": {
     "rotated": false,
@@ -253,7 +256,6 @@
       "BN",
       "D",
       "DE",
-      "DG",
       "DNN",
       "DNP.WA",
       "DXCM",
@@ -333,7 +335,8 @@
       "BOLSAA.MX",
       "BR",
       "BRK-B",
-      "BRK.B"
+      "BRK.B",
+      "BRKN.SW"
     ],
     "max_dispatch_attempts": 3
   }
