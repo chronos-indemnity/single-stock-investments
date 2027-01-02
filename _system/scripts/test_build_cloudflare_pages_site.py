@@ -357,3 +357,29 @@ def test_priorities_requires_one_complete_private_snapshot(tmp_path, monkeypatch
         with pytest.raises(ValueError, match="priorities"):
             builder.build(source, output)
         assert (output / "short-priorities/index.html").is_file()
+
+
+def test_unified_requires_one_complete_private_snapshot(tmp_path, monkeypatch):
+    source, output = tmp_path / "dashboard", tmp_path / "site"
+    _write_json(source / "data/core.json", {"tickers": []})
+    _write_json(source / "data/insights/manifest.json", {})
+    (source / "index.html").write_text("<!doctype html>")
+    rel = builder.UNIFIED_INPUT
+    _write_json(source / rel, {"private_snapshot": True})
+    monkeypatch.setattr(builder, "ROOT", tmp_path)
+    with pytest.raises(RuntimeError, match="Missing private receipt"):
+        builder.build(source, output)
+    snapshot = tmp_path / "unified_snapshot"
+    _write_json(source / "private-assets.json", {"assets": {rel: {}}})
+    monkeypatch.setattr(builder, "private_source", lambda *args: snapshot)
+    files = {name: '{"schema":"reverse_split_unified.v1"}' for name in builder.UNIFIED_FILES}
+    _write_json(snapshot, files)
+    builder.build(source, output)
+    assert not (output / rel).exists()
+    for name, value in files.items():
+        assert (output / "short-unified" / name).read_bytes() == value.encode()
+    for invalid in ({}, {**files, "../extra": "bad"}, {"data.json": ""}):
+        _write_json(snapshot, invalid)
+        with pytest.raises(ValueError, match="unified"):
+            builder.build(source, output)
+        assert (output / "short-unified/data.json").is_file()

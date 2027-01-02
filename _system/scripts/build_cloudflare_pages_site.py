@@ -40,7 +40,15 @@ PRIORITIES_FILES = (
     "p5_post_oct12_bridge_candidates.csv",
     "p5_preopen_20270104_decisions.csv",
 )
-BUILD_INTERMEDIATES = {"data/dashboard_data.json", "data/insights.json", REPLAY_INPUT, PRIORITIES_INPUT}
+UNIFIED_INPUT = "short-unified/snapshot.json"
+UNIFIED_FILES = ("data.json",)
+BUILD_INTERMEDIATES = {
+    "data/dashboard_data.json",
+    "data/insights.json",
+    REPLAY_INPUT,
+    PRIORITIES_INPUT,
+    UNIFIED_INPUT,
+}
 SKIP_SUFFIXES = {".parquet", ".arrow"}
 ALLOWED_SUFFIXES = {".html", ".js", ".css", ".json", ".jsonl", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".csv", ".xml"}
 PRIVATE_STATIC_PATHS = {
@@ -415,6 +423,13 @@ def priorities_assets(source: Path, restored: dict[str, Path], limit: int) -> di
     )
 
 
+def unified_assets(source: Path, restored: dict[str, Path], limit: int) -> dict[str, bytes]:
+    """Expand the unified 4-tab Reverse Split payload from one verified private snapshot."""
+    return _snapshot_bundle_assets(
+        source, restored, limit, UNIFIED_INPUT, UNIFIED_FILES, "short-unified", "unified reverse split view"
+    )
+
+
 def build(source: Path, output: Path, max_file_bytes: int = MAX_FILE_BYTES) -> dict:
     source = source.resolve()
     output = output.resolve()
@@ -427,6 +442,7 @@ def build(source: Path, output: Path, max_file_bytes: int = MAX_FILE_BYTES) -> d
     replay = {
         **replay_assets(source, restored, max_file_bytes),
         **priorities_assets(source, restored, max_file_bytes),
+        **unified_assets(source, restored, max_file_bytes),
     }
     _clean_output(output)
 
