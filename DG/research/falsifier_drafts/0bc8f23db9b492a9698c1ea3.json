@@ -5,7 +5,7 @@
   "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7",
   "component_fingerprint": "58298d0e14d3c6a66e77884c56daa934c37a77a004d23cee948d87611d9ba243",
   "contract_hash": "ee314fca9e7ec2df9e31f2b84cc63227b01ac9e4da110fab6515b4e65925bba3",
-  "status": "awaiting_review",
+  "status": "approved",
   "author_receipt": {
     "authored_at": "2026-12-31T00:05:00Z",
     "author": "marvin-cloud-agent",
@@ -45,7 +45,56 @@
       "published_input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7"
     }
   },
-  "review_receipt": null,
+  "review_receipt": {
+    "reviewed_at": "2027-01-02T17:15:00Z",
+    "reviewer": "cursor-cloud-agent",
+    "reviewer_run_id": "bc-2399543b-7228-4bc8-9826-ad0211198bb1",
+    "author_independent": true,
+    "decision": "approved",
+    "checks": {
+      "component_fingerprint_matches": true,
+      "target_unobservable_at_registration": true,
+      "threshold_economically_material": true,
+      "historical_replay_adapter_verified": true,
+      "forward_period_blocked_at_registration": true,
+      "threshold_basis_matches_low_case_node": true,
+      "period_semantics_documented": true,
+      "look_ahead_avoided_at_review": true
+    },
+    "challenges": {
+      "period_mix": "Threshold 2,393.338 USD millions is FY2025 normalized owner earnings (operating cash flow minus capital spending on accession 0001104659-26-032325) locked in the low-case proof node; the test metric is TTM at Q3 FY2027 period end 2026-10-31. Accepted as deliberate stress bridge (annual low-case anchor vs trailing four-quarter run rate).",
+      "proof_label_vs_ledger": "Low-case trace locator cites operating cash flow tag; fact ledger normalized_owner_earnings_m derives the same 2,393.338M via OCF minus absolute capex. Threshold matches the locked low-case owner_earnings node.",
+      "contract_hash_drift": "Spec freezes contract_hash ee314fca9e7ec2df9e31f2b84cc63227b01ac9e4da110fab6515b4e65925bba3 at author time. Live valuation_contract.json still locks low-case owner_earnings at 2,393.338 USD millions (verified 2027-01-02).",
+      "adapter_replay_rerun": "Independent resolve_spec on 2027-01-02 reproduces Q3 FY2026 replay 2,339.477M at 2025-10-31; returns ttm_period_inputs_missing for 2026-07-31 and 2026-10-31 on current sec_companyfacts.json. Author frozen historical_replay retained; no post-cutoff resolved Q3 FY2027 TTM used at review.",
+      "admitted_gate": "Review under admitted evidence_hash 4beccea84d087f6c32ebaf1b1fce5de6e34b0b547fdbac829853838686bfa43b and input_sha ca446827962e1e5bf8a34c65b075f4b7725c9a35; draft author input_sha f8de33b6 is prior author freeze only, not a threshold rewrite.",
+      "registration_timing": "Author registered after expected_publication_date 2026-12-04 with calibration_eligible false; accepted for ex-ante adapter observability. DOWNLOAD_MANIFEST has no Q3 FY2027 10-Q (2026-10-31) as of admitted packet; latest interim is Q2 FY2027 filed 2026-08-27.",
+      "probability_fires": "0.68 ex-ante probability is author judgment (replay 2,339.477M vs threshold 2,393.338M); not re-derived at review.",
+      "interim_diagnostic": "Author narrative cited interim Q2 FY2027 TTM 2,010.656M; resolve_spec cannot reproduce interim or target TTM on admitted companyfacts at review (blocked). Interim figures are not resolution inputs."
+    },
+    "evidence": {
+      "threshold_m": 2393.338,
+      "low_case_per_share": 98.06,
+      "base_case_per_share": 182.2437,
+      "replay_q3_fy2026_ttm_m": 2339.477,
+      "forecast_probability_fires": 0.68,
+      "source_ref": "DG/research/evidence/sec_companyfacts.json",
+      "manifest_cadence_ref": "DG/investor-documents/DOWNLOAD_MANIFEST.json (prior-year Q3 10-Q filed 2025-12-04, report 2025-10-31)",
+      "admitted_evidence_hash": "4beccea84d087f6c32ebaf1b1fce5de6e34b0b547fdbac829853838686bfa43b",
+      "manifest_sha256": "9be3c4cbccf5cb93519f96238647c7acaebeca3e83519a115ab6f21582678860"
+    },
+    "review_work_id": "0c541678e25f0c8e27071c42",
+    "calibration_release_hash": null,
+    "route": "quality_reinvestment",
+    "named_challenge": null,
+    "calibration_response": "not_applicable",
+    "calibration_note": "Epistemic loop health_state=COLLECTING; calibration_status=insufficient_outcomes; quality_reinvestment|owner_earnings_reinvestment_dcf has 6 eligible scored outcomes (<20 minimum); release_hash null. Calibration cannot change this review.",
+    "epistemic_work_receipt": {
+      "work_id": "0c541678e25f0c8e27071c42",
+      "task_type": "review_forecast",
+      "disposition": "success",
+      "published_input_sha": "ca446827962e1e5bf8a34c65b075f4b7725c9a35"
+    }
+  },
   "rejection_reasons": [],
   "spec": {
     "spec_id": "dg-operating-owner-earnings-2026q3-v2",
@@ -109,9 +158,10 @@
       }
     },
     "review": {
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null
+      "status": "approved",
+      "reviewer": "cursor-cloud-agent",
+      "reviewed_at": "2027-01-02T17:15:00Z",
+      "reason_codes": []
     },
     "probability_fires": 0.68,
     "severity": 4,

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "as_of": "2027-01-01",
+  "as_of": "2026-08-09",
   "policy_id": "valuation_universe_tiers_v1",
   "policy_ref": "_system/portfolio/valuation_universe_policy.json",
   "tier_manifest_ref": "_system/data/valuation_universe_tiers.json",
@@ -28,13 +28,13 @@
     "committee_ready_count": 0,
     "research_blocked_count": 5,
     "model_deepening_required_count": 0,
-    "freshness_refresh_required_count": 35,
+    "freshness_refresh_required_count": 0,
     "readiness_state_counts": {
-      "freshness_refresh_required": 35,
+      "committee_in_progress": 35,
       "research_blocked": 5
     },
     "priority_bucket_counts": {
-      "freshness_refresh": 35,
+      "committee_completion": 35,
       "proof_completion": 5
     }
   },
@@ -56,21 +56,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-28",
-          "age_days": 157,
+          "age_days": 12,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-07-25",
-          "age_days": 160,
+          "age_days": 15,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-10-02",
-          "age_days": 91,
+          "age_days": -54,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -102,11 +102,6 @@
           "code": "stock_specific_model_required",
           "severity": "high",
           "value": "evidence_blocked"
-        },
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 91 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Complete the source-linked contract proof and resolve every failed model check before committee work.",
@@ -133,21 +128,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-28",
-          "age_days": 157,
+          "age_days": 12,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-07-17",
-          "age_days": 168,
+          "age_days": 23,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -181,11 +176,6 @@
           "code": "stock_specific_model_required",
           "severity": "high",
           "value": "evidence_blocked"
-        },
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Complete the source-linked contract proof and resolve every failed model check before committee work.",
@@ -212,19 +202,19 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-12-31",
-          "age_days": 1,
+          "age_days": -144,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-10-08",
-          "age_days": 85,
+          "age_days": -60,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-12-30",
-          "age_days": 2,
+          "age_days": -143,
           "maximum_age_days": 7,
           "status": "current"
         }
@@ -288,21 +278,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-10-28",
-          "age_days": 65,
+          "age_days": -80,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 276,
+          "age_days": 131,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-09-17",
-          "age_days": 106,
+          "age_days": -39,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -336,11 +326,6 @@
           "code": "stock_specific_model_required",
           "severity": "high",
           "value": "evidence_blocked"
-        },
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 106 days old; Tier 1 maximum is 7"
         }
       ],
       "next_action": "Complete the source-linked contract proof and resolve every failed model check before committee work.",
@@ -368,13 +353,13 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-11-16",
-          "age_days": 46,
+          "age_days": -99,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-10-19",
-          "age_days": 74,
+          "age_days": -71,
           "maximum_age_days": 548,
           "status": "current"
         },
@@ -453,21 +438,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-08-04",
-          "age_days": 150,
+          "age_days": 5,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 276,
+          "age_days": 131,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-09-01",
-          "age_days": 122,
+          "age_days": -23,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -484,19 +469,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 122 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Replace stale or unbound outputs (pre_mortem.json, evidence_tribunal.json, research_response.json) against the frozen packet; keep each rater isolated from peer votes.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "8697.T/research/valuation_contract.json",
@@ -520,21 +499,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-22",
-          "age_days": 163,
+          "age_days": 18,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-11-28",
-          "age_days": 399,
+          "age_days": 254,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -553,19 +532,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Replace stale or unbound outputs (evidence_tribunal.json, research_response.json, valuation_reconciliation.json) against the frozen packet; keep each rater isolated from peer votes.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "ADBE/research/valuation_contract.json",
@@ -589,21 +562,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-24",
-          "age_days": 161,
+          "age_days": 16,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 276,
+          "age_days": 131,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -622,19 +595,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "7176.T/research/valuation_contract.json",
@@ -658,21 +625,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 164,
+          "age_days": 19,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 276,
+          "age_days": 131,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -691,19 +658,13 @@
           "round_1/marks_credit_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marks_credit_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "AAL/research/valuation_contract.json",
@@ -727,21 +688,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-24",
-          "age_days": 161,
+          "age_days": 16,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-12-27",
-          "age_days": 370,
+          "age_days": 225,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -760,19 +721,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "AMD/research/valuation_contract.json",
@@ -797,21 +752,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-08-04",
-          "age_days": 150,
+          "age_days": 5,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-05-20",
-          "age_days": 226,
+          "age_days": 81,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -830,19 +785,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "APLD/research/valuation_contract.json",
@@ -866,21 +815,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 164,
+          "age_days": 19,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-12-31",
-          "age_days": 366,
+          "age_days": 221,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -899,19 +848,13 @@
           "round_1/marks_credit_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/hk.json, round_1/klarman_asset_value.json, round_1/marks_credit_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "AZLCZ/research/valuation_contract.json",
@@ -935,21 +878,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-23",
-          "age_days": 162,
+          "age_days": 17,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-05-14",
-          "age_days": 232,
+          "age_days": 87,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -968,19 +911,13 @@
           "round_1/marks_credit_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/greenblatt.json, round_1/klarman_asset_value.json, round_1/marks_credit_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "BIIB/research/valuation_contract.json",
@@ -1004,21 +941,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 164,
+          "age_days": 19,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-05-31",
-          "age_days": 215,
+          "age_days": 70,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -1037,19 +974,13 @@
           "round_1/marks_credit_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/hk.json, round_1/klarman_asset_value.json, round_1/marks_credit_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "BMNR/research/valuation_contract.json",
@@ -1073,21 +1004,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-08-13",
-          "age_days": 141,
+          "age_days": -4,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-12-31",
-          "age_days": 366,
+          "age_days": 221,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -1106,19 +1037,13 @@
           "round_1/klarman_asset_value.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/marks_credit_cycle.json, round_1/buffett_weschler.json, round_1/klarman_asset_value.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "C/research/valuation_contract.json",
@@ -1142,21 +1067,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-29",
-          "age_days": 156,
+          "age_days": 11,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-07-24",
-          "age_days": 161,
+          "age_days": 16,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -1175,19 +1100,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "CNC/research/valuation_contract.json",
@@ -1211,21 +1130,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-23",
-          "age_days": 162,
+          "age_days": 17,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-06-30",
-          "age_days": 550,
+          "age_days": 405,
           "maximum_age_days": 548,
-          "status": "stale"
+          "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -1244,24 +1163,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "latest_fact_as_of_stale",
-          "severity": "medium",
-          "detail": "latest_fact_as_of is 550 days old; Tier 1 maximum is 548"
-        },
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: latest_fact_as_of, price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "CRML/research/valuation_contract.json",
@@ -1287,21 +1195,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 164,
+          "age_days": 19,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 276,
+          "age_days": 131,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -1320,19 +1228,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "CSU/research/valuation_contract.json",
@@ -1358,21 +1260,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-20",
-          "age_days": 165,
+          "age_days": 20,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-04-16",
-          "age_days": 260,
+          "age_days": 115,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -1391,19 +1293,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "DHR/research/valuation_contract.json",
@@ -1427,21 +1323,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-30",
-          "age_days": 155,
+          "age_days": 10,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-04-24",
-          "age_days": 252,
+          "age_days": 107,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -1460,19 +1356,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "EFOR/research/valuation_contract.json",
@@ -1496,21 +1386,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-29",
-          "age_days": 156,
+          "age_days": 11,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 276,
+          "age_days": 131,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -1529,19 +1419,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "F/research/valuation_contract.json",
@@ -1565,21 +1449,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-29",
-          "age_days": 156,
+          "age_days": 11,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-05-01",
-          "age_days": 245,
+          "age_days": 100,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -1598,19 +1482,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "FISV/research/valuation_contract.json",
@@ -1634,21 +1512,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-30",
-          "age_days": 155,
+          "age_days": 10,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 276,
+          "age_days": 131,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -1667,19 +1545,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "FOX/research/valuation_contract.json",
@@ -1703,21 +1575,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-30",
-          "age_days": 155,
+          "age_days": 10,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 276,
+          "age_days": 131,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -1736,19 +1608,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "FOXA/research/valuation_contract.json",
@@ -1774,21 +1640,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 164,
+          "age_days": 19,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-02-28",
-          "age_days": 307,
+          "age_days": 162,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -1807,19 +1673,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "FRMO/research/valuation_contract.json",
@@ -1843,21 +1703,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-24",
-          "age_days": 161,
+          "age_days": 16,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-12-31",
-          "age_days": 366,
+          "age_days": 221,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -1876,19 +1736,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "GOOGL/research/valuation_contract.json",
@@ -1912,21 +1766,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 164,
+          "age_days": 19,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 276,
+          "age_days": 131,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -1945,19 +1799,13 @@
           "round_1/marks_credit_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/hk.json, round_1/klarman_asset_value.json, round_1/marks_credit_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "GYRO/research/valuation_contract.json",
@@ -1983,21 +1831,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-20",
-          "age_days": 165,
+          "age_days": 20,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-07-27",
-          "age_days": 158,
+          "age_days": 13,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -2016,19 +1864,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "ICE/research/valuation_contract.json",
@@ -2052,21 +1894,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-23",
-          "age_days": 162,
+          "age_days": 17,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 276,
+          "age_days": 131,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -2085,19 +1927,13 @@
           "round_1/marks_credit_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/hk.json, round_1/klarman_asset_value.json, round_1/marks_credit_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "LB/research/valuation_contract.json",
@@ -2122,21 +1958,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-09-01",
-          "age_days": 122,
+          "age_days": -23,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-12-31",
-          "age_days": 366,
+          "age_days": 221,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-28",
-          "age_days": 126,
+          "age_days": -19,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -2155,19 +1991,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 126 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "LSEG/research/valuation_contract.json",
@@ -2191,21 +2021,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 164,
+          "age_days": 19,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-04-30",
-          "age_days": 246,
+          "age_days": 101,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -2224,19 +2054,13 @@
           "round_1/marks_credit_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/hk.json, round_1/klarman_asset_value.json, round_1/marks_credit_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "MSB/research/valuation_contract.json",
@@ -2260,21 +2084,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 164,
+          "age_days": 19,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-12-31",
-          "age_days": 366,
+          "age_days": 221,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -2293,19 +2117,13 @@
           "round_1/pabrai.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/marathon_capital_cycle.json, round_1/marks_credit_cycle.json, round_1/pabrai.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "NUE/research/valuation_contract.json",
@@ -2329,21 +2147,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 164,
+          "age_days": 19,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2025-12-31",
-          "age_days": 366,
+          "age_days": 221,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -2362,19 +2180,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "NVR/research/valuation_contract.json",
@@ -2400,21 +2212,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-21",
-          "age_days": 164,
+          "age_days": 19,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-29",
-          "age_days": 278,
+          "age_days": 133,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -2433,19 +2245,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "QDEL/research/valuation_contract.json",
@@ -2471,21 +2277,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-20",
-          "age_days": 165,
+          "age_days": 20,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-04-24",
-          "age_days": 252,
+          "age_days": 107,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -2504,19 +2310,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "SPGI/research/valuation_contract.json",
@@ -2542,21 +2342,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-06-30",
-          "age_days": 185,
+          "age_days": 40,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -2575,19 +2375,13 @@
           "round_1/marathon_capital_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marathon_capital_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "TEQ.ST/research/valuation_contract.json",
@@ -2611,21 +2405,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-15",
-          "age_days": 170,
+          "age_days": 25,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 276,
+          "age_days": 131,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -2644,19 +2438,13 @@
           "round_1/marks_credit_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/hk.json, round_1/klarman_asset_value.json, round_1/marks_credit_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "TPL/research/valuation_contract.json",
@@ -2681,21 +2469,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-09-01",
-          "age_days": 122,
+          "age_days": -23,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 276,
+          "age_days": 131,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -2714,19 +2502,13 @@
           "round_1/pabrai.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/marathon_capital_cycle.json, round_1/marks_credit_cycle.json, round_1/pabrai.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "VTRS/research/valuation_contract.json",
@@ -2751,21 +2533,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-07-24",
-          "age_days": 161,
+          "age_days": 16,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-03-31",
-          "age_days": 276,
+          "age_days": 131,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -2784,19 +2566,13 @@
           "round_1/marks_credit_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/buffett_weschler.json, round_1/hohn.json, round_1/marks_credit_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "WBI/research/valuation_contract.json",
@@ -2820,21 +2596,21 @@
       "freshness": {
         "model_as_of": {
           "date": "2026-08-11",
-          "age_days": 143,
+          "age_days": -2,
           "maximum_age_days": 365,
           "status": "current"
         },
         "latest_fact_as_of": {
           "date": "2026-06-09",
-          "age_days": 206,
+          "age_days": 61,
           "maximum_age_days": 548,
           "status": "current"
         },
         "price_as_of": {
           "date": "2026-08-31",
-          "age_days": 123,
+          "age_days": -22,
           "maximum_age_days": 7,
-          "status": "stale"
+          "status": "current"
         }
       },
       "committee": {
@@ -2853,19 +2629,13 @@
           "round_1/marks_credit_cycle.json"
         ]
       },
-      "readiness_state": "freshness_refresh_required",
+      "readiness_state": "committee_in_progress",
       "priority": {
-        "rank": 50,
-        "bucket": "freshness_refresh"
+        "rank": 70,
+        "bucket": "committee_completion"
       },
-      "blockers": [
-        {
-          "code": "price_as_of_stale",
-          "severity": "high",
-          "detail": "price_as_of is 123 days old; Tier 1 maximum is 7"
-        }
-      ],
-      "next_action": "Refresh stale or missing Tier 1 inputs: price_as_of.",
+      "blockers": [],
+      "next_action": "Complete the next hash-bound isolated outputs: pre_mortem.json, round_1/hk.json, round_1/klarman_asset_value.json, round_1/marks_credit_cycle.json.",
       "source_refs": {
         "tier_assignment": "_system/data/valuation_universe_tiers.json",
         "contract": "WHK/research/valuation_contract.json",

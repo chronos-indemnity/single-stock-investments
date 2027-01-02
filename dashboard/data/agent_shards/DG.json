@@ -4,6 +4,7 @@
   "company": "Dollar General",
   "book": "holdings",
   "shard_status": "built",
+  "compounder_monitor": null,
   "as_of": "2026-08-10",
   "registry": {
     "market": "US",
@@ -31,8 +32,43 @@
     "key_assumptions": [
       {
         "input": "Price today",
-        "source": "Yahoo DG close 2026-08-07",
-        "value": "**$126.59**"
+        "source": "Yahoo DG close 2026-12-30",
+        "value": "**$141.92**"
+      },
+      {
+        "input": "Normalized owner earnings",
+        "source": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0001104659-26-032325; form 10-K",
+        "value": "**$2,393M**"
+      },
+      {
+        "input": "Cash",
+        "source": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0001104659-26-069205; form 10-Q",
+        "value": "**$1,353M**"
+      },
+      {
+        "input": "Debt",
+        "source": "us-gaap:LongTermDebtAndCapitalLeaseObligations + LongTermDebtAndCapitalLeaseObligationsCurrent; accession 0001104659-26-069205; form 10-Q",
+        "value": "**$4,576M**"
+      },
+      {
+        "input": "Diluted shares",
+        "source": "dei:EntityCommonStockSharesOutstanding; accession 0001104659-26-069205; form 10-Q",
+        "value": "**220.6M**"
+      },
+      {
+        "input": "Reinvestment rate",
+        "source": "Versioned initial bounds; refresh from the issuer reinvestment ledger.",
+        "value": "**35.0%**"
+      },
+      {
+        "input": "Incremental after-tax ROIC",
+        "source": "Conservative bounded starting cases pending a longer primary-source capital bridge.",
+        "value": "**18.0%**"
+      },
+      {
+        "input": "Discount rate",
+        "source": "Approved risk bounds for the automated first pass.",
+        "value": "**10.0%**"
       }
     ],
     "open_questions": [
@@ -44,16 +80,16 @@
   },
   "truncation": {
     "key_assumptions": {
-      "shown": 1,
-      "total": 1
+      "shown": 8,
+      "total": 8
     },
     "open_questions": {
       "shown": 4,
       "total": 4
     },
     "kpi_series": {
-      "shown": 12,
-      "total": 14
+      "shown": 11,
+      "total": 11
     },
     "documents": {
       "shown": 0,
@@ -64,151 +100,180 @@
     {
       "metric": "cash",
       "label": "Cash",
-      "direction": "decelerating",
-      "signal_tier": "emerging",
-      "latest": 1589590000.0,
-      "growth_latest": 0.2375,
-      "strength": 1.387,
-      "period": "2026-07-31",
-      "human_summary": "Cash growth slowed: +59% → +24% YoY (one quarter so far — not confirmed)"
+      "direction": "steady",
+      "signal_tier": "steady",
+      "latest": 1493399000.0,
+      "growth_latest": 0.2037,
+      "strength": null,
+      "period": "2026-10-30",
+      "human_summary": "Cash growth is steady around +20% YoY (recent periods)"
     },
     {
       "metric": "cfo",
       "label": "Operating cash flow",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 780517000.0,
-      "growth_latest": -0.1934,
-      "strength": 0.493,
-      "period": "2026-07-31",
-      "human_summary": "Cash from operations growth is steady around -19% YoY (recent periods)"
+      "latest": 711123000.0,
+      "growth_latest": -0.2917,
+      "strength": 0.135,
+      "period": "2026-10-30",
+      "human_summary": "Cash from operations growth is steady around -29% YoY (recent periods)"
     },
     {
       "metric": "cfo_margin",
       "label": "Cash conversion (CFO/revenue)",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 0.06913115413298755,
-      "growth_latest": -0.2336,
-      "strength": 0.365,
-      "period": "2026-07-31",
-      "human_summary": "Cash conversion growth is steady around -23% YoY (recent periods)"
+      "latest": 0.06387791529564744,
+      "growth_latest": -0.3224,
+      "strength": 0.176,
+      "period": "2026-10-30",
+      "human_summary": "Cash conversion growth is steady around -32% YoY (recent periods)"
     },
     {
       "metric": "eps_basic",
       "label": "EPS (basic)",
-      "direction": "accelerating",
-      "signal_tier": "confirmed",
-      "latest": 2.49,
-      "growth_latest": 0.3316,
-      "strength": 2.064,
-      "period": "2026-07-31",
-      "human_summary": "EPS growth sped up: +13% → +33% YoY (two quarters) Trailing-twelve-month growth agrees."
+      "direction": "decelerating",
+      "signal_tier": "emerging",
+      "latest": 1.5,
+      "growth_latest": 0.1719,
+      "strength": 1.676,
+      "period": "2026-10-30",
+      "human_summary": "EPS growth slowed: +33% → +17% YoY (one quarter so far — not confirmed) Trailing-twelve-month growth does not yet confirm."
     },
     {
       "metric": "net_income",
       "label": "Net income",
-      "direction": "steady",
-      "signal_tier": "steady",
-      "latest": 550315000.0,
-      "growth_latest": 0.3376,
-      "strength": 0.861,
-      "period": "2026-07-31",
-      "human_summary": "Net income growth is steady around +34% YoY (recent periods)"
+      "direction": "decelerating",
+      "signal_tier": "emerging",
+      "latest": 327951000.0,
+      "growth_latest": 0.1602,
+      "strength": 1.339,
+      "period": "2026-10-30",
+      "human_summary": "Net income growth slowed: +34% → +16% YoY (one quarter so far — not confirmed)"
     },
     {
       "metric": "op_margin",
       "label": "Operating margin",
-      "direction": "steady",
-      "signal_tier": "steady",
-      "latest": 0.06812560781833737,
-      "growth_latest": 0.2274,
-      "strength": 0.388,
-      "period": "2026-07-31",
-      "human_summary": "Operating margin growth is steady around +23% YoY (recent periods)"
+      "direction": "decelerating",
+      "signal_tier": "emerging",
+      "latest": 0.04280571187168275,
+      "growth_latest": 0.0705,
+      "strength": 2.553,
+      "period": "2026-10-30",
+      "human_summary": "Operating margin growth slowed: +23% → +7.0% YoY (one quarter so far — not confirmed)"
     },
     {
       "metric": "operating_income",
       "label": "Operating income",
-      "direction": "steady",
-      "signal_tier": "steady",
-      "latest": 769164000.0,
-      "growth_latest": 0.2918,
-      "strength": 0.332,
-      "period": "2026-07-31",
-      "human_summary": "Operating income growth is steady around +29% YoY (recent periods)"
+      "direction": "decelerating",
+      "signal_tier": "emerging",
+      "latest": 476536000.0,
+      "growth_latest": 0.119,
+      "strength": 1.905,
+      "period": "2026-10-30",
+      "human_summary": "Operating income growth slowed: +29% → +12% YoY (one quarter so far — not confirmed)"
     },
     {
       "metric": "revenues",
       "label": "Revenue",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 11290380000.0,
-      "growth_latest": 0.0524,
-      "strength": 0.223,
-      "period": "2026-07-31",
-      "human_summary": "Revenue growth is steady around +5.2% YoY (recent periods)"
+      "latest": 11132533000.0,
+      "growth_latest": 0.0454,
+      "strength": 0.237,
+      "period": "2026-10-30",
+      "human_summary": "Revenue growth is steady around +4.5% YoY (recent periods)"
     },
     {
       "metric": "stockholders_equity",
       "label": "Stockholders' equity",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 9288648000.0,
-      "growth_latest": 0.1593,
+      "latest": 9206840000.0,
+      "growth_latest": 0.1247,
       "strength": 0.007,
-      "period": "2026-07-31",
-      "human_summary": "Stockholders' equity growth is steady around +16% YoY (recent periods)"
+      "period": "2026-10-30",
+      "human_summary": "Stockholders' equity growth is steady around +12% YoY (recent periods)"
     },
     {
       "metric": "total_assets",
       "label": "Total assets",
       "direction": "steady",
       "signal_tier": "steady",
-      "latest": 32167333000.0,
-      "growth_latest": 0.0162,
-      "strength": 0.267,
-      "period": "2026-07-31",
-      "human_summary": "Total assets growth is steady around +1.6% YoY (recent periods)"
+      "latest": 32171300000.0,
+      "growth_latest": 0.0143,
+      "strength": null,
+      "period": "2026-10-30",
+      "human_summary": "Total assets growth is steady around +1.4% YoY (recent periods)"
     },
     {
-      "metric": "growth_regime.cfo",
-      "label": "Rare negative YoY quarter(s)",
-      "direction": "downshift",
-      "signal_tier": "confirmed",
-      "latest": 780517000.0,
-      "growth_latest": -0.1934,
-      "strength": 0.411,
-      "period": "2026-07-31",
-      "human_summary": "Cash from operations growth has stayed below this company's normal ~+11% YoY (latest -19%). Two quarters."
-    },
-    {
-      "metric": "growth_regime.net_income",
-      "label": "Growth regime strengthening",
-      "direction": "upshift",
+      "metric": "news_flow",
+      "label": "News flow",
+      "direction": "accelerating",
       "signal_tier": "emerging",
-      "latest": 550315000.0,
-      "growth_latest": 0.3376,
-      "strength": 1.154,
-      "period": "2026-07-31",
-      "human_summary": "Net income growth jumped above this company's normal ~-11% YoY (latest +34%). One quarter so far — not confirmed."
+      "latest": null,
+      "growth_latest": 7.0,
+      "strength": 1.012,
+      "period": "2026-12-01",
+      "human_summary": "News flow growth move looks extreme (-2 to +7 per period). Large percentages usually mean a thin or sign-changing base. Treat cautiously (one quarter so far — not confirmed)."
     }
   ],
   "recent_news": [
     {
-      "title": "How Tariff Refunds Strengthened Dollar General's Q2 Results",
-      "published_utc": "2026-09-29T15:05:00+00:00",
-      "category": "ai_material",
+      "title": "Dollar General’s Next CEO Takes the Helm at the Beginning of 2027. Here’s What You Need to Know.",
+      "published_utc": "2026-12-21T14:22:01+00:00",
+      "category": "management",
       "confidence": 0.83,
-      "url": "https://www.zacks.com/stock/news/2997670/how-tariff-refunds-strengthened-dollar-general-s-q2-results?cid=CS-ZC-FT-analyst_blog|rank_focused-2997670",
+      "url": "https://www.fool.com/investing/2026/12/21/dollar-general-new-ceo-on-jan-1-what-investors-need-to-know-dg/?source=iedfolrf0000001",
       "linked_filing": null
     },
     {
-      "title": "Is Dollar General's DG Media Network the Next Growth Engine?",
-      "published_utc": "2026-09-23T14:16:00+00:00",
-      "category": "ai_material",
+      "title": "Surprise! Dollar General Is Gaining Higher-Income Customers. But Is the Stock a Buy Before the End of the Year?",
+      "published_utc": "2026-12-18T08:47:02+00:00",
+      "category": "guidance",
       "confidence": 0.88,
-      "url": "https://www.zacks.com/stock/news/2994484/is-dollar-general-s-dg-media-network-the-next-growth-engine?cid=CS-ZC-FT-analyst_blog|rank_focused-2994484",
+      "url": "https://www.fool.com/investing/2026/12/18/dollar-general-is-winning-over-wealthier-shoppers-is-the-stock-a-buy-before-2027/?source=iedfolrf0000001",
+      "linked_filing": null
+    },
+    {
+      "title": "Dollar General Is Set to Get a New CEO on Jan. 1. Here's What Investors Need to Know.",
+      "published_utc": "2026-12-16T10:53:02+00:00",
+      "category": "guidance",
+      "confidence": 0.83,
+      "url": "https://www.fool.com/investing/2026/12/16/dollar-general-is-set-to-get-a-new-ceo-on-jan-1-heres-what-investors-need-to-know/?source=iedfolrf0000001",
+      "linked_filing": null
+    },
+    {
+      "title": "Dollar General Sustains Earnings Momentum Beyond Tariff Benefits",
+      "published_utc": "2026-12-14T13:55:00+00:00",
+      "category": "guidance",
+      "confidence": 0.88,
+      "url": "https://www.zacks.com/stock/news/3045123/dollar-general-sustains-earnings-momentum-beyond-tariff-benefits?cid=CS-ZC-FT-analyst_blog|quick_take-3045123",
+      "linked_filing": null
+    },
+    {
+      "title": "Is Dollar General Stock a Buy After Its Q3 Earnings Beat?",
+      "published_utc": "2026-12-10T14:24:00+00:00",
+      "category": "guidance",
+      "confidence": 0.88,
+      "url": "https://www.zacks.com/stock/news/3043974/is-dollar-general-stock-a-buy-after-its-q3-earnings-beat?cid=CS-ZC-FT-analyst_blog|most_popular_stocks-3043974",
+      "linked_filing": null
+    },
+    {
+      "title": "DG Q3 Earnings Call Highlights Outlook and Store Plans",
+      "published_utc": "2026-12-04T14:00:00+00:00",
+      "category": "guidance",
+      "confidence": 0.88,
+      "url": "https://www.zacks.com/stock/news/3040185/dg-q3-earnings-call-highlights-outlook-and-store-plans?cid=CS-ZC-FT-analyst_blog_plus|earnings_call_takeaways-3040185",
+      "linked_filing": null
+    },
+    {
+      "title": "Dollar General Q3 Earnings Beat Estimates as Gross Margin Expands",
+      "published_utc": "2026-12-03T17:15:00+00:00",
+      "category": "guidance",
+      "confidence": 0.83,
+      "url": "https://www.zacks.com/stock/news/3039725/dollar-general-q3-earnings-beat-estimates-as-gross-margin-expands?cid=CS-ZC-FT-analyst_blog|earnings_article-3039725",
       "linked_filing": null
     }
   ],
@@ -223,20 +288,6 @@
     "full_ui_shard_json": "dashboard/data/tickers/DG.json",
     "latest_json": "DG/research/latest.json",
     "context_pack_md": "dashboard/data/context_packs/DG.md"
-  },
-  "generated_at": "2026-10-16T20:26:21Z",
-  "_envelope": {
-    "schema_version": "magis.feed.v2",
-    "feed_id": "agent-shard-dg",
-    "generated_at": "2026-10-16T20:26:21Z",
-    "as_of": "2026-08-10",
-    "content_sha256": "sha256:5bcf2692886722962417209f78e7dc00f6834cdd70e6c63f3e3a7dbe942a5c4f",
-    "row_count": 14,
-    "upstream_inputs": [],
-    "health": {
-      "status": "healthy",
-      "structural_errors": 0
-    }
   },
   "buyback": {
     "schema_version": "buyback.v2",
@@ -502,5 +553,19 @@
     },
     "detail_ref": "buyback_snapshots/f1062dec73333a78bc1d/details/cik_29534.json",
     "snapshot_id": "f1062dec73333a78bc1d"
+  },
+  "generated_at": "2027-01-02T17:10:43Z",
+  "_envelope": {
+    "schema_version": "magis.feed.v2",
+    "feed_id": "agent-shard-dg",
+    "generated_at": "2027-01-02T17:10:43Z",
+    "as_of": "2026-08-10",
+    "content_sha256": "sha256:8fa4ce0b195ae09e9a494721fa78fbab952d6d871b98040009f10ad4afb42add",
+    "row_count": 18,
+    "upstream_inputs": [],
+    "health": {
+      "status": "healthy",
+      "structural_errors": 0
+    }
   }
 }
