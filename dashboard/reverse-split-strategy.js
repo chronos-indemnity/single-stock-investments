@@ -3,7 +3,7 @@
   const ROOT = 'data/reverse_split_strategy/';
   const sections = [
     ['overview','Results'],['execution','Live trading'],['live','Announcements'],
-    ['shadow','Shadow'],['backtest','Backtest'],['trades','Trades'],['research','Studies'],
+    ['shadow','Shadow'],['backtest','Backtest'],['replay','Short portfolio'],['trades','Trades'],['research','Studies'],
     ['metrics','Metrics'],['assumptions','Rules'],['comparisons','Timing & costs'],
     ['screen','Screening'],['provenance','Sources']
   ];
@@ -12,12 +12,15 @@
     const groups = [
       { id: 'live', label: 'Live & Feed', items: [['live','Announcements'],['execution','Live trading'],['shadow','Shadow']] },
       { id: 'overview', label: 'Results & Trades', items: [['overview','Results'],['trades','Trades']] },
-      { id: 'backtest', label: 'Research & Backtest', items: [['backtest','Backtest'],['research','Studies'],['metrics','Metrics'],['assumptions','Rules'],['comparisons','Timing & costs'],['screen','Screening'],['provenance','Sources']] },
+      { id: 'backtest', label: 'Research & Backtest', items: [['backtest','Backtest'],['replay','Short portfolio'],['research','Studies'],['metrics','Metrics'],['assumptions','Rules'],['comparisons','Timing & costs'],['screen','Screening'],['provenance','Sources']] },
     ];
+    const shortcut = ['overview','backtest'].includes(section)
+      ? '<p class="rss-clock-note"><button type="button" data-rss-section="replay">Explore the short portfolio →</button> Compare entry timing, costs and position limits across historical simulations.</p>'
+      : '';
     const activeGroup = groups.find(g => g.items.some(([id]) => id === section)) || groups[1];
     return `<nav class="rss-tabs" aria-label="Reverse-split strategy groups">
       ${groups.map(g => `<button type="button" data-rss-section="${g.id}" aria-pressed="${activeGroup===g}">${g.label}</button>`).join('')}
-    </nav><nav class="rss-tabs rss-study" aria-label="Reverse-split section detail">${activeGroup.items.map(tab).join('')}</nav>`;
+    </nav><nav class="rss-tabs rss-study" aria-label="Reverse-split section detail">${activeGroup.items.map(tab).join('')}</nav>${shortcut}`;
   }
   const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const finite = v => typeof v === 'number' && Number.isFinite(v);
@@ -131,6 +134,28 @@
       global.ReverseSplitLiveViz?.dispose(host);
       global.ReverseSplitShadowViz?.dispose(host);
       global.ReverseSplitExecutionViz?.dispose(host);
+      if(state.section==='replay'){
+        ++generation;
+        host.removeAttribute('aria-busy');
+        delete host.dataset.scenario;
+        host.dataset.rssReady='true';
+        const downloads = [
+          ['comparisons','Scenarios'],['years','Annual results'],['daily','Daily equity'],
+          ['trades','Trades'],['decisions','Decisions'],['covers','Covers'],['loans','Borrow costs']
+        ];
+        host.innerHTML=`${navigation('replay')}
+          <div class="rss-header"><div>
+            <p class="rss-kicker">Historical simulation · Research only</p>
+            <h2>Short portfolio</h2>
+            <a href="short-replay/" target="_blank" rel="noopener">Open full screen ↗</a> ·
+            <a href="short-replay/research" target="_blank" rel="noopener">Read the study guide ↗</a>
+          </div><details><summary>Download CSV files</summary>
+            ${downloads.map(([file,label])=>`<div><a href="short-replay/${file}.csv" download>${label}</a></div>`).join('')}
+          </details></div>
+          <iframe title="Short portfolio backtest and trade explorer" src="short-replay/"
+            style="display:block;width:100%;height:82vh;min-height:560px;border:1px solid var(--rss-line)"></iframe>`;
+        return true;
+      }
       const views={
         overview:['Reverse-split shorts',global.ReverseSplitResults,'[data-rs-results]'],
         shadow:['Intraday shadow tracking',global.ReverseSplitShadowViz,'[data-rss-shadow]'],

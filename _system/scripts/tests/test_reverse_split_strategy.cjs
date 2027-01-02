@@ -15,3 +15,11 @@ test('all 54 archived scenarios verify and reconcile every trade and cash flow',
  const d=JSON.parse(fs.readFileSync(root+doc.default_id+'.json','utf8'));assert.equal(d.trades.length,21);assert.equal(d.summary.issuers,20);assert.ok(Math.abs(d.summary.net_pnl-85174.31069869363)<.01);assert.ok(d.summary.peak_margin>6000000);assert.equal(d.summary.funded_performance_valid,false);assert.ok(d.summary.fractional_cover_assumptions>0);
  const settings=new Set(['ordinal','financial','fastStats','causalCarry','target','horizon','cost','cap','ssrMode','startDate','nav','maximumNames','funnel','common_monthly','entry_years']);for(const k of Object.keys(d.summary))assert.ok(settings.has(k)||doc.metric_definitions[k],'undocumented metric: '+k);assert.equal(doc.score_method.signals.length,6);assert.match(doc.score_method.limitations,/not all component scores/);assert.equal(doc.fee_schedule.per_share_allowance,.000003);assert.equal(doc.fee_schedule.TAF_sale_schedule.length,5);
 });
+test('short portfolio deep link opens the independent historical report',async()=>{
+  const host={matches:()=>true,dataset:{},addEventListener(){},removeAttribute(){}};
+  await api.attach(host,{section:'replay'});
+  assert.match(host.innerHTML,/data-rss-section="replay" aria-pressed="true"/);
+  assert.match(host.innerHTML,/iframe .*src="short-replay\/"/);
+  assert.equal((host.innerHTML.match(/\.csv" download/g)||[]).length,7);
+  assert.match(host.innerHTML,/Research only/);
+});
