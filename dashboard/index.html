@@ -2098,7 +2098,7 @@
 <script src="reverse-split-execution.js?v=20261230-totals"></script>
 <script src="reverse-split-results.js?v=20261225-live"></script>
 <script src="reverse-split-portfolio.js?v=20261218-a"></script>
-<script src="reverse-split-strategy.js?v=20270102-replay"></script>
+<script src="reverse-split-strategy.js?v=20270102-priorities"></script>
 <script src="warrant-viz.js?v=20261212"></script>
 <script src="spac-tracker.js?v=20261212"></script>
 <script src="special-situations-viz.js?v=20261018-buyback"></script>
@@ -2542,7 +2542,7 @@ function parseRouteFromHashString(hash) {
   const researchStrategy = typeof StrategyWorkbench === 'undefined' ? null : StrategyWorkbench.parseRoute(hash);
   if (researchStrategy) return researchStrategy;
   hash = path;
-  const reverseSplitStrategyMatch = /^#\/strategies\/reverse-split(?:\/(overview|backtest|replay|trades|research|live|shadow|execution|metrics|assumptions|comparisons|screen|provenance))?$/i.exec(hash);
+  const reverseSplitStrategyMatch = /^#\/strategies\/reverse-split(?:\/(overview|backtest|replay|priorities|trades|research|live|shadow|execution|metrics|assumptions|comparisons|screen|provenance))?$/i.exec(hash);
   if (reverseSplitStrategyMatch) return { view:'reverse-split-strategy', reverseSplitStrategySection:(reverseSplitStrategyMatch[1]||'overview').toLowerCase(), ticker:null, watchlistSub:null };
   const portfolioMatch = /^#\/portfolio(?:\/(all|drew|michael))?(?:\/(positions|realized|risk|margin|performance|orders|reconciliation))?$/i.exec(hash || '');
   if (portfolioMatch) {

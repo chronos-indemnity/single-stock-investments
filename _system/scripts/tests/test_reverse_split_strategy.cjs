@@ -23,3 +23,11 @@ test('short portfolio deep link opens the independent historical report',async()
   assert.equal((host.innerHTML.match(/\.csv" download/g)||[]).length,7);
   assert.match(host.innerHTML,/Research only/);
 });
+test('priorities 1-5 deep link opens the upgraded next-steps study and audit ledgers',async()=>{
+  const host={matches:()=>true,dataset:{},addEventListener(){},removeAttribute(){}};
+  await api.attach(host,{section:'priorities'});
+  assert.match(host.innerHTML,/data-rss-section="priorities" aria-pressed="true"/);
+  assert.match(host.innerHTML,/iframe .*src="short-priorities\/"/);
+  assert.equal((host.innerHTML.match(/\.csv" download/g)||[]).length,14);
+  assert.match(host.innerHTML,/Research only/);
+});
