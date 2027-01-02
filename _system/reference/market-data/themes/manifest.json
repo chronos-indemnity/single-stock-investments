@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T20:22:17Z",
-  "as_of": "2027-01-01",
+  "generated_at": "2027-01-02T00:27:56Z",
+  "as_of": "2027-01-02",
   "staleness_max_days": 10,
   "disclaimer": "Context only. Tailwinds inform stance and overlay sizing; never auto-inflate Lawrence base IRR (human review promotes to base).",
   "themes": {
@@ -167,7 +167,7 @@
         "hyperscaler_capex_ttm_usd_bn": {
           "label": "Hyperscaler capex guide (USD bn, latest)",
           "latest": 467.3,
-          "as_of": "2027-01-01",
+          "as_of": "2027-01-02",
           "prior_year": null,
           "yoy_pct": null,
           "direction": "flat",
@@ -565,7 +565,7 @@
         "hyperscaler_capex_ttm_usd_bn": {
           "label": "Hyperscaler capex guide (USD bn, latest)",
           "latest": 467.3,
-          "as_of": "2027-01-01",
+          "as_of": "2027-01-02",
           "prior_year": null,
           "yoy_pct": null,
           "direction": "flat",
@@ -596,13 +596,12 @@
           "yoy_pct": -9.7,
           "direction": "down",
           "good_for": "housing_demand",
-          "source": "census:HOUST",
+          "source": "fred:HOUST",
           "optional": false,
           "stale": false,
           "staleness_max_days": 60,
-          "error": null,
+          "error": "host_unreachable",
           "note": null,
-          "source_url": "https://www.census.gov/construction/nrc/xls/starts_cust.xlsx",
           "period_end": "2026-11-30"
         },
         "building_permits": {
@@ -613,13 +612,12 @@
           "yoy_pct": -14.1,
           "direction": "down",
           "good_for": "housing_pipeline",
-          "source": "census:PERMIT",
+          "source": "fred:PERMIT",
           "optional": false,
           "stale": false,
           "staleness_max_days": 60,
-          "error": null,
+          "error": "host_unreachable",
           "note": null,
-          "source_url": "https://www.census.gov/construction/nrc/xls/permits_cust.xlsx",
           "period_end": "2026-11-30"
         },
         "ust_10y": {
@@ -645,10 +643,10 @@
       "series": {
         "btc_usd": {
           "label": "Bitcoin spot (USD)",
-          "latest": 48930.01953125,
-          "as_of": "2027-01-01",
-          "prior_year": 88731.984375,
-          "yoy_pct": -44.9,
+          "latest": 46676.87109375,
+          "as_of": "2027-01-02",
+          "prior_year": 89944.6953125,
+          "yoy_pct": -48.1,
           "direction": "down",
           "good_for": "miner_revenue",
           "source": "yahoo:BTC-USD",
@@ -691,7 +689,7 @@
         "hyperscaler_capex_ttm_usd_bn": {
           "label": "Hyperscaler capex guide (USD bn, latest)",
           "latest": 467.3,
-          "as_of": "2027-01-01",
+          "as_of": "2027-01-02",
           "prior_year": null,
           "yoy_pct": null,
           "direction": "flat",
@@ -849,7 +847,7 @@
         "hyperscaler_capex_ttm_usd_bn": {
           "label": "Hyperscaler capex guide (USD bn, latest)",
           "latest": 467.3,
-          "as_of": "2027-01-01",
+          "as_of": "2027-01-02",
           "prior_year": null,
           "yoy_pct": null,
           "direction": "flat",
@@ -1051,13 +1049,12 @@
           "yoy_pct": -9.7,
           "direction": "down",
           "good_for": "residential_demand",
-          "source": "census:HOUST",
+          "source": "fred:HOUST",
           "optional": false,
           "stale": false,
           "staleness_max_days": 85,
-          "error": null,
+          "error": "host_unreachable",
           "note": null,
-          "source_url": "https://www.census.gov/construction/nrc/xls/starts_cust.xlsx",
           "period_end": "2026-11-30"
         },
         "housing_starts_sf": {
@@ -1068,13 +1065,12 @@
           "yoy_pct": -15.4,
           "direction": "down",
           "good_for": "residential_demand",
-          "source": "census:HOUST1F",
+          "source": "fred:HOUST1F",
           "optional": false,
           "stale": false,
           "staleness_max_days": 85,
-          "error": null,
+          "error": "host_unreachable",
           "note": "Single-family consumes far more aggregate per unit than multi-family",
-          "source_url": "https://www.census.gov/construction/nrc/xls/starts_cust.xlsx",
           "period_end": "2026-11-30"
         },
         "building_permits": {
@@ -1085,13 +1081,12 @@
           "yoy_pct": -14.1,
           "direction": "down",
           "good_for": "residential_pipeline",
-          "source": "census:PERMIT",
+          "source": "fred:PERMIT",
           "optional": false,
           "stale": false,
           "staleness_max_days": 85,
-          "error": null,
+          "error": "host_unreachable",
           "note": null,
-          "source_url": "https://www.census.gov/construction/nrc/xls/permits_cust.xlsx",
           "period_end": "2026-11-30"
         },
         "building_permits_sf": {
@@ -1102,13 +1097,12 @@
           "yoy_pct": -17.2,
           "direction": "down",
           "good_for": "residential_pipeline",
-          "source": "census:PERMIT1",
+          "source": "fred:PERMIT1",
           "optional": false,
           "stale": false,
           "staleness_max_days": 85,
-          "error": null,
+          "error": "host_unreachable",
           "note": null,
-          "source_url": "https://www.census.gov/construction/nrc/xls/permits_cust.xlsx",
           "period_end": "2026-11-30"
         },
         "construction_spend_total": {

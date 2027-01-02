@@ -106,11 +106,11 @@ Documents in folder: **81** (all listed below; Tier 1–3 extracted or keyword-s
 | scan | 8-K | 2026-04-16 | `investor-documents/sec-edgar/8-K_20260416_rpt20260416_acc0000759944_26_000
 
 ## Canonical pointers (open only when needed)
-- deep_dive: CFG/research/deep_dive_2027-01-01.md (sha256 sha256:15475ae9cfcf9761...)
+- deep_dive: CFG/research/deep_dive_2027-01-01.md (sha256 sha256:8f401b344f2aa9da...)
 - filing_digest: CFG/research/evidence/filing_digest.md (sha256 sha256:2d431c9c776303de...)
 - adversarial: CFG/research/adversarial_2027-01-01.md (sha256 sha256:ce653e8e8a6d2956...)
-- valuation: CFG/research/valuation.json (sha256 sha256:06746ef3bb948ed3...)
-- thesis_card: CFG/research/thesis_card.json (sha256 sha256:b0cc31ad27b0f405...)
+- valuation: CFG/research/valuation.json (sha256 sha256:549799822b7c6bd0...)
+- thesis_card: CFG/research/thesis_card.json (sha256 sha256:912a2afc7d954f5d...)
 - cross_check: CFG/research/cross_check_third_party_2027-01-01.md (sha256 sha256:3c110d661334de68...)
 
 ## Excluded from this pack

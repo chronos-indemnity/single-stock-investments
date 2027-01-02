@@ -187,25 +187,16 @@
     {
       "metric": "news_flow",
       "label": "News flow",
-      "direction": "decelerating",
+      "direction": "accelerating",
       "signal_tier": "emerging",
       "latest": null,
-      "growth_latest": -5.0,
-      "strength": 3.0,
-      "period": "2026-11-01",
-      "human_summary": "News flow growth move looks extreme (+4 to -5 per period). Large percentages usually mean a thin or sign-changing base. Treat cautiously (one quarter so far — not confirmed)."
+      "growth_latest": 1.0,
+      "strength": 1.156,
+      "period": "2026-12-01",
+      "human_summary": "News flow growth move looks extreme (-5 to +1 per period). Large percentages usually mean a thin or sign-changing base. Treat cautiously (one quarter so far — not confirmed)."
     }
   ],
-  "recent_news": [
-    {
-      "title": "How Investors Are Reacting To Citizens Financial Group Stock Buyback Expansion - Yahoo Finance",
-      "published_utc": "2026-12-24T06:11:17+00:00",
-      "category": "buyback",
-      "confidence": 0.83,
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPaXNMTWZoYWIyMHo3ekREb01KOV9rLW56RTlIVWhqaXBqcjBUYVdUTGRLTXEwNUJzaXNfZTJ6Yk1LeEJTTHg5QzRBSmhpd0VwM1FmcklyVFpTcHprbkNnNDU4QzE1cDBhX0t4NmxDWlBvdFFueGxsZ0hvR3ZlcXRmOHBBamQzUnJMY0tQSW9KMHFwYkd5OFY2ZTVxd3FEaWFQNjVMTTlqNnpXb1Bp?oc=5",
-      "linked_filing": null
-    }
-  ],
+  "recent_news": [],
   "documents": [],
   "l2_pointers": {
     "valuation_json": "CFG/research/valuation.json",
@@ -553,14 +544,14 @@
     "detail_ref": "buyback_snapshots/f1062dec73333a78bc1d/details/cik_759944.json",
     "snapshot_id": "f1062dec73333a78bc1d"
   },
-  "generated_at": "2027-01-01T01:48:18Z",
+  "generated_at": "2027-01-02T00:28:45Z",
   "_envelope": {
     "schema_version": "magis.feed.v2",
     "feed_id": "agent-shard-cfg",
-    "generated_at": "2027-01-01T01:48:18Z",
+    "generated_at": "2027-01-02T00:28:45Z",
     "as_of": "2026-07-29",
-    "content_sha256": "sha256:96085e1bf2af96acb039898eda478ef43d44469a57b36c2e3ea1b4a70b010580",
-    "row_count": 10,
+    "content_sha256": "sha256:81d709cc3f0c6fddbe30f4926237fcec5f45ea53e37e160d900944cb7ca9cf7e",
+    "row_count": 9,
     "upstream_inputs": [],
     "health": {
       "status": "healthy",
