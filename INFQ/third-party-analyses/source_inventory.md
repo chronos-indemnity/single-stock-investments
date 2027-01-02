@@ -1,7 +1,7 @@
 # INFQ — Third-party source inventory
 
-**Date:** 2026-10-11
-**Sources:** 20 total (0 approved, 0 pending, 20 context)
+**Date:** 2026-12-29
+**Sources:** 23 total (0 approved, 0 pending, 23 context)
 
 | ID | Title | Path | Status | Use |
 |----|-------|------|--------|-----|
@@ -25,5 +25,8 @@
 | activist_long | acc0001193125 26 224350 | `INFQ/third-party-analyses/activist_reports/long/8-K_20260514_acc0001193125_26_224350.htm` | context | activist/long — local |
 | activist_long | acc0001628280 26 056222 | `INFQ/third-party-analyses/activist_reports/long/8-K_20260812_acc0001628280_26_056222.htm` | context | activist/long — local |
 | activist_long | acc0001628280 26 063328 | `INFQ/third-party-analyses/activist_reports/long/8-K_20260924_acc0001628280_26_063328.htm` | context | activist/long — local |
+| activist_long | acc0001628280 26 074184 | `INFQ/third-party-analyses/activist_reports/long/8-K_20261116_acc0001628280_26_074184.htm` | context | activist/long — local |
+| activist_long | acc0001628280 26 080778 | `INFQ/third-party-analyses/activist_reports/long/8-K_20261222_acc0001628280_26_080778.htm` | context | activist/long — local |
+| activist_long | acc0001628280 26 081325 | `INFQ/third-party-analyses/activist_reports/long/8-K_20261228_acc0001628280_26_081325.htm` | context | activist/long — local |
 
-Cross-check required: `INFQ/research/cross_check_third_party_2026-10-11.md`
+Cross-check required: `INFQ/research/cross_check_third_party_2026-12-29.md`

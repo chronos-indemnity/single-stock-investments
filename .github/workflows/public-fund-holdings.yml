@@ -40,7 +40,7 @@ jobs:
       - name: Read only the public disclosure archive
         uses: actions/checkout@v4
         with:
-          repository: magis-capital-partners/research-vault
+          repository: chronos-indemnity/research-vault
           path: _external/research-vault
           token: ${{ secrets.RESEARCH_VAULT_CLONE_TOKEN }}
           ref: main

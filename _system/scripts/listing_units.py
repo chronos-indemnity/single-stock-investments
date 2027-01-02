@@ -59,6 +59,8 @@ EXCHANGE_UNITS: dict[str, tuple[str, int]] = {
     "EURONEXT PARIS": ("EUR", MAJOR), "EURONEXT AMSTERDAM": ("EUR", MAJOR),
     "EURONEXT BRUSSELS": ("EUR", MAJOR), "EURONEXT LISBON": ("EUR", MAJOR),
     "BORSA ITALIANA": ("EUR", MAJOR), "BME": ("EUR", MAJOR), "ATHEX": ("EUR", MAJOR),
+    "EURONEXT DUBLIN": ("EUR", MAJOR), "VIENNA STOCK EXCHANGE": ("EUR", MAJOR),
+    "BUDAPEST STOCK EXCHANGE": ("HUF", MAJOR),
     "NASDAQ STOCKHOLM": ("SEK", MAJOR), "NASDAQ FIRST NORTH": ("SEK", MAJOR),
     "NASDAQ COPENHAGEN": ("DKK", MAJOR), "NASDAQ HELSINKI": ("EUR", MAJOR),
     "OSLO BORS": ("NOK", MAJOR), "SIX": ("CHF", MAJOR), "WSE": ("PLN", MAJOR),
@@ -89,10 +91,12 @@ MARKET_UNITS: dict[str, tuple[str, int]] = {
 
 SUFFIX_UNITS: dict[str, tuple[str, int]] = {
     "T": ("JPY", MAJOR), "TO": ("CAD", MAJOR), "V": ("CAD", MAJOR),
+    "CN": ("CAD", MAJOR),               # Canadian Securities Exchange
     "HK": ("HKD", MAJOR), "AX": ("AUD", MAJOR), "NZ": ("NZD", MAJOR),
     "L": ("GBP", MINOR_100), "PA": ("EUR", MAJOR), "DE": ("EUR", MAJOR),
     "AS": ("EUR", MAJOR), "BR": ("EUR", MAJOR), "MI": ("EUR", MAJOR),
     "MC": ("EUR", MAJOR), "AT": ("EUR", MAJOR), "HE": ("EUR", MAJOR),
+    "IR": ("EUR", MAJOR), "VI": ("EUR", MAJOR), "BD": ("HUF", MAJOR),
     "ST": ("SEK", MAJOR), "CO": ("DKK", MAJOR), "OL": ("NOK", MAJOR),
     "SW": ("CHF", MAJOR), "SI": ("SGD", MAJOR), "KL": ("MYR", MAJOR),
     "NS": ("INR", MAJOR), "BO": ("INR", MAJOR), "KS": ("KRW", MAJOR),

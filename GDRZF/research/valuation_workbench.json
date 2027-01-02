@@ -1,7 +1,7 @@
 {
   "schema_version": "3.0",
   "ticker": "GDRZF",
-  "as_of": "2026-10-27",
+  "as_of": "2026-12-31",
   "proof_status": "evidence_blocked",
   "model_level": "evidence_blocked",
   "model_level_reason": "Prospective falsifier coverage is incomplete.",
@@ -17,7 +17,10 @@
     "oldest_fact_as_of": "2025-06-30",
     "price_as_of": "2026-07-17",
     "forecast_as_of": "2026-07-21",
-    "calculation_as_of": "2026-07-17"
+    "calculation_as_of": "2026-07-17",
+    "financial_period": "2026-07-17",
+    "assumptions_as_of": "2026-07-21",
+    "share_basis_as_of": null
   },
   "legacy_audit": {
     "actionable": false,
@@ -36,30 +39,30 @@
     "model_level": "evidence_blocked",
     "model_level_reason": "Prospective falsifier coverage is incomplete.",
     "return_publishable": false,
-    "price_per_share": 4.56,
+    "price_per_share": null,
     "market_cap_m": 674.28,
     "enterprise_value_m": null,
     "value_per_share": {
-      "low": 0.9002,
-      "base": 5.6777,
-      "high": 17.6879
+      "low": null,
+      "base": null,
+      "high": null
     },
     "present_value_today_per_share": {
-      "low": 0.9002,
-      "base": 5.6777,
-      "high": 17.6879
+      "low": null,
+      "base": null,
+      "high": null
     },
     "output_basis": "present_value_today",
     "output_basis_status": "method_declared",
     "margin_of_safety_pct": {
-      "low": -406.55,
-      "base": 19.69,
-      "high": 74.22
+      "low": null,
+      "base": null,
+      "high": null
     },
     "upside_to_value_pct": {
-      "low": -80.26,
-      "base": 24.51,
-      "high": 287.89
+      "low": null,
+      "base": null,
+      "high": null
     },
     "forward_return_at_price_pct": {
       "low": null,
@@ -78,14 +81,17 @@
     "unvalued_component_count": 0,
     "unresolved_evidence_count": 0,
     "proof_complete_pct": 100.0,
-    "model_hash": "66cb2a8bc50532ceee71a4813b50a7e7b0ab76d068fa021f3a18ab58c8b4f9b2",
+    "model_hash": "ea3cc6c3abeaa65f971a4a1334ae07200666df59c9df2a38dd6a25d6ace517b0",
     "dates": {
       "model_as_of": "2026-07-21",
       "latest_fact_as_of": "2026-07-17",
       "oldest_fact_as_of": "2025-06-30",
       "price_as_of": "2026-07-17",
       "forecast_as_of": "2026-07-21",
-      "calculation_as_of": "2026-07-17"
+      "calculation_as_of": "2026-07-17",
+      "financial_period": "2026-07-17",
+      "assumptions_as_of": "2026-07-21",
+      "share_basis_as_of": null
     },
     "legacy_audit": {
       "actionable": false,
@@ -107,10 +113,26 @@
     "primary_power_zone": "Scarce assets, royalties, and optionality",
     "owner_decision": null,
     "next_action": "Freeze the evidence packet and select three method-independent raters.",
-    "forecast_id": null,
-    "calculation_status": "model_gap",
+    "forecast_id": "5405e84285981b5e86aad095f50e7cc600d71450b9e3ac8e79be27d0043dc0c9",
+    "calculation_status": "sync_gap",
+    "economic_review_status": null,
     "research_return_available": false,
-    "calculation_reason": "forecast_date_missing_or_future"
+    "calculation_reason": "listing_calendar_or_completed_close_unverified; model_assumptions_expired; corporate_action_history_unverified",
+    "market_sync": {
+      "status": "updating",
+      "valid_until": null
+    },
+    "upside_downside_pct": {
+      "low": null,
+      "base": null,
+      "high": null
+    },
+    "target_price_per_share": {
+      "low": null,
+      "base": null,
+      "high": null
+    },
+    "horizon_years": null
   },
   "business": {
     "status": "complete",
@@ -182,8 +204,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -222,8 +244,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -262,8 +284,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -298,15 +320,15 @@
               "ref": "GDRZF/research/valuation.json",
               "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
               "as_of": "2026-07-17",
-              "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-              "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+              "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+              "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "94426540611b818ec52144e70686fdcf842987f0aabd7645c3c09f724dcce679"
+          "proof_hash": "1a096a5e08efadcffca919981cb329c6fa59d5c3226ff86da6db9eccfe281acf"
         },
         "evidence_tier": "analyst_estimate",
         "evidence_level": "analyst_estimated",
@@ -397,8 +419,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -488,8 +510,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -579,8 +601,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -659,15 +681,15 @@
               "ref": "GDRZF/research/valuation.json",
               "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
               "as_of": "2026-07-17",
-              "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-              "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+              "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+              "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "07e1ee625980995be8b0df82ebeaeb1f74c01d64977c8a7f70818e1719baf864"
+          "proof_hash": "59e6fda81d575becf96d8adcabbbb65842470113d803d56b9560a1ef74c6fb42"
         },
         "evidence_tier": "filing",
         "evidence_level": "primary_verified",
@@ -750,8 +772,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -813,8 +835,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -876,8 +898,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -935,15 +957,15 @@
               "ref": "GDRZF/research/valuation.json",
               "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
               "as_of": "2026-07-17",
-              "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-              "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+              "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+              "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "c43b9c911431518f450d6256ca8a6cefa8d60ac49494a5eb9c7967f50e53dc03"
+          "proof_hash": "292066d8e92c2d6d3ba815ddd1f980565b273974eaba58248af7f89593805296"
         },
         "evidence_tier": "filing",
         "evidence_level": "primary_verified",
@@ -1028,8 +1050,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -1068,8 +1090,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -1108,8 +1130,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -1144,15 +1166,15 @@
               "ref": "GDRZF/research/valuation.json",
               "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
               "as_of": "2026-07-17",
-              "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-              "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+              "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+              "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "bde03f6e1fc6cdd50eb0425c04b9c892c219cea067b1b8c8cd60db31bca1341c"
+          "proof_hash": "c091ab349f1ff6f2f472de0c3835712cb01cd105cb00ae6c2f0437f59252a494"
         },
         "evidence_tier": "mixed_primary_and_estimate",
         "evidence_level": "analyst_estimated",
@@ -1231,7 +1253,10 @@
       "oldest_fact_as_of": "2025-06-30",
       "price_as_of": "2026-07-17",
       "forecast_as_of": "2026-07-21",
-      "calculation_as_of": "2026-07-17"
+      "calculation_as_of": "2026-07-17",
+      "financial_period": "2026-07-17",
+      "assumptions_as_of": "2026-07-21",
+      "share_basis_as_of": null
     },
     "legacy_audit": {
       "actionable": false,
@@ -1388,8 +1413,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -1428,8 +1453,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -1468,8 +1493,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -1504,15 +1529,15 @@
               "ref": "GDRZF/research/valuation.json",
               "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
               "as_of": "2026-07-17",
-              "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-              "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+              "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+              "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "94426540611b818ec52144e70686fdcf842987f0aabd7645c3c09f724dcce679"
+          "proof_hash": "1a096a5e08efadcffca919981cb329c6fa59d5c3226ff86da6db9eccfe281acf"
         },
         "evidence_tier": "analyst_estimate",
         "evidence_level": "analyst_estimated",
@@ -1603,8 +1628,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -1694,8 +1719,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -1785,8 +1810,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -1865,15 +1890,15 @@
               "ref": "GDRZF/research/valuation.json",
               "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
               "as_of": "2026-07-17",
-              "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-              "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+              "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+              "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "07e1ee625980995be8b0df82ebeaeb1f74c01d64977c8a7f70818e1719baf864"
+          "proof_hash": "59e6fda81d575becf96d8adcabbbb65842470113d803d56b9560a1ef74c6fb42"
         },
         "evidence_tier": "filing",
         "evidence_level": "primary_verified",
@@ -1956,8 +1981,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -2019,8 +2044,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -2082,8 +2107,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -2141,15 +2166,15 @@
               "ref": "GDRZF/research/valuation.json",
               "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
               "as_of": "2026-07-17",
-              "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-              "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+              "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+              "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "c43b9c911431518f450d6256ca8a6cefa8d60ac49494a5eb9c7967f50e53dc03"
+          "proof_hash": "292066d8e92c2d6d3ba815ddd1f980565b273974eaba58248af7f89593805296"
         },
         "evidence_tier": "filing",
         "evidence_level": "primary_verified",
@@ -2234,8 +2259,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -2274,8 +2299,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -2314,8 +2339,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -2350,15 +2375,15 @@
               "ref": "GDRZF/research/valuation.json",
               "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
               "as_of": "2026-07-17",
-              "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-              "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+              "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+              "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "bde03f6e1fc6cdd50eb0425c04b9c892c219cea067b1b8c8cd60db31bca1341c"
+          "proof_hash": "c091ab349f1ff6f2f472de0c3835712cb01cd105cb00ae6c2f0437f59252a494"
         },
         "evidence_tier": "mixed_primary_and_estimate",
         "evidence_level": "analyst_estimated",
@@ -2425,7 +2450,7 @@
       },
       "all_material_components_priced": true,
       "calculation_errors": [],
-      "aggregate_proof_hash": "05ea55c408f2540d5820657d9fcbc541327ebfbeabdae4f7f88b41e4d9e5c1e3"
+      "aggregate_proof_hash": "5671f8dd64e57a2dd369fcc89f3a41ac2fb42daecd7c058ea6770a022e5e1fe5"
     },
     "model_checks": {
       "calculation_graphs_valid": true,
@@ -2461,8 +2486,8 @@
         "ref": "GDRZF/research/valuation.json",
         "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
         "as_of": "2026-07-17",
-        "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-        "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+        "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+        "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
       },
       {
         "component_id": "risked_award_citgo_recovery",
@@ -2478,8 +2503,8 @@
         "ref": "GDRZF/research/valuation.json",
         "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
         "as_of": "2026-07-17",
-        "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-        "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+        "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+        "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
       },
       {
         "component_id": "arb_ii_option",
@@ -2487,8 +2512,8 @@
         "ref": "GDRZF/research/valuation.json",
         "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
         "as_of": "2026-07-17",
-        "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-        "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+        "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+        "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
       },
       {
         "component_id": "legal_burn_and_senior_claims_reserve",
@@ -2496,12 +2521,12 @@
         "ref": "GDRZF/research/valuation.json",
         "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
         "as_of": "2026-07-17",
-        "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-        "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+        "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+        "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
       }
     ],
     "change_control": {
-      "model_hash": "66cb2a8bc50532ceee71a4813b50a7e7b0ab76d068fa021f3a18ab58c8b4f9b2",
+      "model_hash": "ea3cc6c3abeaa65f971a4a1334ae07200666df59c9df2a38dd6a25d6ace517b0",
       "method_versions": [
         "net_asset_value@1.0",
         "probability_weighted_catalyst_nav@1.0",
@@ -2594,8 +2619,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -2685,8 +2710,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -2776,8 +2801,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -2856,15 +2881,15 @@
               "ref": "GDRZF/research/valuation.json",
               "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
               "as_of": "2026-07-17",
-              "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-              "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+              "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+              "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "07e1ee625980995be8b0df82ebeaeb1f74c01d64977c8a7f70818e1719baf864"
+          "proof_hash": "59e6fda81d575becf96d8adcabbbb65842470113d803d56b9560a1ef74c6fb42"
         },
         "evidence_tier": "filing",
         "evidence_level": "primary_verified",
@@ -2947,8 +2972,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -3010,8 +3035,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -3073,8 +3098,8 @@
                   "ref": "GDRZF/research/valuation.json",
                   "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
                   "as_of": "2026-07-17",
-                  "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-                  "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+                  "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+                  "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
                 },
                 "rationale": null
               },
@@ -3132,15 +3157,15 @@
               "ref": "GDRZF/research/valuation.json",
               "locator": "inputs.shares_outstanding 147,869,033; aggregator pending SEDAR confirmation",
               "as_of": "2026-07-17",
-              "content_sha256": "4274ae20034d3e4b65c7a824b8c628f930f938d67116a85d942502b85ee9c0b2",
-              "source_id": "6c639f92f6ebef8e468e4b68a164e6e3bbae104a1395a2d2913cc79560b74dec"
+              "content_sha256": "bac4bd05952a9033077c41a1b342adcfe346eb5db04cc886337c6820df1d0981",
+              "source_id": "0a12ba73904185e8a673229f80e5fd79ba647c3a76405ea3ff1aa8256599cd1d"
             }
           ],
           "checks": {
             "passed": true,
             "errors": []
           },
-          "proof_hash": "c43b9c911431518f450d6256ca8a6cefa8d60ac49494a5eb9c7967f50e53dc03"
+          "proof_hash": "292066d8e92c2d6d3ba815ddd1f980565b273974eaba58248af7f89593805296"
         },
         "evidence_tier": "filing",
         "evidence_level": "primary_verified",
@@ -3354,19 +3379,22 @@
   },
   "freshness": {
     "status": "stale",
-    "as_of": "2026-10-27",
+    "as_of": "2026-12-31",
     "dates": {
       "model_as_of": "2026-07-21",
       "latest_fact_as_of": "2026-07-17",
       "oldest_fact_as_of": "2025-06-30",
       "price_as_of": "2026-07-17",
       "forecast_as_of": "2026-07-21",
-      "calculation_as_of": "2026-07-17"
+      "calculation_as_of": "2026-07-17",
+      "financial_period": "2026-07-17",
+      "assumptions_as_of": "2026-07-21",
+      "share_basis_as_of": null
     },
     "age_days": {
-      "model_as_of": 98,
-      "latest_fact_as_of": 102,
-      "price_as_of": 102
+      "model_as_of": 163,
+      "latest_fact_as_of": 167,
+      "price_as_of": 167
     },
     "review_threshold_days": {
       "model_as_of": 365,
@@ -3374,7 +3402,7 @@
       "price_as_of": 7
     },
     "warnings": [
-      "price_as_of is 102 days old (review threshold 7)"
+      "price_as_of is 167 days old (review threshold 7)"
     ],
     "rule": "Freshness is disclosed separately from proof completeness; stale or undated inputs require review before a new capital decision."
   }

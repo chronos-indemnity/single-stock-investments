@@ -1,22 +1,22 @@
-# ASTS — Insider conviction (2026-09-17)
+# ASTS — Insider conviction (2026-11-24)
 
 > Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].
 
-**ICS:** 10.0 (exceptional) · **Bull case support:** moderate
+**ICS:** 8.46 (exceptional) · **Bull case support:** moderate
 
 | Scenario | Prior weight | Tilted weight |
 |----------|--------------|---------------|
 | Bear | 20% | 20% |
-| Base | 55% | 40% |
-| Bull | 25% | 40% |
+| Base | 55% | 44% |
+| Bull | 25% | 36% |
 
 | Insider | Date | Shares | Price | Value | Contrib |
 |---------|------|--------|-------|-------|---------|
-| LARSON KEITH R | 2025-12-17 | 715 | $70.02 | $50064.3 | 2.125 |
-| LARSON KEITH R | 2025-12-24 | 625 | $80.0 | $50000.0 | 1.935 |
-| Cisneros Adriana | 2026-08-31 | 8768 | $57.0 | $499776.0 | 1.576 |
-| Cisneros Adriana | 2026-08-31 | 1384 | $57.79 | $79981.36 | 1.412 |
-| Cisneros Adriana | 2026-08-31 | 670 | $58.87 | $39442.9 | 1.206 |
+| Cisneros Adriana | 2026-11-20 | 21250 | $23.54 | $500225.0 | 1.835 |
+| Cisneros Adriana | 2026-11-20 | 21250 | $23.54 | $500225.0 | 1.83 |
+| Cisneros Adriana | 2026-08-31 | 8768 | $57.0 | $499776.0 | 1.271 |
+| Cisneros Adriana | 2026-08-31 | 1384 | $57.79 | $79981.36 | 1.139 |
+| Cisneros Adriana | 2026-08-31 | 670 | $58.87 | $39442.9 | 0.973 |
 
 **Routine / planned sales (context):**
 

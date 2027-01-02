@@ -11,6 +11,9 @@ and overlay sizing only; they never auto-inflate Lawrence base IRR.
 
 Network failures degrade gracefully: cached CSV history is kept and the last
 known value is reused, with an error note in the manifest.
+
+FRED series use the official API when FRED_API_KEY is set, then fredgraph CSV,
+then cached history. The key is redacted from every log line.
 """
 from __future__ import annotations
 
@@ -19,12 +22,13 @@ import csv
 import json
 import math
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlencode, urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = Path(__file__).resolve().parent
@@ -41,6 +45,10 @@ UA = "MarvinResearch/1.0 (theme-panel)"
 TODAY = date.today().isoformat()
 
 FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={id}"
+# Official API (needs FRED_API_KEY). fred.stlouisfed.org never answers
+# GitHub-hosted runners; api.stlouisfed.org does. Limit is 120 requests/min.
+FRED_API_URL = "https://api.stlouisfed.org/fred/series/observations"
+FRED_API_MIN_INTERVAL_S = 0.5
 STOOQ_DAILY_URL = "https://stooq.com/q/d/l/?s={symbol}&i=d"
 YAHOO_CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart"
 
@@ -79,11 +87,24 @@ def load_config() -> dict:
 _UNREACHABLE_HOSTS: dict[str, str] = {}
 # Same series id is configured under several themes; fetch each once per run.
 _FETCH_MEMO: dict[tuple[str, str], tuple[list[tuple[str, float]], str | None]] = {}
+_FRED_API_LAST_CALL: list[float] = []
 
 
 def _reset_run_state() -> None:
     _UNREACHABLE_HOSTS.clear()
     _FETCH_MEMO.clear()
+    _FRED_API_LAST_CALL.clear()
+    _CENSUS_BOOKS.clear()
+
+
+def _redact(text: str) -> str:
+    """Strip API keys from anything that may reach a log line."""
+    text = re.sub(r"(api_key=)[^&\s'\"]+", r"\1REDACTED", str(text))
+    for name in ("FRED_API_KEY", "EIA_API_KEY"):
+        secret = os.environ.get(name, "").strip()
+        if len(secret) >= 4:
+            text = text.replace(secret, "REDACTED")
+    return text
 
 
 def _is_connection_failure(exc: BaseException) -> bool:
@@ -92,7 +113,12 @@ def _is_connection_failure(exc: BaseException) -> bool:
     return isinstance(exc, (urllib.error.URLError, TimeoutError, ConnectionError, OSError))
 
 
-def _http_get(url: str, timeout: int = 30, retries: int = 3) -> str | None:
+def _http_get(
+    url: str,
+    timeout: int = 30,
+    retries: int = 3,
+    errors: list[str] | None = None,
+) -> str | None:
     import time
 
     host = urlparse(url).hostname or ""
@@ -105,6 +131,10 @@ def _http_get(url: str, timeout: int = 30, retries: int = 3) -> str | None:
             return urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", errors="ignore")
         except Exception as exc:
             if attempt + 1 >= retries:
+                if errors is not None:
+                    code = getattr(exc, "code", None) if isinstance(exc, urllib.error.HTTPError) else None
+                    detail = f"HTTP {code}" if code else f"{type(exc).__name__}: {exc}"
+                    errors.append(_redact(detail)[:200])
                 if _is_connection_failure(exc):
                     _UNREACHABLE_HOSTS[host] = type(exc).__name__
                     print(
@@ -183,7 +213,55 @@ def fetch_fred(fred_id: str, timeout: int = 12) -> tuple[list[tuple[str, float]]
     return _memoized("fred", fred_id, lambda: _fetch_fred_uncached(fred_id, timeout))
 
 
+def _fred_api_throttle() -> None:
+    import time
+
+    if _FRED_API_LAST_CALL:
+        wait = FRED_API_MIN_INTERVAL_S - (time.monotonic() - _FRED_API_LAST_CALL[0])
+        if wait > 0:
+            time.sleep(wait)
+    _FRED_API_LAST_CALL[:] = [time.monotonic()]
+
+
+def _fetch_fred_api(fred_id: str, api_key: str, timeout: int) -> tuple[list[tuple[str, float]], str | None]:
+    url = FRED_API_URL + "?" + urlencode(
+        {"series_id": fred_id, "api_key": api_key, "file_type": "json"}
+    )
+    if _host_unreachable(url):
+        return [], "host_unreachable"
+    _fred_api_throttle()
+    errors: list[str] = []
+    raw = _http_get(url, timeout=timeout, retries=2, errors=errors)
+    if raw is None:
+        return [], errors[-1] if errors else "network"
+    try:
+        observations = json.loads(raw).get("observations")
+    except (json.JSONDecodeError, AttributeError):
+        return [], "bad_json"
+    if not isinstance(observations, list):
+        return [], "bad_json"
+    rows: list[tuple[str, float]] = []
+    for obs in observations:
+        if not isinstance(obs, dict):
+            continue
+        d = str(obs.get("date") or "").strip()
+        v = str(obs.get("value") or "").strip()
+        if not d or v in ("", "."):
+            continue
+        try:
+            rows.append((d, float(v)))
+        except ValueError:
+            continue
+    return rows, (None if rows else "empty")
+
+
 def _fetch_fred_uncached(fred_id: str, timeout: int) -> tuple[list[tuple[str, float]], str | None]:
+    api_key = os.environ.get("FRED_API_KEY", "").strip()
+    if api_key:
+        rows, err = _fetch_fred_api(fred_id, api_key, timeout)
+        if rows:
+            return rows, None
+        print(f"  ! FRED API {fred_id}: {_redact(err or 'empty')}; falling back to fredgraph", flush=True)
     url = FRED_URL.format(id=fred_id)
     if _host_unreachable(url):
         return [], "host_unreachable"
@@ -649,6 +727,114 @@ def _apply_fallback(spec: dict, rows: list[tuple[str, float]], err: str | None) 
     return rows, err, extra_label
 
 
+
+CENSUS_MONTHLY = {"HOUST": ("starts", 1), "HOUST1F": ("starts", 2),
+                  "PERMIT": ("permits", 1), "PERMIT1": ("permits", 2)}
+CENSUS_URL = "https://www.census.gov/construction/nrc/xls/{}_cust.xlsx"
+_CENSUS_BOOKS = {}
+
+
+def census_housing(content: bytes, kind: str):
+    """Read only monthly US seasonally adjusted annual rates, in thousands."""
+    from io import BytesIO
+    from zipfile import ZipFile
+    from openpyxl import load_workbook
+
+    with ZipFile(BytesIO(content)) as archive:
+        if sum(m.file_size for m in archive.infolist()) > 32_000_000:
+            raise ValueError("Census workbook size")
+    book = load_workbook(BytesIO(content), read_only=True, data_only=True)
+    try:
+        sheet = book["Seasonally Adjusted"]
+        rows = sheet.iter_rows(max_col=3, values_only=True)
+        head = [next(rows) for _ in range(6)]
+        title = {"starts":"New Privately-Owned Housing Units Started",
+                 "permits":"New Privately-Owned Housing Units Authorized by Building Permits in Permit-Issuing Places"}[kind]
+        if (head[0][0] != title or "Thousands of units" not in str(head[1][0])
+                or head[3][0] != "Seasonally adjusted annual rate"
+                or head[4][:2] != ("Month","United States") or head[5][1:] != ("Total","1 unit")):
+            raise ValueError("Census series identity")
+        output = {1:[], 2:[]}
+        previous = None
+        for period, total, single in rows:
+            if not isinstance(period, datetime):
+                continue
+            month = period.date()
+            if month.day!=1 or (previous and month<=previous):
+                raise ValueError("Census month order")
+            previous = month
+            if (month.year,month.month)>=(date.today().year,date.today().month):
+                continue
+            for index,value in enumerate([total,single],1):
+                if type(value) in (int,float) and 0 < value < 10000:
+                    output[index].append((month.isoformat(),float(value)))
+        return output
+    finally:
+        book.close()
+
+
+def census_series(series_id):
+    kind, index = CENSUS_MONTHLY[series_id]
+    if kind not in _CENSUS_BOOKS:
+        _CENSUS_BOOKS[kind] = {}
+        try:
+            req = urllib.request.Request(CENSUS_URL.format(kind),headers={"User-Agent":UA})
+            with urllib.request.urlopen(req,timeout=20) as response:
+                body = response.read(5_000_001)
+            if len(body)>5_000_000:
+                raise ValueError("Census download size")
+            _CENSUS_BOOKS[kind] = census_housing(body,kind)
+        except Exception as exc:
+            # The FRED failure remains visible unless we can validate the alternate.
+            print(f"  ! Census {kind} unavailable ({type(exc).__name__})",flush=True)
+    return list(_CENSUS_BOOKS[kind].get(index,[]))
+
+
+def reporting_month_end(label: str) -> date:
+    from calendar import monthrange
+    d = date.fromisoformat(label)
+    if d.day!=1:
+        raise ValueError("Monthly observation is not labeled with first day")
+    return d.replace(day=monthrange(d.year,d.month)[1])
+
+
+def verified_close(symbol):
+    """Keep only confirmed USD closes of the named US instrument."""
+    from market_sessions import completed_session, is_session, session_close
+    last = completed_session()
+    raw = _http_get(f"{YAHOO_CHART_URL}/{symbol}?interval=1d&range=2y",timeout=18,retries=2)
+    if not raw:
+        return [], "close_unavailable"
+    try:
+        result = json.loads(raw)["chart"]["result"][0]
+        meta = result["meta"]
+        if (meta["symbol"]!=symbol or meta["currency"]!="USD" or
+                meta["exchangeTimezoneName"]!="America/New_York" or
+                meta["instrumentType"]!=("ETF" if symbol=="GLD" else "EQUITY")):
+            return [], "close_identity"
+        rows = []
+        closes = result["indicators"]["quote"][0]["close"]
+        for stamp,value in zip(result["timestamp"],closes,strict=True):
+            d = datetime.fromtimestamp(stamp,tz=timezone.utc).date().isoformat()
+            if "2025-01-01"<=d<=last and is_session(d) and type(value) in (int,float) and math.isfinite(value) and value>0:
+                rows.append((d,float(value)))
+        # The last bar is sometimes null even after the close. The regular
+        # market field is usable only with the same session's closing clock.
+        clock = meta.get("regularMarketTime")
+        price = meta.get("regularMarketPrice")
+        if (type(clock) in (int,float) and abs(clock-session_close(last).timestamp())<=120
+                and type(price) in (int,float) and math.isfinite(price) and price>0):
+            if rows and rows[-1][0]==last:
+                if abs(rows[-1][1]-price)>max(0.015,0.0001*price):
+                    return [], "close_conflict"
+            else:
+                rows.append((last,float(price)))
+        if not rows or rows[-1][0]!=last:
+            return [], "close_incomplete"
+        return rows,None
+    except (IndexError,KeyError,TypeError,ValueError,OverflowError):
+        return [], "close_invalid"
+
 def process_series(spec: dict, offline: bool) -> dict:
     sid = spec["id"]
     src = spec.get("source")
@@ -677,6 +863,18 @@ def process_series(spec: dict, offline: bool) -> dict:
             rows, err, fb_label = _apply_fallback(spec, rows, err)
             if fb_label:
                 source_label = fb_label
+        prior_month = (date.today().replace(day=1)-timedelta(days=1)).replace(day=1).isoformat()
+        if spec["fred_id"] in CENSUS_MONTHLY and (not rows or err or rows[-1][0]<prior_month
+                                                  or (cached and rows[-1][0]<cached[-1][0])):
+            release = census_series(spec["fred_id"])
+            if release and (not cached or release[-1][0]>=cached[-1][0]) and (not rows or release[-1][0]>=rows[-1][0]):
+                rows,err = release,None
+                kind = CENSUS_MONTHLY[spec["fred_id"]][0]
+                source_label = "census:"+spec["fred_id"]
+                extra["source_url"] = CENSUS_URL.format(kind)
+    elif src == "yahoo_close":
+        rows,err = verified_close(spec["yahoo_symbol"])
+        source_label = "yahoo_close:"+spec["yahoo_symbol"]
     elif src == "stooq_daily":
         rows, err = fetch_stooq_daily(spec["stooq"])
     elif src == "yahoo_daily":
@@ -752,11 +950,16 @@ def process_series(spec: dict, offline: bool) -> dict:
     if latest_date:
         try:
             ld = datetime.strptime(latest_date[:10], "%Y-%m-%d").date()
-            stale = (date.today() - ld).days > stale_days
+            if src=="fred" and spec.get("fred_id") in CENSUS_MONTHLY:
+                # FRED's first-of-month label covers the full month. Keep the
+                # original label and carry the distinct age anchor downstream.
+                ld = reporting_month_end(latest_date)
+                extra["period_end"] = ld.isoformat()
+            stale = not 0 <= (date.today() - ld).days <= stale_days
         except ValueError:
             stale = True
 
-    if src == "fred" and not spec.get("fallback"):
+    if src == "fred" and not spec.get("fallback") and not source_label.startswith("census:"):
         source_label = f"fred:{spec.get('fred_id')}"
     elif src == "stooq_daily":
         source_label = f"stooq:{spec.get('stooq')}"
@@ -776,6 +979,7 @@ def process_series(spec: dict, offline: bool) -> dict:
         "source": source_label,
         "optional": bool(spec.get("optional")),
         "stale": stale,
+        "staleness_max_days": stale_days,
         "error": err,
         "note": spec.get("note"),
     }

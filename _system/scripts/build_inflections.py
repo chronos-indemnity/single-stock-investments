@@ -324,7 +324,7 @@ def build_assets(kpi: dict, tickers: list[dict], previous: dict | None = None, *
     # Source stamp changes alone do not become business-change badges. Include
     # content as well as the stamp to catch corrected same-stamp publications.
     snapshot = hashlib.sha256(json.dumps({"schema": SCHEMA, "source": kpi, "universe": sorted(universe)}, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()[:20]
-    common = {"schema_version": SCHEMA, "snapshot_id": snapshot, "source_generated_at": kpi.get("generated_at"), "evaluated_at": as_of.isoformat(), "max_age_days": max_age}
+    common = {"schema_version": SCHEMA, "snapshot_id": snapshot, "source_generated_at": kpi.get("generated_at"), "accounts_read_at": kpi.get("accounts_read_at"), "evaluated_at": as_of.isoformat(), "max_age_days": max_age}
     overview = {**common, "companies": companies, "signals_ref": "data/inflection_signals.json"}
     signals = {**common, "signals": index_rows}
     history = {"schema_version": SCHEMA, "source_generated_at": kpi.get("generated_at"), "records": records}
@@ -350,6 +350,8 @@ def write_json(path: Path, doc: dict) -> None:
 
 
 def write_inflection_assets(kpi: dict, tickers: list[dict], data_dir: Path, *, as_of: date | None = None) -> dict:
+    from build_fundamental_series import accounts_date_behind
+    kpi = {**kpi, "accounts_read_at": accounts_date_behind(kpi)}
     history_path = data_dir / "inflection_history.json"
     overview, signals, buckets, history = build_assets(kpi, tickers, read_object(history_path), as_of=as_of)
     for bucket, doc in buckets.items():

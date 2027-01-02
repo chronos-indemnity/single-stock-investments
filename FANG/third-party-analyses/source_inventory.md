@@ -1,7 +1,7 @@
 # FANG — Third-party source inventory
 
-**Date:** 2026-10-11
-**Sources:** 164 total (0 approved, 0 pending, 164 context)
+**Date:** 2026-12-24
+**Sources:** 170 total (0 approved, 0 pending, 170 context)
 
 | ID | Title | Path | Status | Use |
 |----|-------|------|--------|-----|
@@ -27,6 +27,7 @@
 | activist_long | Diamondback Energy, Inc — SC 13D/A | `FANG/third-party-analyses/activist_reports/long/SC-13D/A_20250203_acc0001315863_25_000122.xml` | context | activist/long — sec_edgar |
 | activist_long | Diamondback Energy, Inc — SC 13D/A | `FANG/third-party-analyses/activist_reports/long/SC-13D/A_20250131_acc0000950170_25_011836.xml` | context | activist/long — sec_edgar |
 | activist_long | Diamondback Energy, Inc — SC 13D/A | `FANG/third-party-analyses/activist_reports/long/SC-13D/A_20241220_acc0000950170_24_139230.xml` | context | activist/long — sec_edgar |
+| activist_long | SGF FANG Holdings, LP — SC 13D/A | `FANG/third-party-analyses/activist_reports/long/SC-13D/A_20261223_acc0001140361_26_049449.xml` | context | activist/long — sec_edgar |
 | activist_long | acc0001193125 18 017978 | `FANG/third-party-analyses/activist_reports/long/8-K_20180124_acc0001193125_18_017978.htm` | context | activist/long — local |
 | activist_long | acc0001193125 18 018483 | `FANG/third-party-analyses/activist_reports/long/8-K_20180124_acc0001193125_18_018483.htm` | context | activist/long — local |
 | activist_long | acc0001539838 18 000006 | `FANG/third-party-analyses/activist_reports/long/8-K_20180130_acc0001539838_18_000006.htm` | context | activist/long — local |
@@ -169,5 +170,10 @@
 | activist_long | acc0001539838 26 000137 | `FANG/third-party-analyses/activist_reports/long/8-K_20260803_acc0001539838_26_000137.htm` | context | activist/long — local |
 | activist_long | acc0001104659 26 112325 | `FANG/third-party-analyses/activist_reports/long/8-K_20260930_acc0001104659_26_112325.htm` | context | activist/long — local |
 | activist_long | acc0001539838 26 000177 | `FANG/third-party-analyses/activist_reports/long/8-K_20261008_acc0001539838_26_000177.htm` | context | activist/long — local |
+| activist_long | acc0001539838 26 000180 | `FANG/third-party-analyses/activist_reports/long/8-K_20261102_acc0001539838_26_000180.htm` | context | activist/long — local |
+| activist_long | acc0001104659 26 128377 | `FANG/third-party-analyses/activist_reports/long/8-K_20261116_acc0001104659_26_128377.htm` | context | activist/long — local |
+| activist_long | acc0001104659 26 136631 | `FANG/third-party-analyses/activist_reports/long/8-K_20261214_acc0001104659_26_136631.htm` | context | activist/long — local |
+| activist_long | acc0001104659 26 139714 | `FANG/third-party-analyses/activist_reports/long/8-K_20261221_acc0001104659_26_139714.htm` | context | activist/long — local |
+| activist_long | acc0001104659 26 139738 | `FANG/third-party-analyses/activist_reports/long/8-K_20261222_acc0001104659_26_139738.htm` | context | activist/long — local |
 
-Cross-check required: `FANG/research/cross_check_third_party_2026-10-11.md`
+Cross-check required: `FANG/research/cross_check_third_party_2026-12-24.md`

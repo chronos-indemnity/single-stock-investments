@@ -27,8 +27,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           # Cap in-flight agent PRs so CI/automerge can drain consistently.
           MAX_OPEN_CURSOR_PRS: "5"
+          DISPATCH_ENABLED: ${{ vars.RESEARCH_DISPATCH_ENABLED }}
         run: |
           set -euo pipefail
+          # Each refill counts as a dispatch attempt and three attempts park a
+          # ticker, so refilling while dispatch is off would park untried ones.
+          if [ "${DISPATCH_ENABLED,,}" = "false" ]; then
+            echo "RESEARCH_DISPATCH_ENABLED is false; skipping refill."
+            echo "refill=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           ACTIVE=$(gh api "repos/${{ github.repository }}/actions/workflows/marvin-deep-dive.yml/runs?status=in_progress&per_page=5" \
             --jq '.total_count')
           QUEUED=$(gh api "repos/${{ github.repository }}/actions/workflows/marvin-deep-dive.yml/runs?status=queued&per_page=5" \

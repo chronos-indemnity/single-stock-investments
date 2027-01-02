@@ -46,12 +46,21 @@ if (!repo) {
   process.exit(1);
 }
 
+// Arguments, not cloud envVars. Cursor Cloud can treat an environment value as
+// a secret and mask it wherever it appears in a commit. These three belong in
+// the committed provenance files, and agents answered the masking by pasting
+// "// pragma: allowlist secret" into JSON, which no longer parsed.
+const evidenceArgs = evidenceHash
+  ? ` --evidence-hash ${evidenceHash} --evidence-manifest '${evidenceManifest}' --pick-reason '${pickReason}'`
+  : "";
+
 const prefix = readFileSync("_system/prompts/_prefix.md", "utf8");
 let runbook = readFileSync("_system/prompts/cloud_marvin_runbook.md", "utf8");
 runbook = runbook
   .replaceAll("{{TICKER}}", ticker)
   .replaceAll("{{date}}", date)
-  .replaceAll("{{PICK_REASON}}", pickReason);
+  .replaceAll("{{PICK_REASON}}", pickReason)
+  .replaceAll("{{EVIDENCE_ARGS}}", evidenceArgs);
 
 const prompt = `${prefix}
 
@@ -60,7 +69,7 @@ ${runbook}
 ---
 
 **Cloud agent reminder:** You MUST finish by running:
-\`python _system/scripts/marvin_cloud_refresh.py ${ticker} --date ${date}\`
+\`python _system/scripts/marvin_cloud_refresh.py ${ticker} --date ${date}${evidenceArgs}\`
 after narrative + valuation.json updates. Do not hand-merge valuation sections; \`refresh_deep_dive_v2.py\` owns structure.
 
 This run is authorized only for evidence packet \`${evidenceHash || "missing"}\`.
@@ -69,11 +78,15 @@ restrict exploration to its changed evidence plus existing decision artifacts.
 Routine routing, arithmetic, pricing, committee assembly, and dashboard work are
 owned by deterministic scripts. Do not spend judgment time recreating them.
 
-Before opening the PR, you MUST run the supplied refresh command with its cloud
-environment intact and commit both \`${ticker}/research/research_agent_manifest.json\`
+Before opening the PR, you MUST run the supplied refresh command with every
+argument unchanged and commit both \`${ticker}/research/research_agent_manifest.json\`
 and \`${ticker}/research/agent_run_state.json\`. The state file must carry this exact
 evidence hash. These two files are required provenance for automatic merge; do not
 replace them with generated timestamps or a new fingerprint.
+
+JSON has no comments. Never add \`// pragma: allowlist secret\` or any other
+comment to a .json file: hashes, reasons and paths here are not secrets, and a
+pull request with JSON that does not parse fails its checks.
 
 Evidence manifest:
 \`\`\`json
@@ -84,7 +97,11 @@ ${existingBranch ? `
 This ticker already has one open pull request. Start from that branch and push
 every commit to \`${existingBranch}\`. Do not open a second pull request.
 If the platform opens one anyway, leave it; the dispatcher folds it back.
-` : ""}
+` : `
+Start the pull request title with \`${ticker}: \` and the branch name with
+\`cursor/${ticker.split(/[.-]/)[0].toLowerCase()}-\`. The dispatcher counts open research
+pull requests by those two prefixes (cursor_pr_slot.py).
+`}
 `;
 
 const repoUrl = `https://github.com/${repo}`;
@@ -111,13 +128,9 @@ for (let attempt = 1; attempt <= maxStartupAttempts; attempt += 1) {
         skipReviewerRequest: true,
         envVars: {
           HK_PDFS_ROOT: hkPdfsRoot,
-          RESEARCH_EVIDENCE_HASH: evidenceHash || "",
-          RESEARCH_EVIDENCE_MANIFEST: evidenceManifest || "",
-          // The manifest may contain a full frozen epistemic work packet and can
-          // exceed Cursor's 4 KiB per-env-value limit. It is already embedded in
-          // the prompt above and committed in the controller queue; the cloud
-          // agent materializes it at RESEARCH_EVIDENCE_MANIFEST before refresh.
-          RESEARCH_PICK_REASON: pickReason,
+          // Nothing that belongs in a committed file; see evidenceArgs. The
+          // manifest is embedded in the prompt above, and the agent writes it
+          // to its path before the refresh.
         },
       },
     });

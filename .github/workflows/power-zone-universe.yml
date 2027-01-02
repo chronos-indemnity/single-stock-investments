@@ -26,10 +26,6 @@ permissions:
   contents: write
   actions: read
 
-concurrency:
-  group: data-commit-main
-  cancel-in-progress: false
-
 jobs:
   gate:
     if: github.event_name == 'workflow_run'
@@ -53,6 +49,12 @@ jobs:
 
   route-value-gate:
     needs: gate
+    # Only admitted writers queue. A skipped workflow_run must not evict a requested refresh.
+    concurrency:
+      # Serialize the valuation universe with the forecast and intake snapshots.
+      group: data-commit-main-dashboard-snapshots
+      cancel-in-progress: false
+      queue: max
     if: always() && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && needs.gate.outputs.downloads_ready == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -62,6 +64,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # The triggering revision can predate a queued forecast publication.
+          ref: main
           fetch-depth: 0
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -81,6 +85,10 @@ jobs:
       - uses: ./.github/actions/checkout-vault
         with:
           hydrate: "false"
+          publication-only: "true"
+          publication-scope: workspace
+          extra-paths: |
+            /valuation-underwriting/packets/
 
       - name: Validate cutover pipeline
         working-directory: _system/scripts

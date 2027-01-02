@@ -350,15 +350,61 @@ test_mixed_returns_and_dashboard_conflict() {
   fi
 }
 
+test_aggregate_snapshot_rebase() (
+  # Reproduce an index-only conflict after dashboard inputs were redacted.
+  set -e
+  local tmp file=dashboard/data/rock_aggregates_screener.json readiness=dashboard/data/irr_readiness.json
+  tmp=$(mktemp -d)
+  trap 'rm -rf -- "$tmp"' EXIT
+  cd "$tmp"
+  git init -q -b main
+  git config user.email "ci-push-test@example.com"
+  git config user.name "ci-push-test"
+  mkdir -p dashboard/data _system/scripts
+  echo base > "$file"
+  echo base > "$readiness"
+  git add "$file" "$readiness"
+  git commit -qm base
+  git checkout -qb local
+  echo refreshed > "$file"
+  echo old-intake > "$readiness"
+  git commit -qam refreshed
+  git checkout -q main
+  echo upstream > "$file"
+  echo power-zone > "$readiness"
+  git commit -qam upstream
+  git checkout -q local
+  if git rebase main; then echo "Expected an aggregate conflict"; exit 1; fi
+  GITHUB_WORKFLOW="Data Pipeline" resolve_prefer_upstream_conflicts
+  test "$(cat "$file")" = upstream
+  test "$(cat "$readiness")" = power-zone
+  test -z "$(conflicted_files)"
+  git rebase --abort
+  if git rebase main; then echo "Expected an aggregate conflict"; exit 1; fi
+  printf '%s\n' 'raise SystemExit(1)' > _system/scripts/build_rock_aggregates_screener.py
+  if GITHUB_WORKFLOW="Aggregates Screener" resolve_prefer_upstream_conflicts; then
+    echo "FAIL: accepted unverified dedicated screener output"
+    exit 1
+  fi
+  test -n "$(conflicted_files)"
+  printf '%s\n' 'import sys' 'assert sys.argv[1:] == ["--check"]' > _system/scripts/build_rock_aggregates_screener.py
+  GITHUB_WORKFLOW="Aggregates Screener" resolve_prefer_upstream_conflicts
+  test "$(cat "$file")" = refreshed
+  test -z "$(conflicted_files)"
+)
+
 test_main_writer_workflows_share_lock() {
   local workflow
   local -a writer_workflows=(
     letter-backfill.yml
     ls-algo-universe.yml
+    power-zone-universe.yml
+    committee-outcomes.yml
+    falsifier-resolution.yml
     memory-digest.yml
   )
 
-  local text
+  local text job lock expected_group
   for workflow in "${writer_workflows[@]}"; do
     # Earlier tests may leave HEAD on main; read the workflow from the ref this
     # script started on so new writers are validated on PR branches too.
@@ -378,12 +424,30 @@ test_main_writer_workflows_share_lock() {
       fi
       continue
     fi
-    if ! printf '%s\n' "$text" | grep -A2 '^concurrency:' | grep -qx '  group: data-commit-main'; then
-      echo "FAIL: $workflow must use the shared data-commit-main lock"
-      exit 1
-    fi
-    if ! printf '%s\n' "$text" | grep -A2 '^concurrency:' | grep -qx '  cancel-in-progress: false'; then
-      echo "FAIL: $workflow must keep queued writers instead of cancelling them"
+    # Only admitted valuation and screener jobs take the shared writer
+    # lock. Restrict the check to that job so a gate lock cannot satisfy it.
+    case "$workflow" in
+      ls-algo-universe.yml) job=intake ;;
+      power-zone-universe.yml) job=route-value-gate ;;
+      *) job="" ;;
+    esac
+    lock=$(awk -v job="$job" '
+      BEGIN { selected = (job == "") }
+      /^  [a-zA-Z0-9_-]+:$/ && job != "" { selected = ($0 == "  " job ":") }
+      selected && ((job == "" && $0 == "concurrency:") ||
+                   (job != "" && $0 == "    concurrency:")) { inside = 1; next }
+      inside {
+        if (match($0, /[^ ]/) != (job == "" ? 3 : 7)) exit
+        sub(/^ +/, "")
+        print
+      }
+    ' <<< "$text")
+    expected_group=data-commit-main
+    if [ -n "$job" ]; then expected_group=data-commit-main-dashboard-snapshots; fi
+    if ! grep -qx "group: $expected_group" <<< "$lock" ||
+       ! grep -qx 'cancel-in-progress: false' <<< "$lock" ||
+       ! grep -qx 'queue: max' <<< "$lock"; then
+      echo "FAIL: $workflow must serialize all admitted writers on $expected_group"
       exit 1
     fi
   done
@@ -505,6 +569,7 @@ run_test "epistemic outputs are regenerable and forecast logs union" test_episte
 run_test "epistemic rebase keeps both forecast lines" test_epistemic_rebase_keeps_both_log_lines
 run_test "returns CSV classified as regenerable" test_returns_csv_is_regenerable
 run_test "ticker research prefers upstream on rebase" test_ticker_research_prefers_upstream
+run_test "aggregate index respects its independent publisher" test_aggregate_snapshot_rebase
 run_test "sync self refresh disabled no-op" test_sync_self_refresh_disabled
 if [ "${CI_PUSH_SMOKE_FAST:-0}" = "1" ]; then
   run_test "all direct-to-main writers share the data commit lock" test_main_writer_workflows_share_lock

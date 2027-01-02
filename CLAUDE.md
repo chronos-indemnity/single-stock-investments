@@ -1,22 +1,24 @@
 # CLAUDE.md — single-stock-investments
 
-## IB Gateway coexistence (three systems, one Gateway) — DO NOT VIOLATE
+## IB Gateway coexistence (five systems, one Gateway) — DO NOT VIOLATE
 
 The NY4 Gateway is shared by **spx-0dte**, **ls-algo**, this repo, and
-**etf-0dte** (SPY/QQQ/TSLA/NVDA/AMZN 0DTE; yields to SPX). SPX 0DTE
+**etf-0dte** (SPY/QQQ/TSLA/NVDA/AMZN 0DTE; yields to SPX), and **reverse-split**
+(small-cap stock shorts, code in a private repo; yields to everyone). SPX 0DTE
 is the protected party. The allocation source of truth is
 `_system/trading/ib_gateway_client_registry.v1.json`, registry version
-`2026-11-10.1`, canonical SHA-256
-`6fabc701ce3de90f6d281c680201f2ff2f7181628d3020fac7bc2a80221b1cb5`.
+`2026-12-24.1`, canonical SHA-256
+`a6f5c8b93142b135bdc32929b8379c69980a1b83192038e11f620ee2855de815`.
 The same version/hash is mirrored in the other two repos. Prose is explanatory,
 not an allocation authority.
 
 | System | IDs |
 |---|---|
 | spx-0dte | 17 live executor; 18 ibc_guard probe; 19 off-hours line probe; 87 basis sampler; 88 off-hours what-if; 97 emergency watchdog |
-| ls-algo | 0 disabled-reserved; 83 read-only stale-order interlock; 41 rebalance; 77 flow; 90 screener; 198 contract probe; leased pool 100–129 |
+| ls-algo | 0 disabled-reserved; 83 read-only stale-order interlock; 41 rebalance; 77 flow; 90 screener; 198 contract probe; leased pool 100–123 (124–129 freed 2026-11-30, when ls-algo's process ceiling `MAX_TWS_CLIENTS` went 26 → 16) |
 | single-stock-investments | 71 Drew legacy sleeve; 72 Michael legacy sleeve; 73 legacy read-only sync; 81 disabled/reserved collector; 82 reserved/no-connect observer; **91 event-driven hub bridge and sole hub transmitter** |
-| etf-0dte | 50 SPY 0DTE live executor; 51 QQQ 0DTE live executor; 52 TSLA 0DTE live executor; 53 NVDA 0DTE live executor; 54 AMZN 0DTE live executor; 130 SPY dead-executor watchdog; 131 QQQ dead-executor watchdog; 132 TSLA dead-executor watchdog; 133 NVDA dead-executor watchdog; 134 AMZN dead-executor watchdog. Order-ref prefixes `SPY0DTE|` / `QQQ0DTE|` / `TSLA0DTE|` / `NVDA0DTE|` / `AMZN0DTE|` |
+| etf-0dte | 50 SPY 0DTE live executor; 51 QQQ 0DTE live executor; 52 TSLA 0DTE live executor; 53 NVDA 0DTE live executor; 54 AMZN 0DTE live executor; 130 SPY dead-executor watchdog; 131 QQQ dead-executor watchdog; 132 TSLA dead-executor watchdog; 133 NVDA dead-executor watchdog; 134 AMZN dead-executor watchdog; 150 SPY / 151 QQQ / 152 TSLA / 153 NVDA / 154 AMZN morning unwind of delivered shares (off the socket by 09:45 ET; stamps its product's prefix). Order-ref prefixes `SPY0DTE|` / `QQQ0DTE|` / `TSLA0DTE|` / `NVDA0DTE|` / `AMZN0DTE|` |
+| reverse-split | 60 stock shorts and their buy-backs; 140 backup that finishes a due buy-back when client 60 is silent. The code is in a private repo. Order-ref prefix `RSLIVE|`. Yields to every other system: fits only after SPX's reserve in the book margin limit, flattens first on the account cushion ladder, and claims its names in `ib_account_symbol_claims.v1` before the first order |
 
 **Rule 0 — the one that governs the rest. During market hours on a market day
 (09:30–16:00 ET, Mon–Fri, US holidays excluded) no agent initiates anything that
@@ -27,6 +29,77 @@ during RTH, stop and ask the user in chat and say why it cannot wait until after
 16:15 ET; approval for one such action never carries to the next. Off-hours, and
 after 16:15 ET on a weekday, is the normal window. This is mirrored for Cursor in
 `.cursor/rules/ib-gateway-safety.mdc` (`alwaysApply: true`); the two must agree.
+
+**NY4 reverse-split exception (`ny4_rs_client60_portfolio_five.v2`).** It
+covers only the deployed reverse-split programs with policy
+`rs_live_portfolio_five.v2`. While they are installed it replaces every older
+reverse-split exception. It requires a separately reviewed immutable release,
+and this text and the client registry alike in the reverse-split, SSI,
+spx-0dte and ls-algo repositories. Keep SPX protected. No other system or
+client gains authority.
+
+The programs start on timers and read local files. They open a Gateway
+connection only for the work below, count it on disk before it opens, and
+close it when that work ends. One lock allows one reverse-split connection at
+a time. Each stock uses one quote line, released when the connection ends.
+
+New shorts, client 60: only with the owner's signed `rs_live_arm.v5`, bound
+to the account, the policy hash, the sizes and at most 23 sessions. At most
+one order a day, two names at a time, $100,000 a name and $100,000 together, and
+none on a day when another short is due. A price that rises during the sale can
+bring at most 10% more. An order changes its price at most 60 times. At most two
+connections a day, from 100 seconds before the open until that order has ended.
+None opens unless SPX reported within two minutes and no protected program is in
+trouble.
+
+Buy-backs, client 60: they need no permission, so a lapsed one never leaves a
+short open. BUY only, and never more than the smaller of our record and
+IBKR's short. A recorded short is bought back in the last 30 minutes of its
+fifth session, the entry day being the first, or in its last two hours when
+the sale was more than 1% of what the stock traded the day before, or over
+$10,000 when that isn't known. A short that is overdue, recalled, too
+expensive to borrow or called in by the owner also gets one 30-minute window
+earlier in the day. At most three connections a day, a minute apart, and one
+after the close. A connection may also settle an order without a result, or
+confirm that IBKR shows no short.
+
+Backup, client 140: from five minutes before the close, and only when the
+buy-back program has been silent for 90 seconds, at most two connections to
+finish the same buy-back, and one after the close. The first may use client
+60 when that client left an order working, because IBKR lets only the sender
+cancel one.
+
+Practice: with a permission that says rehearsal, the same checks and
+connections at the open and before the close, on pretend trades. Practice
+can't send or cancel an order, and a real trade always goes first.
+
+Orders carry `RSLIVE|`. Whatever the programs can't settle goes to the owner.
+Polling the Gateway, a standing session, connections beyond these counts,
+global cancel, auto-binding orders, and restarting or changing the Gateway
+stay forbidden. No change to any other process or client.
+
+**NY4 reverse-split supplement (`ny4_rs_client60_portfolio_multi.v1`).** Only
+for the separately reviewed multi-entry configuration of
+`rs_live_portfolio_five.v2`, with identical installed rules and registries in
+all four repositories and a fresh owner-written `rs_live_arm.v5` naming this
+supplement, account, dates, sizes and policy hash. An older arm never applies.
+The five-session v2 exception above still governs, with these changes only.
+
+Use the same client 60 opening session for sequential sales of distinct
+issuers. Only after a complete fill and reconciliation, before 09:45 ET,
+with all checks renewed. Never resume a batch after a restart or a doubtful
+order. At most 100 entry orders in a day and 100 names held. No new entries
+on cover days. At admission reserve strictly less than $500,000 gross across
+these shorts and at most $100,000 per name, subject to all lower limits.
+A fourth or later split with a decline of at least 70% in the preceding 20
+sessions or missing comparable closes has a $10,000 ceiling. Withdraw the
+remainder when the checked value exceeds the allowance. Fills and later
+marks can exceed it. No extra connections. Use at most two quote lines
+at once, including for buy-backs. Preserve all exit and SPX protections.
+No change to any other process or client.
+
+Until those programs are installed, the older exceptions in
+`.cursor/rules/ib-gateway-safety.mdc` apply.
 
 Rules that keep SPX safe (test-enforced where noted):
 
@@ -49,13 +122,14 @@ Rules that keep SPX safe (test-enforced where noted):
    and is leak-tested (50 quotes → 0 open lines, ≤1 concurrent). Keep it
    that way; never add a streaming subscription to the hub.
 
-   **Measured 2026-10-27 16:20 ET** (spx-0dte
-   `scripts/probe_market_data_lines.py`, client 19, off-hours,
-   owner-approved): no error 101 at **504** simultaneous lines, the most one
-   0DTE expiry qualified. Whether the pool holds the ~600 that SPX (~440) plus
-   the two etf-0dte executors (80 each) need is NOT yet proven: the probe now
-   ladders across `--max-expiries`, so the next owner-approved run is
-   `--target 600 --max-expiries 3`, then 640.
+   **Measured 2026-11-09 17:07-17:10 ET** (spx-0dte
+   `scripts/probe_market_data_lines.py --max-expiries 3`, client 19,
+   off-hours, owner-approved): no error 101 at 720, 760 and **800**
+   simultaneous lines (600/640/680 on 11-07; 504 on 10-27). Nothing above 800
+   is proven. spx-0dte's live set streams SPX 440 + SPY/QQQ/TSLA 80 each + at
+   most 6 QQQ condor pins = **686** (summed in spx-0dte's IB safety gate,
+   `live/test_account_line_budget.py`, PR #787), so every other streaming
+   line on the account comes out of the remaining ~114.
 5. **`reqAutoOpenOrders` must never appear in this repo** (test-enforced) —
    binding TWS orders is how a hub session could end up owning SPX orders.
 6. **Never stop/restart the Gateway process** or flip its global Read-Only
@@ -63,6 +137,14 @@ Rules that keep SPX safe (test-enforced where noted):
    are disconnected. spx-0dte's `ibc_guard` restart carve-out requires
    independent evidence that the protected executor is dead, in addition to
    its handshake checks and restart cap. SSI never invokes that carve-out.
+   It never restarts where a bounce would only cut another executor: outside
+   SPX's session (after SPX's dated option close, 16:00 / 13:00 on an early
+   close, or on a day SPX does not trade, stands down or is killed) while any
+   other product's executor holds a live lock (2026-11-13), and inside SPX's
+   session while another product's executor is demonstrably trading through
+   the Gateway (a live lock, its own heartbeat under 60 s old in a trading
+   state, IB upstream not lost): it pages a P0 manual decision instead
+   (2026-11-30).
 
    *Note (spx-0dte plan W7, 2026-10-27; a reading of the carve-out, not a
    change to it):* the executor-dead evidence is the **SPX** executor's
@@ -97,8 +179,9 @@ Rules that keep SPX safe (test-enforced where noted):
    counted (concurrent sockets) was not the thing doing the harm.
 
    The three failures that combined, all of which any future design must avoid:
-   * **Churn.** A session opened and closed per poll. A human-triggered bounded
-     session is allowed; a timer-driven or repeating connection is not.
+   * **Churn.** A session opened and closed per poll. One bounded session may
+     follow a human ticket. The Rule 0 reverse-split exception counts its own.
+     Any other timer-driven or repeating connection is prohibited.
    * **Crash-to-restart.** A failed connect escaped and killed the process, so
      an upstream outage became a restart loop. Connection failure must be
      caught in-process with real backoff and a daily cap.
@@ -108,15 +191,17 @@ Rules that keep SPX safe (test-enforced where noted):
 
    Applies to any future component, in any language, under any name. If a
    design needs a repeating Gateway connection to work, the design is wrong.
-   The only Gateway contact this repo may ever make is a **human-initiated,
-   single-shot** order action (see rule 10).
+   Gateway order actions are single-shot and scoped to a human ticket, or to
+   the counted reverse-split work authorized by Rule 0 (see rule 10).
 
 10. **Order placement, if it exists, is event-driven and never scheduled.**
     No standing Gateway session, no poll loop against IB. A connection may be
-    opened only in response to a specific human action on a specific ticket,
-    must be released when that ticket reaches a terminal state, and must be
-    rate-limited with a circuit breaker that fails closed. The command channel
-    is polled against **D1 over HTTPS**, never against the Gateway.
+    opened only for a specific human ticket. Release it when that ticket
+    reaches a terminal state and enforce the persistent attempt limit and
+    fail-closed circuit breaker. The Hub reads commands from D1 over HTTPS.
+    The one exception is reverse-split under Rule 0: its programs start on
+    timers, read local files, and connect only for the work and within the
+    daily counts stated there.
 
 11. **`ibc.service` is a session service.** It starts, runs a few hours, and exits
    `0/SUCCESS` after the close; weekends it is down entirely. A

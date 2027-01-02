@@ -1499,7 +1499,7 @@
       "accession": "0000950142-26-002356",
       "activist_intent": false,
       "campaign_freshness_floor": null,
-      "campaign_group_size": 1,
+      "campaign_group_size": 2,
       "confidence": 0.97,
       "cusip": "03769M106",
       "date_precision": "day",
@@ -1539,7 +1539,7 @@
       "accession": "0000950142-26-000320",
       "activist_intent": false,
       "campaign_freshness_floor": null,
-      "campaign_group_size": 1,
+      "campaign_group_size": 2,
       "confidence": 0.97,
       "date_precision": "day",
       "date_source": "sec_filing_date",
@@ -1588,10 +1588,10 @@
       "firm_id": "sec_filer:mjh_partners_ii_llc",
       "firm_name": "MJH Partners II LLC",
       "form": "SC 13D/A",
-      "include_in_feed": true,
+      "include_in_feed": false,
       "local_file": "APO/third-party-analyses/activist_reports/long/SC-13D/A_20251215_acc0000950103_25_016139.xml",
       "local_pdf": null,
-      "materiality_floor": 40,
+      "materiality_floor": null,
       "milly_verdict": "context",
       "report_date": "2025-12-15",
       "reporting_person_ciks": [
@@ -1613,9 +1613,9 @@
       "title": "MJH Partners II LLC \u2014 SC 13D/A",
       "triage_confidence": 0.97,
       "triage_rules": [
-        "default_recent_filing"
+        "default_stale_or_low_signal"
       ],
-      "triage_verdict": "auto_context"
+      "triage_verdict": "auto_noise"
     },
     {
       "accession": "0000950142-25-001985",
@@ -1624,7 +1624,7 @@
       "confidence": 0.97,
       "date_precision": "day",
       "date_source": "sec_filing_date",
-      "filer_class": "insider",
+      "filer_class": "unknown",
       "filer_resolution": "schedule_13_xml",
       "filing_class": "activist_13d",
       "firm_id": "sec_filer:black_leon_d",
@@ -1661,7 +1661,7 @@
       "confidence": 0.97,
       "date_precision": "day",
       "date_source": "sec_filing_date",
-      "filer_class": "insider",
+      "filer_class": "unknown",
       "filer_resolution": "schedule_13_xml",
       "filing_class": "activist_13d",
       "firm_id": "sec_filer:black_leon_d",
@@ -1699,7 +1699,7 @@
       "confidence": 0.97,
       "date_precision": "day",
       "date_source": "sec_filing_date",
-      "filer_class": "insider",
+      "filer_class": "unknown",
       "filer_resolution": "schedule_13_xml",
       "filing_class": "activist_13d",
       "firm_id": "sec_filer:mjr_foundation_llc",
@@ -1831,7 +1831,7 @@
       "confidence": 0.97,
       "date_precision": "day",
       "date_source": "sec_filing_date",
-      "filer_class": "insider",
+      "filer_class": "unknown",
       "filer_resolution": "schedule_13_xml",
       "filing_class": "activist_13d",
       "firm_id": "sec_filer:black_leon_d",
@@ -1860,8 +1860,342 @@
         "default_stale_or_low_signal"
       ],
       "triage_verdict": "auto_noise"
+    },
+    {
+      "accession": "0000950142-26-003406",
+      "activist_intent": false,
+      "campaign_freshness_floor": null,
+      "campaign_group_size": 1,
+      "confidence": 0.97,
+      "cusip": "03769M106",
+      "date_precision": "day",
+      "date_source": "sec_filing_date",
+      "filer_class": "unknown",
+      "filer_resolution": "schedule_13_xml",
+      "filing_class": "activist_13d",
+      "firm_id": "sec_filer:lb_2018_gst_trust",
+      "firm_name": "LB 2018 GST Trust",
+      "form": "SC 13D/A",
+      "include_in_feed": true,
+      "local_file": "APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003406.xml",
+      "local_pdf": null,
+      "materiality_floor": 40,
+      "milly_verdict": "context",
+      "report_date": "2026-12-30",
+      "reporting_person_ciks": [
+        "2043615"
+      ],
+      "reporting_persons": [
+        "LB 2018 GST Trust"
+      ],
+      "side": "long",
+      "source": "sec_edgar",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003406/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "stake_percent": 0.11,
+      "status": "triaged_auto",
+      "tier": "context",
+      "title": "LB 2018 GST Trust \u2014 SC 13D/A",
+      "triage_confidence": 0.97,
+      "triage_rules": [
+        "default_recent_filing"
+      ],
+      "triage_verdict": "auto_context"
+    },
+    {
+      "accession": "0000950142-26-003405",
+      "activist_intent": false,
+      "campaign_freshness_floor": null,
+      "campaign_group_size": 2,
+      "confidence": 0.97,
+      "cusip": "03769M106",
+      "date_precision": "day",
+      "date_source": "sec_filing_date",
+      "filer_class": "unknown",
+      "filer_resolution": "schedule_13_xml",
+      "filing_class": "activist_13d",
+      "firm_id": "sec_filer:ldb_c_llc",
+      "firm_name": "LDB C LLC",
+      "form": "SC 13D/A",
+      "include_in_feed": true,
+      "local_file": "APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003405.xml",
+      "local_pdf": null,
+      "materiality_floor": 40,
+      "milly_verdict": "context",
+      "report_date": "2026-12-30",
+      "reporting_person_ciks": [
+        "2099999"
+      ],
+      "reporting_persons": [
+        "LDB C LLC"
+      ],
+      "side": "long",
+      "source": "sec_edgar",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003405/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "stake_percent": 0.51,
+      "status": "triaged_auto",
+      "tier": "context",
+      "title": "LDB C LLC \u2014 SC 13D/A",
+      "triage_confidence": 0.97,
+      "triage_rules": [
+        "default_recent_filing"
+      ],
+      "triage_verdict": "auto_context"
+    },
+    {
+      "accession": "0000950142-26-003404",
+      "activist_intent": false,
+      "campaign_freshness_floor": null,
+      "campaign_group_size": 1,
+      "confidence": 0.97,
+      "cusip": "03769M106",
+      "date_precision": "day",
+      "date_source": "sec_filing_date",
+      "filer_class": "unknown",
+      "filer_resolution": "schedule_13_xml",
+      "filing_class": "activist_13d",
+      "firm_id": "sec_filer:ldb_2014_llc",
+      "firm_name": "LDB 2014 LLC",
+      "form": "SC 13D/A",
+      "include_in_feed": true,
+      "local_file": "APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003404.xml",
+      "local_pdf": null,
+      "materiality_floor": 40,
+      "milly_verdict": "context",
+      "report_date": "2026-12-30",
+      "reporting_person_ciks": [
+        "1901017"
+      ],
+      "reporting_persons": [
+        "LDB 2014 LLC"
+      ],
+      "side": "long",
+      "source": "sec_edgar",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003404/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "stake_percent": 0.36,
+      "status": "triaged_auto",
+      "tier": "context",
+      "title": "LDB 2014 LLC \u2014 SC 13D/A",
+      "triage_confidence": 0.97,
+      "triage_rules": [
+        "default_recent_filing"
+      ],
+      "triage_verdict": "auto_context"
+    },
+    {
+      "accession": "0000950142-26-003403",
+      "activist_intent": false,
+      "campaign_freshness_floor": null,
+      "campaign_group_size": 2,
+      "confidence": 0.97,
+      "cusip": "03769M106",
+      "date_precision": "day",
+      "date_source": "sec_filing_date",
+      "filer_class": "unknown",
+      "filer_resolution": "schedule_13_xml",
+      "filing_class": "activist_13d",
+      "firm_id": "sec_filer:ldb_2025_llc",
+      "firm_name": "LDB 2025 LLC",
+      "form": "SC 13D/A",
+      "include_in_feed": true,
+      "local_file": "APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003403.xml",
+      "local_pdf": null,
+      "materiality_floor": 40,
+      "milly_verdict": "context",
+      "report_date": "2026-12-30",
+      "reporting_person_ciks": [
+        "2121659"
+      ],
+      "reporting_persons": [
+        "LDB 2025 LLC"
+      ],
+      "side": "long",
+      "source": "sec_edgar",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003403/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "stake_percent": 0.51,
+      "status": "triaged_auto",
+      "tier": "context",
+      "title": "LDB 2025 LLC \u2014 SC 13D/A",
+      "triage_confidence": 0.97,
+      "triage_rules": [
+        "default_recent_filing"
+      ],
+      "triage_verdict": "auto_context"
+    },
+    {
+      "accession": "0000950142-26-003402",
+      "activist_intent": false,
+      "campaign_freshness_floor": null,
+      "campaign_group_size": 1,
+      "confidence": 0.97,
+      "cusip": "03769M106",
+      "date_precision": "day",
+      "date_source": "sec_filing_date",
+      "filer_class": "unknown",
+      "filer_resolution": "schedule_13_xml",
+      "filing_class": "activist_13d",
+      "firm_id": "sec_filer:socrates_trust",
+      "firm_name": "Socrates Trust",
+      "form": "SC 13D/A",
+      "include_in_feed": true,
+      "local_file": "APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003402.xml",
+      "local_pdf": null,
+      "materiality_floor": 40,
+      "milly_verdict": "context",
+      "report_date": "2026-12-30",
+      "reporting_person_ciks": [
+        "1901019"
+      ],
+      "reporting_persons": [
+        "Socrates Trust"
+      ],
+      "side": "long",
+      "source": "sec_edgar",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003402/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "stake_percent": 5.02,
+      "status": "triaged_auto",
+      "tier": "context",
+      "title": "Socrates Trust \u2014 SC 13D/A",
+      "triage_confidence": 0.97,
+      "triage_rules": [
+        "default_recent_filing"
+      ],
+      "triage_verdict": "auto_context"
+    },
+    {
+      "accession": "0000950142-26-003401",
+      "activist_intent": false,
+      "campaign_freshness_floor": null,
+      "campaign_group_size": 1,
+      "confidence": 0.97,
+      "cusip": "03769M106",
+      "date_precision": "day",
+      "date_source": "sec_filing_date",
+      "filer_class": "unknown",
+      "filer_resolution": "schedule_13_xml",
+      "filing_class": "activist_13d",
+      "firm_id": "sec_filer:black_leon_d",
+      "firm_name": "BLACK, LEON D",
+      "form": "SC 13D/A",
+      "include_in_feed": true,
+      "local_file": "APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0000950142_26_003401.xml",
+      "local_pdf": null,
+      "materiality_floor": 40,
+      "milly_verdict": "context",
+      "report_date": "2026-12-30",
+      "reporting_person_ciks": [
+        "1032666"
+      ],
+      "reporting_persons": [
+        "BLACK, LEON D"
+      ],
+      "side": "long",
+      "source": "sec_edgar",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003401/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "stake_percent": 6.59,
+      "status": "triaged_auto",
+      "tier": "context",
+      "title": "BLACK, LEON D \u2014 SC 13D/A",
+      "triage_confidence": 0.97,
+      "triage_rules": [
+        "default_recent_filing"
+      ],
+      "triage_verdict": "auto_context"
+    },
+    {
+      "accession": "0001011438-26-000767",
+      "activist_intent": false,
+      "campaign_freshness_floor": null,
+      "campaign_group_size": 1,
+      "confidence": 0.97,
+      "cusip": "03769M106",
+      "date_precision": "day",
+      "date_source": "sec_filing_date",
+      "filer_class": "insider",
+      "filer_resolution": "schedule_13_xml",
+      "filing_class": "activist_13d",
+      "firm_id": "sec_filer:mjr_foundation_llc",
+      "firm_name": "MJR Foundation LLC",
+      "form": "SC 13D/A",
+      "include_in_feed": true,
+      "local_file": "APO/third-party-analyses/activist_reports/long/SC-13D/A_20261230_acc0001011438_26_000767.xml",
+      "local_pdf": null,
+      "materiality_floor": 40,
+      "milly_verdict": "context",
+      "report_date": "2026-12-30",
+      "reporting_person_ciks": [
+        "1032681",
+        "1609630",
+        "2036079",
+        "2036080",
+        "1889565",
+        "2046872",
+        "1902986",
+        "2036412"
+      ],
+      "reporting_persons": [
+        "MARC J ROWAN",
+        "MJR Foundation LLC",
+        "MJR-VPF LLC",
+        "MJR 09FT-VPF LLC",
+        "RWN Management, LLC",
+        "RWNM-VPF LLC",
+        "Alchemy Group Holdings LLC",
+        "MJR-09FT-2A LLC"
+      ],
+      "side": "long",
+      "source": "sec_edgar",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1858681/000101143826000767/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "stake_percent": 5.8,
+      "status": "triaged_auto",
+      "tier": "context",
+      "title": "MJR Foundation LLC \u2014 SC 13D/A",
+      "triage_confidence": 0.97,
+      "triage_rules": [
+        "default_recent_filing"
+      ],
+      "triage_verdict": "auto_context"
+    },
+    {
+      "accession": "0000950142-26-003394",
+      "activist_intent": false,
+      "campaign_freshness_floor": null,
+      "campaign_group_size": 1,
+      "confidence": 0.97,
+      "cusip": "03769M106",
+      "date_precision": "day",
+      "date_source": "sec_filing_date",
+      "filer_class": "unknown",
+      "filer_resolution": "schedule_13_xml",
+      "filing_class": "activist_13d",
+      "firm_id": "sec_filer:stockholders_agreement_proxyco_llc",
+      "firm_name": "Stockholders Agreement ProxyCo LLC",
+      "form": "SC 13D",
+      "include_in_feed": true,
+      "local_file": "APO/third-party-analyses/activist_reports/long/SC-13D_20261230_acc0000950142_26_003394.xml",
+      "local_pdf": null,
+      "materiality_floor": 40,
+      "milly_verdict": "context",
+      "report_date": "2026-12-30",
+      "reporting_person_ciks": [
+        "2168885"
+      ],
+      "reporting_persons": [
+        "Stockholders Agreement ProxyCo LLC"
+      ],
+      "side": "long",
+      "source": "sec_edgar",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003394/xslSCHEDULE_13D_X02/primary_doc.xml",
+      "stake_percent": 13.35,
+      "status": "triaged_auto",
+      "tier": "context",
+      "title": "Stockholders Agreement ProxyCo LLC \u2014 SC 13D",
+      "triage_confidence": 0.97,
+      "triage_rules": [
+        "default_recent_filing"
+      ],
+      "triage_verdict": "auto_context"
     }
   ],
   "ticker": "APO",
-  "updated_at": "2026-11-06T15:08:07Z"
+  "updated_at": "2027-01-02T14:13:36Z"
 }

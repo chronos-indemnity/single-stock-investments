@@ -81,6 +81,13 @@ is_prefer_upstream_on_rebase() {
     # keep it out of intake commits; that cleanup just never ran, because these
     # files were what made the conflict unresolvable in the first place.
     _system/reviews/pending/*) return 0 ;;
+    # A full dashboard builder also emits this index. During an unrelated
+    # refresh the committed screener owns its content-addressed detail links.
+    # Rebuilding dashboard/data after redaction would consume placeholders.
+    dashboard/data/rock_aggregates_screener.json) return 0 ;;
+    # Power Zone publishes readiness independently. An older intake that
+    # already redacted its snapshots cannot rebuild this from its local core.
+    dashboard/data/irr_readiness.json) return 0 ;;
     _system/data/transcript_sync_summary.json) return 0 ;;
     _system/lenses/universe_percentiles.json) return 0 ;;
     _system/reference/investment-wisdom/*/extract_refresh_status.json) return 0 ;;
@@ -94,6 +101,7 @@ is_resolvable_rebase_conflict() {
   while IFS= read -r file; do
     [ -n "$file" ] || continue
     any=1
+    if [ "$file" = dashboard/private-assets.json ]; then continue; fi
     if ! is_regenerable_artifact "$file" && ! is_prefer_upstream_on_rebase "$file" && ! is_union_jsonl "$file" && ! is_insight_shard "$file"; then
       echo "Non-resolvable rebase conflict in: $file"
       return 1
@@ -108,6 +116,8 @@ builders_for() {
   case "$1" in
     dashboard/data/insights.json|_system/reference/data-sources/insights_record_archive.json) echo insights ;;
     dashboard/data/activist_feed.json) echo activist ;;
+    dashboard/data/reverse_splits.json) echo split_summary ;;
+    dashboard/data/feed_status.json) echo feed_status ;;
     dashboard/data/*.json) echo dashboard ;;
     */INDEX.csv) echo indexes ;;
     _system/portfolio/holdings.md|_system/portfolio/classification.json|_system/portfolio/us_ticker_config.json) echo portfolio ;;
@@ -141,6 +151,12 @@ run_builder() {
         _system/data/falsifier_authoring_queue.json \
         _system/research/epistemic_loop_status.json \
         _system/data/runs/epistemic_loop ;;
+    # Independent disclosure updates can land after a scan sealed its
+    # private inputs. Only the local split ledger owns this summary.
+    split_summary) "$PYTHON" _system/scripts/build_reverse_splits_dashboard.py --summary-only &&
+      git add --sparse -- dashboard/data/reverse_splits.json ;;
+    feed_status) "$PYTHON" _system/scripts/build_feed_status.py &&
+      git add --sparse -- dashboard/data/feed_status.json ;;
     dashboard) "$PYTHON" _system/scripts/build_dashboard_data.py &&
       git add dashboard/data/ ;;
   esac
@@ -157,7 +173,7 @@ regenerate_conflicted_artifacts() {
     case "$needed" in *" $key "*) ;; *) needed="$needed$key " ;; esac
   done <<< "$conflicted"
 
-  for key in returns indexes portfolio research_events external_sync insights activist epistemic dashboard; do
+  for key in returns indexes portfolio research_events external_sync insights activist split_summary epistemic dashboard feed_status; do
     case "$needed" in
       *" $key "*)
         echo "Regenerating '$key' artifacts to resolve rebase conflicts..."
@@ -236,6 +252,15 @@ resolve_prefer_upstream_conflicts() {
   while IFS= read -r file; do
     [ -n "$file" ] || continue
     is_prefer_upstream_on_rebase "$file" || continue
+    if [ "$file" = dashboard/data/rock_aggregates_screener.json ] &&
+       [ "${GITHUB_WORKFLOW:-}" = "Aggregates Screener" ]; then
+      # During rebase --theirs is the local validated publisher. Validate
+      # again with the merged detail files before accepting its snapshot.
+      git checkout --theirs -- "$file" || return 1
+      "$PYTHON" _system/scripts/build_rock_aggregates_screener.py --check || return 1
+      git add -- "$file" || return 1
+      continue
+    fi
     echo "Preferring origin/main for rebase conflict: $file"
     git checkout --ours -- "$file" 2>/dev/null || true
     if [ -f "$file" ]; then git add -- "$file"; else git rm -f -- "$file" 2>/dev/null || true; fi
@@ -267,7 +292,11 @@ stage_remaining_regenerable_conflicts() {
 try_resolve_rebase_conflicts() {
   rebase_in_progress || return 1
   is_resolvable_rebase_conflict || return 1
-  resolve_prefer_upstream_conflicts
+  if grep -Fxq dashboard/private-assets.json <<< "$(conflicted_files)"; then
+    "$PYTHON" _system/scripts/merge_publication_receipts.py || return 1
+    git add --sparse -- dashboard/private-assets.json || return 1
+  fi
+  resolve_prefer_upstream_conflicts || return 1
   union_jsonl_conflicts
   if ! resolve_insight_conflicts; then
     echo "::error::Insight shard conflicts remain unresolved; rebase remains open."
@@ -338,16 +367,15 @@ sync_self_from_origin_main() {
 }
 
 ensure_main_rebase_history() {
-  # Depth-1 sparse checkouts often cannot compute origin/main...HEAD merge-base
-  # once main advances. Deepen (or unshallow) before rebase/push.
-  if [ "$(git rev-parse --is-shallow-repository 2>/dev/null || echo false)" = "true" ]; then
-    echo "Deepening shallow clone for rebase onto origin/main..."
-    git fetch --deepen=200 origin main 2>/dev/null \
-      || git fetch --unshallow origin 2>/dev/null \
-      || git fetch origin main
-  else
-    git fetch origin main
-  fi
+  git fetch --no-tags --filter=blob:none origin main
+  if git merge-base origin/main HEAD >/dev/null; then return 0; fi
+  # Deepen incrementally. Never fall back to downloading all historical blobs.
+  for depth in 32 128 512; do
+    git fetch --no-tags --filter=blob:none --deepen="$depth" origin main
+    if git merge-base origin/main HEAD >/dev/null; then return 0; fi
+  done
+  echo "::error::Missing merge base after bounded fetch. Preserve the candidate for review."
+  return 1
 }
 
 # Happy-path files besides this script. The audit is unconditional, and it

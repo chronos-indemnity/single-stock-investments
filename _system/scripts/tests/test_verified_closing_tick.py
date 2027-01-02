@@ -25,6 +25,87 @@ def collect(*, tick_offset=2, price=102.5, bar=None, now='2026-10-26T22:00'):
         now=datetime.fromisoformat(now).replace(tzinfo=timezone.utc))
 
 
+def test_exchange_specific_quote_aliases_use_correct_classes_and_units(monkeypatch):
+    import autonomous_compounders as auto
+    from valuation_market_sync import normalize_quote_units
+    expected = {'BKRB': 'BRK-B', 'DC.A.TO': 'DC-A.TO', 'URB.A.TO': 'URB-A.TO',
+                'TASE': 'TASE.TA', 'SUM': 'SUM.V'}
+    assert {ticker: auto.SYMBOLS.get(ticker) for ticker in expected} == expected
+    assert normalize_quote_units(14530, 'ILA') == (145.30, 'ILS')
+    assert normalize_quote_units(145.30, 'ILS') == (145.30, 'ILS')
+    assert normalize_quote_units(920, 'GBp') == (9.20, 'GBP')
+    assert normalize_quote_units(100, 'CAD') == (100, 'CAD')
+    monkeypatch.setattr(auto, "get_json", lambda _: {"chart": {"result": [{
+        "meta": {"symbol": "TASE.TA", "currency": "ILA"},
+        "timestamp": [ts("2026-10-26T13:00")], "indicators": {"quote": [{"close": [14530]}]},
+    }]}})
+    quote = auto.quote("TASE.TA", "2026-10-26")
+    assert (quote["value"], quote["currency"]) == (145.30, "ILS")
+
+
+@pytest.mark.parametrize("change", [None, "symbol", "calendar", "company_name", "actions",
+                                    "currency", "expired", "identity", "new_bar", "failed"])
+def test_never_rewind_a_verified_same_session_close_on_an_empty_bar(change):
+    import copy
+    from refresh_shared_forecasts import prefer_verified_close
+    previous, actions = collect(bar=101)
+    cached = {"quote": previous, "corporate_actions": copy.deepcopy(actions)}
+    current = dict(previous, as_of="2026-10-23", value=100)
+    if change in ("symbol", "calendar", "company_name", "currency"):
+        current[change] = "OTHER"
+    elif change == "actions":
+        actions["events"] = [{"ratio": 2}]
+    elif change == "expired":
+        current["checked_at"] = "2026-10-27T22:00:00+00:00"
+    elif change == "identity":
+        cached["identity"] = {"status": "mismatch"}
+    elif change == "new_bar":
+        current["as_of"] = "2026-10-26"
+    elif change == "failed":
+        cached["error"] = "source failure"
+    assert prefer_verified_close(current, actions, cached) is (current if change else previous)
+
+
+@pytest.mark.parametrize("problem", [None, "untraded", "mismatch", "suspended", "holiday",
+                                      "different_price", "not_open", "unsettled", "invalid", "timeout"])
+def test_verify_provider_previous_close_only_for_the_exact_prior_traded_session(problem):
+    from valuation_market_sync import recover_previous_close
+    old = {'symbol': 'TEST', 'calendar': 'XNYS', 'exchange': 'NYQ', 'currency': 'USD',
+           'exchange_timezone': 'America/New_York', 'checked_at': '2026-10-26T15:00:00+00:00',
+           'as_of': '2026-10-22', 'expected_close': '2026-10-23', 'value': 100}
+    opening = ts('2026-10-26T13:30')
+    if problem == 'not_open':
+        old["checked_at"] = "2026-10-26T13:29:00+00:00"
+    if problem == 'unsettled':
+        old["expected_close"] = '2026-10-26'
+    def get(url):
+        if problem == 'timeout':
+            raise TimeoutError
+        meta = {'symbol': 'OTHER' if problem == 'mismatch' else 'TEST',
+                'currency': 'USD', 'exchangeName': 'NYQ', 'exchangeTimezoneName': 'America/New_York',
+                'dataGranularity': url.split('interval=')[-1],
+                'currentTradingPeriod': {'regular': {'start': opening, 'end': ts('2026-10-26T20:00')}},
+                'previousClose': True if problem == 'invalid' else 103,
+                'chartPreviousClose': 104 if problem == 'different_price' else 103}
+        last = ts('2026-10-23T19:55')
+        if problem == 'holiday':
+            last = ts('2026-10-24T19:55')
+        stamps = [last] if 'range=5d' in url else [opening]
+        if problem == 'suspended':
+            stamps = [last]
+        return {'chart': {'result': [{'meta': meta, 'timestamp': stamps,
+                                     'indicators': {'quote': [{'volume': [0 if problem == 'untraded' else 50],
+                                                               'close': [999]}]}}]}}
+    recovered = recover_previous_close(old, get)
+    if problem:
+        assert recovered is old
+    else:
+        assert recovered["as_of"] == "2026-10-23" and recovered["value"] == 103
+        assert recovered["close_basis"] == "provider_previous_close"
+        assert len(recovered["previous_close_evidence"]["sources"]) == 3
+        assert old["as_of"] == "2026-10-22"
+
+
 def test_missing_bar_uses_the_verified_closing_tick_and_records_its_provenance():
     quote, _ = collect()
     assert quote['as_of'] == '2026-10-26'

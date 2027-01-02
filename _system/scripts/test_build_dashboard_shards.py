@@ -3,6 +3,8 @@ from __future__ import annotations
 import copy
 import json
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -70,6 +72,20 @@ class PublicationGuardTests(unittest.TestCase):
                 self.assertEqual(before, after)
 
 
+class TotalReturnPanelShardTests(unittest.TestCase):
+    def test_daily_history_is_externalized_for_storage(self):
+        panel = {
+            "ticker": "AXP",
+            "price_points": 13757,
+            "panel_json": "AXP/research/total_return_panel.json",
+            "history": {"total_return": [1.0, 1.01] * 50000},
+        }
+        row = bds.ticker_row_for_storage({"ticker": "AXP", "total_return_panel": panel})
+        slim = row["total_return_panel"]
+        self.assertEqual(slim["history"]["storage"], "external")
+        self.assertNotIn("total_return", slim["history"])
+
+
 class SlimComponentValuationTests(unittest.TestCase):
     def test_detail_only_schedule_is_dropped(self):
         slim = bds._slim_component_valuation(_cv())
@@ -112,6 +128,31 @@ class SlimComponentValuationTests(unittest.TestCase):
 
 
 class SlimTickerRowTests(unittest.TestCase):
+    def test_classification_keeps_boot_and_routing_fields_without_legacy_irr(self):
+        visible = {
+            "investment_sleeve": "fund_nav_discounts", "investment_sleeve_label": "Funds",
+            "instrument_type": "fund", "fund_edge": "discount", "archetype": "NAV",
+            "stance": "watch", "analysis_as_of": "2026-12-21", "thesis": "Review NAV",
+        }
+        row = {
+            "ticker": "DEMO",
+            "classification": {**visible, "implied_irr": {"base": 42},
+                               "analysis_irr_pct": 42, "irr_method": "historic"},
+            "valuation_decision": {"forecast_id": "served", "return_publishable": False,
+                                   "value_per_share": {"base": None}},
+        }
+        original = copy.deepcopy(row)
+        slim = bds.slim_ticker_row(row)
+        self.assertEqual(slim["classification"], visible)
+        self.assertEqual(slim["valuation_decision"], original["valuation_decision"])
+        self.assertEqual(slim, bds.slim_ticker_row(slim))
+        self.assertEqual(row, original)
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            bds.write_ticker_shards({"tickers": [row]}, data)
+            detail = json.loads((data / "tickers" / bds.shard_filename("DEMO")).read_bytes())
+            self.assertEqual(detail["classification"], original["classification"])
+
     def test_row_slim_applies_component_valuation(self):
         row = {"ticker": "T", "component_valuation": _cv()}
         slim = bds.slim_ticker_row(row)
@@ -427,6 +468,23 @@ class InsightManifestGuardTests(unittest.TestCase):
             bds.write_insights_shards(doc, data)
             self.assertEqual((insight / "podcasts.json").read_bytes(), before)
 
+    def test_nightly_rebuild_preserves_independent_media_release_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            folder = data / "insights"
+            folder.mkdir()
+            doc = self._publishable(0)
+            doc.update(events=[], events_by_ticker={})
+            for name, values in [("videos", {"video_index": [{"video_id": "x"}], "video_by_channel": {}}),
+                                 ("podcasts", {"podcast_index": [{"episode_id": "y"}], "podcast_by_show": {}})]:
+                doc.update(values)
+                payload = {"generated_at": "2026-10-12T15:12:01Z", **values}
+                path = folder / (name + ".json")
+                before = json.dumps(payload, indent=2).encode()
+                path.write_bytes(before)
+                bds.write_insights_shards(doc, data)
+                self.assertEqual(path.read_bytes(), before)
+
     def test_newer_doc_still_replaces_an_older_podcast_shard(self):
         with tempfile.TemporaryDirectory() as tmp:
             data = Path(tmp)
@@ -462,3 +520,70 @@ class InsightManifestGuardTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProofStorageTests(unittest.TestCase):
+    def test_large_proofs_round_trip_from_dashboard_reader(self):
+        traces = {case: [{"id": i, "value": i / 3, "label": "Δ",
+                          "source": {"locator": "Statement of cash flows"}} for i in range(1100)]
+                  for case in ("low", "base", "high")}
+        component = {"calculation_proof": {"traces": traces, "proof_hash": "unchanged"}}
+        row = {"ticker": "TEST", "valuation_workbench": {
+            key: {"components": [copy.deepcopy(component)]} for key in ("business", "valuation")}}
+        original = copy.deepcopy(row)
+        with tempfile.TemporaryDirectory() as tmp:
+            bds.write_ticker_shards({"tickers": [row]}, Path(tmp))
+            stored = json.loads((Path(tmp) / "tickers/TEST.json").read_bytes())
+        self.assertEqual(row, original)
+        self.assertLess(len(json.dumps(stored)), len(json.dumps(original)) // 4)
+        self.assertEqual(len(stored["valuation_workbench"]["trace_archive"]), 1)
+        self.assertEqual(stored, bds.ticker_for_storage(stored))
+        if not shutil.which("node"):
+            self.skipTest("Node is required for the dashboard reader")
+        reader = Path(__file__).resolve().parents[2] / "dashboard/research-data.js"
+        script = """
+const reader = require(process.argv[1]);
+const data = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+reader.restoreTraces(data).then(() => process.stdout.write(JSON.stringify(data)));
+"""
+        restored = subprocess.check_output(["node", "-e", script, str(reader)], input=json.dumps(stored).encode())
+        self.assertEqual(json.loads(restored), original)
+
+    def test_small_proofs_are_unchanged(self):
+        row = {"valuation_workbench": {"valuation": {"components": [
+            {"calculation_proof": {"traces": {"base": [{"value": 4}]}}}]}}}
+        self.assertEqual(bds.ticker_for_storage(copy.deepcopy(row)), row)
+
+    def test_total_return_history_is_omitted_from_stored_shard(self):
+        row = {
+            "ticker": "TEST",
+            "total_return_panel": {
+                "ticker": "TEST",
+                "status": "partial",
+                "history": {"points": [["2020-01-01", 1, 1]] * 500},
+                "panel_json": "TEST/research/total_return_panel.json",
+            },
+            "kpi_trends": {"summary": {"confirmed": 1}},
+        }
+        encoded = bds._encode_ticker_shard_row(row)
+        stored = json.loads(encoded)
+        self.assertNotIn("kpi_trends", stored)
+        self.assertEqual(stored["total_return_panel"]["history"]["storage"], "external")
+        self.assertNotIn("points", stored["total_return_panel"]["history"])
+        self.assertLess(len(encoded), bds.TICKER_SHARD_MAX_BYTES)
+
+
+class StockBriefBudgetTests(unittest.TestCase):
+    def test_boot_retains_table_badges_and_valuation_gates_but_not_history(self):
+        full = {"ticker": "TEST", "one_pager": {"financials": {"series": [1, 2, 3]}},
+                "kpi_trends": {"summary": {"confirmed": 2, "accelerating": 4},
+                               "business_momentum": {"score": 1, "direction": "accelerating", "label": "Improving"},
+                               "leadership_risk": {"score": 2, "label": "Watch", "level": "watch", "factors": [{"title": "Full evidence"}]},
+                               "has_trend_data": True, "data_tier": "sec_fundamentals"}}
+        before = copy.deepcopy(full)
+        slim = bds.slim_ticker_row(full)
+        self.assertNotIn("one_pager", slim)
+        self.assertEqual(slim["kpi_trends"]["summary"], {"confirmed": 2})
+        self.assertEqual(slim["kpi_trends"]["business_momentum"], full["kpi_trends"]["business_momentum"])
+        self.assertNotIn("factors", slim["kpi_trends"]["leadership_risk"])
+        self.assertEqual(full, before)

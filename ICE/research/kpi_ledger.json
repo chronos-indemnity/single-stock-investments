@@ -1,6 +1,6 @@
 {
   "ticker": "ICE",
-  "as_of": "2026-10-11",
+  "as_of": "2026-12-27",
   "theme_ids": [
     "exchange_volatility",
     "macro_regime"
@@ -17,13 +17,13 @@
         "horizon": "vol_floor_for_croupier"
       },
       "actual": {
-        "value": 14.84000015258789,
-        "as_of": "2026-10-09"
+        "value": 14.819999694824219,
+        "as_of": "2026-12-24"
       },
       "status": "pass",
       "source": "theme:vix_level",
       "evidence_tier": "market",
-      "last_checked": "2026-10-11",
+      "last_checked": "2026-12-27",
       "binds_to": {
         "valuation_path": "context_overlay.themes[1].indicators[0]",
         "on_fail": "human_review",
@@ -43,13 +43,13 @@
         "horizon": "equity_vol_floor"
       },
       "actual": {
-        "value": 9.81,
-        "as_of": "2026-10-09"
+        "value": 20.59,
+        "as_of": "2026-12-24"
       },
       "status": "pass",
       "source": "theme:spy_20d_realized_vol",
       "evidence_tier": "market",
-      "last_checked": "2026-10-11",
+      "last_checked": "2026-12-27",
       "binds_to": {
         "valuation_path": "context_overlay.themes[1].indicators[1]",
         "on_fail": "human_review"
@@ -69,19 +69,27 @@
       },
       "actual": {
         "value": 4289.0,
-        "as_of": "2026-07-20"
+        "as_of": "2025-12-31"
       },
       "status": "pass",
-      "source": "valuation:component_valuation_results.additive_components[0].calculation_proof.inputs[0].value",
+      "source": "https://www.sec.gov/Archives/edgar/data/1571949/000157194926000004/ice-20251231.htm",
       "evidence_tier": "filing",
-      "last_checked": "2026-09-06",
+      "last_checked": "2026-12-27",
       "binds_to": {
         "valuation_path": "component_valuation_results.additive_components[0].calculation_proof.inputs[0]",
         "on_fail": "human_review",
         "note": "operating_business owner_earnings"
       },
       "in_base_irr": false,
-      "prediction_role": "reinforcement"
+      "prediction_role": "reinforcement",
+      "filing": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1571949/000157194926000004/ice-20251231.htm",
+        "accession": "0001571949-26-000004",
+        "filed": "2026-02-05",
+        "form": "10-K",
+        "end": "2025-12-31",
+        "text_sha256": "ffee039663d93d2b0fac8e8f84aa1ade5b61fd56dd7bd3ab1f65ba975d9b361a"
+      }
     },
     {
       "kpi_id": "price_usd",
@@ -93,13 +101,13 @@
         "horizon": "listing"
       },
       "actual": {
-        "value": 160.7,
-        "as_of": "2026-07-20"
+        "value": 181.8800048828125,
+        "as_of": "2026-12-24"
       },
       "status": "pass",
-      "source": "valuation:inputs.price",
+      "source": "theme:ice_close_usd",
       "evidence_tier": "market",
-      "last_checked": "2026-09-06",
+      "last_checked": "2026-12-27",
       "binds_to": {
         "valuation_path": "inputs.price",
         "on_fail": "stance_only",

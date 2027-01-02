@@ -4,13 +4,49 @@
   "evidence": [
     {
       "path": "DG/investor-documents/DOWNLOAD_MANIFEST.json",
-      "sha256": "96d9fab92639c77b3946e9b69821d2bfebc26ae1bcbd1988f122e1106774d420",
-      "bytes": 19844
+      "sha256": "9be3c4cbccf5cb93519f96238647c7acaebeca3e83519a115ab6f21582678860",
+      "bytes": 19874
     }
   ],
-  "reason": "contract_backfill", // pragma: allowlist secret
-  "evidence_hash": "1f03e23030a623743728546332e670f55563aff1995ead3770f6f950d51a9f60", // pragma: allowlist secret
+  "reason": "epistemic_author_forecast:0bc8f23db9b492a9698c1ea3:operating_business_and_net_assets",
+  "evidence_hash": "e2474f49281b16937931cef9bc2c7f70fa3b9adb474d71a3f4454367fe8836fc",
+  "primary_evidence_hash": "7f52f8a0ce77a9b372fe0d4d61b4540b18e7b5373fe1bcece36d7a26e301a8cc",
   "artifact_count": 1,
   "ready": true,
-  "primary_evidence_ready": true
+  "primary_evidence_ready": true,
+  "epistemic_work_item": {
+    "work_id": "0bc8f23db9b492a9698c1ea3",
+    "task_type": "author_forecast",
+    "ticker": "DG",
+    "component_id": "operating_business_and_net_assets",
+    "component_fingerprint": "58298d0e14d3c6a66e77884c56daa934c37a77a004d23cee948d87611d9ba243",
+    "contract_hash": "ee314fca9e7ec2df9e31f2b84cc63227b01ac9e4da110fab6515b4e65925bba3",
+    "method_id": "owner_earnings_reinvestment_dcf",
+    "power_zone": "quality_reinvestment",
+    "metric_definition_id": "normalized_owner_earnings_ttm_m_v2",
+    "priority": 75,
+    "source_preflight_candidate": true,
+    "reason": "first_route_cohort_deficit",
+    "source_ref": "DG/research/valuation_contract.json",
+    "input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7",
+    "state": "queued",
+    "attempts": 0
+  },
+  "epistemic_input_sha": "f8de33b6c78819a291cbdd8054e6f6461ca4ffb7",
+  "calibration_release_hash": null,
+  "routed_memory_observations": [
+    {
+      "content": "DG: rural small-box discounter; FY2025 owner earnings **$2.39B**; **$4.58B** debt aligned to Q1 FY2026; watch stance pending shrink normalization and reinvestment proof.",
+      "delivered_on": "2026-08-17",
+      "destination": "DG/research",
+      "observation_id": "e7ef168e32b2a13472f7d422",
+      "proposal_id": "019ad64344e9",
+      "routed_on": "2026-08-17",
+      "schema_version": "1.0",
+      "source_ref": "_system/memory/daily/2026-08-09.md",
+      "status": "proposed_observation",
+      "ticker": "DG"
+    }
+  ],
+  "routed_memory_warning": "Proposed leads only: verify against primary evidence before changing research."
 }

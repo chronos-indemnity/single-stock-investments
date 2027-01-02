@@ -716,7 +716,7 @@
     "panel_json": "AMR/research/total_return_panel.json"
   },
   "context_overlay": {
-    "as_of": "2026-11-09",
+    "as_of": "2027-01-01",
     "disclaimer": "Context only. Tailwinds inform stance and overlay sizing; they do not auto-inflate Lawrence base IRR. Promotion to base case requires [HUMAN REVIEW].",
     "themes": [
       {
@@ -726,9 +726,9 @@
           {
             "id": "hy_oas",
             "label": "High-yield OAS credit spread (%)",
-            "latest": -1.84,
-            "as_of": "2026-11-09",
-            "yoy_pct": -238.3,
+            "latest": 0.38,
+            "as_of": "2026-12-31",
+            "yoy_pct": -51.9,
             "direction": "down",
             "good_for": "risk_regime",
             "source": "spread:HYG-LQD:21d (HYG-LQD 1m spread proxy, not OAS)",
@@ -738,9 +738,9 @@
           {
             "id": "ust_10y",
             "label": "US Treasury 10Y yield (%)",
-            "latest": 4.863999843597412,
-            "as_of": "2026-11-09",
-            "yoy_pct": 18.3,
+            "latest": 5.199999809265137,
+            "as_of": "2026-12-31",
+            "yoy_pct": 24.9,
             "direction": "up",
             "good_for": "rates_regime",
             "source": "yahoo:^TNX",
@@ -750,9 +750,9 @@
           {
             "id": "ust_2y",
             "label": "US Treasury 2Y yield (%)",
-            "latest": 4.658999919891357,
-            "as_of": "2026-11-09",
-            "yoy_pct": 25.6,
+            "latest": 5.031000137329102,
+            "as_of": "2026-12-31",
+            "yoy_pct": 35.2,
             "direction": "up",
             "good_for": "rates_regime",
             "source": "yahoo:^FVX",
@@ -762,9 +762,9 @@
           {
             "id": "dxy_broad",
             "label": "Trade-weighted USD index (broad)",
-            "latest": 101.68199920654297,
-            "as_of": "2026-11-09",
-            "yoy_pct": 2.1,
+            "latest": 107.44000244140625,
+            "as_of": "2026-12-31",
+            "yoy_pct": 9.3,
             "direction": "up",
             "good_for": "dollar_regime",
             "source": "yahoo:DX-Y.NYB",
@@ -774,9 +774,9 @@
           {
             "id": "vix_level",
             "label": "VIX index level",
-            "latest": 19.920000076293945,
-            "as_of": "2026-11-09",
-            "yoy_pct": 13.2,
+            "latest": 17.690000534057617,
+            "as_of": "2026-12-31",
+            "yoy_pct": 18.3,
             "direction": "up",
             "good_for": "vol_regime",
             "source": "yahoo:^VIX",
@@ -786,9 +786,9 @@
           {
             "id": "credit_impulse_1m",
             "label": "HYG vs TLT 1-month return spread (%)",
-            "latest": -4.74,
-            "as_of": "2026-11-09",
-            "yoy_pct": -338.2,
+            "latest": 1.75,
+            "as_of": "2026-12-31",
+            "yoy_pct": -12.9,
             "direction": "down",
             "good_for": "credit_impulse",
             "source": "spread:HYG-TLT:21d",
@@ -798,9 +798,9 @@
           {
             "id": "spy_20d_realized_vol",
             "label": "SPY 20-day realized vol (annualized %)",
-            "latest": 21.86,
-            "as_of": "2026-11-09",
-            "yoy_pct": 83.4,
+            "latest": 19.98,
+            "as_of": "2026-12-31",
+            "yoy_pct": 138.1,
             "direction": "up",
             "good_for": "equity_vol",
             "source": "realized_vol:SPY:20d",
@@ -816,7 +816,7 @@
             "direction": "flat",
             "good_for": "horizon_orientation",
             "source": "expert_horizon:agi",
-            "stale": false,
+            "stale": true,
             "in_base_irr": false
           },
           {
@@ -828,7 +828,7 @@
             "direction": "flat",
             "good_for": "horizon_orientation",
             "source": "expert_horizon:robotaxi",
-            "stale": false,
+            "stale": true,
             "in_base_irr": false
           }
         ]
@@ -838,7 +838,7 @@
   "insider_signal": {
     "as_of": "2026-09-08",
     "disclaimer": "Context only. Insider activity informs scenario confidence and stance discussion; it does not auto-inflate Lawrence base IRR. Promotion requires [HUMAN REVIEW].",
-    "processed_at": "2026-11-09",
+    "processed_at": "2027-01-01",
     "constituent_identity_verified": true,
     "score_version": 2,
     "in_base_irr": false,
@@ -862,11 +862,11 @@
       "note": "Scenario weights are qualitative confidence only; Lawrence base IRR unchanged."
     },
     "factors": {
-      "buy_score": 166.454,
-      "sell_score": -0.433,
+      "buy_score": 80.737,
+      "sell_score": -0.264,
       "cluster_bonus": 0.0,
-      "net_buy_usd": 52699809.45,
-      "net_sell_usd": 3084371.28,
+      "net_buy_usd": 28011432.85,
+      "net_sell_usd": 1554253.33,
       "price_today": 169.44
     },
     "top_buys": [
@@ -877,43 +877,43 @@
         "price": 208.9169,
         "value_usd": 2089169.0,
         "shares_owned_after": 654025,
-        "contrib": 2.425
-      },
-      {
-        "insider": "Gorzynski Michael",
-        "date": "2025-12-15",
-        "shares": 23688,
-        "price": 188.8778,
-        "value_usd": 4474137.33,
-        "shares_owned_after": 629137,
-        "contrib": 2.334
-      },
-      {
-        "insider": "Gorzynski Michael",
-        "date": "2025-12-15",
-        "shares": 14347,
-        "price": 187.7077,
-        "value_usd": 2693042.37,
-        "shares_owned_after": 643484,
-        "contrib": 2.205
+        "contrib": 2.126
       },
       {
         "insider": "Courtis Kenneth S.",
-        "date": "2026-09-08",
-        "shares": 2891,
-        "price": 226.92,
-        "value_usd": 656025.72,
-        "shares_owned_after": 1034990,
-        "contrib": 1.944
+        "date": "2026-03-09",
+        "shares": 9242,
+        "price": 176.2,
+        "value_usd": 1628440.4,
+        "shares_owned_after": 837244,
+        "contrib": 1.589
       },
       {
         "insider": "Courtis Kenneth S.",
-        "date": "2026-09-08",
-        "shares": 2749,
-        "price": 226.13,
-        "value_usd": 621631.37,
-        "shares_owned_after": 1032099,
-        "contrib": 1.941
+        "date": "2026-03-09",
+        "shares": 8958,
+        "price": 175.49,
+        "value_usd": 1572039.42,
+        "shares_owned_after": 828002,
+        "contrib": 1.587
+      },
+      {
+        "insider": "Courtis Kenneth S.",
+        "date": "2026-08-21",
+        "shares": 9935,
+        "price": 211.09,
+        "value_usd": 2097179.15,
+        "shares_owned_after": 1015394,
+        "contrib": 1.574
+      },
+      {
+        "insider": "Courtis Kenneth S.",
+        "date": "2026-03-10",
+        "shares": 7669,
+        "price": 180.67,
+        "value_usd": 1385558.23,
+        "shares_owned_after": 849206,
+        "contrib": 1.564
       }
     ],
     "top_sells": [
@@ -964,7 +964,7 @@
       }
     ],
     "narrative_hooks": [],
-    "transaction_count": 133
+    "transaction_count": 66
   },
   "lens_consensus": {
     "as_of": "2026-08-19",

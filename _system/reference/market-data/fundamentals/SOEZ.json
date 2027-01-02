@@ -2,8 +2,54 @@
  "ticker": "SOEZ",
  "cik": "0002057388",
  "source": "sec_companyfacts",
- "fetched_at": "2026-10-09T03:29:21Z",
+ "taxonomy": "us-gaap",
+ "fetched_at": "2026-12-28T12:53:05Z",
  "metrics": {
+  "net_income": [
+   {
+    "period": "2026-06-30",
+    "value": -785925.0,
+    "fy": 2027,
+    "fp": "Q1",
+    "form": "10-Q",
+    "filed": "2026-08-14",
+    "tag": "NetIncomeLoss"
+   },
+   {
+    "period": "2026-09-30",
+    "value": 5474141.0,
+    "fy": 2027,
+    "fp": "Q2",
+    "form": "10-Q",
+    "filed": "2026-11-13",
+    "tag": "NetIncomeLoss"
+   }
+  ],
+  "cfo": [
+   {
+    "period": "2026-06-30",
+    "value": 66090.0,
+    "fy": 2027,
+    "fp": "Q1",
+    "form": "10-Q",
+    "filed": "2026-08-14",
+    "tag": "NetCashProvidedByUsedInOperatingActivities"
+   },
+   {
+    "period": "2026-09-30",
+    "value": -3439642.0,
+    "fy": 2027,
+    "fp": "Q2",
+    "form": "10-Q",
+    "filed": "2026-11-13",
+    "tag": "NetCashProvidedByUsedInOperatingActivities",
+    "derived": "ytd_difference",
+    "from_periods": [
+     "2026-06-30",
+     "2026-09-30"
+    ]
+   }
+  ],
   "total_assets": [
    {
     "period": "2025-09-30",
@@ -27,9 +73,9 @@
     "period": "2026-03-31",
     "value": 9365458.0,
     "fy": 2027,
-    "fp": "Q1",
+    "fp": "Q2",
     "form": "10-Q",
-    "filed": "2026-08-14",
+    "filed": "2026-11-13",
     "tag": "Assets"
    },
    {
@@ -39,6 +85,15 @@
     "fp": "Q1",
     "form": "10-Q",
     "filed": "2026-08-14",
+    "tag": "Assets"
+   },
+   {
+    "period": "2026-09-30",
+    "value": 17430135.0,
+    "fy": 2027,
+    "fp": "Q2",
+    "form": "10-Q",
+    "filed": "2026-11-13",
     "tag": "Assets"
    }
   ],
@@ -65,18 +120,27 @@
     "period": "2026-03-31",
     "value": 12094601.0,
     "fy": 2027,
-    "fp": "Q1",
+    "fp": "Q2",
     "form": "10-Q",
-    "filed": "2026-08-14",
+    "filed": "2026-11-13",
     "tag": "StockholdersEquity"
    },
    {
     "period": "2026-06-30",
     "value": 12028511.0,
     "fy": 2027,
-    "fp": "Q1",
+    "fp": "Q2",
     "form": "10-Q",
-    "filed": "2026-08-14",
+    "filed": "2026-11-13",
+    "tag": "StockholdersEquity"
+   },
+   {
+    "period": "2026-09-30",
+    "value": 15468153.0,
+    "fy": 2027,
+    "fp": "Q2",
+    "form": "10-Q",
+    "filed": "2026-11-13",
     "tag": "StockholdersEquity"
    }
   ]

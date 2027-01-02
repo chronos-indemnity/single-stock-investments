@@ -283,7 +283,7 @@
     "panel_json": "CLSK/research/total_return_panel.json"
   },
   "context_overlay": {
-    "as_of": "2026-11-09",
+    "as_of": "2027-01-01",
     "disclaimer": "Context only. Tailwinds inform stance and overlay sizing; they do not auto-inflate Lawrence base IRR. Promotion to base case requires [HUMAN REVIEW].",
     "themes": [
       {
@@ -293,9 +293,9 @@
           {
             "id": "hy_oas",
             "label": "High-yield OAS credit spread (%)",
-            "latest": -1.84,
-            "as_of": "2026-11-09",
-            "yoy_pct": -238.3,
+            "latest": 0.38,
+            "as_of": "2026-12-31",
+            "yoy_pct": -51.9,
             "direction": "down",
             "good_for": "risk_regime",
             "source": "spread:HYG-LQD:21d (HYG-LQD 1m spread proxy, not OAS)",
@@ -305,9 +305,9 @@
           {
             "id": "ust_10y",
             "label": "US Treasury 10Y yield (%)",
-            "latest": 4.863999843597412,
-            "as_of": "2026-11-09",
-            "yoy_pct": 18.3,
+            "latest": 5.199999809265137,
+            "as_of": "2026-12-31",
+            "yoy_pct": 24.9,
             "direction": "up",
             "good_for": "rates_regime",
             "source": "yahoo:^TNX",
@@ -317,9 +317,9 @@
           {
             "id": "ust_2y",
             "label": "US Treasury 2Y yield (%)",
-            "latest": 4.658999919891357,
-            "as_of": "2026-11-09",
-            "yoy_pct": 25.6,
+            "latest": 5.031000137329102,
+            "as_of": "2026-12-31",
+            "yoy_pct": 35.2,
             "direction": "up",
             "good_for": "rates_regime",
             "source": "yahoo:^FVX",
@@ -329,9 +329,9 @@
           {
             "id": "dxy_broad",
             "label": "Trade-weighted USD index (broad)",
-            "latest": 101.68199920654297,
-            "as_of": "2026-11-09",
-            "yoy_pct": 2.1,
+            "latest": 107.44000244140625,
+            "as_of": "2026-12-31",
+            "yoy_pct": 9.3,
             "direction": "up",
             "good_for": "dollar_regime",
             "source": "yahoo:DX-Y.NYB",
@@ -341,9 +341,9 @@
           {
             "id": "vix_level",
             "label": "VIX index level",
-            "latest": 19.920000076293945,
-            "as_of": "2026-11-09",
-            "yoy_pct": 13.2,
+            "latest": 17.690000534057617,
+            "as_of": "2026-12-31",
+            "yoy_pct": 18.3,
             "direction": "up",
             "good_for": "vol_regime",
             "source": "yahoo:^VIX",
@@ -353,9 +353,9 @@
           {
             "id": "credit_impulse_1m",
             "label": "HYG vs TLT 1-month return spread (%)",
-            "latest": -4.74,
-            "as_of": "2026-11-09",
-            "yoy_pct": -338.2,
+            "latest": 1.75,
+            "as_of": "2026-12-31",
+            "yoy_pct": -12.9,
             "direction": "down",
             "good_for": "credit_impulse",
             "source": "spread:HYG-TLT:21d",
@@ -365,9 +365,9 @@
           {
             "id": "spy_20d_realized_vol",
             "label": "SPY 20-day realized vol (annualized %)",
-            "latest": 21.86,
-            "as_of": "2026-11-09",
-            "yoy_pct": 83.4,
+            "latest": 19.98,
+            "as_of": "2026-12-31",
+            "yoy_pct": 138.1,
             "direction": "up",
             "good_for": "equity_vol",
             "source": "realized_vol:SPY:20d",
@@ -383,7 +383,7 @@
             "direction": "flat",
             "good_for": "horizon_orientation",
             "source": "expert_horizon:agi",
-            "stale": false,
+            "stale": true,
             "in_base_irr": false
           },
           {
@@ -395,7 +395,7 @@
             "direction": "flat",
             "good_for": "horizon_orientation",
             "source": "expert_horizon:robotaxi",
-            "stale": false,
+            "stale": true,
             "in_base_irr": false
           }
         ]
@@ -407,9 +407,9 @@
           {
             "id": "btc_usd",
             "label": "Bitcoin spot (USD)",
-            "latest": 75147.59375,
-            "as_of": "2026-11-09",
-            "yoy_pct": -28.2,
+            "latest": 48930.01953125,
+            "as_of": "2027-01-01",
+            "yoy_pct": -44.9,
             "direction": "down",
             "good_for": "miner_revenue",
             "source": "yahoo:BTC-USD",
@@ -419,9 +419,9 @@
           {
             "id": "henry_hub_gas",
             "label": "Natural gas (USD/MMBtu; spot or futures fallback)",
-            "latest": 3.2049999237060547,
-            "as_of": "2026-11-09",
-            "yoy_pct": -26.1,
+            "latest": 2.688999891281128,
+            "as_of": "2026-12-31",
+            "yoy_pct": -27.0,
             "direction": "down",
             "good_for": "power_cost",
             "source": "yahoo:NG=F",
@@ -431,9 +431,9 @@
           {
             "id": "electricity_price_us",
             "label": "US urban residential electricity price (USD/kWh)",
-            "latest": 0.196,
-            "as_of": "2026-08-01",
-            "yoy_pct": 3.2,
+            "latest": 0.194,
+            "as_of": "2026-11-01",
+            "yoy_pct": 2.6,
             "direction": "up",
             "good_for": "power_cost",
             "source": "fred:APU000072610",
@@ -444,7 +444,7 @@
             "id": "hyperscaler_capex_ttm_usd_bn",
             "label": "Hyperscaler capex guide (USD bn, latest)",
             "latest": 467.3,
-            "as_of": "2026-11-09",
+            "as_of": "2027-01-01",
             "yoy_pct": null,
             "direction": "flat",
             "good_for": "site_repurpose_demand",
@@ -1094,7 +1094,7 @@
     "notes": "Capstone IRR combining filings, segments, overlays, third-party, qualitative"
   },
   "world_model_context": {
-    "as_of": "2026-10-11",
+    "as_of": "2026-12-27",
     "strip_label": "broken",
     "predictability_class": "P3_oriented",
     "claim_ceiling": "P3_oriented",

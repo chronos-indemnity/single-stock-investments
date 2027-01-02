@@ -3,81 +3,26 @@
   "lane": "darwin-covered-call",
   "workflow_file": "darwin-covered-call.yml",
   "job": "signal",
-  "work_step": null,
-  "last_success_at": "2026-11-10T04:01:19Z",
-  "run_id": 42751798328,
-  "head_sha": "6c6c6b116dd0fdfc93dcbe366c5383cdfc051394",
-  "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/42751798328",
+  "work_step": "Build the covered-call signal from dated option chains",
+  "last_success_at": "2027-01-02T02:12:49Z",
+  "run_id": 53234183347,
+  "head_sha": "7996ee2fd910445698e61b72b05e6b91e3209558",
+  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53234183347",
   "conclusion": "success",
   "latest": {
-    "run_id": 43119738755,
-    "at": "2026-11-11T23:40:00Z",
-    "outcome": "failure",
-    "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/43119738755",
+    "run_id": 53234183347,
+    "at": "2027-01-02T02:12:49Z",
+    "outcome": "success",
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53234183347",
     "event": "schedule",
-    "job_id": 130856845728,
-    "failed_step": "Build the covered-call signal from Cboe delayed chains"
+    "job_id": 164854111052,
+    "failed_step": null
   },
-  "failures": [
-    {
-      "run_id": 43119738755,
-      "at": "2026-11-11T23:40:00Z",
-      "outcome": "failure",
-      "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/43119738755",
-      "event": "schedule",
-      "job_id": 130856845728,
-      "failed_step": "Build the covered-call signal from Cboe delayed chains"
-    },
-    {
-      "run_id": 43103622470,
-      "at": "2026-11-11T21:48:23Z",
-      "outcome": "failure",
-      "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/43103622470",
-      "event": "schedule",
-      "job_id": 130801153745,
-      "failed_step": "Build the covered-call signal from Cboe delayed chains"
-    },
-    {
-      "run_id": 42939205456,
-      "at": "2026-11-11T01:37:11Z",
-      "outcome": "failure",
-      "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/42939205456",
-      "event": "schedule",
-      "job_id": 130256706728,
-      "failed_step": "Build the covered-call signal from Cboe delayed chains"
-    },
-    {
-      "run_id": 42929866663,
-      "at": "2026-11-11T00:25:13Z",
-      "outcome": "failure",
-      "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/42929866663",
-      "event": "schedule",
-      "job_id": 130225585424,
-      "failed_step": "Build the covered-call signal from Cboe delayed chains"
-    },
-    {
-      "run_id": 42913562082,
-      "at": "2026-11-10T22:32:40Z",
-      "outcome": "failure",
-      "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/42913562082",
-      "event": "schedule",
-      "job_id": 130170111996,
-      "failed_step": "Build the covered-call signal from Cboe delayed chains"
-    },
-    {
-      "run_id": 42900381865,
-      "at": "2026-11-10T21:06:42Z",
-      "outcome": "failure",
-      "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/42900381865",
-      "event": "schedule",
-      "job_id": 130124473613,
-      "failed_step": "Build the covered-call signal from Cboe delayed chains"
-    }
-  ],
-  "scanned_through": 43119738755,
+  "failures": [],
+  "scanned_through": 53279059189,
   "scan_low": null,
   "history_complete": true,
-  "scan_floor_at": "2026-11-05T09:18:29Z",
+  "scan_floor_at": "2026-12-26T19:33:02Z",
   "in_flight": false,
   "workflow_state": "active"
 }

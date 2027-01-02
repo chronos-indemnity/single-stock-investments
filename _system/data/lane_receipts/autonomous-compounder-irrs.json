@@ -3,36 +3,26 @@
   "lane": "autonomous-compounder-irrs",
   "workflow_file": "autonomous-compounders.yml",
   "job": "refresh",
-  "work_step": "Verify every served PV and IRR against the same model",
-  "last_success_at": "2026-11-11T09:04:15Z",
-  "run_id": 42986397426,
-  "head_sha": "fb09edc8fe0567b88d638a48e0a8b97b2bc893db",
-  "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/42986397426",
+  "work_step": "Validate source-bound replay and complete universe",
+  "last_success_at": "2027-01-02T02:31:48Z",
+  "run_id": 53234073576,
+  "head_sha": "7996ee2fd910445698e61b72b05e6b91e3209558",
+  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53234073576",
   "conclusion": "success",
   "latest": {
-    "run_id": 43094661466,
-    "at": "2026-11-11T20:59:59Z",
-    "outcome": "timeout",
-    "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/43094661466",
+    "run_id": 53234073576,
+    "at": "2027-01-02T02:31:48Z",
+    "outcome": "success",
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53234073576",
     "event": "schedule",
-    "job_id": 130780278548,
-    "failed_step": "Publish dated research estimates"
+    "job_id": 164853748736,
+    "failed_step": null
   },
-  "failures": [
-    {
-      "run_id": 43094661466,
-      "at": "2026-11-11T20:59:59Z",
-      "outcome": "timeout",
-      "url": "https://github.com/magis-capital-partners/single-stock-investments/actions/runs/43094661466",
-      "event": "schedule",
-      "job_id": 130780278548,
-      "failed_step": "Publish dated research estimates"
-    }
-  ],
-  "scanned_through": 43131752717,
+  "failures": [],
+  "scanned_through": 53234295961,
   "scan_low": null,
   "history_complete": true,
-  "scan_floor_at": "2026-11-04T01:18:29Z",
+  "scan_floor_at": "2026-12-24T23:33:02Z",
   "in_flight": false,
   "workflow_state": "active"
 }

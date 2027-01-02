@@ -32,7 +32,41 @@ def test_no_concurrency_group_uses_github_job():
     assert not offenders, "concurrency.group cannot use github.job:\n" + "\n".join(offenders)
 
 
-def test_data_pipeline_job_groups_are_unique():
-    groups = [g for wf, scope, g in concurrency_groups() if wf == "data-pipeline.yml" and scope != "<workflow>"]
-    assert groups
-    assert len(groups) == len(set(groups))
+def test_only_shared_snapshot_writers_serialize_without_evicting_waiters():
+    pipeline = yaml.safe_load((WORKFLOWS / "data-pipeline.yml").read_text(encoding="utf-8"))
+    # The download and CVR jobs publish the same registry and review queue.
+    # 13F and intake both publish the dated ownership signals.
+    writers = {"intake-full", "world-model", "drive", "activist", "buyback-radar",
+               "downloads", "cvr-discover", "thirteen-f"}
+    queue = {"group": "data-commit-main-dashboard-snapshots", "cancel-in-progress": False, "queue": "max"}
+    groups = []
+    for name in writers:
+        assert pipeline["jobs"][name]["concurrency"] == queue
+    for name, job in pipeline["jobs"].items():
+        if name not in writers and "concurrency" in job:
+            groups.append(job["concurrency"]["group"])
+    assert queue["group"] not in groups
+    assert groups and len(groups) == len(set(groups))
+    for workflow, name in [("letter-backfill", "publish-dashboard"), ("autonomous-compounders", "refresh")]:
+        jobs = yaml.safe_load((WORKFLOWS / (workflow+".yml")).read_text(encoding="utf-8"))["jobs"]
+        assert jobs[name]["concurrency"] == queue
+
+
+def test_valuation_and_universe_writers_cannot_displace_each_other():
+    queue = {"group": "data-commit-main", "cancel-in-progress": False, "queue": "max"}
+    for workflow, writer in (("power-zone-universe", "route-value-gate"),
+                             ("ls-algo-universe", "intake")):
+        doc = yaml.safe_load((WORKFLOWS / (workflow + ".yml")).read_text(encoding="utf-8"))
+        # A skipped downstream run must never reserve a writer slot.
+        assert "concurrency" not in doc
+        assert "concurrency" not in doc["jobs"]["gate"]
+        assert doc["jobs"][writer]["needs"] == "gate"
+        # Both jobs update valuation inputs and LS also replaces the same
+        # immutable core and per-ticker receipts as the forecast job.
+        forecast = yaml.safe_load((WORKFLOWS / "autonomous-compounders.yml").read_text(encoding="utf-8"))
+        assert doc["jobs"][writer]["concurrency"] == forecast["jobs"]["refresh"]["concurrency"]
+        checkout = next(s for s in doc["jobs"][writer]["steps"] if "actions/checkout@" in s.get("uses", ""))
+        assert checkout["with"]["ref"] == "main"
+    for workflow in ("committee-outcomes", "falsifier-resolution", "memory-digest"):
+        doc = yaml.safe_load((WORKFLOWS / (workflow + ".yml")).read_text(encoding="utf-8"))
+        assert doc["concurrency"] == queue

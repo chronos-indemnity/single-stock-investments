@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "_system" / "scripts"))
 from vault_paths import letters_root  # noqa: E402
 from activist_common import classify_publisher_page  # noqa: E402
+from build_dashboard_shards import TICKER_SHARD_MAX_BYTES, compact_ticker_shard  # noqa: E402
 import check_media_analysis_freshness  # noqa: E402
 DATA_PATH = ROOT / "dashboard" / "data" / "dashboard_data.json"
 CORE_PATH = ROOT / "dashboard" / "data" / "core.json"
@@ -96,8 +97,28 @@ GITHUB_HARD_LIMIT_BYTES = 100 * 1024 * 1024
 GITHUB_WARN_LIMIT_BYTES = 50 * 1024 * 1024
 # Sharded payload budgets: keep first paint fast as the universe grows.
 CORE_MAX_MB = 6.0
-TICKER_SHARD_MAX_MB = 2.0
 EXTREME_PUBLISHED_IRR_PCT = 25.0
+
+
+def insight_shard_size_errors(paths: list[Path]) -> list[str]:
+    """The Git limit is per file. Keep the Pages and boot budgets independent."""
+    sizes = {path: path.stat().st_size for path in paths}
+    if sizes:
+        largest = max(sizes, key=sizes.get)
+        print(
+            f"Insights: {len(sizes)} shards, {sum(sizes.values()) / 2**20:.1f} MiB total, "
+            f"largest {largest.name} {sizes[largest] / 2**20:.1f} MiB"
+        )
+    return [
+        f"insights/{path.name} is {size / 2**20:.1f} MiB and reaches the GitHub file limit"
+        for path, size in sizes.items() if size >= GITHUB_HARD_LIMIT_BYTES
+    ]
+
+
+def ticker_shard_exceeds_budget(path: Path, *, deploy_only: bool) -> bool:
+    if path.stat().st_size <= TICKER_SHARD_MAX_BYTES:
+        return False
+    return not deploy_only or len(compact_ticker_shard(path)) > TICKER_SHARD_MAX_BYTES
 
 
 # Standalone files. Embedding them is what pushed the gitignored monolith
@@ -149,24 +170,17 @@ def retained_event_count_issue(
     return ("warning" if deploy_only else "error", message)
 
 
-def load_dashboard_document(path: Path) -> dict:
-    """Read a dashboard JSON file, following a private snapshot without copying it.
+def load_validation_input(path: Path) -> tuple[dict, int]:
+    """Use verified source bytes for both dashboard and repository receipts."""
+    from private_dashboard_assets import read_resolved_json_with_size
+    base = ROOT / "dashboard" if path.is_relative_to(ROOT / "dashboard") else ROOT
+    document, _restored, size = read_resolved_json_with_size(base, path.relative_to(base).as_posix())
+    return document, size
 
-    Hydrated checkouts already hold the private bytes in the public path, so
-    this returns that file unchanged. A metadata placeholder is read from the
-    vault object and never written back.
-    """
-    document = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(document, dict) or document.get("private_snapshot") is not True:
-        return document if isinstance(document, dict) else {}
-    relative = path.relative_to(ROOT / "dashboard").as_posix()
-    from private_dashboard_assets import read_resolved_json
-    resolved, _restored = read_resolved_json(ROOT / "dashboard", relative)
-    if resolved.get("private_snapshot") is True:
-        raise ValueError(
-            f"{relative} is a private snapshot. Check out the research vault before validating."
-        )
-    return resolved
+
+def load_dashboard_document(path: Path) -> dict:
+    """Read a dashboard JSON document without writing over its placeholder."""
+    return load_validation_input(path)[0]
 
 
 def resolve_payload_path(
@@ -200,6 +214,20 @@ def sparse_checkout_enabled(root: Path = ROOT) -> bool:
     except OSError:
         return False
     return result.returncode == 0 and result.stdout.strip().lower() == "true"
+
+
+def is_ignored_build_output(path: Path, root: Path = ROOT) -> bool:
+    """Git's normal ignore check excludes tracked files, even if a rule matches."""
+    try:
+        return subprocess.run(
+            ["git", "-C", str(root), "check-ignore", "--quiet", "--", path.relative_to(root).as_posix()],
+            check=False,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        ).returncode == 0
+    except (OSError, ValueError):
+        # Keep the size checks when Git cannot establish that the file is ignored.
+        return False
 
 
 def repository_file_exists(root: Path, relative_path: str) -> bool:
@@ -339,7 +367,7 @@ def main() -> int:
             print(f"ERROR: {msg}", file=sys.stderr)
         return 1
 
-    if payload_path == DATA_PATH:
+    if payload_path == DATA_PATH and not is_ignored_build_output(payload_path):
         data_size = payload_path.stat().st_size
         if data_size > GITHUB_HARD_LIMIT_BYTES:
             errors.append(
@@ -381,28 +409,25 @@ def main() -> int:
         errors.append("insights_ref missing path")
 
     insights = {}
+    shard_paths = sorted(INSIGHTS_DIR.glob("*.json"))
+    errors.extend(insight_shard_size_errors(shard_paths))
     if INSIGHTS_PATH.exists():
-        insights_size = INSIGHTS_PATH.stat().st_size
-        if insights_size >= GITHUB_HARD_LIMIT_BYTES:
-            errors.append(
-                f"insights.json is {insights_size / (1024 * 1024):.1f}MB and exceeds GitHub's 100MB limit"
-            )
-        elif insights_size >= 95 * 1024 * 1024:
-            warnings.append(
-                f"insights.json is {insights_size / (1024 * 1024):.1f}MB; reduce retained event history before it reaches 100MB"
-            )
+        if not is_ignored_build_output(INSIGHTS_PATH):
+            insights_size = INSIGHTS_PATH.stat().st_size
+            if insights_size >= GITHUB_HARD_LIMIT_BYTES:
+                errors.append(
+                    f"insights.json is {insights_size / (1024 * 1024):.1f}MB and exceeds GitHub's 100MB limit"
+                )
+            elif insights_size >= 95 * 1024 * 1024:
+                warnings.append(
+                    f"insights.json is {insights_size / (1024 * 1024):.1f}MB; reduce retained event history before it reaches 100MB"
+                )
         raw_insights = INSIGHTS_PATH.read_text(encoding="utf-8")
         if has_merge_conflict_markers(raw_insights):
             errors.append(f"{INSIGHTS_PATH} contains unresolved git merge conflict markers")
         else:
             insights = json.loads(raw_insights)
     elif (INSIGHTS_DIR / "manifest.json").exists():
-        shard_paths = sorted(INSIGHTS_DIR.glob("*.json"))
-        total_size = sum(path.stat().st_size for path in shard_paths)
-        if total_size >= GITHUB_HARD_LIMIT_BYTES:
-            errors.append(
-                f"insights shards total {total_size / (1024 * 1024):.1f}MB and exceed GitHub's 100MB limit"
-            )
         for path in shard_paths:
             raw_shard = path.read_text(encoding="utf-8")
             if has_merge_conflict_markers(raw_shard):
@@ -815,7 +840,7 @@ def main() -> int:
         corpus_preserved = si_health.get("status") == "preserved"
         if links_path.exists() and letter_index_len > 0:
             try:
-                links_doc = json.loads(links_path.read_text(encoding="utf-8"))
+                links_doc, _ = load_validation_input(links_path)
                 matched = int(links_doc.get("matched_count") or 0)
                 if matched == 0:
                     msg = "letter_drive_links matched_count=0 — run make letter-backfill"
@@ -833,6 +858,8 @@ def main() -> int:
                         (warnings if severity == "warn" else errors).append(msg)
             except json.JSONDecodeError:
                 warnings.append("letter_drive_links.json is invalid JSON")
+            except (OSError, RuntimeError, ValueError) as exc:
+                errors.append(f"Could not verify letter_drive_links.json: {exc}")
         provenance = insights.get("provenance") or {}
         if provenance.get("schema_version") != 2:
             errors.append("insights provenance schema_version must be 2")
@@ -1072,14 +1099,14 @@ def main() -> int:
     tickers_dir = ROOT / "dashboard" / "data" / "tickers"
     insights_dir = ROOT / "dashboard" / "data" / "insights"
     if core_path.exists():
-        core_mb = core_path.stat().st_size / 1e6
-        if core_mb > CORE_MAX_MB:
-            errors.append(
-                f"core.json is {core_mb:.2f} MB (budget {CORE_MAX_MB} MB) - "
-                "slim rows further in build_dashboard_shards.py"
-            )
         try:
-            core_doc = json.loads(core_path.read_text(encoding="utf-8"))
+            core_doc, core_bytes = load_validation_input(core_path)
+            core_mb = core_bytes / 1e6
+            if core_mb > CORE_MAX_MB:
+                errors.append(
+                    f"core.json is {core_mb:.2f} MB (budget {CORE_MAX_MB} MB) - "
+                    "slim rows further in build_dashboard_shards.py"
+                )
             core_count = len(core_doc.get("tickers") or [])
             if core_count != len(rows):
                 errors.append(
@@ -1087,6 +1114,8 @@ def main() -> int:
                 )
         except json.JSONDecodeError:
             errors.append("core.json is invalid JSON")
+        except (OSError, RuntimeError, ValueError) as exc:
+            errors.append(f"Could not verify core.json: {exc}")
         if tickers_dir.exists():
             shard_files = list(tickers_dir.glob("*.json"))
             if len(shard_files) < len(rows):
@@ -1094,11 +1123,11 @@ def main() -> int:
                     f"only {len(shard_files)} ticker shards for {len(rows)} rows - rerun build"
                 )
             oversize = [
-                f.name for f in shard_files if f.stat().st_size / 1e6 > TICKER_SHARD_MAX_MB
+                f.name for f in shard_files if ticker_shard_exceeds_budget(f, deploy_only=deploy_only)
             ]
             if oversize:
                 errors.append(
-                    f"ticker shards over {TICKER_SHARD_MAX_MB} MB: {', '.join(sorted(oversize)[:5])}"
+                    f"ticker shards over {TICKER_SHARD_MAX_BYTES / 1e6:.1f} MB: {', '.join(sorted(oversize)[:5])}"
                 )
         else:
             errors.append("core.json exists but dashboard/data/tickers/ missing")

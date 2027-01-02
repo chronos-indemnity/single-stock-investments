@@ -2215,7 +2215,7 @@
     "synthesis_in_dive": true
   },
   "context_overlay": {
-    "as_of": "2026-11-09",
+    "as_of": "2027-01-01",
     "disclaimer": "Context only. Tailwinds inform stance and overlay sizing; they do not auto-inflate Lawrence base IRR. Promotion to base case requires [HUMAN REVIEW].",
     "themes": [
       {
@@ -2226,7 +2226,7 @@
             "id": "hyperscaler_capex_ttm_usd_bn",
             "label": "Hyperscaler capex guide (USD bn, latest)",
             "latest": 467.3,
-            "as_of": "2026-11-09",
+            "as_of": "2027-01-01",
             "yoy_pct": null,
             "direction": "flat",
             "good_for": "land_power_demand",
@@ -2237,9 +2237,9 @@
           {
             "id": "henry_hub_gas",
             "label": "Natural gas (USD/MMBtu; spot or futures fallback)",
-            "latest": 3.2049999237060547,
-            "as_of": "2026-11-09",
-            "yoy_pct": -26.1,
+            "latest": 2.688999891281128,
+            "as_of": "2026-12-31",
+            "yoy_pct": -27.0,
             "direction": "down",
             "good_for": "power_cost",
             "source": "yahoo:NG=F",
@@ -2249,9 +2249,9 @@
           {
             "id": "electricity_price_us",
             "label": "US urban residential electricity price (USD/kWh)",
-            "latest": 0.196,
-            "as_of": "2026-08-01",
-            "yoy_pct": 3.2,
+            "latest": 0.194,
+            "as_of": "2026-11-01",
+            "yoy_pct": 2.6,
             "direction": "up",
             "good_for": "power_cost",
             "source": "fred:APU000072610",
@@ -2261,9 +2261,9 @@
           {
             "id": "wti_crude",
             "label": "WTI crude (USD/bbl)",
-            "latest": 86.37999725341797,
-            "as_of": "2026-11-09",
-            "yoy_pct": 43.7,
+            "latest": 80.87000274658203,
+            "as_of": "2026-12-31",
+            "yoy_pct": 40.8,
             "direction": "up",
             "good_for": "permian_cashflow",
             "source": "yahoo:CL=F",
@@ -2273,9 +2273,9 @@
           {
             "id": "permian_crude_production_mbbl_d",
             "label": "Permian crude / oil-gas activity proxy",
-            "latest": 107.1306,
-            "as_of": "2026-08-01",
-            "yoy_pct": 9.2,
+            "latest": 112.8151,
+            "as_of": "2026-11-01",
+            "yoy_pct": 8.6,
             "direction": "up",
             "good_for": "permian_volume",
             "source": "fred:IPN213111S (US oil and gas extraction industrial production index (not kbbl/d))",
@@ -2297,9 +2297,9 @@
           {
             "id": "ust_10y",
             "label": "US Treasury 10Y yield (%)",
-            "latest": 4.863999843597412,
-            "as_of": "2026-11-09",
-            "yoy_pct": 18.3,
+            "latest": 5.199999809265137,
+            "as_of": "2026-12-31",
+            "yoy_pct": 24.9,
             "direction": "up",
             "good_for": "discount_rate",
             "source": "yahoo:^TNX",
@@ -2309,9 +2309,9 @@
           {
             "id": "ust_2y",
             "label": "US Treasury 2Y yield (%)",
-            "latest": 4.658999919891357,
-            "as_of": "2026-11-09",
-            "yoy_pct": 25.6,
+            "latest": 5.031000137329102,
+            "as_of": "2026-12-31",
+            "yoy_pct": 35.2,
             "direction": "up",
             "good_for": "discount_rate",
             "source": "yahoo:^FVX",
@@ -2321,9 +2321,9 @@
           {
             "id": "hy_oas",
             "label": "High-yield OAS credit spread (%)",
-            "latest": -1.84,
-            "as_of": "2026-11-09",
-            "yoy_pct": -238.3,
+            "latest": 0.38,
+            "as_of": "2026-12-31",
+            "yoy_pct": -51.9,
             "direction": "down",
             "good_for": "risk_regime",
             "source": "spread:HYG-LQD:21d (HYG-LQD 1m spread proxy, not OAS)",
@@ -2339,9 +2339,9 @@
           {
             "id": "hy_oas",
             "label": "High-yield OAS credit spread (%)",
-            "latest": -1.84,
-            "as_of": "2026-11-09",
-            "yoy_pct": -238.3,
+            "latest": 0.38,
+            "as_of": "2026-12-31",
+            "yoy_pct": -51.9,
             "direction": "down",
             "good_for": "risk_regime",
             "source": "spread:HYG-LQD:21d (HYG-LQD 1m spread proxy, not OAS)",
@@ -2351,9 +2351,9 @@
           {
             "id": "ust_10y",
             "label": "US Treasury 10Y yield (%)",
-            "latest": 4.863999843597412,
-            "as_of": "2026-11-09",
-            "yoy_pct": 18.3,
+            "latest": 5.199999809265137,
+            "as_of": "2026-12-31",
+            "yoy_pct": 24.9,
             "direction": "up",
             "good_for": "rates_regime",
             "source": "yahoo:^TNX",
@@ -2363,9 +2363,9 @@
           {
             "id": "ust_2y",
             "label": "US Treasury 2Y yield (%)",
-            "latest": 4.658999919891357,
-            "as_of": "2026-11-09",
-            "yoy_pct": 25.6,
+            "latest": 5.031000137329102,
+            "as_of": "2026-12-31",
+            "yoy_pct": 35.2,
             "direction": "up",
             "good_for": "rates_regime",
             "source": "yahoo:^FVX",
@@ -2375,9 +2375,9 @@
           {
             "id": "dxy_broad",
             "label": "Trade-weighted USD index (broad)",
-            "latest": 101.68199920654297,
-            "as_of": "2026-11-09",
-            "yoy_pct": 2.1,
+            "latest": 107.44000244140625,
+            "as_of": "2026-12-31",
+            "yoy_pct": 9.3,
             "direction": "up",
             "good_for": "dollar_regime",
             "source": "yahoo:DX-Y.NYB",
@@ -2387,9 +2387,9 @@
           {
             "id": "vix_level",
             "label": "VIX index level",
-            "latest": 19.920000076293945,
-            "as_of": "2026-11-09",
-            "yoy_pct": 13.2,
+            "latest": 17.690000534057617,
+            "as_of": "2026-12-31",
+            "yoy_pct": 18.3,
             "direction": "up",
             "good_for": "vol_regime",
             "source": "yahoo:^VIX",
@@ -2399,9 +2399,9 @@
           {
             "id": "credit_impulse_1m",
             "label": "HYG vs TLT 1-month return spread (%)",
-            "latest": -4.74,
-            "as_of": "2026-11-09",
-            "yoy_pct": -338.2,
+            "latest": 1.75,
+            "as_of": "2026-12-31",
+            "yoy_pct": -12.9,
             "direction": "down",
             "good_for": "credit_impulse",
             "source": "spread:HYG-TLT:21d",
@@ -2411,9 +2411,9 @@
           {
             "id": "spy_20d_realized_vol",
             "label": "SPY 20-day realized vol (annualized %)",
-            "latest": 21.86,
-            "as_of": "2026-11-09",
-            "yoy_pct": 83.4,
+            "latest": 19.98,
+            "as_of": "2026-12-31",
+            "yoy_pct": 138.1,
             "direction": "up",
             "good_for": "equity_vol",
             "source": "realized_vol:SPY:20d",
@@ -2429,7 +2429,7 @@
             "direction": "flat",
             "good_for": "horizon_orientation",
             "source": "expert_horizon:agi",
-            "stale": false,
+            "stale": true,
             "in_base_irr": false
           },
           {
@@ -2441,7 +2441,7 @@
             "direction": "flat",
             "good_for": "horizon_orientation",
             "source": "expert_horizon:robotaxi",
-            "stale": false,
+            "stale": true,
             "in_base_irr": false
           }
         ]
@@ -2465,9 +2465,9 @@
           {
             "id": "wti_crude",
             "label": "WTI crude (USD/bbl)",
-            "latest": 86.37999725341797,
-            "as_of": "2026-11-09",
-            "yoy_pct": 43.7,
+            "latest": 80.87000274658203,
+            "as_of": "2026-12-31",
+            "yoy_pct": 40.8,
             "direction": "up",
             "good_for": "permian_cashflow",
             "source": "yahoo:CL=F",
@@ -2477,9 +2477,9 @@
           {
             "id": "permian_crude_production_mbbl_d",
             "label": "Permian crude / oil-gas activity proxy",
-            "latest": 107.1306,
-            "as_of": "2026-08-01",
-            "yoy_pct": 9.2,
+            "latest": 112.8151,
+            "as_of": "2026-11-01",
+            "yoy_pct": 8.6,
             "direction": "up",
             "good_for": "permian_volume",
             "source": "fred:IPN213111S (US oil and gas extraction IP proxy)",
@@ -2490,7 +2490,7 @@
             "id": "hyperscaler_capex_ttm_usd_bn",
             "label": "Hyperscaler capex guide (USD bn, latest)",
             "latest": 467.3,
-            "as_of": "2026-11-09",
+            "as_of": "2027-01-01",
             "yoy_pct": null,
             "direction": "flat",
             "good_for": "land_power_demand",
@@ -14006,7 +14006,7 @@
       ]
     },
     "change_control": {
-      "model_hash": "815e63ae3d84a4d638e49beae781bc2c2f9d9601a28fdf3cc34aed4ab3ef6618",
+      "model_hash": "e94d4e4c6d88f1eba2dadc0a0de43496691d7aac372ace2fd5b7358fc598b71f",
       "method_versions": [
         "balance_sheet_mark@1.0",
         "capital_free_produced_water_driver_dcf@1.0",
@@ -14090,7 +14090,7 @@
         "latest_report": {}
       },
       "assumptions_as_of": "2026-07-15",
-      "calculation_id": "5ca4431170d3ab34cd86cc12a56230b28b6ad0177c90eaf9fcdc1cf35465cc11"
+      "calculation_id": "f495a311b8c604622a6f10f808cb4bee922143b600fbbc25c04ab4575d54e017"
     }
   },
   "property_register": {
@@ -14142,7 +14142,7 @@
     "live_price_confirmed": false
   },
   "world_model_context": {
-    "as_of": "2026-10-11",
+    "as_of": "2026-12-27",
     "strip_label": "broken",
     "predictability_class": "P3_oriented",
     "claim_ceiling": "P3_oriented",
@@ -14239,7 +14239,22 @@
       }
     ],
     "kpi_fails": [],
-    "kpi_stale": [],
+    "kpi_stale": [
+      {
+        "kpi_id": "consolidated_growth_y1_5",
+        "binds_to": {
+          "valuation_path": "growth_explanation.consolidated_growth.y1_5",
+          "on_fail": "human_review"
+        }
+      },
+      {
+        "kpi_id": "agi_years_ahead",
+        "binds_to": {
+          "on_fail": "stance_only",
+          "note": "Public arrival-date quotes — Magis observation only, not a forecast"
+        }
+      }
+    ],
     "superorg_gaps": [
       {
         "org_id": "land_power_stack",

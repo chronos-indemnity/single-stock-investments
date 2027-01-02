@@ -1,49 +1,55 @@
 {
-  "base_irr_pct": 18.05,
+  "base_irr_pct": 14.0,
   "base_irr_unit": "percent_per_year",
   "classification": {
     "archetype": "turnaround",
     "cycle": "-",
     "dhando": "partial",
+    "event_window_end": "2027-02-10",
     "lawrence_bucket": "pricing_power",
     "moat": "unproven",
     "payoff_lens": "event"
   },
   "evidence_citations": [
     "QDEL/third-party-analyses/references.md",
-    "investor-documents/sec-edgar/10-K_20260219_rpt20251228_acc0001906324_26_000008.htm",
-    "investor-documents/sec-edgar/10-Q_20260506_rpt20260329_acc0001906324_26_000024.htm",
-    "investor-documents/research-notes/McIntyre_Partnerships_Q1_2026_Letter.pdf",
-    "QDEL/research/evidence/filing_digest_2026-07-21.md"
+    "QDEL/investor-documents/sec-edgar/10-K_20260219_rpt20251228_acc0001906324_26_000008.htm",
+    "QDEL/research/deep_dive_2026-07-21.md",
+    "QDEL/research/evidence/filing_digest.md",
+    "QDEL/research/adversarial_2027-01-01.md"
   ],
   "filing_digest": "QDEL/research/evidence/filing_digest.md",
-  "generated_at": "2026-10-16T20:26:09+00:00",
+  "generated_at": "2027-01-02T12:25:48+00:00",
   "irr_label": "7yr IRR (total synthesis)",
   "key_assumptions": [
     {
       "input": "Price today",
-      "source": "Yahoo ~2026-06-27",
-      "value": "**$13.79**"
+      "source": "December 31, 2026 close",
+      "value": "**$7.94**"
     },
     {
       "input": "Starting free cash flow per share",
-      "source": "Marvin filings: FY26 guided EBITDA midpoint × 18% FCF conversion / shares (haircut vs 25% company target); proof-first bridge 2026-07-21.",
-      "value": "**$1.65**"
+      "source": "$65.2 million normalized 2027 owner cash / 68.61 million shares. **[Assumption]** 12.0% of the $542.5 million FY2026 adjusted EBITDA midpoint",
+      "value": "**$0.95**"
+    },
+    {
+      "input": "Shares",
+      "source": "Q3 2026 10-Q cover, October 28, 2026",
+      "value": "**68,612,588**"
     },
     {
       "input": "Growth in years 1 through 5",
-      "source": "Marvin filings primary; independent of McIntyre normalization",
-      "value": "**2.5%** per year"
+      "source": "**[Assumption]** ex-China Labs and Immunohematology growth, with cost savings offsetting China",
+      "value": "**3.0%** per year"
     },
     {
       "input": "Growth in years 6 through 7",
-      "source": "Scenario base",
+      "source": "Scenario base in `valuation.json`",
       "value": "**2.0%** per year"
     },
     {
-      "input": "Selling multiple in year 10",
-      "source": "Scenario base",
-      "value": "**9 times cash flow**"
+      "input": "Selling multiple in year 7",
+      "source": "**[Assumption]** haircut for leverage",
+      "value": "**7.5 times cash flow**"
     },
     {
       "input": "Time horizon",
@@ -51,40 +57,41 @@
       "value": "**7 years**"
     },
     {
-      "input": "Blended owner cash",
-      "source": "55% marvin_floor / 45% partial McIntyre normalization",
-      "value": "**$1.45**"
+      "input": "Cost program",
+      "source": "Q3 2026 8-K EX-99.1; cash conversion is **[Assumption]**",
+      "value": "**more than $80 million** annual savings in 2027"
     }
   ],
   "last_verified": {
-    "deep_dive": "2026-07-21",
+    "deep_dive": "2027-01-01",
     "human_approved": null,
-    "valuation_as_of": "2026-07-21"
+    "valuation_as_of": "2027-01-01"
   },
   "open_questions": [
-    "Confirm POC divestiture with company 8-K or IR statement",
-    "Reconcile segment EBITDA allocation to your own model",
-    "Size: watch vs small accumulate if sale confirmed"
+    "Confirm the February 2027 earnings date when the company announces it",
+    "Decide whether the $0.95 starting owner cash is the right 2027 normalization",
+    "Refresh the stale insider signal dated 2026-10-19",
+    "Local archive still lacks the Q3 2026 10-Q and earnings release files"
   ],
   "returns": {
-    "base_irr_pct": 18.05,
-    "display": "18.05% (total synthesis)",
+    "base_irr_pct": 14.0,
+    "display": "14.0% (total synthesis)",
     "label": "7yr IRR (total synthesis)",
     "scenarios_pct": {
-      "base": 15.4,
-      "bear": 7.6,
-      "bull": 19.0
+      "base": 14.0,
+      "bear": 0.0,
+      "bull": 20.5
     },
     "unit": "percent_per_year"
   },
   "scenarios": {
-    "base": 15.4,
-    "bear": 7.6,
-    "bull": 19.0
+    "base": 14.0,
+    "bear": 0.0,
+    "bull": 20.5
   },
   "schema_version": "2.0",
   "stance": null,
-  "thesis": "QuidelOrtho is a post-merger diagnostics company (Quidel plus Ortho Clinical Diagnostics, 2022). **[Fact]** It sells lab instruments, transfusion-medicine tests, point-of-care rapid assays, and early-stage molecular diagnostics to hospitals, labs, and blood centers. **[Fact]** Revenue is largely recurring consumables on installed bases. **[Fact]** FY2025 revenue was **$2,730.2M** (-1.9% YoY per `10-K_20260219...htm`); adjusted EBITDA was **$597.0M** (21.9% margin). Q1 FY2026 revenue was **$619.8M** (-10.5% YoY per `10-Q_20260506...htm`). FY2026 guidance: revenue **$2.70 to $2.75B**; adjusted EBITDA **$615 to $630M** (company deck).",
+  "thesis": "QuidelOrtho sells diagnostic tests and the instruments that run them to hospitals, labs, clinics, and blood centers. **[Fact]** The company was formed in 2022 by combining Quidel and Ortho Clinical Diagnostics. **[Fact]** Labs and Immunohematology are the recurring core: in the third quarter of 2026 they produced $353.2 million and $142.0 million of revenue, together 80% of the $618.9 million total. **[Fact]** Point of Care, including respiratory tests, is the volatile piece; respiratory revenue was $68.8 million, 11.1% of that quarter. **[Fact]** Molecular Diagnostics was $2.4 million.",
   "ticker": "QDEL",
-  "why_market_wrong": "The stock near **~$13.79** prices consolidated distress at roughly **5.4 times** enterprise value to EBITDA, while **Labs plus Immunohematology** (75% of revenue) grew mid-single digits ex-COVID in FY2025. **[Inference]** Margin expansion (+240 bps FY2025) is real, but revenue still falls and leverage (~4 times net debt to EBITDA) caps the multiple. **[Fact]** On **June 27, 2026**, the Financial Times reported QuidelOrtho is exploring a **~$1.5 billion** sale of its point-of-care unit (Advent International among interested buyers) to cut merger debt. **[Inference]** If completed, that is a dated deleveraging catalyst not in our base Lawrence IRR until SEC confirmation."
+  "why_market_wrong": "At **$7.94** the stock prices the company as if cash burn and leverage are permanent. **[Inference]** Labs and Immunohematology outside China still grew 3.8% and 3.0% in constant currency in the third quarter of 2026, so the core franchise is not the part that broke. **[Inference]** A stronger 2026-27 flu season can lift near-term test volume, but respiratory is only about one-tenth of sales, so the thesis still depends on positive 2027 free cash flow and deleveraging before the October 2028 covenant step-down."
 }

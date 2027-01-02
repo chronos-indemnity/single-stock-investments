@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.0",
+  "lane": "dashboard-d1-maintenance",
+  "workflow_file": "dashboard-d1-maintenance.yml",
+  "job": "maintenance",
+  "work_step": "Check capacity and retain dashboard history",
+  "last_success_at": "2026-12-30T06:35:59Z",
+  "run_id": 52694164906,
+  "head_sha": "5baf3372b1bc6e8626fafd6805cb7fa3c14e6d7c",
+  "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52694164906",
+  "conclusion": "success",
+  "latest": {
+    "run_id": 53258321364,
+    "at": "2027-01-02T07:09:54Z",
+    "outcome": "failure",
+    "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53258321364",
+    "event": "schedule",
+    "job_id": 164931281816,
+    "failed_step": "Check capacity and retain dashboard history"
+  },
+  "failures": [
+    {
+      "run_id": 53258321364,
+      "at": "2027-01-02T07:09:54Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53258321364",
+      "event": "schedule",
+      "job_id": 164931281816,
+      "failed_step": "Check capacity and retain dashboard history"
+    },
+    {
+      "run_id": 53103245540,
+      "at": "2027-01-01T06:53:19Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/53103245540",
+      "event": "schedule",
+      "job_id": 164440687796,
+      "failed_step": "Check capacity and retain dashboard history"
+    },
+    {
+      "run_id": 52914899141,
+      "at": "2026-12-31T07:49:18Z",
+      "outcome": "failure",
+      "url": "https://github.com/chronos-indemnity/single-stock-investments/actions/runs/52914899141",
+      "event": "schedule",
+      "job_id": 163820927708,
+      "failed_step": "Check capacity and retain dashboard history"
+    }
+  ],
+  "scanned_through": 53258321364,
+  "scan_low": null,
+  "history_complete": true,
+  "scan_floor_at": "2026-12-28T23:33:02Z",
+  "in_flight": false,
+  "workflow_state": "active"
+}

@@ -1,15 +1,39 @@
 {
-  "facts": [],
-  "quote": {
-    "value": 16.309999465942383,
-    "currency": "USD",
-    "as_of": "2026-11-10",
-    "symbol": "TSUI",
-    "company_name": "21shares Sui Staking ETF",
-    "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/TSUI?range=5d&interval=1d",
-    "retrieved_at": "2026-11-10T22:24:00.152180+00:00",
-    "claim_type": "provider_observation"
-  },
+  "facts": [
+    {
+      "field": "operating_income",
+      "value": 120048.0,
+      "period": "2026-09-30",
+      "currency": "USD",
+      "filed": "2026-12-28",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002061626.json",
+      "source_kind": "primary",
+      "locator": "us-gaap:OperatingIncomeLoss; 0001213900-26-133163",
+      "retrieved_at": "2027-01-02T02:20:15.843596+00:00"
+    },
+    {
+      "field": "equity",
+      "value": 30485669.0,
+      "period": "2026-09-30",
+      "currency": "USD",
+      "filed": "2026-12-28",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002061626.json",
+      "source_kind": "primary",
+      "locator": "us-gaap:StockholdersEquity; 0001213900-26-133163",
+      "retrieved_at": "2027-01-02T02:20:15.843624+00:00"
+    },
+    {
+      "field": "net_income",
+      "value": -1278284.0,
+      "period": "2026-09-30",
+      "currency": "USD",
+      "filed": "2026-12-28",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002061626.json",
+      "source_kind": "primary",
+      "locator": "us-gaap:NetIncomeLoss; 0001213900-26-133163",
+      "retrieved_at": "2027-01-02T02:20:15.843637+00:00"
+    }
+  ],
   "model_anchor": "2026-10-26",
   "primary_observations": [
     {
@@ -266,31 +290,125 @@
       "locator": "dei:EntityCommonStockSharesOutstanding; 0001213900-26-088492",
       "measurement_type": "balance",
       "scope": "reported consolidated"
+    },
+    {
+      "field": "Assets",
+      "tag": "Assets",
+      "value": 33488218.0,
+      "currency": "USD",
+      "start": null,
+      "period": "2026-09-30",
+      "filed": "2026-12-28",
+      "form": "10-K",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002061626.json",
+      "source_kind": "primary",
+      "locator": "us-gaap:Assets; 0001213900-26-133163",
+      "measurement_type": "balance",
+      "scope": "reported consolidated"
+    },
+    {
+      "field": "Liabilities",
+      "tag": "Liabilities",
+      "value": 3002549.0,
+      "currency": "USD",
+      "start": null,
+      "period": "2026-09-30",
+      "filed": "2026-12-28",
+      "form": "10-K",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002061626.json",
+      "source_kind": "primary",
+      "locator": "us-gaap:Liabilities; 0001213900-26-133163",
+      "measurement_type": "balance",
+      "scope": "reported consolidated"
+    },
+    {
+      "field": "NetIncomeLoss",
+      "tag": "NetIncomeLoss",
+      "value": -1278284.0,
+      "currency": "USD",
+      "start": "2025-11-18",
+      "period": "2026-09-30",
+      "filed": "2026-12-28",
+      "form": "10-K",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002061626.json",
+      "source_kind": "primary",
+      "locator": "us-gaap:NetIncomeLoss; 0001213900-26-133163",
+      "measurement_type": "flow",
+      "scope": "reported consolidated"
+    },
+    {
+      "field": "OperatingIncomeLoss",
+      "tag": "OperatingIncomeLoss",
+      "value": 120048.0,
+      "currency": "USD",
+      "start": "2025-11-18",
+      "period": "2026-09-30",
+      "filed": "2026-12-28",
+      "form": "10-K",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002061626.json",
+      "source_kind": "primary",
+      "locator": "us-gaap:OperatingIncomeLoss; 0001213900-26-133163",
+      "measurement_type": "flow",
+      "scope": "reported consolidated"
+    },
+    {
+      "field": "StockholdersEquity",
+      "tag": "StockholdersEquity",
+      "value": 30485669.0,
+      "currency": "USD",
+      "start": null,
+      "period": "2026-09-30",
+      "filed": "2026-12-28",
+      "form": "10-K",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002061626.json",
+      "source_kind": "primary",
+      "locator": "us-gaap:StockholdersEquity; 0001213900-26-133163",
+      "measurement_type": "balance",
+      "scope": "reported consolidated"
+    },
+    {
+      "field": "balance_shares",
+      "tag": "EntityCommonStockSharesOutstanding",
+      "value": 1410000.0,
+      "currency": "shares",
+      "start": null,
+      "period": "2026-12-16",
+      "filed": "2026-12-28",
+      "form": "10-K",
+      "source_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002061626.json",
+      "source_kind": "primary",
+      "locator": "dei:EntityCommonStockSharesOutstanding; 0001213900-26-133163",
+      "measurement_type": "balance",
+      "scope": "reported consolidated"
     }
   ],
   "report_discovery": {
     "status": "verified",
     "source_url": "https://data.sec.gov/submissions/CIK0002061626.json",
-    "checked_at": "2026-11-10"
+    "checked_at": "2027-01-02"
   },
   "primary_documents": [],
   "latest_disclosure": null,
-  "collected_at": "2026-10-29T20:24:22.210376+00:00",
+  "collected_at": "2026-12-29T04:06:29.256567+00:00",
   "latest_report": {
-    "period": "2026-06-30",
-    "filed": "2026-08-12",
-    "accession": "0001213900-26-088492",
-    "form": "10-Q",
-    "source_url": "https://www.sec.gov/Archives/edgar/data/2061626/000121390026088492/ea0300703-10q_21shares.htm"
+    "period": "2026-09-30",
+    "filed": "2026-12-28",
+    "accession": "0001213900-26-133163",
+    "form": "10-K",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/2061626/000121390026133163/ea0315333-10k_21shares.htm"
   },
-  "financial_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-  "last_collected": "2026-11-10",
-  "fx": null,
+  "financial_hash": "577069c015b7fbc5c036a7fd99c01ccf7e86d37e544e31970a85fc865d78adc5",
+  "last_collected": "2027-01-02",
   "errors": [
     {
       "collector": "facts",
       "error": "ValueError: No annual fundamentals returned",
       "retry": "next_scheduled_run"
     }
-  ]
+  ],
+  "business_evidence": {
+    "cik": 2061626,
+    "account_tags": [],
+    "sic": 6221
+  }
 }

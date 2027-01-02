@@ -19,8 +19,10 @@ from build_dashboard_shards import (
     shard_filename,
     slim_ticker_row,
     slim_valuation_decision,
+    ticker_for_storage,
 )
-from valuation_forecast import VERSION, _irr, _npv, attach_forecast, build_forecast
+from valuation_input_units import filing_proof_units, reported_share_units
+from valuation_forecast import VERSION, _irr, _npv, attach_forecast, build_forecast, economic_inputs
 
 ROOT = Path(__file__).resolve().parents[2]
 STATE = Path('_system/data/shared_valuation_forecasts.json')
@@ -47,13 +49,18 @@ def universe(root):
 
 
 @lru_cache(maxsize=2)
-def _underwriting_rows(path, mtime):
+def _underwriting_rows(path, version):
     return {r['ticker']: r for r in read(Path(path)).get('companies') or []}
 
 
 def unresolved_underwriting(root, ticker):
     path = root/'_system/data/underwriting_queue.json'
-    row = _underwriting_rows(str(path), path.stat().st_mtime_ns).get(ticker, {}) if path.is_file() else {}
+    if not path.is_file():
+        return False
+    # Same-tick rewrites can preserve mtime on Windows. A replacement or a
+    # shorter queue must invalidate cached underwriting blockers too.
+    info = path.stat()
+    row = _underwriting_rows(str(path), (info.st_mtime_ns, info.st_size, info.st_ino)).get(ticker, {})
     return bool(row.get('last_attempt') and (row.get('underwriting_gaps') or row.get('unresolved_findings')
                 or row.get('status') == 'waiting_for_build'))
 
@@ -66,6 +73,7 @@ def _registry(path, mtime):
 def calculate(ticker, root, as_of, evaluated_at=None):
     valuation = read(root/ticker/'research/valuation.json')
     valuation.setdefault('ticker', ticker)
+    valuation = filing_proof_units(valuation)
     cached = read(root/QUOTES/(ticker+'.json'))
     automatic = read(root/'_system/reference/market-data/compounders'/(ticker+'.json'))
     quote = cached.get('quote') or automatic.get('quote')
@@ -75,6 +83,12 @@ def calculate(ticker, root, as_of, evaluated_at=None):
     generated = False
     legacy = False
     facts = read(root/FUNDAMENTALS/(ticker+'.json')) or automatic
+    from underwriting_research import predecessor_claim
+    successor = predecessor_claim(ticker, as_of, facts, valuation)
+    if successor:
+        market['claim_transition'] = successor
+        if quote:
+            quote = {**quote, 'value': None, 'identity_status': 'mismatch'}
     market['source_discovery'] = facts.get('report_discovery') or {}
     if facts.get('latest_report'):
         market['latest_report'] = facts['latest_report']
@@ -96,7 +110,7 @@ def calculate(ticker, root, as_of, evaluated_at=None):
     if not (valuation.get('component_valuation_results') or {}).get('additive_components'):
         from automatic_forecast_model import build
         from legacy_forecast_model import build as legacy_model
-        facts = read(root/FUNDAMENTALS/(ticker+'.json')) or automatic
+        facts = reported_share_units(facts)
         share_basis = read(root/'_system/reference/valuation_listing_ratios.json').get('listings', {}).get(ticker)
         if share_basis:
             market['listing_ratio'] = share_basis
@@ -107,7 +121,8 @@ def calculate(ticker, root, as_of, evaluated_at=None):
             validate_market,
         )
         try:
-            validate_market(market, quote or {}, history_start(valuation, facts))
+            market['history_start'] = history_start(valuation, facts)
+            validate_market(market, quote or {}, market['history_start'])
             facts, adjustments = normalize_fundamentals(facts, market, quote)
             market['fundamental_adjustments'] = adjustments
         except BasisGap as exc:
@@ -127,25 +142,49 @@ def calculate(ticker, root, as_of, evaluated_at=None):
                                 if code not in {g['code'] for g in forecast['gaps']})
         forecast['collector_errors'] = facts.get('errors') or []
         forecast['next_action'] = 'automatic_source_refresh'
-    if cached.get('identity', {}).get('status') == 'mismatch':
+    if cached.get('identity', {}).get('status') == 'mismatch' or successor:
         forecast['status'] = 'identity_gap'
+        if successor:
+            forecast['gaps'].append({'code': 'issuer_succession_unreconciled'})
+            forecast['claim_transition'] = successor
         if not any(g['code'] == 'quote_issuer_mismatch' for g in forecast['gaps']):
             forecast['gaps'].append({'code': 'quote_issuer_mismatch'})
         forecast['next_action'] = 'automatic_source_identity_refresh'
+    from business_kind import business_kind
+    forecast['business_kind'] = business_kind(ticker, facts)
     forecast['model_level'] = 'screening_grade' if generated else (valuation.get('valuation_methodology') or {}).get('model_level')
     forecast['model_basis'] = ('independent_underwriting' if valuation.get('underwriting') else
                                'automatic_operating_first_pass' if generated else
                                'legacy_issuer_cashflow_forecast' if legacy else 'issuer_valuation')
     if legacy:
         forecast['warnings'].append('Preserved full-model cash flows assume modeled FCF is distributable after reinvestment and the exit multiple is equity proceeds; no separate cash/debt addition.')
+        from legacy_forecast_model import timing_review
+        timing = timing_review(valuation)
+        if timing:
+            forecast['timing_review'] = timing
+            forecast['warnings'].append('Confirm the exit date. Year-ten assumptions feed a different holding horizon.')
     if generated:
         forecast['model_assumptions'] = valuation['component_valuation_results']['additive_components'][0]['calculation_proof']['assumptions']
         forecast['warnings'].append('Automatic operating first-pass model with explicit generic assumptions; not issuer-specific underwriting.')
+        if forecast['status'] == 'available':
+            from automatic_forecast_model import implausible_result
+            gap = implausible_result(forecast['present_value_today_per_share']['base'], forecast['quote']['value'],
+                                     forecast['forward_irr_pct']['base'])
+            if gap:
+                # Clear every copy of the result, and keep no audit_only_ version: the site shows
+                # those, and the undated model value, as a completed estimate.
+                for name in ('forward_irr_pct', 'present_value_today_per_share', 'model_present_value_per_share'):
+                    forecast[name] = dict.fromkeys(('low', 'base', 'high'))
+                forecast.update(status='model_gap', buy_prices=[], forward_cashflow_schedule={}, components=[],
+                                reconciliation={'passed': False}, next_action='automatic_model_refresh')
+                forecast['gaps'].append({'code': gap})
     forecast['source_model_ref'] = (FUNDAMENTALS/(ticker+'.json')).as_posix() if generated else f'{ticker}/research/valuation.json'
     forecast['source_model_hash'] = semantic_json_sha256(valuation)
+    forecast['economic_input_hash'] = semantic_json_sha256(economic_inputs(valuation))
     if valuation.get('economic_analysis') and market.get('underwriting_validation', {}).get('status') == 'verified':
         from underwriting_economics import economic_diagnostics, pricing_diagnostics
-        forecast['economic_diagnostics'] = economic_diagnostics(valuation)
+        from underwriting_research import display_diagnostics
+        forecast['economic_diagnostics'] = display_diagnostics(valuation, economic_diagnostics(valuation))
         forecast['economic_diagnostics']['pricing'] = pricing_diagnostics(valuation, quote)
         forecast['economic_review_status'] = 'passed'
     elif valuation.get('economic_analysis'):
@@ -169,6 +208,9 @@ def calculate(ticker, root, as_of, evaluated_at=None):
         forecast['gaps'].append({'code': 'underwriting_revision_required'})
         if forecast['status'] == 'available':
             forecast.update(status='underwriting_revision_required', next_action='automatic_economic_underwriting_refresh')
+    if generated and forecast['status'] == 'available':
+        from automatic_forecast_model import implied_growth
+        forecast['screen_expectations'] = implied_growth(forecast)
     if forecast.get('underwriting'):
         from valuation_method_router import route_valuation
         forecast['method_profile'] = route_valuation(copy.deepcopy(valuation))['profile_id']
@@ -213,6 +255,28 @@ def quote_identity(ticker, row, quote, registry, aliases=None):
     return {**identity, 'status': 'mismatch'}
 
 
+def prefer_verified_close(current, actions, cached):
+    """A null provider bar can make the last reported date retreat overnight."""
+    from valuation_market_sync import quote_gaps
+    from valuation_share_basis import basis_id
+    previous = cached.get('quote') or {}
+    prior_actions = cached.get('corporate_actions') or {}
+    checked = current.get('checked_at')
+    if (not checked or cached.get('error') or (cached.get('identity') or {}).get('status') == 'mismatch'
+            or not previous.get('as_of') or previous['as_of'] != current.get('expected_close')
+            or previous.get('expected_close') != previous['as_of']
+            or previous['as_of'] <= (current.get('as_of') or '')
+            or any(previous.get(k) != current.get(k) for k in
+                   ('symbol', 'exchange', 'calendar', 'exchange_timezone', 'currency', 'company_name'))
+            or prior_actions.get('status') != 'verified' or actions.get('status') != 'verified'
+            or basis_id(prior_actions, previous) != basis_id(actions, current)
+            or quote_gaps(previous, checked[:10], checked)):
+        return current
+    # Keep the original evidence and timestamps. A newer observation or expired
+    # listing session always wins, and the fresh action ledger is still checked.
+    return previous
+
+
 def refresh_quote(ticker, row, root, as_of, *, model_currency=None):
     from autonomous_compounders import SYMBOLS, quote
     symbol = SYMBOLS.get(ticker) or row.get('quote_ticker') or ticker
@@ -220,11 +284,13 @@ def refresh_quote(ticker, row, root, as_of, *, model_currency=None):
     old = read(path)
     try:
         from autonomous_compounders import get_json
-        from valuation_market_sync import collect_market
+        from valuation_market_sync import collect_market, recover_previous_close
         from valuation_share_basis import history_start
         valuation = read(root/ticker/'research/valuation.json')
         facts = read(root/FUNDAMENTALS/(ticker+'.json'))
         current, actions = collect_market(symbol, as_of, min('2000-01-01', history_start(valuation, facts)), get_json)
+        current = prefer_verified_close(current, actions, old)
+        current = recover_previous_close(current, get_json)
         old['corporate_actions'] = actions
         prior_identity = old.get('identity') or {}
         old.update({'quote': current, 'error': None})
@@ -260,13 +326,16 @@ def refresh_quote(ticker, row, root, as_of, *, model_currency=None):
 @bounded_sources
 def refresh_missing_model_inputs(ticker, row, root, as_of, registry):
     """Collect financials for missing models; never overwrite an issuer's PV."""
-    from autonomous_compounders import collect
+    from autonomous_compounders import collect, issuer_history
     path = root/FUNDAMENTALS/(ticker+'.json')
-    prior = read(path)
+    prior = issuer_history(read(path), registry.get(ticker) or {}, as_of)
     # Recheck on every scheduled run: a report can arrive after the morning
     # collection on the very same date. Observation dates and the economic
     # anchor below remain independent of this collection attempt.
-    data = collect(ticker, registry.get(ticker) or {}, as_of, root, inputs_dir=FUNDAMENTALS)
+    # The action-adjusted close and FX come from refresh_quote. A second
+    # snapshot in the financial record could diverge and lost its provenance.
+    data = collect(ticker, registry.get(ticker) or {}, as_of, root,
+                   inputs_dir=FUNDAMENTALS, financials_only=True)
     financial_hash = semantic_json_sha256(data.get('facts') or [], volatile_keys={'retrieved_at'})
     # Compare economics in one verified share epoch, not source retrieval/file
     # dates. A pure split or a restatement of the same observations does not
@@ -278,19 +347,23 @@ def refresh_missing_model_inputs(ticker, row, root, as_of, registry):
         return semantic_json_sha256({k: value.get(k) for k in ('facts', 'primary_observations', 'latest_report', 'latest_disclosure')},
                                     volatile_keys={'retrieved_at', 'attempted_at', 'collected_at'})
     collected_at = prior.get('collected_at') if evidence_signature(prior) == evidence_signature(data) else None
-    saved = {'facts': data.get('facts') or [], 'quote': data.get('quote'), 'model_anchor': anchor or as_of,
+    saved = {'facts': data.get('facts') or [], 'model_anchor': anchor or as_of,
              'primary_observations': data.get('primary_observations') or [], 'report_discovery': data.get('report_discovery') or {},
              'primary_documents': data.get('primary_documents') or [], 'latest_disclosure': data.get('latest_disclosure'),
              'collected_at': collected_at or data.get('attempted_at'),
              'latest_report': data.get('latest_report') or (prior.get('latest_report')
                  if (prior.get('latest_report') or {}).get('form') not in ('6-K', '6-K/A') else None),
-             'financial_hash': financial_hash, 'last_collected': as_of, 'fx': data.get('fx'), 'errors': data.get('errors') or []}
+             'financial_hash': financial_hash, 'last_collected': as_of, 'errors': data.get('errors') or []}
     unverified = (data.get('unverified_prior_report') or prior.get('unverified_prior_report')
                   or (prior.get('latest_report') if (prior.get('latest_report') or {}).get('form') in ('6-K', '6-K/A') else None))
     if unverified:
         saved['unverified_prior_report'] = unverified
     if data.get('foreign_financial_discovery'):
         saved['foreign_financial_discovery'] = data['foreign_financial_discovery']
+    if data.get('disclosure_classification'):
+        saved['disclosure_classification'] = data['disclosure_classification']
+    if data.get('business_evidence'):
+        saved['business_evidence'] = data['business_evidence']
     if prior.get('underwriting_related_issuers'):
         saved['underwriting_related_issuers'] = prior['underwriting_related_issuers']
     write_json_if_changed(path, saved, volatile_keys={'retrieved_at'})
@@ -302,7 +375,7 @@ def refresh_missing_model_inputs(ticker, row, root, as_of, registry):
 def financial_signature(data, cached):
     from valuation_share_basis import BasisGap, normalize_fundamentals
     try:
-        normalized, _ = normalize_fundamentals(data, cached['corporate_actions'], cached['quote'])
+        normalized, _ = normalize_fundamentals(reported_share_units(data), cached['corporate_actions'], cached['quote'])
         from autonomous_compounders import economics
         return semantic_json_sha256([{k: float(row[k]) if k in ('owner_cash', 'shares') else row[k] for k in ('period', 'currency', 'owner_cash', 'shares')}
                                     for row in economics(normalized)[-5:]])
@@ -327,6 +400,7 @@ def publish(root, companies, as_of, evaluated_at=None):
                'split_adjusted_companies': sum(any(p.get('factor', 1) != 1 for p in
                    (f.get('market_sync') or {}).get('adjustments', [])+(f.get('market_sync') or {}).get('fundamental_adjustments', [])) for f in companies.values()),
                'available_by_model_basis': dict(Counter(f.get('model_basis') for f in companies.values() if f['status'] == 'available')),
+               'business_kinds': dict(Counter((f.get('business_kind') or {}).get('kind') or 'unknown' for f in companies.values())),
                'data_collection': collection_summary(root, companies)}
     # Full dated schedules live once, in the detail shards. The all-universe
     # audit remains compact enough to commit and inspect.
@@ -348,7 +422,7 @@ def publish(root, companies, as_of, evaluated_at=None):
         # the active workspace. They must never supersede issuer economics.
         detail.pop('autonomous_irr', None)
         row.pop('autonomous_irr', None)
-        write_json_if_changed(path, detail, indent=None)
+        write_json_if_changed(path, ticker_for_storage(detail), indent=None)
     core.setdefault('summary', {})['shared_valuation_forecasts'] = summary
     core['tickers'] = [slim_ticker_row(row) for row in core['tickers']]
     # This boot payload has a fixed byte budget. indent=None still inserts
@@ -385,10 +459,10 @@ def collection_summary(root, tickers):
 
 
 def audit_snapshot(forecast):
-    fields = ('status', 'forecast_hash', 'calculation_id', 'source_model_hash', 'model_basis', 'gaps',
+    fields = ('status', 'forecast_hash', 'calculation_id', 'source_model_hash', 'economic_input_hash', 'model_basis', 'gaps',
               'model_present_value_per_share', 'present_value_today_per_share', 'forward_irr_pct',
               'financial_period', 'assumptions_as_of', 'underwriting', 'economic_review_status')
-    return {**{k: forecast.get(k) for k in fields}, 'market_sync': {
+    return {**{k: forecast.get(k) for k in fields}, 'business_kind': (forecast.get('business_kind') or {}).get('kind'), 'market_sync': {
         k: (forecast.get('market_sync') or {}).get(k) for k in
         ('status', 'basis_id', 'price_as_of', 'financial_period', 'model_as_of', 'latest_report', 'valid_until')}}
 

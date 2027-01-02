@@ -3441,6 +3441,13 @@ def third_party_inventory_count() -> int:
     return count
 
 
+def fundamentals_status(accounts_date: str | None) -> str:
+    """ok only when the SEC accounts carry a recent read date."""
+    from build_fundamental_series import ACCOUNTS_STALE_DAYS, read_age_days
+    age = read_age_days(accounts_date)
+    return "ok" if age is not None and age <= ACCOUNTS_STALE_DAYS else "stale"
+
+
 def build_source_health(
     records: list[dict],
     letters: list[dict],
@@ -3459,12 +3466,19 @@ def build_source_health(
     drive_audit_doc = load_json(DRIVE_AUDIT_PATH)
     sumzero_summary = (sumzero_doc or {}).get("summary") if isinstance(sumzero_doc, dict) else {}
     sumzero_archive = (sumzero_doc or {}).get("archive") if isinstance(sumzero_doc, dict) else {}
-    registry_summary = (registry_doc or {}).get("summary") if isinstance(registry_doc, dict) else {}
-    drive_audit_summary = (drive_audit_doc or {}).get("summary") if isinstance(drive_audit_doc, dict) else {}
+    registry_summary = (registry_doc or {}).get("summary") if isinstance(registry_doc, dict) else None
+    if not isinstance(registry_summary, dict):
+        registry_summary = {}
+    drive_audit_summary = (drive_audit_doc or {}).get("summary") if isinstance(drive_audit_doc, dict) else None
+    if not isinstance(drive_audit_summary, dict):
+        drive_audit_summary = {}
     filing_files = latest_filing_fact_files()
     kpi_trends_doc = load_json(KPI_TRENDS_PATH)
     if not isinstance(kpi_trends_doc, dict):
         kpi_trends_doc = None
+    from build_fundamental_series import accounts_date_behind
+    accounts_date = accounts_date_behind(kpi_trends_doc or {})
+    accounts_status = fundamentals_status(accounts_date)
     insider_tickers = (insider_manifest or {}).get("tickers") if isinstance(insider_manifest, dict) else {}
     insider_errors = [
         meta.get("error")
@@ -3593,12 +3607,13 @@ def build_source_health(
             "notes": "Second-derivative KPI signals (YoY basis) from SEC XBRL fundamentals, equity models and news flow.",
         },
         "fundamental_series": {
-            "status": "ok" if ((kpi_trends_doc or {}).get("coverage") or {}).get("fundamentals_tickers") else "missing",
+            "status": accounts_status if ((kpi_trends_doc or {}).get("coverage") or {}).get("fundamentals_tickers") else "missing",
             "records": 0,
             "items": ((kpi_trends_doc or {}).get("coverage") or {}).get("fundamentals_tickers", 0),
-            "as_of": normalize_date((kpi_trends_doc or {}).get("generated_at")),
+            "as_of": normalize_date(accounts_date),
             "path": "_system/reference/market-data/fundamentals/",
-            "notes": "SEC XBRL companyfacts quarterly series (build_fundamental_series.py).",
+            "notes": "SEC XBRL companyfacts quarterly series (build_fundamental_series.py)."
+            + ("" if accounts_date else " Read date not recorded."),
         },
         "earnings_calendar": {
             "status": (earnings_doc or {}).get("access_status") or ("ok" if earnings_doc else "missing"),
@@ -3641,16 +3656,16 @@ def build_source_health(
                 else (
                     "degraded"
                     if (registry_summary.get("pending_upload_count") or 0)
-                    or (drive_audit_summary.get("duplicate_sha_count") or 0)
+                    or ((drive_audit_summary or {}).get("duplicate_sha_count") or 0)
                     else "ok"
                 )
             ),
-            "records": registry_summary.get("document_count", 0),
-            "items": registry_summary.get("uploaded_count", 0),
-            "pending_uploads": registry_summary.get("pending_upload_count", 0),
-            "drive_pdfs": drive_audit_summary.get("drive_pdf_count"),
-            "orphans": drive_audit_summary.get("orphan_drive_pdf_count"),
-            "duplicate_sha_groups": drive_audit_summary.get("duplicate_sha_count"),
+            "records": (registry_summary or {}).get("document_count", 0),
+            "items": (registry_summary or {}).get("uploaded_count", 0),
+            "pending_uploads": (registry_summary or {}).get("pending_upload_count", 0),
+            "drive_pdfs": (drive_audit_summary or {}).get("drive_pdf_count"),
+            "orphans": (drive_audit_summary or {}).get("orphan_drive_pdf_count"),
+            "duplicate_sha_groups": (drive_audit_summary or {}).get("duplicate_sha_count"),
             "as_of": normalize_date((registry_doc or {}).get("generated_at")) if isinstance(registry_doc, dict) else None,
             "path": relative_path(DOCUMENT_REGISTRY_PATH),
             "notes": "Google Drive canonical PDF store; orphan count is unmanaged legacy PDFs retained under canonical folders.",

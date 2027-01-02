@@ -1365,8 +1365,8 @@
                 "ref": "ANET/research/valuation.json",
                 "locator": "inputs.price",
                 "as_of": "2026-07-25",
-                "content_sha256": "37cc1f85236a262ef4bf98a11c08c44382a8676ee246065375f46e2c0cb2f711",
-                "source_id": "3c2a841bfab9b9d7a553c3ed39b4aedfbec0a139572efcce05cc0580de30d74a"
+                "content_sha256": "71817df831730e1847afd2f18e01e11d123dd6623da7575b48adfe1af512997e",
+                "source_id": "4e69117436d976cd45b29e92df702be253e61947dd6ee8dac7347d9c7a368c0c"
               },
               "rationale": null
             },
@@ -1405,8 +1405,8 @@
                 "ref": "ANET/research/valuation.json",
                 "locator": "inputs.price",
                 "as_of": "2026-07-25",
-                "content_sha256": "37cc1f85236a262ef4bf98a11c08c44382a8676ee246065375f46e2c0cb2f711",
-                "source_id": "3c2a841bfab9b9d7a553c3ed39b4aedfbec0a139572efcce05cc0580de30d74a"
+                "content_sha256": "71817df831730e1847afd2f18e01e11d123dd6623da7575b48adfe1af512997e",
+                "source_id": "4e69117436d976cd45b29e92df702be253e61947dd6ee8dac7347d9c7a368c0c"
               },
               "rationale": null
             },
@@ -1445,8 +1445,8 @@
                 "ref": "ANET/research/valuation.json",
                 "locator": "inputs.price",
                 "as_of": "2026-07-25",
-                "content_sha256": "37cc1f85236a262ef4bf98a11c08c44382a8676ee246065375f46e2c0cb2f711",
-                "source_id": "3c2a841bfab9b9d7a553c3ed39b4aedfbec0a139572efcce05cc0580de30d74a"
+                "content_sha256": "71817df831730e1847afd2f18e01e11d123dd6623da7575b48adfe1af512997e",
+                "source_id": "4e69117436d976cd45b29e92df702be253e61947dd6ee8dac7347d9c7a368c0c"
               },
               "rationale": null
             },
@@ -1481,8 +1481,8 @@
             "ref": "ANET/research/valuation.json",
             "locator": "inputs.price",
             "as_of": "2026-07-25",
-            "content_sha256": "37cc1f85236a262ef4bf98a11c08c44382a8676ee246065375f46e2c0cb2f711",
-            "source_id": "3c2a841bfab9b9d7a553c3ed39b4aedfbec0a139572efcce05cc0580de30d74a"
+            "content_sha256": "71817df831730e1847afd2f18e01e11d123dd6623da7575b48adfe1af512997e",
+            "source_id": "4e69117436d976cd45b29e92df702be253e61947dd6ee8dac7347d9c7a368c0c"
           },
           {
             "node_id": "normalized_owner_cash",
@@ -1496,7 +1496,7 @@
           "passed": true,
           "errors": []
         },
-        "proof_hash": "9548dc10bf75c11a6a8b3c33ed3910b1f67b6c21c2392147bbd6d5f5ce4cd9b9"
+        "proof_hash": "be8c8c5c36266d1b0c5e2c4c03fbdc9ebc20ab73dc8dbd08b4ca7b690c142b90"
       },
       "evidence_tier": "primary_derived",
       "evidence_level": "primary_derived",
@@ -1838,7 +1838,7 @@
     },
     "all_material_components_priced": true,
     "calculation_errors": [],
-    "aggregate_proof_hash": "8787b9a998527b09c1ba2cc85547032cc827c6cfadd095344cdf19ec5b0463fd"
+    "aggregate_proof_hash": "0747e7df8e371fd6fbeda117fa8b42002491592661fc9be98d897063fca93b1e"
   },
   "source_lineage": [
     {
@@ -1887,8 +1887,8 @@
       "ref": "ANET/research/valuation.json",
       "locator": "inputs.price",
       "as_of": "2026-07-25",
-      "content_sha256": "37cc1f85236a262ef4bf98a11c08c44382a8676ee246065375f46e2c0cb2f711",
-      "source_id": "3c2a841bfab9b9d7a553c3ed39b4aedfbec0a139572efcce05cc0580de30d74a"
+      "content_sha256": "71817df831730e1847afd2f18e01e11d123dd6623da7575b48adfe1af512997e",
+      "source_id": "4e69117436d976cd45b29e92df702be253e61947dd6ee8dac7347d9c7a368c0c"
     },
     {
       "component_id": "cycle_reserve",
@@ -1934,7 +1934,7 @@
     ]
   },
   "change_control": {
-    "model_hash": "94201435f17b0719f8356297071054008e1f07480389ce1e4e9e79ba8d5fbdb7",
+    "model_hash": "b89adc5dec6fc448fc405934e89928978a9f24a535dce775835b9b7f66b9b47a",
     "method_versions": [
       "midcycle_capacity_value@1.0",
       "net_asset_value@1.0",
@@ -1947,9 +1947,9 @@
   "decision_rule": "Proof status and investment readiness are separate. Every material claim must be valued exactly once by a valid calculation proof, every evidence blocker must be resolved, and the model must be stock-specific before committee review. Only a human decision can authorize capital.",
   "shared_forecast": {
     "schema_version": "1.0",
-    "method_version": "shared-valuation-forecast/1.1",
+    "method_version": "shared-valuation-forecast/1.3",
     "ticker": "ANET",
-    "status": "model_gap",
+    "status": "sync_gap",
     "research_only": true,
     "requires_human_review": false,
     "capital_actionable": false,
@@ -1958,8 +1958,7 @@
     "quote": {
       "value": 169.35,
       "as_of": "2026-07-20",
-      "source_url": "Yahoo ANET close 2026-07-20",
-      "currency": null
+      "source_url": "Yahoo ANET close 2026-07-20"
     },
     "forecast_hash": null,
     "forward_irr_pct": {
@@ -1987,16 +1986,40 @@
     "components": [],
     "gaps": [
       {
-        "code": "forecast_date_missing_or_future"
+        "code": "listing_calendar_or_completed_close_unverified"
+      },
+      {
+        "code": "model_assumptions_expired"
+      },
+      {
+        "code": "corporate_action_history_unverified"
+      },
+      {
+        "code": "financial_inputs_expired_or_undated"
+      },
+      {
+        "code": "future_dated_source"
       }
     ],
     "warnings": [],
     "source_refs": [],
-    "next_action": "automatic_model_refresh",
+    "next_action": "automatic_source_refresh",
     "reconciliation": {
       "passed": false
     },
-    "settlement_policy": "Explicit cash/debt additions in an operating DCF are time-zero acquisition adjustments; hypothetical settlement, not declared dividends."
+    "settlement_policy": "Explicit cash/debt additions in an operating DCF are time-zero acquisition adjustments; hypothetical settlement, not declared dividends.",
+    "financial_period": "2026-07-25",
+    "market_sync": {
+      "status": "updating",
+      "price_as_of": "2026-07-20",
+      "financial_period": "2026-07-25",
+      "model_as_of": "2026-07-28",
+      "price_policy": "latest_completed_exchange_session",
+      "basis_id": null,
+      "latest_report": {}
+    },
+    "assumptions_as_of": "2026-07-28",
+    "calculation_id": "d86d7002c16011e25cbe72da2f7d31bd7d7bbb6992db9bbc7baf30ad0093823f"
   },
   "authority": "universal_valuation_contract",
   "legacy_reference_present": true,

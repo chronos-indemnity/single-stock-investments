@@ -10,25 +10,28 @@
     { key: 'quantity_decimal', label: 'Qty', sort: 'quantity_decimal' },
     { key: 'average_cost_decimal', label: 'Avg cost · native' },
     { key: 'mark_decimal', label: 'Mark · native' },
+    { key: 'research_valuation', label: 'Base PV · IRR' },
     { key: 'market_value_decimal', label: 'Market value · base', sort: 'market_value_decimal' },
     { key: 'daily_pnl_decimal', label: 'Daily P&L · base', sort: 'daily_pnl_decimal' },
     { key: 'unrealized_pnl_decimal', label: 'Unrealized · base', sort: 'unrealized_pnl_decimal' },
     { key: 'currency', label: 'Currency' },
     { key: 'quality', label: 'Quality' },
   ];
-  const DEFAULT_COLUMNS = COLUMN_DEFS.map((column) => column.key).filter((key) => key !== 'weight');
+  // The positions book as it should open: weight and the research value,
+  // without the ledger columns. Allocation and Quality stay in Columns & views.
+  const DEFAULT_COLUMNS = ['instrument', 'weight', 'identity', 'sec_type', 'quantity_decimal', 'average_cost_decimal', 'mark_decimal', 'research_valuation', 'market_value_decimal', 'daily_pnl_decimal', 'unrealized_pnl_decimal', 'currency'];
   // Michael's book reads as a holdings list: name, weight, size, P&L. The
   // ledger columns (conId, model, allocation, quality) stay one click away.
-  const MICHAEL_COLUMNS = ['instrument', 'weight', 'quantity_decimal', 'mark_decimal', 'market_value_decimal', 'daily_pnl_decimal', 'unrealized_pnl_decimal'];
+  const MICHAEL_COLUMNS = ['instrument', 'weight', 'quantity_decimal', 'mark_decimal', 'research_valuation', 'market_value_decimal', 'daily_pnl_decimal', 'unrealized_pnl_decimal'];
   const VIEW_STORAGE = 'portfolio-saved-views';
-  const COLUMN_STORAGE = 'portfolio-visible-columns';
+  const COLUMN_STORAGE = 'portfolio-visible-columns-v2';
   const MICHAEL_COLUMN_STORAGE = 'portfolio-visible-columns-michael';
 
   const state = {
     scope: 'all', section: 'positions', strategySection: 'overview', strategyBucket: 'all', book: null, allBook: null,
     orders: null, paperOrders: null, performance: null, accountPerformance: null, margin: null, risk: null,
-    strategy: null, query: '', positionFilter: 'all', sortKey: 'market_value_decimal',
-    sortDirection: 'desc', density: localStorage.getItem('ssi-display-density') || localStorage.getItem('portfolio-density') || 'comfortable', onRoute: null,
+    strategy: null, query: '', positionFilter: 'all', pnlView: 'realized', shortView: 'active', sortKey: 'market_value_decimal',
+    sortDirection: 'desc', density: localStorage.getItem('portfolio-density-v2') || 'compact', onRoute: null,
     selectedPositionKey: null, lineage: null, showColumns: false, savedViewName: '', orderNotice: null,
     // Guarded order desk. `orderRequests` is the owner's recent tickets from the
     // command channel; `activeRequest` is the one being worked right now.
@@ -111,20 +114,20 @@
     || (row?.market_value_base_decimal != null && row?.fx_source
         && row.fx_source !== 'fx_unavailable' && hasUsableRate(row));
 
-  const scopeToOwner = (row, value) => {
-    if (value == null || state.scope === 'all') return value;
+  const scopeToOwner = (row, value, scope = state.scope) => {
+    if (value == null || scope === 'all') return value;
     const brokerQty = num(row.quantity_decimal);
     const allocatedQty = (row.allocations || []).reduce((sum, allocation) => sum + (num(allocation.quantity_decimal) || 0), 0);
     return brokerQty ? value * allocatedQty / brokerQty : null;
   };
 
   /** A figure in account base currency, or null when it cannot be stated in base. */
-  const scopedValue = (row, field) => {
+  const scopedValue = (row, field, scope) => {
     const baseField = BASE_FIELD[field];
     // Never fall back across currencies: a missing base figure on a foreign row
     // means "unknown in base", not "same as native".
     const raw = isNativeBase(row) ? (row?.[baseField] ?? row?.[field]) : (hasBaseValue(row) ? row?.[baseField] : null);
-    return scopeToOwner(row, num(raw));
+    return scopeToOwner(row, num(raw), scope);
   };
 
   /** The same figure in the currency it was quoted in, which always exists. */
@@ -216,6 +219,7 @@
 
   function openLinkedSymbol(symbol) {
     const ticker = String(symbol || '').split(' ')[0];
+    if (typeof window.openStockResearch === 'function') return window.openStockResearch(ticker);
     if (typeof window.selectTicker === 'function' && typeof window.setView === 'function') {
       window.setView('holdings', { syncHash: false });
       window.selectTicker(ticker);
@@ -405,6 +409,154 @@
     return `<div class="ph-column-picker" role="dialog" aria-label="Configurable columns"><div class="ph-column-grid">${COLUMN_DEFS.map((column) => `<label><input type="checkbox" data-ph-column="${column.key}" ${column.required ? 'checked disabled' : ''} ${columnVisible(column.key) ? 'checked' : ''}>${esc(column.label)}</label>`).join('')}</div><div class="ph-view-save"><input data-ph-view-name value="${esc(state.savedViewName)}" placeholder="Saved view name"><button type="button" data-ph-save-view>Save view</button></div></div>`;
   }
 
+  // Keep the supported subtotal separate from any incomplete lifetime cost.
+  const pnlTone = value => num(value) == null || num(value) === 0 ? '' : num(value) < 0 ? 'ph-negative' : 'ph-positive';
+  const feeEffect = value => num(value) == null ? '—' : signed(-Number(value));
+  const shortPrice = (value, currency) => num(value) == null ? '—' : new Intl.NumberFormat('en-US', {
+    style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 4,
+  }).format(Number(value));
+
+  function shortBasis(book, row) {
+    if (state.scope !== 'michael' || !['STK', 'ETF'].includes(row.sec_type) || !(num(row.quantity_decimal) < 0)) return '';
+    const short = book.borrow?.active.find(r => r.conid === String(row.conid) && r.model === (row.model_code || ''));
+    return `<span class="ph-adjusted">After borrow · ${short?.adjusted == null ? 'Basis pending' : shortPrice(short.adjusted, short.currency)}</span>`;
+  }
+
+  function shortLedger(data) {
+    const open = state.shortView === 'active';
+    const list = [...data[state.shortView]].sort((a, b) => Math.abs(Number(b.borrow)) - Math.abs(Number(a.borrow)));
+    const total = (open ? data.open : data.realized).short;
+    const rows = list.map((r, i) => {
+      const price = v => shortPrice(v, r.currency);
+      const detail = `${r.lots} ${open ? 'open lots' : 'cover records'} · ${r.days} fee days${r.first ? ' · ' + r.first + ' to ' + r.last : ''}`;
+      return `<tr>
+        <td><button class="ph-symbol-link" type="button" data-borrow-detail="${i}" aria-expanded="false" aria-controls="ph-borrow-${i}"><span aria-hidden="true">▸</span> ${esc(r.symbol)}</button>${r.issue ? '<small>Incomplete</small>' : ''}${r.currency !== 'USD' ? ' ' + esc(r.currency) : ''}</td>
+        <td>${quantity(r.shares)}</td><td>${price(r.entry)}</td><td>${money(r.borrow)}</td><td>${price(r.borrow_per_share)}</td>
+        <td class="ph-basis">${price(r.adjusted)}</td><td>${price(r.price)}</td><td class="${pnlTone(r.net)}">${signed(r.net)}</td>
+        </tr><tr id="ph-borrow-${i}" hidden><td colspan="8"><div class="ph-fee-detail">
+          <span>${esc(detail)}${r.prior?.length ? ' · Includes predecessor shares' : ''}</span>
+          <span>Broker P&amp;L <b>${signed(r.gross)}</b> · Borrow effect <b>${feeEffect(r.borrow)}</b></span>
+          <span>${r.issue ? esc(r.issue) : 'Adjusted proceeds ' + money(r.adjusted_total, false, r.currency)}</span>
+          ${r.months?.length ? `<details><summary>Borrow by month · USD</summary><div class="ph-fee-months">${r.months.map(([m, cost]) => `<span>${esc(m)} <b>${money(cost)}</b></span>`).join('')}</div></details>` : ''}
+          ${open ? '' : `<button type="button" data-pnl-history="${esc(r.ticker)}">See ${esc(r.ticker)} lots ↗</button>`}
+        </div></td></tr>`;
+    }).join('');
+    return `<div class="ph-pnl-top"><div><strong>Short positions</strong><span>Entry less borrow per share gives the adjusted basis. Select a symbol for monthly fees.</span></div>
+      <div class="ph-filter-row">${[['active','Open'],['covered','Covered']].map(([key, label]) =>
+        `<button type="button" data-short-view="${key}" aria-pressed="${state.shortView === key}" class="${state.shortView === key ? 'active' : ''}">${label} · ${data[key].length}</button>`).join('')}</div></div>
+      <div class="ph-loans"><table><thead><tr><th>Symbol</th><th>Shares</th><th>Entry</th><th>Borrow · USD</th><th>Per share</th><th class="ph-basis">Adj. basis</th><th>${open ? 'Mark' : 'Avg. cover'}</th><th>Net ${open ? 'open' : 'realized'} · USD</th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="8">No shorts in this view</td></tr>'}</tbody>
+      ${list.length ? `<tfoot><tr><td colspan="3">${open ? 'Open' : 'Covered'} shorts</td><td>${money(total.borrow)}</td><td colspan="3">${total.pending ? 'Incomplete fees' : ''}</td><td class="${pnlTone(total.net)}">${signed(total.net)}</td></tr></tfoot>` : ''}</table></div>`;
+  }
+
+  function pnlPanel(book) {
+    if (state.scope !== 'michael' || state.positionFilter !== 'all') return '';
+    const data = book.borrow;
+    if (!data) return '<div class="ph-pnl-wait"><strong>Trading P&amp;L after borrow</strong> · Waiting for matching IBKR positions, history and fee statements. Holdings below show broker values.</div>';
+    const selected = data[state.pnlView] ? state.pnlView : 'realized';
+    const lines = data[selected], total = lines.total;
+    const groups = [['long','Long shares'],['short','Short shares'],['option','Options'],['other','Other & adjustments']];
+    if (num(lines.action?.gross)) groups.splice(3, 0, ['action','Corporate actions']);
+    const max = Math.max(1, ...groups.map(([key]) => Math.abs(Number(lines[key].supported_net))));
+    const review = selected === 'open' ? data.active : data.covered;
+    const reasons = [...new Set(review.filter(r => r.issue).map(r => r.symbol + ' · ' + r.issue))];
+    return `<section class="ph-pnl" aria-label="Michael’s trading P&L after borrow">
+      <div class="ph-pnl-top"><div><strong>Trading P&amp;L after borrow</strong><span>Michael · USD · ${esc(data.from)} to ${esc(data.through)} · Fees through ${esc(data.fee_through || 'pending')}</span></div>
+      <button class="ph-history" type="button" data-pnl-history="">Realized lots &amp; CSV ↗</button></div>
+      <div class="ph-pnl-tabs">${[['realized','Realized'],['open','Open'],['combined','Combined']].map(([key,label]) => {
+        const t = data[key]?.total;
+        return `<button type="button" data-pnl-view="${key}" aria-pressed="${selected === key}" ${t ? '' : 'disabled'}>
+          <span>${label}${t?.pending ? ' · partial' : ''}</span>
+          ${t ? `<b class="${pnlTone(t.supported_net)}">${signed(t.supported_net)}</b><small>${t.pending ? 'Fully matched records' : key === 'open' ? 'Since entry' : 'After borrow'}</small>`
+            : '<b>—</b><small>Earlier history required</small>'}</button>`;
+      }).join('')}</div>
+      ${total.pending ? `<div class="ph-pnl-note"><b>Excluded from the subtotal</b> · ${esc(reasons.join(' · '))} · ${total.pending} records · ${signed(total.pending_gross)} before borrow · ${money(total.pending_borrow)} in known fees. Full net pending.</div>` : ''}
+      ${data.differences ? `<div class="ph-pnl-note">${data.differences} broker differences under review.</div>` : ''}
+      <div class="ph-pnl-lines"><table><thead><tr><th>${selected === 'open' ? 'Open' : selected === 'combined' ? 'Combined' : 'Realized'} P&amp;L</th><th>Before borrow</th><th>Borrow effect</th><th>After borrow</th></tr></thead><tbody>
+      ${[...groups,['total',total.pending ? 'Matched subtotal' : 'Total']].map(([key, label]) => {
+        const line = lines[key], v = line.supported_net;
+        const width = Math.min(100, Math.abs(Number(v)) / max * 100);
+        return `<tr><td>${label}${key === 'total' ? '' : `<span class="ph-pnl-bar ${pnlTone(v)}"><i style="width:${width.toFixed(2)}%"></i></span>`}</td><td>${signed(line.supported_gross)}</td>
+          <td class="${pnlTone(-Number(line.supported_borrow))}">${key === 'short' || key === 'total' ? feeEffect(line.supported_borrow) : '—'}</td>
+          <td class="${pnlTone(v)}">${signed(v)}</td></tr>`;
+      }).join('')}</tbody></table></div>
+      <details class="ph-pnl-check"><summary>IBKR reconciliation · ${data.checked_months} monthly currency totals matched</summary>
+      <p>All identified records · ${signed(total.gross)} before borrow · ${money(total.borrow)} reported fees. Current month charges accrue until posted. Michael’s historical trades follow portfolio ownership rules. Unassigned activity stays separate. See Realized for account exceptions.${data.unposted.length ? ' A prior month is awaiting cash confirmation.' : ''}</p>
+      <p>Each daily fee follows the borrowed shares through settlement. Covers retain their portion. Prices use the stock currency. Net P&amp;L uses dated USD conversions. Trading P&amp;L excludes unrelated cash flows and leaves IBKR basis and NAV unchanged.</p></details>
+      ${shortLedger(data)}
+    </section>`;
+  }
+
+  // The page keeps its data in a top-level `let`, which is not a property of window, and replaces it on
+  // load. It hands over a function that reads it, so this never holds an old copy.
+  let appData = () => null, deskAsked = false, bookShown = false;
+
+  /**
+   * A function that finds the company row of a holding. Built once per drawing, since the page may replace rows between two.
+   * One symbol can be two companies on two exchanges, so a row in another currency never matches: the
+   * holding then gets { ticker, foreign: true }, and no figure at all. Without any row it gets { ticker, missing: true }.
+   */
+  function researchRows() {
+    const data = appData(), Desk = window.CompounderDesk;
+    const tickers = new Map(), quotes = new Map(), spellings = new Map();
+    const currencyOf = (t) => String(t.valuation_decision?.quote_currency || t.units?.currency || '').toUpperCase();
+    for (const t of data?.tickers || []) {
+      tickers.set(t.ticker, t);
+      if (t.quote_ticker && !quotes.has(t.quote_ticker)) quotes.set(t.quote_ticker, t);
+      // The desk already knows how the broker writes a name: BRK B for BRK.B, and PSK in Canadian dollars for PSK.TO.
+      for (const name of Desk?.listings(t.ticker, currencyOf(t)) || []) {
+        if (!spellings.has(name.symbol)) spellings.set(name.symbol, []);
+        spellings.get(name.symbol).push({ t, currency: name.currency });
+      }
+    }
+    // The same order as the company page, so the figure here is the one its link opens.
+    const resolve = (ticker) => {
+      const current = window.ResearchList?.resolve?.(ticker) || ticker;
+      return current === ticker ? data?.ticker_aliases?.[ticker] || ticker : current;
+    };
+    return (sym, held) => {
+      const fits = (t) => t && (!held || !currencyOf(t) || currencyOf(t) === held);
+      const named = [tickers.get(resolve(sym)), quotes.get(sym)].filter(Boolean);
+      const spelled = named.some(fits) ? [] : (spellings.get(Desk?.plain(sym)) || [])
+        .filter((name) => !name.currency || name.currency === held).map(({ t }) => tickers.get(resolve(t.ticker)) || t);
+      const hit = [...named, ...spelled].find(fits);
+      if (!hit) return named.length ? { ticker: sym, foreign: true } : { ticker: resolve(sym), missing: true };
+      // The desk sizes a holding by its names, and the broker may still use the old one.
+      return hit.ticker === sym ? hit : { ...hit, legacy_tickers: [...(hit.legacy_tickers || []), sym] };
+    };
+  }
+
+  /**
+   * What the Compounders page says about a holding that has an owner model, or null to show what the page showed
+   * without one. A model that needs an update gives no return, as on the company page. When the desk only
+   * misses a file that did not load, nothing is known against the forecast, so that shows instead.
+   */
+  function ownerDecision(hit, row, held) {
+    try {
+      const desk = window.CompounderView?.row(hit);
+      if (!desk?.model || desk.currency && held && desk.currency !== held || desk.decision.unloaded) return null;
+      const { state: verdict, label, reason, return_pct, model_as_of: day } = desk.decision, update = verdict === 'update';
+      if (!update && !Number.isFinite(return_pct)) return null;
+      // Buy, Hold and Wait follow from what Drew owns. They say nothing about anyone else's position, or a short one.
+      const verdictFits = update || state.scope === 'drew' && scopeToOwner(row, num(row.quantity_decimal)) > 0;
+      return { update, reason: verdictFits ? reason : '',
+        text: [update ? '' : `${return_pct.toFixed(1)}% a year`, verdictFits ? label : ''].filter(Boolean).join(' · '),
+        note: [desk.model.status === 'draft' ? 'Owner model · draft' : 'Owner model', day && `${desk.model.report?.period ? 'Results to' : 'Made'} ${day}`].filter(Boolean).join(' · ') };
+    } catch (_) { return null; }     // a damaged model file must not take the book down with it
+  }
+
+  /** Draws the table again when research arrives late, and leaves a field being typed in as it was. */
+  function repaintPositions() {
+    if (!bookShown || state.section !== 'positions') return;
+    const fields = () => [...(document.getElementById('portfolio-content')?.querySelectorAll('input') || [])];
+    const at = fields().indexOf(document.activeElement), { value, selectionStart: from, selectionEnd: to } = fields()[at] || {};
+    renderPortfolio();
+    const field = fields()[at];
+    if (!field) return;
+    field.focus();
+    if (from != null) { field.value = value; field.setSelectionRange(from, to); }     // null for a checkbox
+  }
+
   function positionsView(book) {
     const query = state.query.trim().toLowerCase();
     const filterRow = (row) => {
@@ -453,11 +605,43 @@
     const residualNote = book.allocation_status === 'residual_fallback'
       ? ' <span class="ph-dim">Residual of the broker book · LS Algo, SPX 0DTE, and Drew removed · owner projection has not published</span>'
       : '';
-    return `<div class="ph-toolbar ph-positions-toolbar"><div><strong>${rows.length}</strong> positions${rows.length === (book.positions || []).length ? '' : ` <span class="ph-dim">of ${(book.positions || []).length}</span>`}${residualNote}</div><div class="ph-view-actions"><label class="ph-search-wrap"><span>/</span><input class="ph-search" data-ph-search value="${esc(state.query)}" placeholder="Search the book" aria-label="Filter positions"></label><button type="button" class="ph-density" data-ph-columns>Columns & views</button><button type="button" class="ph-density" data-ph-density title="Toggle row density">${state.density === 'compact' ? 'Comfortable rows' : 'Compact rows'}</button></div></div>${columnPicker()}<div class="ph-filter-row">${Object.entries(filterLabels).map(([key, label]) => `<button type="button" data-ph-filter="${key}" class="${state.positionFilter === key ? 'active' : ''}">${label}</button>`).join('')}${state.savedViews.map((view) => `<button type="button" data-ph-load-view="${esc(view.name)}" class="ph-saved-view">${esc(view.name)}</button>`).join('')}</div><div class="ph-table-wrap"><table class="ph-table ${state.density === 'compact' ? 'compact' : ''}"><thead><tr>${COLUMN_DEFS.filter((column) => columnVisible(column.key)).map((column) => `<th>${column.sort ? sortHead(column.label, column.sort) : column.key === 'instrument' ? sortHead(column.label, 'symbol') : esc(column.label)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => {
+    // Once per visit: the owner models are private, so they come from the desk's own endpoint and may be refused.
+    if (!deskAsked && columnVisible('research_valuation') && window.CompounderView) {
+      deskAsked = true;
+      window.CompounderView.load().then(repaintPositions).catch(() => {});
+    }
+    const researchRow = researchRows();
+    const researchValuationCell = (row) => {
+      if (String(row.sec_type || '').toUpperCase() !== 'STK' || !window.ResearchData) return '<td class="ph-dim">—</td>';
+      window.ResearchData.loadCompletedIndex?.().then(() => {
+        if (!state._valLoaded) { state._valLoaded = true; repaintPositions(); }
+      });
+      const sym = String(row.symbol || row.local_symbol || '').trim().toUpperCase();
+      const held = String(row.native_currency || row.currency || '').toUpperCase();
+      const hit = researchRow(sym, held);
+      const link = `#/research/coverage/${encodeURIComponent(hit.ticker)}`;
+      if (hit.foreign) return `<td><a class="ph-symbol-link ph-dim" href="${link}">Research →</a></td>`;
+      // Without a row there is no price to hold the model against, and the page's data may only have failed to load.
+      const owner = hit.missing ? null : ownerDecision(hit, row, held);
+      if (owner) return `<td><a class="ph-symbol-link${owner.update ? ' ph-dim' : ''}" href="${link}?section=valuation"${owner.reason ? ` title="${esc(owner.reason)}"` : ''}>${esc(owner.text)}</a><br><span class="ph-dim">${esc(owner.note)}</span></td>`;
+      const active = window.ResearchData.describe?.(hit);
+      const best = window.ResearchData.bestCompleted?.(hit);
+      const standing = active?.ready ? { usable: true } : window.ResearchData.standing(best);
+      if (!standing.usable && best) return `<td><a class="ph-symbol-link ph-dim" href="${link}?section=valuation">${esc(standing.label)}</a>${best.as_of ? `<br><span class="ph-dim">Model ${esc(best.as_of)}</span>` : ''}</td>`;
+      const pv = active?.ready ? active.base : best?.pv?.base;
+      const irr = active?.ready ? active.irr : best?.irr_pct?.base;
+      const cur = (active?.ready ? active.d?.quote_currency : best?.currency) || row.native_currency || row.currency || 'USD';
+      const label = active?.ready ? active.label : best?.label;
+      if (pv == null && irr == null) return `<td><a class="ph-symbol-link ph-dim" href="${link}">Research →</a></td>`;
+      const mark = num(row.mark_native_decimal ?? row.mark_decimal);
+      const mos = (pv != null && pv > 0 && mark != null && mark > 0 && cur === (row.native_currency || row.currency)) ? ((pv - mark) / pv * 100) : null;
+      return `<td><a class="ph-symbol-link" href="${link}?section=valuation">${pv != null ? money(pv, false, cur) : '—'}${irr != null ? ` · ${irr.toFixed(1)}%` : ''}</a><br><span class="ph-dim">${esc(label || 'Model')}${mos != null ? ` · MoS ${mos >= 0 ? '+' : ''}${mos.toFixed(0)}%` : ''}</span></td>`;
+    };
+    return `<div class="ph-toolbar ph-positions-toolbar"><div><strong>${rows.length}</strong> positions${rows.length === (book.positions || []).length ? '' : ` <span class="ph-dim">of ${(book.positions || []).length}</span>`}${residualNote}</div><div class="ph-view-actions"><label class="ph-search-wrap"><span>/</span><input class="ph-search" data-ph-search value="${esc(state.query)}" placeholder="Search the book" aria-label="Filter positions"></label><button type="button" class="ph-density" data-ph-columns>Columns & views</button><button type="button" class="ph-density" data-ph-density title="Toggle row density">${state.density === 'compact' ? 'Comfortable rows' : 'Compact rows'}</button></div></div>${columnPicker()}<div class="ph-filter-row">${Object.entries(filterLabels).map(([key, label]) => `<button type="button" data-ph-filter="${key}" class="${state.positionFilter === key ? 'active' : ''}">${label}</button>`).join('')}${state.savedViews.map((view) => `<button type="button" data-ph-load-view="${esc(view.name)}" class="ph-saved-view">${esc(view.name)}</button>`).join('')}</div>${pnlPanel(book)}<div class="ph-table-wrap"><table class="ph-table ${state.density === 'compact' ? 'compact' : ''}"><thead><tr>${COLUMN_DEFS.filter((column) => columnVisible(column.key)).map((column) => `<th>${column.sort ? sortHead(column.label, column.sort) : column.key === 'instrument' ? sortHead(column.label, 'symbol') : esc(column.label)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => {
       const allocation = (row.allocations || []).map((a) => `${a.owner}/${a.strategy}${a.bucket ? `/${a.bucket}` : ''}`).join(', ') || 'unallocated';
       const scopeDaily = scopedValue(row, 'daily_pnl_decimal');
       const cells = {
-        instrument: `<td><button type="button" class="ph-symbol-link" data-ph-open-row="${esc(positionKey(row))}"><span class="ph-symbol">${esc(row.local_symbol || row.symbol)}</span></button><br><span class="ph-dim">${esc(row.description || row.symbol)}</span></td>`,
+        instrument: `<td class="ph-instrument"><button type="button" class="ph-symbol-link" data-ph-open-row="${esc(positionKey(row))}" title="${esc(row.local_symbol || row.symbol)}"><span class="ph-symbol">${esc(row.local_symbol || row.symbol)}</span></button><span class="ph-name" title="${esc(row.description || row.symbol)}">${esc(row.description || row.symbol)}</span>${shortBasis(book, row)}</td>`,
         weight: weightCell(row),
         allocation: `<td>${esc(allocation)}</td>`,
         identity: `<td>${row.conid}<br><span class="ph-dim">${esc(row.model_code || 'default')}</span></td>`,
@@ -465,6 +649,7 @@
         quantity_decimal: `<td>${quantity(state.scope === 'all' ? row.quantity_decimal : row.allocations?.reduce((s, a) => s + (num(a.quantity_decimal) || 0), 0))}</td>`,
         average_cost_decimal: `<td>${money(row.average_cost_native_decimal ?? row.average_cost_decimal, false, row.native_currency || row.currency)}</td>`,
         mark_decimal: `<td>${money(row.mark_native_decimal ?? row.mark_decimal, false, row.native_currency || row.currency)}</td>`,
+        research_valuation: researchValuationCell(row),
         market_value_decimal: `<td>${marketValueCell(row)}</td>`,
         daily_pnl_decimal: `<td class="${scopeDaily == null ? '' : scopeDaily < 0 ? 'ph-negative' : 'ph-positive'}">${pnlCell(row, 'daily_pnl_decimal', scopeDaily)}</td>`,
         unrealized_pnl_decimal: `<td class="${(scopedValue(row, 'unrealized_pnl_decimal') ?? 0) < 0 ? 'ph-negative' : 'ph-positive'}">${pnlCell(row, 'unrealized_pnl_decimal')}</td>`,
@@ -1399,12 +1584,30 @@
     const sectionAvailable = book?.status === 'complete' || ['orders', 'realized'].includes(state.section);
     root.innerHTML = `<div class="ph-shell">${shellHeader(book)}${sectionAvailable ? sectionView(book) : emptyState('upstream_absent', 'Waiting for the first complete IBKR snapshot', book?.reason || 'The Flex report publisher has not published a complete account snapshot yet.', 'IBKR Flex report · checked on page load', 'Portfolio operations should publish a complete account summary and position watermark; Orders remains available for owner-scoped paper tickets.')}</div>`;
     bindCommon(root);
+    root.querySelectorAll('[data-pnl-view], [data-short-view]').forEach(button => button.addEventListener('click', () => {
+      const { pnlView, shortView } = button.dataset;
+      if (pnlView) state.pnlView = pnlView;
+      if (shortView) state.shortView = shortView;
+      renderPortfolio();
+      root.querySelector(pnlView ? `[data-pnl-view="${pnlView}"]` : `[data-short-view="${shortView}"]`)?.focus({ preventScroll: true });
+    }));
+    root.querySelectorAll('[data-borrow-detail]').forEach(button => button.addEventListener('click', () => {
+      const detail = button.closest('tr').nextElementSibling;
+      detail.hidden = !detail.hidden;
+      button.setAttribute('aria-expanded', String(!detail.hidden));
+    }));
+    root.querySelectorAll('[data-pnl-history]').forEach(button => button.addEventListener('click', () => {
+      window.SleeveRealized?.selectMichaelHistory(book.borrow.from, book.borrow.through, button.dataset.pnlHistory);
+      state.section = 'realized';
+      state.onRoute?.();
+      renderPortfolio();
+    }));
     if (state.section === 'realized' && ['drew', 'michael'].includes(state.scope)) window.SleeveRealized?.attach(root, state.scope, book?.ownership_version);
     if (state.section === 'orders') bindOrderDesk(root);
     root.querySelector('[data-ph-search]')?.addEventListener('input', (event) => { state.query = event.target.value; renderPortfolio(); const input = root.querySelector('[data-ph-search]'); input?.focus(); input?.setSelectionRange(state.query.length, state.query.length); });
     root.querySelectorAll('[data-ph-filter]').forEach((button) => button.addEventListener('click', () => { state.positionFilter = button.dataset.phFilter; renderPortfolio(); }));
     root.querySelectorAll('[data-ph-sort]').forEach((button) => button.addEventListener('click', () => { const key = button.dataset.phSort; state.sortDirection = state.sortKey === key && state.sortDirection === 'desc' ? 'asc' : 'desc'; state.sortKey = key; renderPortfolio(); }));
-    root.querySelector('[data-ph-density]')?.addEventListener('click', () => { state.density = state.density === 'compact' ? 'comfortable' : 'compact'; localStorage.setItem('portfolio-density', state.density); window.DashboardDisplay?.setDensity(state.density); renderPortfolio(); });
+    root.querySelector('[data-ph-density]')?.addEventListener('click', () => { state.density = state.density === 'compact' ? 'comfortable' : 'compact'; localStorage.setItem('portfolio-density-v2', state.density); window.DashboardDisplay?.setDensity(state.density); renderPortfolio(); });
     root.querySelector('[data-ph-columns]')?.addEventListener('click', () => { state.showColumns = !state.showColumns; renderPortfolio(); });
     root.querySelectorAll('[data-ph-column]').forEach((input) => input.addEventListener('change', () => {
       const key = input.dataset.phColumn;
@@ -1469,16 +1672,21 @@
     };
   }
 
-  async function overlayDrewSleeve(book) {
-    if (state.scope !== 'drew' || !book) return book;
-    if (book.ownership_version) return book;
+  async function overlayDrewSleeve(book, scope = state.scope) {
+    if (scope !== 'drew' || !book) return book;
     let sleeve;
     try {
       sleeve = await getJson('/api/v1/sleeves/book?owner=drew');
     } catch (_) {
       return book;
     }
-    const rows = (sleeve.positions || []).map((pos) => sleeveAsPortfolioRow(pos, sleeve.as_of));
+    let rows = (sleeve.positions || []).map((pos) => sleeveAsPortfolioRow(pos, sleeve.as_of));
+    // The published ownership ledger is the Drew book. Operator holds are the
+    // exception: TPL is still in the LS universe, so the ledger omits the
+    // assigned shares until that projection is rebuilt.
+    if (book.ownership_version) {
+      rows = rows.filter((row) => row.symbol === 'TPL' || (row.allocations || []).some((lot) => lot.strategy === 'operator_hold' || lot.bucket === 'operator_hold'));
+    }
     if (!rows.length) return book;
     const seen = new Set(rows.map((row) => `${row.local_symbol}|${row.sec_type}`));
     const kept = (book.positions || []).filter((row) => !seen.has(`${row.local_symbol || row.symbol}|${String(row.sec_type || '').toUpperCase()}`));
@@ -1487,16 +1695,83 @@
     return book;
   }
 
+  /** The stock an option is on, when its contract string cannot be read: "MSCI 16APR27 190 C" is on MSCI, and so is an adjusted "MSCI1". */
+  const onStock = (row) => {
+    const [, root, digit] = /^(.*?)(\d?)$/.exec(String(row.symbol || row.local_symbol || '').replace(/\s+(?:[a-z]{3})?\d.*$/i, '').trim());
+    return { root, adjusted: digit !== '' };
+  };
+
+  /** One option row as { root, expiry, right, strike, adjusted }, from IBKR's contract string or the row's own fields. */
+  function contractOf(row) {
+    // Underlying, expiry, right, strike in thousandths. A digit after the underlying marks a contract adjusted for a split or a deal.
+    const text = String(row.local_symbol || row.symbol || '').trim().toUpperCase();
+    const parts = /^([A-Z0-9.]{1,6}?)(\d?)\s*(\d{2})(\d{2})(\d{2})([CP])(\d{8})$/.exec(text);
+    if (parts) return { root: parts[1], expiry: `20${parts[3]}-${parts[4]}-${parts[5]}`, right: parts[6], strike: Number(parts[7]) / 1000, adjusted: parts[2] !== '' };
+    const day = /^(\d{4})-?(\d{2})-?(\d{2})$/.exec(String(row.expiry || '').trim()), right = String(row.right_code || '').trim().charAt(0).toUpperCase(), strike = num(row.strike_decimal);
+    return day && strike > 0 && (right === 'C' || right === 'P') ? { ...onStock(row), expiry: day.slice(1).join('-'), right, strike } : null;
+  }
+
+  /**
+   * Drew's holdings for the Compounders page: the same two reads and the same
+   * overlay as the Drew scope here, folded to one entry per underlying and currency.
+   * Symbols lose their punctuation, because the broker writes BRK B, BRKB and BRK.B for one
+   * stock. Weight is market value over the gross value of the scope, as in the table above, and
+   * null when a holding has no value in the base currency. `held` is null, never empty, when the
+   * account has not been divided between its owners. An option that cannot be read is kept as `unread`.
+   * The Drew scope's own book is used again while it is recent, because each read counts against a daily limit.
+   */
+  async function drewHoldings() {
+    const book = drewBook && Date.now() - drewBook.at < 300000 ? drewBook.book
+      : await overlayDrewSleeve(await getJson('/api/v2/portfolio/book?owner=drew'), 'drew');
+    const rows = book.positions || [], run = book.snapshot || {}, held = new Map();
+    const entry = (symbol, row) => {
+      const plain = String(symbol).toUpperCase().replace(/[^A-Z0-9]/g, ''), currency = row.native_currency || row.currency || null, key = `${plain}|${currency}`;
+      if (!held.has(key)) held.set(key, { symbol: plain, name: String(symbol).trim().toUpperCase(), currency, shares: 0, value: 0, options: [] });
+      return held.get(key);
+    };
+    let gross = 0;
+    for (const row of rows) {
+      const value = scopedValue(row, 'market_value_decimal', 'drew');
+      gross += Math.abs(value || 0);
+      const quantity = scopeToOwner(row, num(row.quantity_decimal), 'drew') || 0;
+      const type = String(row.sec_type || '').toUpperCase();
+      if (type === 'STK') {
+        const stock = entry(row.symbol || row.local_symbol || '', row);
+        stock.shares += quantity;
+        stock.value = value === null && quantity || stock.value === null ? null : stock.value + (value || 0);
+      } else if (type === 'OPT') {
+        const { root, ...contract } = contractOf(row) || { ...onStock(row), unread: true };
+        if (root) entry(root, row).options.push({ ...contract, contracts: quantity, multiplier: num(row.multiplier_decimal) || 100 });
+      }
+    }
+    for (const row of held.values()) row.weight = gross && row.value !== null ? row.value / gross : null;
+    // The server gives Drew a few pinned names before anything else is divided. They say nothing about the rest.
+    const pinned = row => row.allocations?.length > 0 && row.allocations.every(a => a.confidence === 'operator_hold_pin');
+    const known = rows.some(row => !pinned(row)) || book.status === 'complete' && book.allocation_status !== 'upstream_absent';
+    // The server expects a statement for every weekday, so after an exchange holiday it calls the last one old. It is
+    // old only once a session has closed since, and that session's own statement has had the night (17 hours) to arrive.
+    const missed = window.MarketSessions?.age(run.session_date, new Date(Date.now() - 17 * 3600000)) ?? 1;
+    return { held: known ? [...held.values()] : null, gross, status: book.status || 'unknown', as_of: run.session_date || String(run.as_of || '').slice(0, 10) || null,
+      stale: run.stale !== false && missed > 0 };
+  }
+
+  let bookRequest = 0, drewBook = null;
   async function loadBook() {
+    const request = ++bookRequest, scope = state.scope;
+    bookShown = false;
     const root = document.getElementById('portfolio-content'); if (root) root.innerHTML = '<div class="ph-empty"><div><b>Reconciling broker book…</b>Loading the latest complete snapshot.</div></div>';
     try {
       const requests = [getJson(`/api/v2/portfolio/book?owner=${encodeURIComponent(state.scope)}`)];
       const allBookIndex = state.scope === 'all' ? null : requests.push(getJson('/api/v2/portfolio/book?owner=all')) - 1;
       const performanceIndex = state.accountPerformance ? null : requests.push(getJson('/api/v2/portfolio/performance?owner=all')) - 1;
-      const responses = await Promise.all(requests); state.book = responses[0];
+      const responses = await Promise.all(requests);
+      if (request !== bookRequest) return;
+      const nextBook = await overlayDrewSleeve(responses[0], scope);
+      if (request !== bookRequest) return;
+      if (scope === 'drew') drewBook = { book: nextBook, at: Date.now() };
+      state.book = nextBook;
       state.allBook = allBookIndex == null ? state.book : responses[allBookIndex];
       if (performanceIndex != null) state.accountPerformance = responses[performanceIndex];
-      state.book = await overlayDrewSleeve(state.book);
       state.timeAverage = null;
       state.tailRisk = null;
       state.holderOverlap = null;
@@ -1506,14 +1781,15 @@
           getJson('/api/v1/sleeves/tail-risk').catch((error) => ({ error: error.message })),
           getJson('/api/v1/research/overlap?scope=michael').catch((error) => ({ error: error.message })),
         ]);
+        if (request !== bookRequest) return;
         state.timeAverage = growth;
         state.tailRisk = tail;
         state.holderOverlap = overlap;
       }
     }
-    catch (error) { state.book = { status: 'unknown', reason: error.message, positions: [], account_values: [], reconciliation_breaks: [] }; }
+    catch (error) { if (request !== bookRequest) return; state.book = { status: 'unknown', reason: error.message, positions: [], account_values: [], reconciliation_breaks: [] }; }
     await loadActiveSectionData();
-    renderPortfolio();
+    if (request === bookRequest) { bookShown = true; renderPortfolio(); }
   }
 
   function strategyRows(payload) {
@@ -1613,7 +1889,9 @@
     state,
     setRoute(scope, section) { if (['all', 'drew', 'michael'].includes(scope)) state.scope = scope; if (sections.includes(section)) state.section = section; },
     setStrategyRoute(section) { if (strategySections.includes(section)) state.strategySection = section; else if (buckets.includes(section)) { state.strategySection = 'positions'; state.strategyBucket = section; } },
-    openPortfolio(onRoute) { state.onRoute = onRoute; loadBook(); },
+    /** `readData` returns the page's current data: the research rows and the old names of renamed tickers. */
+    openPortfolio(onRoute, readData) { state.onRoute = onRoute; if (readData) appData = readData; deskAsked = false; loadBook(); },
     openStrategy,
+    drewHoldings,
   };
 })();

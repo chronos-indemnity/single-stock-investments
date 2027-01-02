@@ -17,12 +17,19 @@ ACTION = ROOT / ".github" / "actions" / "checkout-vault" / "action.yml"
 COMMIT = ROOT / ".github" / "actions" / "commit-main" / "action.yml"
 WORKFLOWS = ROOT / ".github" / "workflows"
 LOOPS = {
+    "autonomous-compounders.yml": "refresh",
+    "market-close.yml": "refresh",
     "memory-digest.yml": "triage",
     "falsifier-resolution.yml": "resolve-and-validate",
     "committee-outcomes.yml": "observe",
 }
-PUBLICATION_CALLERS = set(LOOPS) | {
+SCOPED_READERS = {
+    "aggregates-screener.yml", "forced-flow-daily.yml", "two-phase-watch.yml",
+    "power-zone-universe.yml", "ls-algo-universe.yml", "licensed-research-sync.yml",
+}
+PUBLICATION_CALLERS = set(LOOPS) | SCOPED_READERS | {
     "vault-publication-checkout.yml",
+    "repository-health-supervisor.yml",
     "research-quality.yml",
     # Data Pipeline jobs that do not read the letter corpus. Drive adds
     # vic-research and the insight indexes through extra-paths. The company
@@ -31,6 +38,11 @@ PUBLICATION_CALLERS = set(LOOPS) | {
     "company-source-backfill.yml",
     # The hub validation job reads the immutable published snapshot objects.
     "python-tests.yml",
+    # Deterministic company builds retain the complete underwriting tree via
+    # extra-paths; they do not run hosted model judgments.
+    "valuation-underwriting.yml",
+    # Each Drive import shard reads and writes only the letter corpus.
+    "letter-backfill.yml",
 }
 
 
@@ -124,7 +136,7 @@ def test_default_archive_reader_keeps_corpora_and_omits_historical_parts(tmp_pat
     assert not _git(vault,'diff','--cached','--name-status').strip()
 
 
-def test_publication_only_is_opt_in_and_the_three_loops_use_it():
+def test_publication_only_is_opt_in_and_the_selected_loops_use_it():
     action = _action()
     assert action["inputs"]["publication-only"]["default"] == "false"
     assert action["inputs"]["include-source-archive"]["default"] == "true"
@@ -143,6 +155,14 @@ def test_publication_only_is_opt_in_and_the_three_loops_use_it():
     assert preserve["with"]["preserve-company-cache"] == "${{ inputs.preserve-company-cache }}"
 
     opted = set()
+    # These publishers read the verified current archive. The company-source
+    # backfill remains the only owner of its much larger extraction history.
+    archive_owned_elsewhere = set(LOOPS.items()) | {
+        ("data-pipeline.yml", "activist"),
+        ("data-pipeline.yml", "intake-full"),
+        ("data-pipeline.yml", "world-model"),
+        ("letter-backfill.yml", "publish-dashboard"),
+    }
     for path in sorted(WORKFLOWS.glob("*.yml")):
         document = yaml.safe_load(path.read_text(encoding="utf-8"))
         for job_name, job in (document.get("jobs") or {}).items():
@@ -155,10 +175,16 @@ def test_publication_only_is_opt_in_and_the_three_loops_use_it():
                     opted.add(path.name)
                 if uses.endswith("commit-main"):
                     cache = (step.get("with") or {}).get("preserve-company-cache")
-                    if path.name in LOOPS and job_name == LOOPS[path.name]:
+                    if (path.name, job_name) in archive_owned_elsewhere:
                         assert str(cache).lower() == "false", path.name
                     elif cache is not None:
                         raise AssertionError(f"{path.name}:{job_name} sets preserve-company-cache")
+                if path.name in SCOPED_READERS and uses.endswith("checkout-vault"):
+                    opts = step.get("with", {})
+                    assert opts.get("publication-only") == "true", (path.name, job_name)
+                    assert opts.get("publication-scope") == "workspace"
+                    if (path.name, job_name) == ("licensed-research-sync.yml", "ingest"):
+                        assert set(opts["extra-paths"].split()) == {"/expert-calls/", "/valueline/"}
     assert opted == PUBLICATION_CALLERS
     python = yaml.safe_load((WORKFLOWS / "python-tests.yml").read_text(encoding="utf-8"))
     python_readers = [
@@ -180,6 +206,20 @@ def test_publication_only_is_opt_in_and_the_three_loops_use_it():
         document = yaml.safe_load((WORKFLOWS / name).read_text(encoding="utf-8"))
         step = next(step for step in document["jobs"][job_name]["steps"] if str(step.get("uses") or "").endswith("checkout-vault"))
         assert str(step["with"]["publication-only"]).lower() == "true"
+
+
+def test_letter_shards_check_out_only_letters_and_the_ignore_rules():
+    jobs = yaml.safe_load((WORKFLOWS / "letter-backfill.yml").read_text(encoding="utf-8"))["jobs"]
+    options = {
+        name: next(s["with"] for s in jobs[name]["steps"] if str(s.get("uses")).endswith("checkout-vault"))
+        for name in ("ingest-letters", "publish-dashboard")
+    }
+    # Without the vault's .gitignore the downloaded PDFs would be published.
+    assert options["ingest-letters"] == {
+        "publication-only": "true", "hydrate": "false", "extra-paths": "/.gitignore\n/superinvestor-letters/\n",
+    }
+    # The dashboard build reads the rest of the vault too.
+    assert "publication-only" not in options["publish-dashboard"]
 
 
 def test_sparse_vault_add_keeps_objects_that_were_not_checked_out(tmp_path):

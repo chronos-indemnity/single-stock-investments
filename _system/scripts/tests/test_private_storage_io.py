@@ -38,6 +38,32 @@ def environment(tmp_path, monkeypatch):
     fake=storage.PrivateStorage(config={'catalog_repository_id':123},objects=Objects(),catalog=VersionCatalog())
     return vault,fake
 
+def test_source_parts_reuse_only_runner_verified_matching_hashes(environment, tmp_path, monkeypatch):
+    vault, fake = environment
+    monkeypatch.setenv("RUNNER_TEMP", str(tmp_path))
+    monkeypatch.setenv("GITHUB_RUN_ID", "123")
+    monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "1")
+    monkeypatch.setattr(io, "enabled", lambda: True)
+    content = b"verified source part"
+    prefix = "dashboard-private/company-source-backfill-v2/"
+    relative = prefix + storage.sha(content) + ".zip"
+    fake.publish({relative: content})
+    io.initialize(vault, storage=fake)
+    path = io.materialize(vault, relative, storage=fake)
+    entry = io.view(vault, fake)[relative]
+    assert io.verified_immutable(vault, relative, entry, path)
+    assert not io.verified_immutable(vault, prefix + "manifest.json", entry, path, record=True)
+    assert not io.verified_immutable(vault, prefix + "a"*64 + ".zip", entry, path, record=True)
+    monkeypatch.setattr(fake, "reuse_file", lambda *args: pytest.fail("unexpected remote read"))
+    result = io.publish_paths(vault, {relative: path}, storage=fake)
+    assert result["files_preserved"] == 0
+    monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "2")
+    assert not io.verified_immutable(vault, relative, entry, path)
+    monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "1")
+    path.write_bytes(b"X" + content[1:])
+    assert not io.verified_immutable(vault, relative, entry, path)
+
+
 def test_owned_scope_rejects_ordinary_checkout(environment,tmp_path):
     vault,_=environment
     assert io.owned(vault)==vault
@@ -293,6 +319,17 @@ def test_strict_validation_reads_trusted_storage_before_replay():
     restore=next(s for s in job['steps'] if s.get('name')=='Restore named immutable packets from the private catalog')
     assert '--prefix valuation-underwriting/packets/' in restore['run']
 
+def test_data_pipeline_vault_jobs_carry_the_existing_storage_secret():
+    # checkout-vault initializes the private catalog; rebuild-data calls it.
+    import yaml
+    root=Path(__file__).resolve().parents[3]
+    jobs=yaml.safe_load((root/'.github/workflows/data-pipeline.yml').read_text())['jobs']
+    vault_actions={'./.github/actions/checkout-vault','./.github/actions/rebuild-data'}
+    users=[name for name,job in jobs.items() if any(s.get('uses') in vault_actions for s in job.get('steps',[]))]
+    assert 'intake-full' in users
+    missing=[name for name in users if (jobs[name].get('env') or {}).get('CLOUDFLARE_API_TOKEN')!='${{ secrets.CLOUDFLARE_API_TOKEN }}']
+    assert missing==[]
+
 def test_research_dispatch_job_carries_the_existing_storage_secret():
     import yaml
     root=Path(__file__).resolve().parents[3]
@@ -354,3 +391,86 @@ def test_read_only_snapshot_view_skips_unrelated_control_and_restores_full_objec
     assert io.materialize(vault,relative,storage=fake).read_bytes()==b'complete snapshot\r\n'
     assert json.loads((vault/io.MARKER).read_text())['read_only'] is True
     with pytest.raises(storage.StorageError,match='cannot publish'):io.publish_paths(vault,{},storage=fake)
+
+
+def _ticker_upload(vault, tmp_path, bodies):
+    manifest, files = {}, {}
+    for ticker, raw in bodies.items():
+        identity = storage.sha(raw)
+        name = 'dashboard-private/objects/' + identity
+        manifest[f'data/tickers/{ticker}.json'] = {'private_sha256': identity}
+        path = vault / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        files[name] = path
+    (tmp_path / 'dashboard').mkdir()
+    (tmp_path / 'dashboard/private-assets.json').write_text(json.dumps({'assets': manifest}))
+    return files
+
+
+def test_new_source_zips_share_packs_in_restore_order(environment, monkeypatch):
+    vault, fake = environment
+    io.initialize(vault, storage=fake)
+    bodies = [b"PK\x03\x04" + bytes([i]) * 36 for i in range(5)]
+    files = {}
+    for raw in bodies:
+        name = "dashboard-private/company-source-backfill-v2/" + storage.sha(raw) + ".zip"
+        path = vault / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        files[name] = path
+    monkeypatch.setattr(io, "SOURCE_PACK_BYTES", 80, raising=False)
+    io.publish_paths(vault, files, storage=fake)
+    assert len(fake.objects.data) == 3
+    for i, name in enumerate(files):
+        chunk = fake.catalog.records[name]["chunks"][0]
+        assert chunk["encoding"] == "packed-raw"
+        assert chunk["packed_offset"] == 40 * (i % 2)
+        assert fake.restore(name) == bodies[i]
+
+
+def test_source_zip_name_must_match_bytes_before_packing(environment):
+    vault, fake = environment
+    io.initialize(vault, storage=fake)
+    name = "dashboard-private/company-source-backfill-v2/" + "a" * 64 + ".zip"
+    path = vault / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(b"PK\x03\x04modified")
+    with pytest.raises(storage.StorageError, match="identity"):
+        io.publish_paths(vault, {name: path}, storage=fake)
+    assert not fake.catalog.records
+
+
+def test_new_ticker_objects_use_verified_packs_in_manifest_order(environment, tmp_path, monkeypatch):
+    vault, fake = environment
+    io.initialize(vault, storage=fake)
+    bodies = {str(i): bytes([i]) * 40 for i in range(6)}
+    files = _ticker_upload(vault, tmp_path, bodies)
+    monkeypatch.setattr(io, 'TICKER_PACK_BYTES', 80)
+    io.publish_paths(vault, dict(reversed(list(files.items()))), storage=fake)
+    assert len(fake.objects.data) == 3
+    for i, name in enumerate(files):
+        entry = fake.catalog.records[name]
+        assert entry['chunks'][0]['encoding'].startswith('packed-')
+        assert (entry['chunks'][0]['packed_offset'] == 0) == (i % 2 == 0)
+        assert fake.restore(name) == bodies[str(i)]
+    first = next(iter(files))
+    files[first].write_bytes(b'changed')
+    with pytest.raises(storage.StorageError, match='immutable'):
+        io.publish_paths(vault, files, storage=fake)
+
+
+def test_new_ticker_objects_abort_catalog_on_changed_source(environment, tmp_path, monkeypatch):
+    vault, fake = environment
+    io.initialize(vault, storage=fake)
+    files = _ticker_upload(vault, tmp_path, {'A': b'first', 'B': b'second'})
+    original_put = fake.objects.put
+
+    def mutate(raw):
+        next(iter(files.values())).write_bytes(b'changed during upload')
+        return original_put(raw)
+
+    monkeypatch.setattr(fake.objects, 'put', mutate)
+    with pytest.raises(storage.StorageError, match='changed during archival'):
+        io.publish_paths(vault, files, storage=fake)
+    assert not fake.catalog.records

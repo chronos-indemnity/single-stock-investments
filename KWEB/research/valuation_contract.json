@@ -11,9 +11,9 @@
     "reason": "Model must be stock-specific and evidence-clear before committee review."
   },
   "ticker": "KWEB",
-  "as_of": "2026-10-27",
+  "as_of": "2026-12-31",
   "dates": {
-    "model_as_of": "2026-10-27",
+    "model_as_of": "2026-12-31",
     "latest_fact_as_of": null,
     "oldest_fact_as_of": null,
     "price_as_of": null
@@ -45,13 +45,12 @@
   },
   "method_route": {
     "schema_version": "2.0",
-    "status": "routed",
+    "status": "default_needs_review",
     "profile_id": "quality_reinvestment",
     "label": "High-return compounder",
-    "score": 16.0,
+    "score": 0.0,
     "reasons": [
-      "archetype=compounder",
-      "explicit reviewed profile"
+      "No decisive classification was supplied; owner-earnings is the conservative operating default."
     ],
     "primary_methods": [
       "owner_earnings_reinvestment_dcf"
@@ -72,7 +71,9 @@
       "greenblatt",
       "hk",
       "klarman_asset_value",
+      "lawrence",
       "marks_credit_cycle",
+      "moi",
       "pabrai",
       "stahl"
     ],
@@ -95,11 +96,8 @@
         "reasons": []
       },
       "quality_reinvestment": {
-        "score": 16.0,
-        "reasons": [
-          "archetype=compounder",
-          "explicit reviewed profile"
-        ]
+        "score": 0.0,
+        "reasons": []
       },
       "capital_cycle": {
         "score": 0.0,
@@ -124,12 +122,12 @@
     },
     "decision_rule": "Power Zones select the fitting economic method and eligible independent reviewers; they never choose the valuation answer or capital decision.",
     "ticker": "KWEB",
-    "as_of": "2026-07-29",
+    "as_of": "2026-12-31",
     "route_source": "canonical_power_zone_router",
     "config_path": "_system/frameworks/power_zones.json",
     "config_updated": "2026-07-14",
     "classification": {
-      "archetype": "compounder",
+      "archetype": "unknown",
       "moat": "unproven",
       "dhando": "pending",
       "stance": "watch",
@@ -162,8 +160,8 @@
         }
       ]
     },
-    "input_hash": "12588c964d3a875ccef64b9b721192b9ede1a6c91024093e5f5504ac95d4c08e",
-    "generated_at": "2026-07-29T20:33:05.253457+00:00"
+    "input_hash": "db645c6063e198a8b2072e3b0fc6a64d465aa9adef8e7cf9f12cffb81e3a52a1",
+    "generated_at": "2026-12-31T10:03:45.054244+00:00"
   },
   "market": {
     "price_per_share": null,
@@ -288,7 +286,7 @@
     ]
   },
   "change_control": {
-    "model_hash": "56bd4a67269f29e76719903f850072a0f8dd9e69ab3d0971a31c21a364999c05",
+    "model_hash": "a62bc96b062de5600426fb82c8f1e5d35b25649f01bbbb48580ed63ecea02309",
     "method_versions": [],
     "change_log": [],
     "rule": "A source fact is locked. Every assumption change requires a reason, author, timestamp, and before/after value."
@@ -296,21 +294,16 @@
   "decision_rule": "Proof status and investment readiness are separate. Every material claim must be valued exactly once by a valid calculation proof, every evidence blocker must be resolved, and the model must be stock-specific before committee review. Only a human decision can authorize capital.",
   "shared_forecast": {
     "schema_version": "1.0",
-    "method_version": "shared-valuation-forecast/1.1",
+    "method_version": "shared-valuation-forecast/1.3",
     "ticker": "KWEB",
-    "status": "model_gap",
+    "status": "sync_gap",
     "research_only": true,
     "requires_human_review": false,
     "capital_actionable": false,
-    "as_of": "2026-10-27",
-    "model_as_of": "2026-10-27",
-    "quote": {
-      "value": null,
-      "as_of": null,
-      "source_url": null,
-      "currency": null
-    },
-    "forecast_hash": "8a3bc4e5db67f35b6a185b143b5e8dba839621b786a49c762fe9964aef0b5d8d",
+    "as_of": "2026-12-31",
+    "model_as_of": "2026-12-31",
+    "quote": {},
+    "forecast_hash": null,
     "forward_irr_pct": {
       "low": null,
       "base": null,
@@ -336,17 +329,31 @@
     "components": [],
     "gaps": [
       {
-        "code": "issuer_forecast_missing"
+        "code": "listing_calendar_or_completed_close_unverified"
+      },
+      {
+        "code": "corporate_action_history_unverified"
       }
     ],
     "warnings": [],
     "source_refs": [],
-    "next_action": "automatic_model_refresh",
+    "next_action": "automatic_source_refresh",
     "reconciliation": {
       "passed": false
     },
     "settlement_policy": "Explicit cash/debt additions in an operating DCF are time-zero acquisition adjustments; hypothetical settlement, not declared dividends.",
-    "calculation_id": "2c7df3a869093503b2562c3c345a29de5b237eda733757af525d775bfd6a5c95"
+    "financial_period": null,
+    "market_sync": {
+      "status": "updating",
+      "price_as_of": null,
+      "financial_period": null,
+      "model_as_of": "2026-12-31",
+      "price_policy": "latest_completed_exchange_session",
+      "basis_id": null,
+      "latest_report": {}
+    },
+    "assumptions_as_of": "2026-12-31",
+    "calculation_id": "eb218b580daa715c89cd0240d76f792747ca1674db0326cca98cf162d59e2c0e"
   },
   "authority": "universal_valuation_contract",
   "model_scaffold_ref": "KWEB/research/valuation_model_scaffold.json",

@@ -14,6 +14,8 @@ validators; the browser no longer downloads it.
 """
 from __future__ import annotations
 
+import base64
+import gzip
 import json
 import re
 import subprocess
@@ -28,12 +30,19 @@ from reconcile_insights_event_summary import (
 )
 
 CORE_VERSION = 1
+TICKER_SHARD_MAX_BYTES = 2_000_000
+# Proof traces smaller than this stay inline; larger ones gzip into trace_archive.
+# 16 KiB (was 128 KiB) so validate_dashboard_data's compact_ticker_shard check
+# can pass legacy vault shards with many medium traces without a re-export.
+TRACE_ARCHIVE_MIN_BYTES = 16 * 1024
 
 # Row fields only needed once a ticker is opened in the detail pane.
 DETAIL_ONLY_FIELDS = (
+    "one_pager",
     "valuation_evidence",
     "shared_forecast",
     "download_script_path",
+    "download_script",
     "two_phase_watch",
     "insights",
     "insight_events",
@@ -100,6 +109,130 @@ def _dump(obj) -> str:
     return json.dumps(obj, separators=(",", ":"), ensure_ascii=False)
 
 
+def _slim_total_return_panel_for_shard(panel: dict) -> dict:
+    """Daily history belongs in research/total_return_panel.json, not the shard."""
+    if not isinstance(panel, dict) or "history" not in panel:
+        return panel
+    history = panel.get("history")
+    slim = {k: v for k, v in panel.items() if k != "history"}
+    slim["history"] = {
+        "storage": "external",
+        "panel_json": panel.get("panel_json"),
+        "panel_github_url": panel.get("panel_github_url"),
+        "price_points": panel.get("price_points"),
+    }
+    if isinstance(history, dict) and history.get("source_url"):
+        slim["history"]["source_url"] = history["source_url"]
+    return slim
+
+
+# Duplicated in the global KPI / index files or loaded on detail open. They
+# still belong in build_dashboard_data.json; omit them from per-ticker shards.
+_TICKER_SHARD_STRIP_KEYS = (
+    "kpi_trends",
+    "index_membership",
+    "document_catalog",
+    "activist_feed",
+    "research_memory",
+    "insights",
+    "insight_events",
+    "letter_discussants",
+)
+
+
+def _slim_one_pager_financials(row: dict, *, keep_periods: int) -> dict:
+    """Keep only recent statement points when a shard still exceeds the budget."""
+    op = row.get("one_pager")
+    if not isinstance(op, dict):
+        return row
+    fin = op.get("financials")
+    if not isinstance(fin, dict) or not isinstance(fin.get("series"), list):
+        return row
+    out = dict(row)
+    op = dict(op)
+    fin = dict(fin)
+    trimmed = []
+    for series in fin["series"]:
+        if not isinstance(series, dict):
+            trimmed.append(series)
+            continue
+        slim_series = dict(series)
+        for key in ("annual", "quarterly"):
+            points = slim_series.get(key)
+            if isinstance(points, list) and len(points) > keep_periods:
+                slim_series[key] = points[-keep_periods:]
+        trimmed.append(slim_series)
+    fin["series"] = trimmed
+    fin["series_period_cap"] = keep_periods
+    op["financials"] = fin
+    out["one_pager"] = op
+    return out
+
+
+def ticker_row_for_storage(row: dict) -> dict:
+    """Trim duplicate or lazy-loaded payloads before trace archiving."""
+    stored = dict(row)
+    for key in _TICKER_SHARD_STRIP_KEYS:
+        stored.pop(key, None)
+    panel = stored.get("total_return_panel")
+    if isinstance(panel, dict):
+        stored["total_return_panel"] = _slim_total_return_panel_for_shard(panel)
+    return stored
+
+
+def _encode_ticker_shard_row(row: dict) -> bytes:
+    payload = ticker_for_storage(ticker_row_for_storage(row))
+    encoded = _dump(payload).encode("utf-8")
+    if len(encoded) <= TICKER_SHARD_MAX_BYTES:
+        return encoded
+    for keep in (20, 12, 8):
+        trimmed = _slim_one_pager_financials(row, keep_periods=keep)
+        encoded = _dump(ticker_for_storage(ticker_row_for_storage(trimmed))).encode("utf-8")
+        if len(encoded) <= TICKER_SHARD_MAX_BYTES:
+            return encoded
+    return encoded
+
+
+def ticker_for_storage(row: dict) -> dict:
+    """Store large proof traces once per ticker, after all model checks."""
+    workbench = row.get("valuation_workbench")
+    out = row
+    if isinstance(workbench, dict) and "trace_archive" not in workbench:
+        result = dict(workbench)
+        indexes = {}
+        archive = []
+        for section in ("business", "valuation"):
+            group = workbench.get(section) or {}
+            if not isinstance(group.get("components"), list):
+                continue
+            components = list(group["components"])
+            for i, component in enumerate(components):
+                proof = component.get("calculation_proof") if isinstance(component, dict) else None
+                if not isinstance(proof, dict) or not proof.get("traces"):
+                    continue
+                raw = _dump(proof["traces"]).encode("utf-8")
+                if len(raw) < TRACE_ARCHIVE_MIN_BYTES:
+                    continue
+                if raw not in indexes:
+                    indexes[raw] = len(archive)
+                    archive.append(
+                        base64.b64encode(gzip.compress(raw, compresslevel=6, mtime=0)).decode("ascii")
+                    )
+                compact = dict(proof)
+                del compact["traces"]
+                compact["trace_index"] = indexes[raw]
+                components[i] = {**component, "calculation_proof": compact}
+            result[section] = {**group, "components": components}
+        if archive:
+            out = {**row, "valuation_workbench": {**result, "trace_archive": archive}}
+    return out
+
+
+def compact_ticker_shard(path: Path) -> bytes:
+    """Encode a verified ticker snapshot in the normal shard format."""
+    return _encode_ticker_shard_row(json.loads(path.read_bytes()))
+
+
 def _compact_insight_item(item) -> dict | None:
     if not isinstance(item, dict):
         return None
@@ -159,6 +292,7 @@ _VALUATION_DECISION_CORE_FIELDS = (
     "economic_review_status",
     "market_sync",
     "forecast_id",
+    "entry_price_12pct",
     "calculation_status",
     "research_return_available",
     "calculation_reason",
@@ -226,11 +360,11 @@ def slim_valuation_decision(decision: dict | None) -> dict:
         slim['market_sync'] = {key: market[key] for key in
                               ('status', 'valid_until', 'price_as_of', 'financial_period', 'model_as_of', 'share_basis_as_of')
                               if key in market}
-    # The holdings IRR tooltip reads model_as_of. Fact and price dates render
-    # in the detail strip, which loads the full decision from the ticker shard.
+    # Coverage also lists unmodeled stocks. Their observed quote and calculation
+    # dates remain useful even if the model itself is missing.
     dates = decision.get("dates")
-    if isinstance(dates, dict) and dates.get("model_as_of") is not None:
-        slim["dates"] = {k: dates[k] for k in ("model_as_of", "price_as_of", "forecast_as_of", "calculation_as_of", "financial_period", "share_basis_as_of", "assumptions_as_of") if dates.get(k) is not None}
+    if isinstance(dates, dict) and any(dates.get(key) for key in ("model_as_of", "price_as_of", "calculation_as_of")):
+        slim["dates"] = {k: dates[k] for k in ("model_as_of", "price_as_of", "forecast_as_of", "calculation_as_of", "financial_period", "share_basis_as_of", "assumptions_as_of", "report_filed") if dates.get(k) is not None}
     else:
         slim.pop("dates", None)
     tier = slim_valuation_tier(decision.get("universe_tier"))
@@ -310,9 +444,29 @@ def _slim_essential_insights(essential: dict) -> dict:
     return slim
 
 
+def slim_boot_classification(row: dict) -> None:
+    """Keep the display, valuation routing and D1 security fields on a boot row."""
+    classification = row.get("classification")
+    if isinstance(classification, dict):
+        # Legacy IRRs and governance metadata stay in the full detail shard.
+        # The table sorts returns from valuation_decision, even for old saved views.
+        row["classification"] = {
+            key: classification[key]
+            for key in ("investment_sleeve", "investment_sleeve_label", "stance",
+                        "archetype", "analysis_as_of", "thesis", "instrument_type", "fund_edge")
+            if key in classification
+        }
+
+
 def slim_ticker_row(row: dict) -> dict:
     """Trim a full dashboard row down to what the holdings table needs."""
     slim = {k: v for k, v in row.items() if k not in DETAIL_ONLY_FIELDS}
+    slim_boot_classification(slim)
+    # Keep the table badge and deploy-only consistency flag. Complete operational
+    # history remains in the ticker shard, which replaces this summary on open.
+    onboard = row.get("onboard")
+    if isinstance(onboard, dict):
+        slim["onboard"] = {key: onboard[key] for key in ("phase", "deep_dive_pending") if key in onboard}
     if isinstance(row.get("autonomous_irr"), dict):
         from autonomous_compounders import summary_estimate
         slim["autonomous_irr"] = summary_estimate(row["autonomous_irr"])
@@ -320,6 +474,13 @@ def slim_ticker_row(row: dict) -> dict:
     if isinstance(readiness, dict):
         slim["irr_readiness"] = {
             k: readiness[k] for k in _IRR_READINESS_CORE_FIELDS if k in readiness
+        }
+    # The holdings table reads the Drive link; the storage metadata stays in
+    # the full ticker shard alongside its document and download information.
+    pdf_store = row.get("pdf_store")
+    if isinstance(pdf_store, dict):
+        slim["pdf_store"] = {
+            key: pdf_store[key] for key in ("drive_folder_url",) if key in pdf_store
         }
     slim.pop("return_claim_audit", None)
     essential = row.get("essential_insights")
@@ -354,9 +515,9 @@ def slim_ticker_row(row: dict) -> dict:
     kpi = row.get("kpi_trends")
     if isinstance(kpi, dict):
         slim["kpi_trends"] = {
-            "summary": kpi.get("summary"),
+            "summary": {"confirmed": (kpi.get("summary") or {}).get("confirmed", 0)},
             "business_momentum": kpi.get("business_momentum"),
-            "leadership_risk": kpi.get("leadership_risk"),
+            "leadership_risk": {k: v for k, v in (kpi.get("leadership_risk") or {}).items() if k != "factors"},
             "data_tier": kpi.get("data_tier"),
             "has_trend_data": kpi.get("has_trend_data"),
         }
@@ -419,7 +580,10 @@ def write_ticker_shards(payload: dict, data_dir: Path) -> int:
     written: set[str] = set()
     for row in payload.get("tickers") or []:
         name = shard_filename(row.get("ticker", ""))
-        (tickers_dir / name).write_text(_dump(row), encoding="utf-8")
+        (tickers_dir / name).write_text(
+            _encode_ticker_shard_row(row).decode("utf-8"),
+            encoding="utf-8",
+        )
         written.add(name)
     # Prune shards for tickers no longer in the universe.
     removed = 0
@@ -543,6 +707,11 @@ def _shard_payload(insights_doc: dict, insights_dir: Path, name: str, keys: tupl
     for extra in ("video_status_counts", "video_newest_published", "episode_count"):
         if extra not in shard and extra in existing and extra not in insights_doc:
             shard[extra] = existing[extra]
+    # Media has independent publishers. Rewriting an unchanged index with
+    # the nightly clock misdates it and creates a spurious Git conflict.
+    if name in {"videos", "podcasts"} and current is not None:
+        if shard == {k: v for k, v in existing.items() if k != "generated_at"}:
+            return None
     if stamp is not None:
         shard["generated_at"] = stamp
     elif existing.get("generated_at"):
@@ -550,7 +719,7 @@ def _shard_payload(insights_doc: dict, insights_dir: Path, name: str, keys: tupl
     return shard
 
 
-def write_insights_shards(insights_doc: dict | None, data_dir: Path) -> int:
+def write_insights_shards(insights_doc: dict | None, data_dir: Path, *, research_only=False) -> int:
     insights_dir = data_dir / "insights"
     insights_dir.mkdir(parents=True, exist_ok=True)
     if not isinstance(insights_doc, dict):
@@ -607,12 +776,14 @@ def write_insights_shards(insights_doc: dict | None, data_dir: Path) -> int:
     else:
         stamp = None
 
-    # Every shard carries the parent doc's stamp. Without it a shard cannot be
+    # New shards carry the parent doc's stamp. Without it a shard cannot be
     # registered as a P6 data feed at all: podcasts.json held 3,561 episodes and
     # no date, so nothing could tell that its newest episode was 2026-07-28 and
     # the pipeline had not run since. A feed with no stamp cannot go stale --
     # it can only be noticed by a human reading the page.
     for name, keys in INSIGHTS_SHARDS.items():
+        if research_only and name in {"podcasts", "videos"}:
+            continue
         shard = _shard_payload(insights_doc, insights_dir, name, keys, stamp)
         if shard is None:
             continue
@@ -727,6 +898,38 @@ def write_shards(payload: dict, insights_doc: dict | None, data_dir: Path) -> di
     }
 
 
+def publish_letter_insights(data_dir: Path) -> None:
+    """Publish the complete research generation even on a pages-only checkout."""
+    doc = _read_json_object(data_dir / "insights.json")
+    if not is_publishable_manifest(doc) or not _stamp_time(doc.get("generated_at")):
+        raise ValueError("Missing complete insights generation")
+    stamp = doc["generated_at"]
+    letters = doc.get("letter_index")
+    if not isinstance(letters, list) or not letters or len(letters) != doc.get("letter_count"):
+        raise ValueError("Letter corpus does not match the release count")
+    folder = data_dir / "insights"
+    research = {name: keys for name, keys in INSIGHTS_SHARDS.items() if name not in {"podcasts", "videos"}}
+    for name in ("manifest", *research):
+        prior = _read_json_object(folder / f"{name}.json") or {}
+        prior_stamp = _stamp_time(prior.get("generated_at"))
+        if prior_stamp and prior_stamp > _stamp_time(stamp):
+            raise ValueError(f"Refusing to regress {name}")
+        for key in research.get(name, ()):
+            if not isinstance(doc.get(key), (dict, list)) or (prior.get(key) and not doc[key]):
+                raise ValueError(f"Incomplete research shard {name}/{key}")
+    count = write_insights_shards(doc, data_dir, research_only=True)
+    manifest = _read_json_object(folder / "manifest.json")
+    if count != len(research)+1 or not is_publishable_manifest(manifest) or manifest["generated_at"] != stamp:
+        raise ValueError("Research manifest publication incomplete")
+    for name, keys in research.items():
+        shard = _read_json_object(folder / f"{name}.json")
+        if (not shard or shard.get("generated_at") != stamp or
+                manifest["shards"].get(name) != f"data/insights/{name}.json" or
+                any(shard.get(key) != doc[key] for key in keys)):
+            raise ValueError(f"Mixed or incomplete generation in {name}")
+    print(f"Verified {count} research files at {stamp} with {len(letters)} letters")
+
+
 def refresh_buyback_projection(folder=None):
     """Refresh canonical buyback fields while preserving all other shard contents."""
     from build_buyback_radar import load_companies_index, shard_buyback
@@ -744,11 +947,14 @@ def refresh_buyback_projection(folder=None):
         if doc.get("_envelope"):
             env=doc["_envelope"]
             doc=attach_envelope(doc,feed_id=env.get("feed_id","ticker-shard"),as_of=env.get("as_of"),row_count=env.get("row_count"))
-        if write_json_if_changed(path,doc):updated+=1
+        if write_json_if_changed(path, doc, indent=None):
+            updated += 1
     return updated
 
 
 if __name__ == "__main__":
     import sys
-    if sys.argv[1:]==["--refresh-buyback-projection"]:
+    if sys.argv[1:] == ["--publish-letter-insights"]:
+        publish_letter_insights(Path(__file__).resolve().parents[2] / "dashboard/data")
+    elif sys.argv[1:]==["--refresh-buyback-projection"]:
         print("Refreshed buyback ticker shards:",refresh_buyback_projection())

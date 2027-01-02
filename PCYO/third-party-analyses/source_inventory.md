@@ -1,7 +1,7 @@
 # PCYO — Third-party source inventory
 
-**Date:** 2026-10-11
-**Sources:** 61 total (0 approved, 0 pending, 61 context)
+**Date:** 2026-12-31
+**Sources:** 67 total (0 approved, 0 pending, 67 context)
 
 | ID | Title | Path | Status | Use |
 |----|-------|------|--------|-----|
@@ -16,6 +16,11 @@
 | activist_long | PAR Investment Partners, L.P. — SC 13D/A | `PCYO/third-party-analyses/activist_reports/long/SC-13D/A_20191119_acc0001193125_19_295535.htm` | context | activist/long — sec_edgar |
 | activist_long | Plaisance Capital LLC — SC 13D | `PCYO/third-party-analyses/activist_reports/long/SC-13D_20191015_acc0000919574_19_006434.htm` | context | activist/long — sec_edgar |
 | activist_long | PAR Investment Partners, L.P. — SC 13D/A | `PCYO/third-party-analyses/activist_reports/long/SC-13D/A_20191009_acc0001193125_19_265110.htm` | context | activist/long — sec_edgar |
+| activist_long | PREC14A (proxy solicitation) · PCYO · 2026-12-14 | `PCYO/third-party-analyses/activist_reports/long/PREC14A_20261214_acc0001104659_26_136775.htm` | context | activist/long — sec_edgar |
+| activist_long | PREC14A (proxy solicitation) · PCYO · 2026-12-10 | `PCYO/third-party-analyses/activist_reports/long/PREC14A_20261210_acc0001104659_26_136255.htm` | context | activist/long — sec_edgar |
+| activist_long | DEFC14A (proxy solicitation) · PCYO · 2026-12-18 | `PCYO/third-party-analyses/activist_reports/long/DEFC14A_20261218_acc0001104659_26_139199.htm` | context | activist/long — sec_edgar |
+| activist_long | DEFC14A (proxy solicitation) · PCYO · 2026-12-21 | `PCYO/third-party-analyses/activist_reports/long/DEFC14A_20261221_acc0001104659_26_139268.htm` | context | activist/long — sec_edgar |
+| activist_long | DFAN14A (proxy solicitation) · PCYO · 2026-12-29 | `PCYO/third-party-analyses/activist_reports/long/DFAN14A_20261229_acc0001104659_26_141244.htm` | context | activist/long — sec_edgar |
 | activist_long | acc0001654954 18 003634 | `PCYO/third-party-analyses/activist_reports/long/8-K_20180404_acc0001654954_18_003634.htm` | context | activist/long — local |
 | activist_long | acc0001140361 18 040118 | `PCYO/third-party-analyses/activist_reports/long/8-K_20181004_acc0001140361_18_040118.htm` | context | activist/long — local |
 | activist_long | acc0001654954 18 012248 | `PCYO/third-party-analyses/activist_reports/long/8-K_20181109_acc0001654954_18_012248.htm` | context | activist/long — local |
@@ -66,5 +71,6 @@
 | activist_long | acc0001104659 26 066072 | `PCYO/third-party-analyses/activist_reports/long/8-K_20260526_acc0001104659_26_066072.htm` | context | activist/long — local |
 | activist_long | acc0001104659 26 082168 | `PCYO/third-party-analyses/activist_reports/long/8-K_20260709_acc0001104659_26_082168.htm` | context | activist/long — local |
 | activist_long | acc0001104659 26 100607 | `PCYO/third-party-analyses/activist_reports/long/8-K_20260825_acc0001104659_26_100607.htm` | context | activist/long — local |
+| activist_long | acc0001104659 26 129985 | `PCYO/third-party-analyses/activist_reports/long/8-K_20261119_acc0001104659_26_129985.htm` | context | activist/long — local |
 
-Cross-check required: `PCYO/research/cross_check_third_party_2026-10-11.md`
+Cross-check required: `PCYO/research/cross_check_third_party_2026-12-31.md`

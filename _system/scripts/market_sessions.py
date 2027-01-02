@@ -45,6 +45,24 @@ def completed_session(now: datetime | None = None, delay_minutes: int = 10) -> s
     return day.isoformat()
 
 
+def valuation_close_current(price, valid_until, session: str, now: datetime) -> bool:
+    """Require the US close or the listing's own latest verified close."""
+    # The forecast engine sets valid_until only after verifying the listing's
+    # exchange calendar and completed closing observation. It is that
+    # exchange's next close, so an unexpired price is its latest close, even
+    # when the exchange was shut on the US session date. A bare newer date is
+    # insufficient. Historical reports only supplied the US session date.
+    if not valid_until:
+        return price == session
+    try:
+        observed = date.fromisoformat(price)
+        expiry = datetime.fromisoformat(valid_until.replace("Z", "+00:00"))
+        return (expiry.tzinfo is not None and now < expiry
+                and observed <= now.astimezone(timezone.utc).date())
+    except (AttributeError, TypeError, ValueError):
+        return False
+
+
 def sessions_behind(value, expected: str | None = None, now: datetime | None = None) -> int | None:
     try:
         first, last = as_date(value), as_date(expected or completed_session(now))

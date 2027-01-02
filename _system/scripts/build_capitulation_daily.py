@@ -117,7 +117,8 @@ SCRIPTS = Path(__file__).resolve().parent
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-from build_technical_signals import _finite, _request  # noqa: E402
+from build_technical_signals import _finite, _request, recover_us_close  # noqa: E402
+from market_sessions import completed_session  # noqa: E402
 
 # The criticality model (criticality.flow_stress -> numpy/scipy) is imported
 # lazily, inside main()'s try. A module-level import turned a missing
@@ -345,6 +346,7 @@ def fetch_daily_history(symbol: str) -> list[dict]:
     if not results:
         raise ValueError(f"Yahoo returned no result for {symbol}")
     result = results[0]
+    recover_us_close(symbol, result, end)
     timestamps = result.get("timestamp") or []
     indicators = result.get("indicators") or {}
     quote = (indicators.get("quote") or [{}])[0]
@@ -623,9 +625,24 @@ def build(
     }
     errors: dict[str, str] = {}
 
+    # Yahoo includes an unfinished daily bar during the session. Freeze the
+    # cutoff before fetching so a recovery crossing the close uses one day
+    # for every symbol, including on early-close days.
+    clock = now or datetime.now(timezone.utc)
+    closed = completed_session(clock, delay_minutes=20)
+
     def build_one(symbol: str) -> dict:
-        bars = fetcher(symbol)
-        return calculate_symbol(symbol, bars, prior_state_by_symbol.get(symbol))
+        bars = [bar for bar in fetcher(symbol) if bar["date"] <= closed]
+        if not bars:
+            raise ValueError("No completed session bars")
+        result = calculate_symbol(symbol, bars, prior_state_by_symbol.get(symbol))
+        prior_day = (prior_by_symbol.get(symbol) or {}).get("as_of") or ""
+        observed = result["row"]["as_of"]
+        # The provider sometimes drops the last bar after UTC midnight.
+        # Keep the verified row and its state, and expose the failed refresh.
+        if observed < prior_day <= closed:
+            raise ValueError(f"Provider close {observed} predates published close {prior_day}")
+        return result
 
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         futures = {pool.submit(build_one, symbol): symbol for symbol in selected}
@@ -641,7 +658,6 @@ def build(
             rows[symbol] = result["row"]
             state_memory[symbol] = result["state_memory"]
 
-    clock = now or datetime.now(timezone.utc)
     generated_at = clock.isoformat()
     market_row = rows.get(MARKET_SYMBOL)
     as_of = (market_row or {}).get("as_of") or max(
@@ -705,7 +721,7 @@ def build(
 
     history_rows = merge_history(
         read_history(history_path),
-        history_row(market_row, generated_at) if market_row else None,
+        history_row(market_row, generated_at) if market_row and MARKET_SYMBOL not in errors else None,
     )
     history_text = "".join(_dump(item) + "\n" for item in history_rows)
     state_payload = {

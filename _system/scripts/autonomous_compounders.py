@@ -26,6 +26,7 @@ from itertools import pairwise
 from pathlib import Path
 
 from atomic_io import semantic_json_sha256, write_json_if_changed, write_text_if_changed
+from business_kind import account_tags, industry_code, kind_gap, kind_reason
 from sec_client import SecClient
 from underwriting_foreign_financials import bounded_sources
 from tci_return_bridge import number
@@ -62,11 +63,29 @@ SEC_TAGS = {
     'sbc': ['ShareBasedCompensation'],
     'net_income': ['NetIncomeLossAvailableToCommonStockholdersBasic', 'ProfitLossAttributableToOwnersOfParent', 'NetIncomeLoss'],
 }
+# Royalty, stream and land owners buy the assets they earn from, and the provider's capital
+# expenditure adds those purchases to upkeep. TPL's $514m for 2025 was $454m of royalties and
+# $36m of land. Counting all of it as upkeep put a $2 buy price on a $276 stock.
+ASSET_BUYERS = {'FNV', 'LB', 'OR', 'PSK.TO', 'RGLD', 'TFPM', 'TPL', 'WPM'}
+ASSET_PURCHASE_TAGS = {
+    'royalty_purchases': ['PaymentsToAcquireRoyaltyInterestsInMiningProperties', 'PaymentsToAcquireMiningAssets',
+                          'PaymentsToAcquireOilAndGasProperty'],
+    'land_purchases': ['PaymentsToAcquireRealEstate', 'PaymentsToAcquireLand'],
+}
+# Upkeep at these companies is a few percent of cash. A larger figure includes purchases.
+UPKEEP_LIMIT = .10
 SYMBOLS = {'CSU': 'CSU.TO', 'LMN': 'LMN.V', 'LIFCO.ST': 'LIFCO-B.ST', 'LSEG': 'LSEG.L', 'BRK.B': 'BRK-B', 'BF.B': 'BF-B', 'HEI.A': 'HEI-A', 'BN': 'BN', 'FRMO': 'FRMO', 'BYMA': 'BYMA.BA', 'BMYS.KL': '1818.KL', 'PSH': 'PSHD.L'}
+# BKRB is the Class B portfolio folder. Retain the explicit class and
+# the listing exchange for Toronto, TSX Venture and Tel Aviv securities.
+SYMBOLS.update({'BKRB': 'BRK-B', 'DC.A.TO': 'DC-A.TO', 'URB.A.TO': 'URB-A.TO',
+                'SUM': 'SUM.V', 'TASE': 'TASE.TA'})
 # Bursa listing identity: https://bursa.listedcompany.com/interactive_chart.html (stock code 1818).
 # BYMA provider symbol is also recorded in BYMA/research/valuation.json inputs.price_source.
 # PSH USD listing: https://www.londonstockexchange.com/stock/PSHD/pershing-square-holdings-ltd
-HOLDINGS = {'BRK.B', 'BN', 'MKL', 'FRMO'}
+HOLDINGS = {'BRK.B', 'BRK-B', 'BN', 'MKL', 'FRMO'}
+# Where book value would mislead, no figure is better than a mechanical one.
+NO_BOOK_VALUE = {**dict.fromkeys(ASSET_BUYERS, 'Royalties and land are carried at cost, so book value says little about what they earn'),
+                 'BN': "Book value leaves out much of what BN's fee business is worth"}
 
 
 def read(path):
@@ -136,9 +155,8 @@ def quote(symbol, as_of):
     if not rows:
         raise ValueError('No positive dated quote')
     d, value = max(rows)
-    currency = meta.get('currency')
-    if currency == 'GBp':
-        value, currency = value / 100, 'GBP'
+    from valuation_market_sync import normalize_quote_units
+    value, currency = normalize_quote_units(value, meta.get('currency'))
     return {'value': value, 'currency': currency, 'as_of': d, 'symbol': symbol,
             'company_name': meta.get('longName') or meta.get('shortName'),
             'source_url': url, 'retrieved_at': stamp(), 'claim_type': 'provider_observation'}
@@ -170,10 +188,10 @@ def provider_facts(symbol, as_of):
     return facts
 
 
-def primary_facts(payload, url, as_of):
+def primary_facts(payload, url, as_of, wanted=None):
     """Annual duration checks prevent a Q4/YTD context becoming a full year."""
     facts = []
-    for field, tags in SEC_TAGS.items():
+    for field, tags in (wanted or SEC_TAGS).items():
         chosen = {}
         for tag in tags:
             for namespace in ('us-gaap', 'ifrs-full'):
@@ -368,9 +386,21 @@ def parse_frmo_report(texts, url, year, as_of, content_hash):
 
 
 @bounded_sources
-def collect(ticker, entry, as_of, root=ROOT, inputs_dir=INPUTS):
+def issuer_history(prior, entry, as_of):
+    """A symbol can survive a legal succession. Require the current SEC identity."""
+    effective = entry.get('issuer_effective')
+    if not effective or str(as_of) < effective:
+        return prior
+    cik = (entry.get('download') or {}).get('cik')
+    source = (prior.get('report_discovery') or {}).get('source_url')
+    if not cik or source != f'https://data.sec.gov/submissions/CIK{int(cik):010d}.json':
+        return {}
+    return prior
+
+
+def collect(ticker, entry, as_of, root=ROOT, inputs_dir=INPUTS, *, financials_only=False):
     path = root / inputs_dir / (ticker + '.json')
-    prior = read(path)
+    prior = issuer_history(read(path), entry, as_of)
     result = {'schema_version': '1.0', 'ticker': ticker, 'attempted_at': stamp(),
               'quote': prior.get('quote'), 'facts': prior.get('facts') or [],
               'primary_observations': prior.get('primary_observations') or [], 'primary_documents': [], 'errors': []}
@@ -382,10 +412,17 @@ def collect(ticker, entry, as_of, root=ROOT, inputs_dir=INPUTS):
     if (prior_report or {}).get('form') in ('6-K', '6-K/A'):
         prior_report = None
     symbol = SYMBOLS.get(ticker, ticker)
+    from valuation_issuer_facts import ISSUER_HOSTS, report_pair
     for kind, fn in [('quote', lambda: quote(symbol, as_of)), ('facts', lambda: provider_facts(symbol, as_of))]:
+        if financials_only and kind == 'quote':
+            continue
         try:
-            if ticker == 'FRMO' and kind == 'facts':
-                report = frmo_report(as_of)
+            if ticker in ISSUER_HOSTS and kind == 'facts':
+                report = report_pair(ticker, as_of, result['attempted_at'])
+                result.update(report)
+            elif ticker in ('FRMO', 'DRR.AX') and kind == 'facts':
+                from valuation_issuer_facts import deterra
+                report = frmo_report(as_of) if ticker == 'FRMO' else deterra(as_of, result['attempted_at'])
                 document = report['primary_documents'][0]
                 for old in prior.get('primary_documents') or []:
                     # A recheck of identical bytes/text does not erase the
@@ -399,23 +436,44 @@ def collect(ticker, entry, as_of, root=ROOT, inputs_dir=INPUTS):
                 result.update(report)
             else:
                 result[kind] = fn()
+            if kind == 'facts' and (ticker in ISSUER_HOSTS or ticker == 'DRR.AX'):
+                try:
+                    supplemental = fn()
+                except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
+                    supplemental = prior.get('facts', [])
+                    result['errors'].append({'collector': 'provider_facts', 'error': str(exc), 'retry': 'next_scheduled_run'})
+                result['facts'].extend(p for p in supplemental if p.get('source_kind') == 'provider_reported')
         except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
             result['errors'].append({'collector': kind, 'error': f'{type(exc).__name__}: {exc}', 'retry': 'next_scheduled_run'})
-            if ticker == 'FRMO' and kind == 'facts':
+            if ticker in ISSUER_HOSTS and kind == 'facts':
+                result.update(primary_documents=prior.get('primary_documents') or [], latest_report=prior_report,
+                              report_discovery={'status': 'failed', 'checked_at': as_of})
+            if ticker in ('FRMO', 'DRR.AX') and kind == 'facts':
+                from valuation_issuer_facts import DRR_INDEX
                 result['primary_documents'] = prior.get('primary_documents') or []
                 result['latest_report'] = prior.get('latest_report')
-                result['report_discovery'] = {'status': 'failed', 'source_url': 'https://www.frmocorp.com/10ks.html',
+                result['report_discovery'] = {'status': 'failed', 'source_url': DRR_INDEX if ticker == 'DRR.AX' else 'https://www.frmocorp.com/10ks.html',
                                              'checked_at': as_of}
     cik = (entry.get('download') or {}).get('cik')
     if cik and ticker != 'FRMO':
+        # What kind of business this is decides which method may price it (business_kind.py). Keep the
+        # last evidence through a failed request, but never across a change of company.
+        evidence = dict(prior.get('business_evidence') or {})
+        if evidence.get('cik') != int(cik):
+            evidence = {'cik': int(cik)}
         url = f'https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json'
         payload = {}
         try:
             with _PRIMARY_SEC_LOCK:
                 payload = _PRIMARY_SEC_CLIENT.get_json(url, timeout=30)
             primary = primary_facts(payload, url, as_of)
+            if ticker in ASSET_BUYERS:
+                primary += primary_facts(payload, url, as_of, ASSET_PURCHASE_TAGS)
             result['latest_report'] = latest_primary_report(payload, url, as_of)
             result['primary_observations'] = primary_observations(payload, url, as_of)
+            tags = account_tags(payload, as_of)
+            if tags is not None:
+                evidence['account_tags'] = tags
             # Replace only the same field, period AND currency. Preserve other history.
             keys = {(p['field'], p['period'], p['currency']) for p in primary}
             result['facts'] = [p for p in result['facts'] if (p['field'], p['period'], p['currency']) not in keys] + primary
@@ -425,6 +483,9 @@ def collect(ticker, entry, as_of, root=ROOT, inputs_dir=INPUTS):
         try:
             with _PRIMARY_SEC_LOCK:
                 submissions = _PRIMARY_SEC_CLIENT.get_json(discovery_url, timeout=30)
+            sic = industry_code(submissions)
+            if sic is not None:
+                evidence['sic'] = sic
             reports = submission_reports(submissions, cik, as_of)
             candidates = reports + [r for r in (result.get('latest_report'), prior_report) if r]
             if candidates:
@@ -468,12 +529,19 @@ def collect(ticker, entry, as_of, root=ROOT, inputs_dir=INPUTS):
                     'error': 'Foreign disclosure needs verified financial tables and an explicit reporting period; reportDate is not a financial epoch',
                     'retry': 'next_scheduled_run'})
                 from underwriting_foreign_financials import collect_foreign_financials
+                from valuation_disclosures import apply_sequence, collect_sequence
                 try:
                     with _PRIMARY_SEC_LOCK:
-                        documents, proof = collect_foreign_financials(submissions, cik, as_of,
-                            lambda source: _PRIMARY_SEC_CLIENT.get_bytes(source, timeout=40))
-                    result['foreign_financial_discovery'] = proof
-                    result['primary_documents'] = documents
+                        def fetch_primary(source):
+                            return _PRIMARY_SEC_CLIENT.get_bytes(source, timeout=40)
+                        sequence = collect_sequence(submissions, cik, as_of, fetch_primary)
+                        if sequence:
+                            apply_sequence(result, sequence)
+                            proof = {'status': sequence['status']}
+                        else:
+                            documents, proof = collect_foreign_financials(submissions, cik, as_of, fetch_primary)
+                            result['foreign_financial_discovery'] = proof
+                            result['primary_documents'] = documents
                     if proof['status'] == 'complete_current_financial_sources':
                         latest = max(documents, key=lambda d: (d['period'], d['filed']))
                         financial_report = {k: latest[k] for k in ('period', 'filed', 'accession', 'form', 'source_url')}
@@ -491,8 +559,17 @@ def collect(ticker, entry, as_of, root=ROOT, inputs_dir=INPUTS):
                 result['latest_disclosure'] = prior['latest_disclosure']
                 result['primary_documents'] = prior.get('primary_documents') or []
             result['errors'].append({'collector': 'sec_submissions', 'error': str(exc), 'retry': 'next_scheduled_run'})
+        if len(evidence) > 1:
+            result['business_evidence'] = evidence
+    # A provider may still serve the old financial series under the reused symbol.
+    effective = entry.get('issuer_effective')
+    if effective and str(as_of) >= effective:
+        for key in ('facts', 'primary_observations'):
+            result[key] = [p for p in result[key] if (p.get('period') or '') >= effective]
+        if ((result.get('latest_report') or {}).get('period') or '') < effective:
+            result.pop('latest_report', None)
     currencies = {p['currency'] for p in result['facts'] if p['field'] in {'ocf', 'equity', 'dividends'} and p.get('currency')}
-    if len(currencies) == 1 and result.get('quote'):
+    if not financials_only and len(currencies) == 1 and result.get('quote'):
         source_currency = next(iter(currencies))
         target_currency = result['quote'].get('currency')
         if source_currency != target_currency:
@@ -501,6 +578,11 @@ def collect(ticker, entry, as_of, root=ROOT, inputs_dir=INPUTS):
                 result['fx'].update({'from_currency': source_currency, 'to_currency': target_currency})
             except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
                 result['errors'].append({'collector': 'fx', 'error': str(exc), 'retry': 'next_scheduled_run'})
+    if financials_only:
+        # The shared publisher writes its own evidence record once, after
+        # comparing the economic period to the previously saved inputs.
+        result.pop('quote', None)
+        return result
     write_json_if_changed(path, result, volatile_keys={'retrieved_at', 'attempted_at'})
     # An unchanged observation keeps its original on-disk retrieval metadata.
     # Every calculation must use that persisted record, not an ephemeral copy
@@ -518,6 +600,25 @@ def observed_rows(data, field):
     return by_period
 
 
+def upkeep(data, ocf, capex):
+    """Capital spending without purchases of new royalties, streams or land.
+
+    Those purchases are growth spending, paid for by the retained share of cash as acquisitions
+    are. Returns None when they cannot be separated: a guess here moves the value of the whole
+    company.
+    """
+    if (data.get('ticker') not in ASSET_BUYERS or capex.get('source_kind') == 'primary'
+            or abs(capex['value']) <= UPKEEP_LIMIT * abs(ocf['value'])):
+        return capex
+    bought = [p for p in (observed_rows(data, f).get(capex['period']) for f in ASSET_PURCHASE_TAGS)
+              if p and p['currency'] == capex['currency'] and p['value']]
+    left = abs(capex['value']) - sum(abs(p['value']) for p in bought)
+    if not bought or left < 0:
+        return None
+    return {**capex, 'value': left, 'source_kind': 'derived', 'derived_from': [capex, *bought],
+            'locator': f"{capex.get('locator')} less reported royalty and land purchases"}
+
+
 def economics(data):
     """Use matching annual periods/currencies; no zero substitution for cash inputs."""
     fields = {f: observed_rows(data, f) for f in FIELDS}
@@ -525,6 +626,9 @@ def economics(data):
     for end in sorted(set(fields['ocf']) & set(fields['capex']) & set(fields['shares'])):
         ocf, capex, shares = (fields[f][end] for f in ('ocf', 'capex', 'shares'))
         if ocf['currency'] != capex['currency'] or shares['value'] <= 0:
+            continue
+        capex = upkeep(data, ocf, capex)
+        if capex is None:
             continue
         cash = ocf['value'] - abs(capex['value'])
         refs = [ocf, capex, shares]
@@ -650,11 +754,21 @@ def estimate(ticker, data, as_of):
     material_minority = bool(end and abs(minority[end]['value']) > .05 * abs(equity[end]['value']))
     if ticker in HOLDINGS or material_minority or (history and history[-1]['owner_cash'] <= 0):
         history, route = book_history(data), 'parent_book_value'
+        if ticker in NO_BOOK_VALUE:
+            history = []
+            result['blockers'].append(NO_BOOK_VALUE[ticker])
     elif ticker == 'DRR.AX':
         history, route = distribution_history(data), 'royalty_distribution'
     result['model_route'] = route
+    # The book-value route can carry a bank or an insurer. The operating-cash route cannot.
+    gap = kind_gap(ticker, data) if route == 'retained_owner_cash' else None
+    if gap:
+        result['blockers'].append(kind_reason(gap))
+        return result
     result['owner_cash_history'] = history
-    if not history:
+    if not history and ticker in ASSET_BUYERS and route == 'retained_owner_cash':
+        result['blockers'].append('Purchases of royalties, streams or land are not reported apart from upkeep')
+    elif not history and NO_BOOK_VALUE.get(ticker) not in result['blockers']:
         result['blockers'].append(f'Matched annual inputs unavailable for {route}')
     if result['blockers']:
         return result

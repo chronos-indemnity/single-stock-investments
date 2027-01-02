@@ -227,7 +227,7 @@ class WorkflowGovernanceTests(unittest.TestCase):
         self.assertIn('echo "max_parallel=1"', queue_wf)
         self.assertIn("cursor_pr_backlog_", dispatch)
         self.assertIn("cursor_pr_slot.py count", dispatch)
-        # PR #1112 counts every open cursor/* PR, including dirty, draft, and
+        # PR #1112 counts every open research PR, including dirty, draft, and
         # unknown merge states. A MERGEABLE-only count let conflicted PRs sit
         # outside the cap. Do not put that filter back.
         self.assertNotIn('.mergeable == "MERGEABLE"', dispatch)
@@ -270,12 +270,21 @@ class WorkflowGovernanceTests(unittest.TestCase):
         # Mechanical lanes stay on the cheap default.
         self.assertEqual(llm_call_gate.resolve_model(policy, "vicki_ir", reason="ir_gap"), cheap)
         self.assertEqual(llm_call_gate.resolve_model(policy, "ci_autofix"), cheap)
-        self.assertEqual(llm_call_gate.resolve_model(policy, "marvin_research", reason="new_documents"), cheap)
+        self.assertEqual(llm_call_gate.resolve_model(policy, "marvin_contract_backfill", reason="contract_backfill"), cheap)
         self.assertEqual(llm_call_gate.resolve_model(policy, "investment_committee", task_id="round1-munger"), cheap)
-        # Judgment-heavy lanes escalate: brand-new deep dives and chair synthesis.
-        self.assertEqual(llm_call_gate.resolve_model(policy, "marvin_research", reason="no_deep_dive"), frontier)
-        self.assertEqual(llm_call_gate.resolve_model(policy, "marvin_research", reason="onboard_pending"), frontier)
+        # The judgment-heavy committee step escalates.
         self.assertEqual(llm_call_gate.resolve_model(policy, "investment_committee", task_id="chair-synthesis"), frontier)
+
+    def test_research_runs_use_the_model_the_owner_chose(self):
+        import llm_call_gate
+
+        policy = json.loads((ROOT / "_system" / "config" / "llm_usage_policy.json").read_text(encoding="utf-8"))
+        ladder = policy["model_ladder"]
+        # Owner's instruction of 2026-12-28: every research run, review or new
+        # deep dive, goes to this one model and never to the frontier model.
+        self.assertEqual(ladder["consumers"]["marvin_research"]["model"], "grok-4.7")
+        for reason in policy["consumers"]["marvin_research"]["allowed_reasons"]:
+            self.assertEqual(llm_call_gate.resolve_model(policy, "marvin_research", reason=reason), "grok-4.7", reason)
 
     def test_agent_runners_and_callers_wire_the_model_ladder(self):
         for name in ("marvin_deep_dive.mjs", "committee_task_runner.mjs", "vicki_ir_harvest.mjs"):
@@ -292,7 +301,16 @@ class WorkflowGovernanceTests(unittest.TestCase):
         )
         self.assertIn('${evidenceManifestJson || "{}"}', runner)
         cloud_env = runner.split("envVars: {", 1)[1].split("},", 1)[0]
-        self.assertNotIn("RESEARCH_EVIDENCE_MANIFEST_JSON", cloud_env)
+        # Cursor masks environment values in commits, and these are committed.
+        for name in ("RESEARCH_EVIDENCE_HASH", "RESEARCH_EVIDENCE_MANIFEST", "RESEARCH_PICK_REASON"):
+            self.assertNotIn(name, cloud_env)
+        runbook = (ROOT / "_system" / "prompts" / "cloud_marvin_runbook.md").read_text(encoding="utf-8")
+        self.assertIn("--date {{date}}{{EVIDENCE_ARGS}}", runbook)
+        self.assertIn('.replaceAll("{{EVIDENCE_ARGS}}", evidenceArgs)', runner)
+        refresh = (ROOT / "_system" / "scripts" / "marvin_cloud_refresh.py").read_text(encoding="utf-8")
+        for flag in ("--evidence-hash", "--evidence-manifest", "--pick-reason"):
+            self.assertIn(f"{flag} ", runner)
+            self.assertIn(f'"{flag}"', refresh)
         self.assertIn("maxStartupAttempts = 3", runner)
         self.assertIn("err.isRetryable", runner)
         self.assertIn("Retrying cloud startup", runner)

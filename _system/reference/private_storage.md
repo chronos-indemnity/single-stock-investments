@@ -11,6 +11,45 @@ through private cold indexes; current records and the append-only ledger retain
 precedence. Explicit bootstrap commands remain available for a genuinely needed
 approved-handoff recovery.
 
+## Restore from the pinned Git vault
+
+SSI can read a missing R2 file from the private legacy vault if the authenticated
+legacy index can prove that the vault has the exact requested bytes. The reader
+checks the private repository identity, pinned commit, original tree path and
+blob, size, and complete SHA-256. A renamed current file can use the legacy
+copy when its size and complete hash match. A changed or corrupt R2 object
+still raises an error. An unchanged, recoverable file keeps its existing
+catalog reference on publication.
+
+Use a private proposed-removal plan with the active `catalog_commit`, the
+candidate `r2_digests`, and `restore_paths` that exercise those objects:
+
+```sh
+python _system/scripts/verify_private_storage_git.py <private-plan.json>
+```
+
+The check masks the named R2 payloads in that process and exercises both the
+SSI reader and the file materializer. It excludes the objects referenced by
+the live Research Explorer and Stock Summary pointers. Run it with the
+deployed automation credentials after testing the PR. Include packed legacy
+files, exact current files, and renamed files. Measure a cold renamed-file
+restore because it builds the content lookup from the legacy metadata shards
+once per reader.
+
+On trusted main, the `private-storage-git-check` repository event runs the
+same test with the production storage credentials. Pass the immutable private
+plan digest and size and the reviewed reader blob. Paths and object lists stay
+in private storage.
+
+Before each removal batch, repeat the reference audit against the live catalog
+and retained checkout or rollback catalog revisions. Keep all manifest and
+index objects and all objects used by a file without an exact Git match. For
+each batch, verify the affected restores against the proposed removal set
+before applying the exact keys separately. Keep the private plan and restore
+proof together. With R2 copies still present, the old reader can be restored
+immediately. After removal, restore the R2 payloads before rolling back to a
+reader that requires them.
+
 ## Integrity
 
 - Store each immutable encoded chunk by its SHA-256. Verify a complete readback
@@ -18,7 +57,11 @@ approved-handoff recovery.
 - Restore every original byte, including whitespace, line endings, source text,
   and paid output. Verify both chunk hashes and the final complete-file hash.
 - Keep the catalog private and reject a changed repository identity. A catalog
-  shard is limited to 1 MiB; total catalog metadata is limited to 100 MiB.
+  shard is limited to 1 MiB; total catalog metadata is limited to 200 MiB. The
+  limit keeps file contents out of the index and bounds what every job loads. The
+  largest of the 256 shards reaches 1 MiB at about 225 MiB in total, so a higher
+  total needs a smaller record format or fewer records, not a larger number.
+  Each publication logs the total size and record count, and warns from 80%.
 - Use an isolated catalog Git cache and alternate publication index. Never reset
   a research-vault checkout. Ref updates are non-forced; stale overlapping
   updates fail closed while independently updated paths remain preserved.
@@ -26,6 +69,34 @@ approved-handoff recovery.
   cannot erase existing reservations, completed events, or unknown usage.
 - Keep native model input, source/reference budgets, paid stage-cache identities,
   compiler, financial identity, economic and independent-review gates unchanged.
+
+## Copies that must run current code
+
+Readers apply the total limit too. A copy that still has the former 100 MiB limit
+refuses the whole catalog once it is larger than that ("Private catalog exceeds
+its metadata-only budget"). No data is lost, but that copy can neither restore
+nor publish until it updates.
+
+The smaller record format is a short entry that omits a hash or size already
+stated by the path or the single chunk. The reader accepts both forms. The
+writer keeps the long one while `WRITE_SHORT_ENTRIES` in `private_storage.py` is
+off, because code without `full_entry` rejects the whole catalog if it holds one
+short entry ("Invalid private catalog entry"). Turn the constant on only after
+all of these run code that has `full_entry`:
+
+- Actions runs that started before the merge. Let them finish, or run them again
+  as new runs: re-running an old run uses its old commit.
+- The Mac media lane worktree, including its YouTube publisher.
+- The Windows YouTube lane worktree. It pulls main at the start of a run; check
+  its log for "self-update skipped".
+- The local underwriting checkout. Its launcher checks out main at each start;
+  a worker that is already running keeps the old code.
+- Any other checkout or worktree used by hand to publish to the store, such as
+  one for Compounder Desk or compounder studies.
+
+After that, do not revert to code without `full_entry`. To go back, turn the
+constant off and publish once with `compact=True`, which rewrites every shard in
+the long form if the result still fits the limit.
 
 ## Approved V recovery
 

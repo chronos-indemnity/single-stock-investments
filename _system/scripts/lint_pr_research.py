@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Lint deep dives for tickers touched in a PR diff.
 
+A changed JSON file that does not parse fails the PR.
+
 Two rules keep a PR from being blocked by what it did not change:
 
 * The deep-dive and adversarial consistency lints run only when the PR touches
@@ -121,6 +123,25 @@ def tickers_from_paths(paths: list[str]) -> list[str]:
         if m and not m.group(1).startswith(("_", ".")):
             tickers.add(m.group(1))
     return sorted(tickers)
+
+
+def json_errors(paths: list[str], root: Path = ROOT) -> list[str]:
+    """Name every changed JSON file that does not parse.
+
+    Readers here treat a broken file as an empty one. On 2026-12-18 four
+    finished drafts merged with comments pasted into them, and the queue kept
+    ordering them to be written again. A path the PR deleted is absent.
+    """
+    errors = []
+    for relative in paths:
+        path = root / relative
+        if not relative.endswith(".json") or not path.is_file():
+            continue
+        try:
+            json.loads(path.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            errors.append(f"{relative}: {exc}")
+    return errors
 
 
 def tickers_from_diff(base: str) -> list[str]:
@@ -346,9 +367,13 @@ def main() -> int:
         print("SKIP: no ticker research paths in diff")
         return 0
 
+    broken = json_errors(paths)
+    for error in broken:
+        print(f"FAIL invalid JSON (JSON has no comments): {error}")
+
     base_trees = BaseTrees(args.base)
     try:
-        return _lint_tickers(tickers, paths, args.base, base_trees)
+        return _lint_tickers(tickers, paths, args.base, base_trees) or int(bool(broken))
     finally:
         base_trees.cleanup()
 

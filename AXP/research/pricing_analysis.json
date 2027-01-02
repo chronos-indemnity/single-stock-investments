@@ -1,16 +1,16 @@
 {
   "schema_version": "3.1",
   "ticker": "AXP",
-  "as_of": "2026-11-09",
+  "as_of": "2027-01-01",
   "model_as_of": "2026-08-31",
   "authority": "valuation_contract",
   "contract_source": "valuation_contract.json",
   "contract_status": "decision_grade",
-  "contract_model_hash": "84214eb03ff614161276f927eff047cc9f0fcdff903507f4b7e2cbbeceb1c062",
+  "contract_model_hash": "f4860c4e3225d79dcf1a7a636ccef7068598db89ff4520b575393ebde75c4c64",
   "proof_status": "decision_grade",
   "model_level": "screening_grade",
-  "price": 333.2,
-  "price_source": "Yahoo AXP close 2026-08-28",
+  "price": 306.86,
+  "price_source": "Yahoo AXP close 2026-12-28",
   "component_value_per_share": {
     "low": 228.6534,
     "base": 412.5193,
@@ -41,9 +41,9 @@
   },
   "required_return_pct": 10.0,
   "margin_of_safety_pct": {
-    "low": -45.72,
-    "base": 19.23,
-    "high": 57.63
+    "low": -34.2,
+    "base": 25.61,
+    "high": 60.98
   },
   "entry_prices_by_hurdle_and_case": {
     "low": {
@@ -79,9 +79,9 @@
     "actionable": false,
     "status": "audit_only",
     "annualized_return_at_price_pct": {
-      "low": -5.24,
-      "base": 3.1,
-      "high": 13.05
+      "low": -4.12,
+      "base": 4.32,
+      "high": 14.39
     },
     "formula": "((present_value_or_output + undated_distributions) / price) ** (1 / horizon_years) - 1",
     "reason_non_actionable": "This legacy calculation treated a present value as a future payoff and cannot be used as a forward return, hurdle entry price, ranking signal, or capital decision."

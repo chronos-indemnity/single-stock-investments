@@ -219,7 +219,7 @@
     "feed_id": "agent-shard-ed",
     "generated_at": "2026-10-16T20:26:21Z",
     "as_of": "2026-07-29",
-    "content_sha256": "sha256:2ef6dc6319efd6a5576642f767f895cbdf5774d2fbf2172cf0f913a964d2eced",
+    "content_sha256": "sha256:c8b281d682f961d153a956fd2f896e28919fa6cc4c32396de0ddd154da480f9e",
     "row_count": 14,
     "upstream_inputs": [],
     "health": {
@@ -231,22 +231,22 @@
     "schema_version": "buyback.v2",
     "issuer_id": "cik:1047862",
     "ticker": "ED",
-    "company": "Consolidated Edison, Inc.",
+    "company": "CONSOLIDATED EDISON INC",
     "cik": "0001047862",
     "book": "holdings",
     "aliases": [
       "ED"
     ],
-    "as_of": "2026-11-13",
+    "as_of": "2027-01-01",
     "shares_end": "2026-10-31",
     "data_status": "verified",
     "data_reason": null,
     "confidence": "high",
     "rank_eligible": true,
-    "share_age_days": 13,
-    "price_as_of": "2026-11-11",
-    "price_age_business_days": 2,
-    "price_age_trading_sessions": 2,
+    "share_age_days": 62,
+    "price_as_of": "2027-01-01",
+    "price_age_business_days": 0,
+    "price_age_trading_sessions": 0,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -255,10 +255,10 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 44268834893,
+    "market_value_usd": 42977289408,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 119.28,
+    "price": 115.8,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": 371133760.0,
@@ -398,8 +398,8 @@
             "url": "https://finance.yahoo.com/quote/ED",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "ED",
-            "end": "2026-11-11",
-            "value": 119.28,
+            "end": "2027-01-01",
+            "value": 115.8,
             "unit": "USD_per_share"
           }
         ],
@@ -527,9 +527,9 @@
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-11-11"
+      "as_of": "2027-01-01"
     },
-    "detail_ref": "buyback_snapshots/5dbc894b2a9600ced72d/details/cik_1047862.json",
-    "snapshot_id": "5dbc894b2a9600ced72d"
+    "detail_ref": "buyback_snapshots/f1062dec73333a78bc1d/details/cik_1047862.json",
+    "snapshot_id": "f1062dec73333a78bc1d"
   }
 }

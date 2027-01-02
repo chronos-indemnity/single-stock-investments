@@ -110,6 +110,74 @@ def recover_from_history(vault: Path, sha256: str) -> bool:
     return True
 
 
+def restore_from_private_storage(vault: Path, sha256: str) -> bool:
+    """Fetch one receipt object from private storage into a vault no catalog view prepared.
+
+    A CI checkout carries a catalog view, and materialize() reads through it.
+    A long-lived lane clone has none, so a snapshot CI stored after that clone
+    stopped syncing could not be resolved there at all.
+    """
+    from private_storage import StorageError, enabled, ensure_private_file
+    from private_storage_io import MARKER
+
+    if (vault / MARKER).is_file() or not enabled(ROOT):
+        return False
+    try:
+        ensure_private_file(vault, "dashboard-private/objects/" + sha256, root=ROOT)
+    except (StorageError, OSError, ValueError, subprocess.SubprocessError):
+        return False
+    return stored_object(vault, sha256).is_file()
+
+
+def _snapshot_cache(vault: Path, sha256: str, data: bytes) -> Path:
+    """A verified copy outside the vault, so a sparse checkout can stay sparse."""
+    identity = hashlib.sha256(str(vault.resolve()).encode()).hexdigest()[:20]
+    cache = Path(tempfile.gettempdir()) / "magis-private-snapshots" / identity
+    cache.mkdir(parents=True, exist_ok=True, mode=0o700)
+    target = cache / sha256
+    if target.is_file() and digest(target) == sha256:
+        return target
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=cache, delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(data)
+        temporary.replace(target)
+    finally:
+        if temporary:
+            temporary.unlink(missing_ok=True)
+    return target
+
+
+def _object_from_vault_git(vault: Path, sha256: str) -> Path | None:
+    """Read one object from the vault commit when sparse checkout hid the file.
+
+    ``dashboard-private/objects/`` is excluded from the working tree. The blob
+    is still in git. Private storage is not configured on the media lane, so
+    materialize() cannot fill the file, and the publisher then treats a
+    present snapshot as missing.
+    """
+    if not (vault / ".git").exists():
+        return None
+    try:
+        shown = subprocess.run(
+            ["git", "-C", str(vault), "cat-file", "blob",
+             f"HEAD:dashboard-private/objects/{sha256}"],
+            capture_output=True,
+            timeout=120,
+            env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if shown.returncode != 0 or not shown.stdout:
+        return None
+    try:
+        data = decode_object_bytes(shown.stdout, sha256)
+    except RuntimeError:
+        return None
+    return _snapshot_cache(vault, sha256, data)
+
+
 def private_object(vault: Path, sha256: str) -> Path:
     stored = stored_object(vault, sha256)
     if not stored.is_file():
@@ -117,6 +185,10 @@ def private_object(vault: Path, sha256: str) -> Path:
         materialize(vault, "dashboard-private/objects/" + sha256)
     if not stored.is_file():
         recover_from_history(vault, sha256)
+    if not stored.is_file():
+        recovered = _object_from_vault_git(vault, sha256)
+        if recovered is not None:
+            return recovered
     if not stored.is_file():
         return stored
     with stored.open('rb') as stream:
@@ -232,25 +304,33 @@ def read_resolved_json(source: Path, relative: str) -> tuple[dict, bool]:
     receipt, or a placeholder whose vault object is missing, raises rather
     than handing back the metadata stub.
     """
+    document, restored, _size = read_resolved_json_with_size(source, relative)
+    return document, restored
+
+
+def read_resolved_json_with_size(source: Path, relative: str) -> tuple[dict, bool, int]:
+    """Count the bytes actually parsed, including whitespace in the original snapshot."""
     safe_relative(relative)
     public = source / relative
     if not public.is_file():
-        return {}, False
-    document = json.loads(public.read_text(encoding="utf-8"))
+        return {}, False, 0
+    raw = public.read_bytes()
+    document = json.loads(raw.decode("utf-8"))
     if not isinstance(document, dict) or document.get("private_snapshot") is not True:
-        return document if isinstance(document, dict) else {}, False
+        return document if isinstance(document, dict) else {}, False, len(raw)
     view = _manifest_view(source, relative)
     if relative not in view.get("assets", {}):
         raise RuntimeError(f"Private snapshot placeholder has no vault receipt: {relative}")
     resolved = private_source(source, relative, view)
     if resolved == public:
-        return document, False
-    loaded = json.loads(resolved.read_text(encoding="utf-8"))
+        raise RuntimeError(f"Private snapshot was not restored: {relative}")
+    raw = resolved.read_bytes()
+    loaded = json.loads(raw.decode("utf-8"))
     if not isinstance(loaded, dict):
         raise ValueError(f"Private snapshot is not a JSON object: {relative}")
     if loaded.get("private_snapshot") is True:
         raise RuntimeError(f"Private snapshot was not restored: {relative}")
-    return loaded, True
+    return loaded, True, len(raw)
 
 
 def private_source(source: Path, relative: str, manifest: dict | None = None) -> Path:
@@ -263,6 +343,8 @@ def private_source(source: Path, relative: str, manifest: dict | None = None) ->
     if vault is None:
         raise RuntimeError(f"Private research vault required to restore {relative}")
     private = private_object(vault, entry["private_sha256"])
+    if not private.is_file() and restore_from_private_storage(vault, entry["private_sha256"]):
+        private = private_object(vault, entry["private_sha256"])
     if not private.is_file() or digest(private) != entry["private_sha256"]:
         raise RuntimeError(f"Private snapshot is missing or mismatched: {relative}")
     current = digest(public) if public.exists() else None
@@ -286,6 +368,8 @@ def restore_managed_input(source: Path, relative: str, *, include_missing=False)
     if vault is None:
         raise RuntimeError(f"Private research vault required to restore {relative}")
     private = private_object(vault, entry["private_sha256"])
+    if not private.is_file() and restore_from_private_storage(vault, entry["private_sha256"]):
+        private = private_object(vault, entry["private_sha256"])
     if not private.is_file() or digest(private) != entry["private_sha256"]:
         raise RuntimeError(f"Private snapshot is missing or mismatched: {relative}")
     state = hydration_state(source.parent)
@@ -327,6 +411,11 @@ def hydrate_repository(root: Path) -> int:
     state = hydration_state(root)
     count = 0
     for relative in manifest["assets"]:
+        # The financial explorer has its own bounded, direct R2 reader. General
+        # hydration would stage its raw objects in a writable legacy vault and
+        # then re-export gigabytes that are already privately preserved.
+        if relative.startswith('_system/reference/stock-research/explorer/') or relative=='_system/reference/stock-research/share-basis.json':
+            continue
         if not (root / safe_relative(relative)).is_file():
             continue
         private = private_source(root, relative, manifest)

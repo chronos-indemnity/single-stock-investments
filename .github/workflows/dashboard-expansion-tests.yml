@@ -1,10 +1,10 @@
 name: Dashboard expansion checks
 on:
   pull_request:
-    paths: ["dashboard/**", "_system/scripts/aggregates*", "_system/scripts/market*", "_system/scripts/build_rock_aggregates_screener.py", "_system/scripts/build_vol_metrics.py", "_system/scripts/build_market_risk_components.py", "_system/scripts/tests/test_dashboard_expansion.py", ".github/workflows/market-close.yml", ".github/workflows/aggregates-screener.yml", ".github/workflows/market-risk-components.yml", ".github/workflows/dashboard-expansion-tests.yml"]
+    paths: ["dashboard/**", "_system/scripts/aggregates*", "_system/scripts/market*", "_system/scripts/build_rock_aggregates_screener.py", "_system/scripts/build_vol_metrics.py", "_system/scripts/build_market_risk_components.py", "_system/scripts/tests/test_dashboard_expansion.py", "_system/scripts/tests/test_portfolio_valuation_ui.cjs", ".github/workflows/market-close.yml", ".github/workflows/aggregates-screener.yml", ".github/workflows/market-risk-components.yml", ".github/workflows/dashboard-expansion-tests.yml"]
   push:
     branches: [main]
-    paths: ["dashboard/**", "_system/scripts/aggregates*", "_system/scripts/market*", "_system/scripts/tests/test_dashboard_expansion.py"]
+    paths: ["dashboard/**", "_system/scripts/aggregates*", "_system/scripts/market*", "_system/scripts/tests/test_dashboard_expansion.py", "_system/scripts/tests/test_portfolio_valuation_ui.cjs"]
 permissions:
   contents: read
 jobs:
@@ -27,16 +27,23 @@ jobs:
           node-version: "22"
       - name: Financial periods, sessions and publication contracts
         run: |
+          python -m pip install pytest pyyaml
+          python -m pytest -q _system/scripts/tests/test_dashboard_close.py
           python -m unittest discover -s _system/scripts/tests -p test_dashboard_expansion.py
           python -m unittest _system/scripts/test_rock_aggregates_screener.py
           python -m unittest discover -s _system/scripts/tests -p test_market_risk_components.py
           python _system/scripts/build_rock_aggregates_screener.py --check
       - name: Screen and risk rendering contracts
         run: node --test dashboard/cloudflare/test-dashboard-expansion.mjs dashboard/cloudflare/test-spa-risk-quality.mjs _system/scripts/tests/test_buyback_radar_ui.cjs
+      - name: Compounder states, positions and covered calls
+        run: node --test dashboard/cloudflare/test-compounder-desk.mjs dashboard/cloudflare/test-covered-call-view.mjs _system/scripts/tests/test_portfolio_valuation_ui.cjs
       - name: Inflections company overview and evidence contracts
         run: |
           python -m unittest discover -s _system/scripts/tests -p test_inflections.py
           node --test dashboard/cloudflare/test-inflections.mjs
 
       - name: Selected reverse-split strategy and complete trade ledger
-        run: node --test _system/scripts/tests/test_reverse_split_strategy.cjs _system/scripts/tests/test_short_profit_program.cjs
+        run: >-
+          node --test dashboard/cloudflare/test-rs-execution.mjs
+          dashboard/cloudflare/test-rs-pilot-view.mjs dashboard/cloudflare/test-rs-results.mjs
+          _system/scripts/tests/test_reverse_split_strategy.cjs _system/scripts/tests/test_short_profit_program.cjs

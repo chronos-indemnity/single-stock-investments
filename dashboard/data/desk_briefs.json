@@ -1,6 +1,6 @@
 {
   "schema_version": "desk_briefs.v1",
-  "generated_at": "2026-11-13T13:37:18Z",
+  "generated_at": "2027-01-02T14:24:37Z",
   "caption": "Ranked output from the Magis desk bots, one brief per desk per day, filed by pull request and checked by schema. A brief is research only: it carries no authority, sizes nothing, and never enters a base IRR. The one number on each row is the dashboard's or the filing's, not the bot's.",
   "desks": [
     {
@@ -9,7 +9,7 @@
       "owner": "drew",
       "author": "grok-drew-special-situations",
       "as_of": "2026-10-29",
-      "age_hours": 373.6,
+      "age_hours": 1574.4,
       "stale": true,
       "path": "_system/data/desk_briefs/special_situations/2026-10-29.json",
       "items": [
@@ -141,115 +141,81 @@
       "desk_label": "Activism",
       "owner": "drew",
       "author": "grok-drew-activism",
-      "as_of": "2026-11-09",
-      "age_hours": 109.6,
+      "as_of": "2026-12-30",
+      "age_hours": 86.4,
       "stale": false,
-      "path": "_system/data/desk_briefs/activism/2026-11-09.json",
+      "path": "_system/data/desk_briefs/activism/2026-12-30.json",
       "items": [
         {
-          "ticker": "TFPM",
-          "headline": "Elliott 13D/A No.4 (filed 2026-11-06): margin loans with JPMorgan upsized from $300M to $1.3B, and all 133.2M shares (64.8%) now pledged as collateral",
-          "one_number": "$300M->$1.3B; 133,241,535 (64.8% of 205,685,460), up from ~22.9M; due 2028-03-31",
-          "lane": "13d_control",
+          "ticker": "PCYO",
+          "headline": "Maran Capital filed a DFAN14A urging the GOLD card for five nominees at Pure Cycle's 2027-02-10 annual meeting",
+          "one_number": ">$100M capital unlock over 2-3 years, majority returned (Maran plan)",
+          "lane": "campaign",
           "evidence": [
             {
               "kind": "filing",
-              "ref": "13D/A No.4, CIK 1829726, 0000919574-26-007484, filed/event 2026-11-06, Items 4/5(a)/6: Elliott International $204M->$884M, Elliott $96M->$416M, JPM; +110,361,730 sh; 133,241,535 pledged; Mar 31 2028.",
-              "url": "https://www.sec.gov/Archives/edgar/data/1829726/000091957426007484/primary_doc.xml"
+              "ref": "DFAN14A 0001104659-26-141244 filed 2026-12-29. Maran Capital Management, LLC (CIK 1829240) and affiliates; 14.7%; GOLD card for 5 nominees plus 3 unopposed company nominees.",
+              "url": "https://www.sec.gov/Archives/edgar/data/1829240/000110465926141244/tm2631794-5_dfan14a.htm"
             },
             {
               "kind": "filing",
-              "ref": "Share base 205,685,460 as of 2026-11-03 per issuer 6-K Ex.99.1 filed 2026-11-03 (cited in the 13D/A, not re-read).",
-              "url": "https://www.sec.gov/Archives/edgar/data/1829726/000091957426007484/primary_doc.xml"
-            },
-            {
-              "kind": "filing",
-              "ref": "Original 13D 0000902664-23-002314 filed 2023-03-21 (67.0%); No.1 2025-12-31, No.2 2026-03-31, No.3 2026-06-30. activist_records/elliott.md: control holder, not a campaign, no sale as of 2026-10-29.",
-              "url": "https://www.sec.gov/Archives/edgar/data/1829726/000090266423002314/"
-            },
-            {
-              "kind": "web",
-              "ref": "Held as commentary, not posted: NVDA Hunterbrook Media investigation 2026-11-06 (Hunterbrook Capital states no position).",
-              "url": "https://hntrbrk.com/investigations/nvidia"
+              "ref": "SCHEDULE 13D/A No.3 0001999371-26-017231: Maran 3,549,000 shares, 14.7 percent of Pure Cycle.",
+              "url": "https://www.sec.gov/Archives/edgar/data/276720/000199937126017231/primary_doc.xml"
             }
           ],
           "confidence": "filing",
-          "next": "Financing, not a campaign: keeps 64.8% (was 67.0% in 2023). Only a margin call or enforcement lets the block reach lenders. 13D/A if lenders join (shares may be reallocated), a sale or secondary, due 2028-03-31. Newest row Nov 5. Float-overhang is interpretation, not a filing fact. No hard date.",
+          "next": "Meeting 2027-02-10. Follow-on to 2026-12-11 and 2026-12-21. Letter alleges >$10M related-party payments (>$13M to Nelson Pipeline, Beirne), G&A $1.85M FY2016 to $7.9M FY2026, net cash $19.1M to net debt $2.2M, company contest spend >$1M. No Maran activist_records file.",
           "handoff": null
         }
       ],
       "inputs_read": [
         {
           "path": "dashboard/data/activist_feed.json",
-          "generated_at": "2026-10-27T13:55:22Z",
-          "age_hours_at_read": 322.1,
+          "generated_at": "2026-12-29T16:05:49Z",
+          "age_hours_at_read": 31.9,
           "exists": true
         },
         {
           "path": "_system/portfolio/registry.json",
-          "generated_at": null,
+          "generated_at": "2026-12-29T20:41:22Z",
+          "age_hours_at_read": 27.3,
+          "exists": true
+        },
+        {
+          "path": "dashboard/data/agent_shards/PCYO.json",
+          "generated_at": "private_snapshot stub",
           "age_hours_at_read": null,
           "exists": true
         },
         {
-          "path": "AGENT_INDEX.md",
-          "generated_at": null,
-          "age_hours_at_read": null,
-          "exists": true
-        },
-        {
-          "path": "llms.txt",
-          "generated_at": null,
-          "age_hours_at_read": null,
-          "exists": true
-        },
-        {
-          "path": "_system/data/claims.jsonl",
-          "generated_at": null,
-          "age_hours_at_read": null,
-          "exists": true
-        },
-        {
-          "path": "_system/evals/activism/cases.jsonl",
-          "generated_at": null,
-          "age_hours_at_read": null,
-          "exists": true
-        },
-        {
-          "path": "_system/evals/activism/runs.jsonl",
-          "generated_at": null,
-          "age_hours_at_read": null,
-          "exists": true
-        },
-        {
-          "path": "_system/data/activist_records/elliott.md",
-          "generated_at": "built 2026-10-29",
+          "path": "PCYO/research/latest.json",
+          "generated_at": "as_of 2026-06-03",
           "age_hours_at_read": null,
           "exists": true
         }
       ],
       "screens_empty": [],
-      "notes": "Monday eval replay 2026-11-09: 5/5 cases right (baseline from 2026-11-02 was 5/5; no drop). Held as commentary, not posted: NVDA Hunterbrook Media investigation 2026-11-06 (Hunterbrook Capital states no position). Feed stale: activist_feed.json last_scan still 2026-10-27 (gap already logged). 41 pending runs.jsonl lines for 2026-11-03..2026-11-09 included in the same PR. Dropped (details in runs.jsonl): LYB Access internal transfers, GPGI ministerial, HCA Frist share-count update, MET plan holdings, filer-side Delta/Wheels Up and MGM/PlayStudios, company-only TSLA/BMNR/XTIA DEFA14As."
+      "notes": "Dropped: MNRO GAMCO 13D/A 0000807249-26-000110; CODI ADW DFAN14A 0000921895-26-003404; Saba DFAN14A Bluerock plus LEO and DSM 13D/As; HCAT Palogic 13D/A 0001104659-26-141384 and First Light 0000929638-26-004899; XPOF Fund 1 13D/A 0000921895-26-003408; other Dec 29-30 13D/As none in registry. MW newest still NVDA Nov 2026; X commentary only. Feed last_scan 2026-12-29T15:12:37Z, newest row 2026-12-28, fresh. Follow-on to 2026-12-11 and 2026-12-21. Pending claim 0001104659-26-141244. Maran has no activist_records file."
     },
     {
       "desk": "fundamentals",
       "desk_label": "Fundamentals",
       "owner": "drew",
       "author": "codex-core-compounders",
-      "as_of": "2026-10-27",
-      "age_hours": 421.6,
-      "stale": true,
-      "path": "_system/data/desk_briefs/fundamentals/2026-10-27.json",
+      "as_of": "2027-01-02",
+      "age_hours": 14.4,
+      "stale": false,
+      "path": "_system/data/desk_briefs/fundamentals/2027-01-02.json",
       "items": [
         {
-          "ticker": "PSK.TO",
-          "headline": "PSK.TO: what missing changed; research review required",
+          "ticker": "LIFCO.ST",
+          "headline": "LIFCO.ST: what missing changed; research review required",
           "one_number": "1 changed research condition",
           "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "PSK.TO/research/valuation_contract.json",
+              "ref": "LIFCO.ST/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -258,14 +224,14 @@
           "handoff": null
         },
         {
-          "ticker": "MIAX",
-          "headline": "MIAX: what missing changed; research review required",
+          "ticker": "HEI",
+          "headline": "HEI: what missing changed; research review required",
           "one_number": "1 changed research condition",
           "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "MIAX/research/valuation_contract.json",
+              "ref": "HEI/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -274,14 +240,14 @@
           "handoff": null
         },
         {
-          "ticker": "TEQ.ST",
-          "headline": "TEQ.ST: what missing changed; research review required",
+          "ticker": "MKL",
+          "headline": "MKL: what missing changed; research review required",
           "one_number": "1 changed research condition",
           "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "TEQ.ST/research/valuation_contract.json",
+              "ref": "MKL/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -306,14 +272,14 @@
           "handoff": null
         },
         {
-          "ticker": "RMS.PA",
-          "headline": "RMS.PA: what missing changed; research review required",
+          "ticker": "FNV",
+          "headline": "FNV: what missing changed; research review required",
           "one_number": "1 changed research condition",
           "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "RMS.PA/research/valuation_contract.json",
+              "ref": "FNV/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -322,14 +288,14 @@
           "handoff": null
         },
         {
-          "ticker": "GOOGL",
-          "headline": "GOOGL: what missing changed; research review required",
+          "ticker": "WPM",
+          "headline": "WPM: what missing changed; research review required",
           "one_number": "1 changed research condition",
           "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "GOOGL/research/valuation_contract.json",
+              "ref": "WPM/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -338,14 +304,14 @@
           "handoff": null
         },
         {
-          "ticker": "RACE",
-          "headline": "RACE: what missing changed; research review required",
+          "ticker": "RGLD",
+          "headline": "RGLD: what missing changed; research review required",
           "one_number": "1 changed research condition",
           "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "RACE/research/valuation_contract.json",
+              "ref": "RGLD/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -354,14 +320,30 @@
           "handoff": null
         },
         {
-          "ticker": "AMZN",
-          "headline": "AMZN: what missing changed; research review required",
+          "ticker": "TPL",
+          "headline": "TPL: what missing changed; research review required",
           "one_number": "1 changed research condition",
           "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "AMZN/research/valuation_contract.json",
+              "ref": "TPL/research/valuation_contract.json",
+              "url": null
+            }
+          ],
+          "confidence": "provider",
+          "next": "Review sources and pending model proposal; no capital action authorized.",
+          "handoff": null
+        },
+        {
+          "ticker": "DRR.AX",
+          "headline": "DRR.AX: what missing changed; research review required",
+          "one_number": "1 changed research condition",
+          "lane": "what_missing",
+          "evidence": [
+            {
+              "kind": "dashboard",
+              "ref": "DRR.AX/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -386,14 +368,14 @@
           "handoff": null
         },
         {
-          "ticker": "LSEG",
-          "headline": "LSEG: what missing changed; research review required",
+          "ticker": "FER",
+          "headline": "FER: what missing changed; research review required",
           "one_number": "1 changed research condition",
           "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "LSEG/research/valuation_contract.json",
+              "ref": "FER/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -402,30 +384,14 @@
           "handoff": null
         },
         {
-          "ticker": "DB1.DE",
-          "headline": "DB1.DE: what missing changed; research review required",
+          "ticker": "AENA.MC",
+          "headline": "AENA.MC: what missing changed; research review required",
           "one_number": "1 changed research condition",
           "lane": "what_missing",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "DB1.DE/research/valuation_contract.json",
-              "url": null
-            }
-          ],
-          "confidence": "provider",
-          "next": "Review sources and pending model proposal; no capital action authorized.",
-          "handoff": null
-        },
-        {
-          "ticker": "CBOE",
-          "headline": "CBOE: what missing changed; research review required",
-          "one_number": "1 changed research condition",
-          "lane": "what_missing",
-          "evidence": [
-            {
-              "kind": "dashboard",
-              "ref": "CBOE/research/valuation_contract.json",
+              "ref": "AENA.MC/research/valuation_contract.json",
               "url": null
             }
           ],
@@ -437,7 +403,7 @@
       "inputs_read": [
         {
           "path": "_system/data/core_compounder_state.json",
-          "generated_at": "2026-10-27",
+          "generated_at": "2027-01-02",
           "age_hours_at_read": 24.0,
           "exists": true
         }
@@ -451,7 +417,7 @@
       "owner": "drew",
       "author": "grok-drew-nol-tax-assets",
       "as_of": "2026-10-30",
-      "age_hours": 349.6,
+      "age_hours": 1550.4,
       "stale": true,
       "path": "_system/data/desk_briefs/nol_tax_assets/2026-10-30.json",
       "items": [
@@ -692,78 +658,73 @@
       "desk_label": "Index, forced flow and tape",
       "owner": "drew",
       "author": "grok-drew-tape-index",
-      "as_of": "2026-11-13",
-      "age_hours": 13.6,
+      "as_of": "2027-01-01",
+      "age_hours": 38.4,
       "stale": false,
-      "path": "_system/data/desk_briefs/tape_index/2026-11-13.json",
+      "path": "_system/data/desk_briefs/tape_index/2027-01-01.json",
       "items": [
         {
-          "ticker": "MSTR",
-          "headline": "MSTR ('STRATEGY A'), a portfolio-relevant name, is deleted from MSCI USA at the 2026-11-30 close; RSI 26.0, stress_building, 16.01% under the 50-day.",
-          "one_number": "effective 2026-11-30 close",
-          "lane": "index_event",
+          "ticker": "FRMO",
+          "headline": "FRMO stored capitulation state moved to panic on the completed Dec 31 close, from capitulation_candidate on Dec 30; close 5.11, +1.19%.",
+          "one_number": "panic 72.4 | dashboard/data/technical_summary.json 2027-01-01T10:06:04Z",
+          "lane": "tape",
           "evidence": [
             {
-              "kind": "provider",
-              "ref": "MSCI Nov 2026 Index Review, MSCI USA deletions ('STRATEGY A'), announced 2026-11-11, effective close 2026-11-30; msci.com/eqb/gimi/stdindex/MSCI_Nov26_STPublicList.pdf",
-              "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Nov26_STPublicList.pdf"
-            },
-            {
               "kind": "dashboard",
-              "ref": "_system/data/desk_evals/tape_index/index_announcements.json checked_through 2026-11-13 MSTR msci_usa delete effective 2026-11-30",
-              "url": null
-            },
-            {
-              "kind": "dashboard",
-              "ref": "dashboard/data/technical_summary.json gen 2026-11-11T09:43:41Z MSTR state=stress_building rsi14=26.0 distance_50d=-16.01% as_of 2026-11-10",
+              "ref": "panic; panic score 72.4; rvol 1.02; RSI 31.1; lagging_downtrend; close 5.11; gap -0.40% [dashboard/data/technical_summary.json generated_at 2027-01-01T10:06:04Z]",
               "url": null
             }
           ],
           "confidence": "provider",
-          "next": "TA-IDX-EVENT: deletion is effective at the 2026-11-30 close.",
+          "next": "TAPE-05/FLOW-05. TA-CAP-5D: 5-session close-to-close return beats SPY; window ends 2027-01-08.",
           "handoff": null
         },
         {
-          "ticker": "SNDK",
-          "headline": "SNDK 8-for-1 split is effective after the 2026-11-19 close; split-adjusted trading starts 2026-11-20 (carried from the 2026-11-04 brief).",
-          "one_number": "8-for-1, 2026-11-20",
-          "lane": "forced_flow",
+          "ticker": "FRMO",
+          "headline": "FRMO's Dec 25 TAPE-05/FLOW-05 panic flag was graded persistence held on Jan 1; stored state still panic as of the Dec 31 close.",
+          "one_number": "held | _system/data/desk_evals/tape_index/run_log.jsonl 2027-01-01",
+          "lane": "eval_grade",
           "evidence": [
             {
               "kind": "dashboard",
-              "ref": "_system/data/desk_briefs/tape_index/2026-11-04.json as_of 2026-11-04: SNDK 8-for-1, split-adjusted trading from 2026-11-20",
+              "ref": "FRMO Dec 25 panic flag persistence held; state still panic as of Dec 31 close [_system/data/desk_evals/tape_index/run_log.jsonl persistence_graded_on 2027-01-01]",
+              "url": null
+            },
+            {
+              "kind": "dashboard",
+              "ref": "Live overall 55/98 (56.1%) vs 48.6% baseline; 2 live rows pending [_system/data/desk_evals/tape_index/report_2027-01-01.json generated_on 2027-01-01]",
               "url": null
             }
           ],
           "confidence": "provider",
-          "next": "Split-adjusted trading starts 2026-11-20. Read that print against the 8-for-1 ratio.",
+          "next": "TAPE-05/FLOW-05. TA-CAP-5D window for the Dec 25 flag ends 2027-01-04 and is still pending.",
           "handoff": null
         }
       ],
       "inputs_read": [
         {
           "path": "dashboard/data/technical_summary.json",
-          "generated_at": "2026-11-11T09:43:41Z",
-          "age_hours_at_read": 62.3,
+          "generated_at": "2027-01-01T10:06:04Z",
+          "age_hours_at_read": 13.9,
           "exists": true
         },
         {
-          "path": "dashboard/data/portfolio_news.json",
-          "generated_at": "2026-11-11T20:15:58Z",
-          "age_hours_at_read": 51.7,
+          "path": "_system/data/desk_evals/tape_index/report_2027-01-01.json",
+          "generated_at": "2027-01-01",
+          "age_hours_at_read": 24.0,
           "exists": true
         },
         {
-          "path": "_system/data/desk_evals/tape_index/index_announcements.json",
-          "generated_at": "2026-11-13",
+          "path": "_system/data/desk_evals/tape_index/run_log.jsonl",
+          "generated_at": "2027-01-01",
           "age_hours_at_read": 24.0,
           "exists": true
         }
       ],
       "screens_empty": [
-        "confirmed_next_30d"
+        "index_announcements_new"
       ],
-      "notes": "technical_summary.json NOT rebuilt since 2026-11-11T09:43:41Z (as_of 2026-11-10); no 11-12 or 11-13 refresh commit on main, so no new threshold crossings versus the 2026-11-11 digest; portfolio_news.json build_time 2026-11-11T20:15:58Z; Russell preliminary lists due after the 2026-11-13 close (not available); Russell updates Nov 20/27, Dec 4, lockdown Nov 30, effective after Dec 11 close; MSCI results otherwise show no other universe-related name. Live grading so far: 15 of 21 pass (71.4%) vs 50% baseline (n=114), from eval report_2026-11-13.json."
+      "notes": "Weekly scorecard from _system/data/desk_evals/tape_index/report_2027-01-01.json: 0 new test grades, 1 persistence grade, 21 baseline rows graded, 2 live rows pending. Live overall 55/98 (56.1%) vs 48.6% baseline; held counterfactual 59.0% (n=83). No rule pass rate moved. TAPE-01 still under review 12/28 (42.9%) vs 45.2%; TAPE-05 still under review 11/29 (37.9%) vs 43.7%. Dec 25 narrowings await Drew, not applied. No new index announcements Dec 25-Jan 1; live catch rate 1/6 (LB hit; MSTR, WCN, FER, QDEL, MIAX misses). 16 Russell forward cases pending constituent refresh."
     }
   ],
   "items_flat": [
@@ -852,50 +813,40 @@
       "stale": true
     },
     {
-      "ticker": "TFPM",
-      "headline": "Elliott 13D/A No.4 (filed 2026-11-06): margin loans with JPMorgan upsized from $300M to $1.3B, and all 133.2M shares (64.8%) now pledged as collateral",
-      "one_number": "$300M->$1.3B; 133,241,535 (64.8% of 205,685,460), up from ~22.9M; due 2028-03-31",
-      "lane": "13d_control",
+      "ticker": "PCYO",
+      "headline": "Maran Capital filed a DFAN14A urging the GOLD card for five nominees at Pure Cycle's 2027-02-10 annual meeting",
+      "one_number": ">$100M capital unlock over 2-3 years, majority returned (Maran plan)",
+      "lane": "campaign",
       "evidence": [
         {
           "kind": "filing",
-          "ref": "13D/A No.4, CIK 1829726, 0000919574-26-007484, filed/event 2026-11-06, Items 4/5(a)/6: Elliott International $204M->$884M, Elliott $96M->$416M, JPM; +110,361,730 sh; 133,241,535 pledged; Mar 31 2028.",
-          "url": "https://www.sec.gov/Archives/edgar/data/1829726/000091957426007484/primary_doc.xml"
+          "ref": "DFAN14A 0001104659-26-141244 filed 2026-12-29. Maran Capital Management, LLC (CIK 1829240) and affiliates; 14.7%; GOLD card for 5 nominees plus 3 unopposed company nominees.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1829240/000110465926141244/tm2631794-5_dfan14a.htm"
         },
         {
           "kind": "filing",
-          "ref": "Share base 205,685,460 as of 2026-11-03 per issuer 6-K Ex.99.1 filed 2026-11-03 (cited in the 13D/A, not re-read).",
-          "url": "https://www.sec.gov/Archives/edgar/data/1829726/000091957426007484/primary_doc.xml"
-        },
-        {
-          "kind": "filing",
-          "ref": "Original 13D 0000902664-23-002314 filed 2023-03-21 (67.0%); No.1 2025-12-31, No.2 2026-03-31, No.3 2026-06-30. activist_records/elliott.md: control holder, not a campaign, no sale as of 2026-10-29.",
-          "url": "https://www.sec.gov/Archives/edgar/data/1829726/000090266423002314/"
-        },
-        {
-          "kind": "web",
-          "ref": "Held as commentary, not posted: NVDA Hunterbrook Media investigation 2026-11-06 (Hunterbrook Capital states no position).",
-          "url": "https://hntrbrk.com/investigations/nvidia"
+          "ref": "SCHEDULE 13D/A No.3 0001999371-26-017231: Maran 3,549,000 shares, 14.7 percent of Pure Cycle.",
+          "url": "https://www.sec.gov/Archives/edgar/data/276720/000199937126017231/primary_doc.xml"
         }
       ],
       "confidence": "filing",
-      "next": "Financing, not a campaign: keeps 64.8% (was 67.0% in 2023). Only a margin call or enforcement lets the block reach lenders. 13D/A if lenders join (shares may be reallocated), a sale or secondary, due 2028-03-31. Newest row Nov 5. Float-overhang is interpretation, not a filing fact. No hard date.",
+      "next": "Meeting 2027-02-10. Follow-on to 2026-12-11 and 2026-12-21. Letter alleges >$10M related-party payments (>$13M to Nelson Pipeline, Beirne), G&A $1.85M FY2016 to $7.9M FY2026, net cash $19.1M to net debt $2.2M, company contest spend >$1M. No Maran activist_records file.",
       "handoff": null,
       "desk": "activism",
       "owner": "drew",
-      "as_of": "2026-11-09",
+      "as_of": "2026-12-30",
       "author": "grok-drew-activism",
       "stale": false
     },
     {
-      "ticker": "PSK.TO",
-      "headline": "PSK.TO: what missing changed; research review required",
+      "ticker": "LIFCO.ST",
+      "headline": "LIFCO.ST: what missing changed; research review required",
       "one_number": "1 changed research condition",
       "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "PSK.TO/research/valuation_contract.json",
+          "ref": "LIFCO.ST/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -904,19 +855,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-10-27",
+      "as_of": "2027-01-02",
       "author": "codex-core-compounders",
-      "stale": true
+      "stale": false
     },
     {
-      "ticker": "MIAX",
-      "headline": "MIAX: what missing changed; research review required",
+      "ticker": "HEI",
+      "headline": "HEI: what missing changed; research review required",
       "one_number": "1 changed research condition",
       "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "MIAX/research/valuation_contract.json",
+          "ref": "HEI/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -925,19 +876,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-10-27",
+      "as_of": "2027-01-02",
       "author": "codex-core-compounders",
-      "stale": true
+      "stale": false
     },
     {
-      "ticker": "TEQ.ST",
-      "headline": "TEQ.ST: what missing changed; research review required",
+      "ticker": "MKL",
+      "headline": "MKL: what missing changed; research review required",
       "one_number": "1 changed research condition",
       "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "TEQ.ST/research/valuation_contract.json",
+          "ref": "MKL/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -946,9 +897,9 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-10-27",
+      "as_of": "2027-01-02",
       "author": "codex-core-compounders",
-      "stale": true
+      "stale": false
     },
     {
       "ticker": "FRMO",
@@ -967,19 +918,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-10-27",
+      "as_of": "2027-01-02",
       "author": "codex-core-compounders",
-      "stale": true
+      "stale": false
     },
     {
-      "ticker": "RMS.PA",
-      "headline": "RMS.PA: what missing changed; research review required",
+      "ticker": "FNV",
+      "headline": "FNV: what missing changed; research review required",
       "one_number": "1 changed research condition",
       "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "RMS.PA/research/valuation_contract.json",
+          "ref": "FNV/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -988,19 +939,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-10-27",
+      "as_of": "2027-01-02",
       "author": "codex-core-compounders",
-      "stale": true
+      "stale": false
     },
     {
-      "ticker": "GOOGL",
-      "headline": "GOOGL: what missing changed; research review required",
+      "ticker": "WPM",
+      "headline": "WPM: what missing changed; research review required",
       "one_number": "1 changed research condition",
       "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "GOOGL/research/valuation_contract.json",
+          "ref": "WPM/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1009,19 +960,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-10-27",
+      "as_of": "2027-01-02",
       "author": "codex-core-compounders",
-      "stale": true
+      "stale": false
     },
     {
-      "ticker": "RACE",
-      "headline": "RACE: what missing changed; research review required",
+      "ticker": "RGLD",
+      "headline": "RGLD: what missing changed; research review required",
       "one_number": "1 changed research condition",
       "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "RACE/research/valuation_contract.json",
+          "ref": "RGLD/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1030,19 +981,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-10-27",
+      "as_of": "2027-01-02",
       "author": "codex-core-compounders",
-      "stale": true
+      "stale": false
     },
     {
-      "ticker": "AMZN",
-      "headline": "AMZN: what missing changed; research review required",
+      "ticker": "TPL",
+      "headline": "TPL: what missing changed; research review required",
       "one_number": "1 changed research condition",
       "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "AMZN/research/valuation_contract.json",
+          "ref": "TPL/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1051,9 +1002,30 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-10-27",
+      "as_of": "2027-01-02",
       "author": "codex-core-compounders",
-      "stale": true
+      "stale": false
+    },
+    {
+      "ticker": "DRR.AX",
+      "headline": "DRR.AX: what missing changed; research review required",
+      "one_number": "1 changed research condition",
+      "lane": "what_missing",
+      "evidence": [
+        {
+          "kind": "dashboard",
+          "ref": "DRR.AX/research/valuation_contract.json",
+          "url": null
+        }
+      ],
+      "confidence": "provider",
+      "next": "Review sources and pending model proposal; no capital action authorized.",
+      "handoff": null,
+      "desk": "fundamentals",
+      "owner": "drew",
+      "as_of": "2027-01-02",
+      "author": "codex-core-compounders",
+      "stale": false
     },
     {
       "ticker": "CP",
@@ -1072,19 +1044,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-10-27",
+      "as_of": "2027-01-02",
       "author": "codex-core-compounders",
-      "stale": true
+      "stale": false
     },
     {
-      "ticker": "LSEG",
-      "headline": "LSEG: what missing changed; research review required",
+      "ticker": "FER",
+      "headline": "FER: what missing changed; research review required",
       "one_number": "1 changed research condition",
       "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "LSEG/research/valuation_contract.json",
+          "ref": "FER/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1093,19 +1065,19 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-10-27",
+      "as_of": "2027-01-02",
       "author": "codex-core-compounders",
-      "stale": true
+      "stale": false
     },
     {
-      "ticker": "DB1.DE",
-      "headline": "DB1.DE: what missing changed; research review required",
+      "ticker": "AENA.MC",
+      "headline": "AENA.MC: what missing changed; research review required",
       "one_number": "1 changed research condition",
       "lane": "what_missing",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "DB1.DE/research/valuation_contract.json",
+          "ref": "AENA.MC/research/valuation_contract.json",
           "url": null
         }
       ],
@@ -1114,30 +1086,9 @@
       "handoff": null,
       "desk": "fundamentals",
       "owner": "drew",
-      "as_of": "2026-10-27",
+      "as_of": "2027-01-02",
       "author": "codex-core-compounders",
-      "stale": true
-    },
-    {
-      "ticker": "CBOE",
-      "headline": "CBOE: what missing changed; research review required",
-      "one_number": "1 changed research condition",
-      "lane": "what_missing",
-      "evidence": [
-        {
-          "kind": "dashboard",
-          "ref": "CBOE/research/valuation_contract.json",
-          "url": null
-        }
-      ],
-      "confidence": "provider",
-      "next": "Review sources and pending model proposal; no capital action authorized.",
-      "handoff": null,
-      "desk": "fundamentals",
-      "owner": "drew",
-      "as_of": "2026-10-27",
-      "author": "codex-core-compounders",
-      "stale": true
+      "stale": false
     },
     {
       "ticker": "unresolved",
@@ -1402,54 +1353,49 @@
       "stale": true
     },
     {
-      "ticker": "MSTR",
-      "headline": "MSTR ('STRATEGY A'), a portfolio-relevant name, is deleted from MSCI USA at the 2026-11-30 close; RSI 26.0, stress_building, 16.01% under the 50-day.",
-      "one_number": "effective 2026-11-30 close",
-      "lane": "index_event",
+      "ticker": "FRMO",
+      "headline": "FRMO stored capitulation state moved to panic on the completed Dec 31 close, from capitulation_candidate on Dec 30; close 5.11, +1.19%.",
+      "one_number": "panic 72.4 | dashboard/data/technical_summary.json 2027-01-01T10:06:04Z",
+      "lane": "tape",
       "evidence": [
         {
-          "kind": "provider",
-          "ref": "MSCI Nov 2026 Index Review, MSCI USA deletions ('STRATEGY A'), announced 2026-11-11, effective close 2026-11-30; msci.com/eqb/gimi/stdindex/MSCI_Nov26_STPublicList.pdf",
-          "url": "https://www.msci.com/eqb/gimi/stdindex/MSCI_Nov26_STPublicList.pdf"
-        },
-        {
           "kind": "dashboard",
-          "ref": "_system/data/desk_evals/tape_index/index_announcements.json checked_through 2026-11-13 MSTR msci_usa delete effective 2026-11-30",
-          "url": null
-        },
-        {
-          "kind": "dashboard",
-          "ref": "dashboard/data/technical_summary.json gen 2026-11-11T09:43:41Z MSTR state=stress_building rsi14=26.0 distance_50d=-16.01% as_of 2026-11-10",
+          "ref": "panic; panic score 72.4; rvol 1.02; RSI 31.1; lagging_downtrend; close 5.11; gap -0.40% [dashboard/data/technical_summary.json generated_at 2027-01-01T10:06:04Z]",
           "url": null
         }
       ],
       "confidence": "provider",
-      "next": "TA-IDX-EVENT: deletion is effective at the 2026-11-30 close.",
+      "next": "TAPE-05/FLOW-05. TA-CAP-5D: 5-session close-to-close return beats SPY; window ends 2027-01-08.",
       "handoff": null,
       "desk": "tape_index",
       "owner": "drew",
-      "as_of": "2026-11-13",
+      "as_of": "2027-01-01",
       "author": "grok-drew-tape-index",
       "stale": false
     },
     {
-      "ticker": "SNDK",
-      "headline": "SNDK 8-for-1 split is effective after the 2026-11-19 close; split-adjusted trading starts 2026-11-20 (carried from the 2026-11-04 brief).",
-      "one_number": "8-for-1, 2026-11-20",
-      "lane": "forced_flow",
+      "ticker": "FRMO",
+      "headline": "FRMO's Dec 25 TAPE-05/FLOW-05 panic flag was graded persistence held on Jan 1; stored state still panic as of the Dec 31 close.",
+      "one_number": "held | _system/data/desk_evals/tape_index/run_log.jsonl 2027-01-01",
+      "lane": "eval_grade",
       "evidence": [
         {
           "kind": "dashboard",
-          "ref": "_system/data/desk_briefs/tape_index/2026-11-04.json as_of 2026-11-04: SNDK 8-for-1, split-adjusted trading from 2026-11-20",
+          "ref": "FRMO Dec 25 panic flag persistence held; state still panic as of Dec 31 close [_system/data/desk_evals/tape_index/run_log.jsonl persistence_graded_on 2027-01-01]",
+          "url": null
+        },
+        {
+          "kind": "dashboard",
+          "ref": "Live overall 55/98 (56.1%) vs 48.6% baseline; 2 live rows pending [_system/data/desk_evals/tape_index/report_2027-01-01.json generated_on 2027-01-01]",
           "url": null
         }
       ],
       "confidence": "provider",
-      "next": "Split-adjusted trading starts 2026-11-20. Read that print against the 8-for-1 ratio.",
+      "next": "TAPE-05/FLOW-05. TA-CAP-5D window for the Dec 25 flag ends 2027-01-04 and is still pending.",
       "handoff": null,
       "desk": "tape_index",
       "owner": "drew",
-      "as_of": "2026-11-13",
+      "as_of": "2027-01-01",
       "author": "grok-drew-tape-index",
       "stale": false
     }
@@ -1470,7 +1416,7 @@
   "counts": {
     "briefs": 5,
     "items": 31,
-    "files": 31,
+    "files": 66,
     "by_desk": {
       "special_situations": 4,
       "activism": 1,
@@ -1486,9 +1432,8 @@
     "status": "degraded",
     "structural_errors": [],
     "problems": [
-      "special_situations brief is 16 days old (2026-10-29)",
-      "fundamentals brief is 18 days old (2026-10-27)",
-      "nol_tax_assets brief is 15 days old (2026-10-30)"
+      "special_situations brief is 66 days old (2026-10-29)",
+      "nol_tax_assets brief is 65 days old (2026-10-30)"
     ],
     "warnings": [
       "_system/data/desk_briefs/activism/2026-10-29.json: items[0].evidence[2] (MGM): filing without a URL",
@@ -1499,6 +1444,11 @@
       "_system/data/desk_briefs/activism/2026-11-09.json: inputs_read[4] (_system/data/claims.jsonl) carries no stamp",
       "_system/data/desk_briefs/activism/2026-11-09.json: inputs_read[5] (_system/evals/activism/cases.jsonl) carries no stamp",
       "_system/data/desk_briefs/activism/2026-11-09.json: inputs_read[6] (_system/evals/activism/runs.jsonl) carries no stamp",
+      "_system/data/desk_briefs/activism/2026-12-03.json: inputs_read[2] (AGENT_INDEX.md) carries no stamp",
+      "_system/data/desk_briefs/activism/2026-12-03.json: inputs_read[3] (llms.txt) carries no stamp",
+      "_system/data/desk_briefs/activism/2026-12-03.json: inputs_read[6] (_system/data/chunks.jsonl) carries no stamp",
+      "_system/data/desk_briefs/activism/2026-12-09.json: inputs_read[2] (dashboard/data/agent_shards/APP.json) carries no stamp",
+      "_system/data/desk_briefs/activism/2026-12-09.json: inputs_read[4] (_system/data/activist_records/culper.md) carries no stamp",
       "_system/data/desk_briefs/nol_tax_assets/2026-10-19.json: inputs_read[2] (_system/portfolio/registry.json) carries no stamp",
       "_system/data/desk_briefs/nol_tax_assets/2026-10-19.json: inputs_read[3] (_system/data/desk_briefs/schema.json) carries no stamp",
       "_system/data/desk_briefs/nol_tax_assets/2026-10-20.json: inputs_read[2] (_system/portfolio/registry.json) carries no stamp",
@@ -1535,7 +1485,7 @@
       "_system/data/desk_briefs/tape_index/2026-10-29.json: inputs_read[5] (_system/data/desk_briefs/schema.json) carries no stamp"
     ],
     "stale_days": 7,
-    "checked_at": "2026-11-13T13:37:18Z"
+    "checked_at": "2027-01-02T14:24:37Z"
   },
   "research_only": true,
   "in_base_irr": false,
@@ -1543,9 +1493,9 @@
   "_envelope": {
     "schema_version": "magis.feed.v2",
     "feed_id": "dashboard-desk-briefs",
-    "generated_at": "2026-11-13T13:37:18Z",
-    "as_of": "2026-11-13",
-    "content_sha256": "sha256:9e4655351ed39e67edcded2688c8116d27d8cd2871385caf4913914538308267",
+    "generated_at": "2027-01-02T14:24:37Z",
+    "as_of": "2027-01-02",
+    "content_sha256": "sha256:cc2ef0badee37711f69ff05fae4b21c13edad0ca94a75d63ce7fc9af11149eba",
     "row_count": 31,
     "upstream_inputs": [],
     "health": {

@@ -8,8 +8,9 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from . import PKG_DIR
-from .classify_positions import ETF_0DTE_BUCKETS, norm_sym
+from .classify_positions import ETF_0DTE_BUCKETS, RS_BUCKETS, norm_sym
 from .config_loader import load_config, operator_config
+from .flex_positions import statement_session
 from .performance import scorecard
 from .store import SleeveStore
 
@@ -89,7 +90,7 @@ def build_book(owner: str, store: SleeveStore, cfg: Mapping[str, Any] | None = N
     )
     ideas = store.ideas(owner)
     excluded = {"etf_ls": 0, "spx_0dte": 0, "index_put_hedge": 0, "ignored": 0}
-    excluded.update({bucket: 0 for bucket in sorted(ETF_0DTE_BUCKETS)})
+    excluded.update({bucket: 0 for bucket in sorted(ETF_0DTE_BUCKETS | RS_BUCKETS)})
     for pos in store.positions():
         bucket = (pos.get("classification") or {}).get("bucket")
         if bucket in excluded:
@@ -107,7 +108,10 @@ def build_book(owner: str, store: SleeveStore, cfg: Mapping[str, Any] | None = N
     return {
         "owner": owner,
         "display_name": op.get("display_name") or owner,
-        "as_of": date.today().isoformat(),
+        # The page prints this beside the positions, so it is the date they are
+        # true for, not the day this ran: a late statement published on 12-25
+        # used to put "12-25" over 12-23 holdings. Live rows carry no date.
+        "as_of": statement_session(store.positions()) or date.today().isoformat(),
         "long_term": True,
         "header": {
             "equity_usd": equity,

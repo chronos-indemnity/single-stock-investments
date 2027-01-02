@@ -9,7 +9,62 @@ import statistics
 from datetime import date
 from itertools import pairwise
 
-from autonomous_compounders import HOLDINGS, economics, observed_rows
+from autonomous_compounders import ASSET_BUYERS, HOLDINGS, economics, observed_rows
+from business_kind import kind_gap
+
+# One year's cash and three generic multiples cannot support a claim this far from the market: a
+# result outside these bounds says the inputs are unusual, not that the stock is. Judgment calls.
+VALUE_TO_PRICE_RANGE = (1/5, 5)
+BASE_RETURN_RANGE_PCT = (-25, 25)
+IMPLAUSIBLE = 'first_pass_result_implausible'
+
+
+def implausible_result(value, price, return_pct):
+    """Gap code when a base value a share or return a year must not be published, else None."""
+    if value is None or not price:
+        # The caller drops a price whose share basis is unverified. Without one nothing checks the value.
+        return IMPLAUSIBLE+':no_verified_price'
+    if not VALUE_TO_PRICE_RANGE[0] <= value/price <= VALUE_TO_PRICE_RANGE[1]:
+        return IMPLAUSIBLE+':value_against_price'
+    if return_pct is not None and not BASE_RETURN_RANGE_PCT[0] <= return_pct <= BASE_RETURN_RANGE_PCT[1]:
+        return IMPLAUSIBLE+':return'
+    return None
+
+
+def implied_growth(forecast):
+    """Solve within the screen's declared bounds, keeping every other input fixed."""
+    if forecast.get('status') != 'available' or forecast.get('model_basis') != 'automatic_operating_first_pass':
+        return None
+    flows = forecast['forward_cashflow_schedule']['base']
+    target = forecast['quote']['value']
+    assumptions = {p['id']: p for p in forecast['model_assumptions']}
+    growth = assumptions['growth']
+    base = growth['values']['base']
+    lo, hi = (growth['allowed_range'][k] for k in ('min', 'max'))
+    if not flows or any(r['amount_per_share'] < 0 or r['model_year'] <= 0 for r in flows):
+        return None
+    # Model years control compounding. The smaller time since the valuation
+    # date controls discounting. Flows already use the quoted listing and FX.
+    def value(g, multiple):
+        factor = (1 + g) / (1 + base)
+        return sum(r['amount_per_share'] * factor ** r['model_year']
+                   * (multiple / normal if r['proof_node'] == 'terminal_pv' else 1)
+                   / (1 + r['discount_rate']) ** r['year'] for r in flows)
+    normal = assumptions['terminal_multiple']['values']['base']
+    price = value(base, normal)
+    if price <= 0 or abs(price - forecast['present_value_today_per_share']['base']) > max(price * 1e-6, 1e-7):
+        return {'status': 'schedule_mismatch'}
+    result = {'base_pct': round(base * 100, 6), 'minimum_pct': lo * 100, 'maximum_pct': hi * 100,
+              'exit_multiple': normal, 'three_turns_lower_pv_change_pct': round(100 * (value(base, normal - 3) / price - 1), 4)}
+    if target < value(lo, normal) or target > value(hi, normal):
+        return {**result, 'status': 'below_range' if target < value(lo, normal) else 'above_range'}
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if value(mid, normal) < target:
+            lo = mid
+        else:
+            hi = mid
+    return {**result, 'status': 'solved', 'implied_pct': round(100 * (lo + hi) / 2, 6)}
 
 
 def missing_inputs(ticker, data, row, as_of):
@@ -17,6 +72,9 @@ def missing_inputs(ticker, data, row, as_of):
     profile = (row.get('valuation_decision') or {}).get('method_profile')
     if ticker in HOLDINGS:
         return ['holding_company_component_forecast_missing']
+    gap = kind_gap(ticker, data)
+    if gap:
+        return [gap]
     if profile not in (None, 'quality_reinvestment', 'infrastructure_compounder'):
         return ['method_specific_forecast_missing:'+str(profile)]
     kind = str((row.get('classification') or {}).get('instrument_type', '')).lower()
@@ -28,6 +86,8 @@ def missing_inputs(ticker, data, row, as_of):
     if gaps:
         return gaps
     history = economics(data)
+    if not history and data.get('ticker') in ASSET_BUYERS:
+        return ['asset_purchases_not_separated_from_upkeep']
     if not history:
         return ['annual_period_or_currency_reconciliation_missing']
     latest = history[-1]
@@ -46,6 +106,8 @@ def build(ticker, data, row, as_of, share_basis=None):
     classification = row.get('classification') or {}
     profile = (row.get('valuation_decision') or {}).get('method_profile')
     if ticker in HOLDINGS or profile not in (None, 'quality_reinvestment', 'infrastructure_compounder'):
+        return None
+    if kind_gap(ticker, data):
         return None
     if any(word in str(classification.get('instrument_type', '')).lower() for word in ('fund', 'etf', 'preferred', 'cvr')):
         return None

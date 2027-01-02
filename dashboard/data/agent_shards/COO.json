@@ -4,6 +4,7 @@
   "company": "Cooper Companies (The)",
   "book": "holdings",
   "shard_status": "built",
+  "compounder_monitor": null,
   "as_of": "2026-07-29",
   "registry": {
     "market": "US",
@@ -21,28 +22,73 @@
     "scenarios_pct": {}
   },
   "thesis_summary": {
-    "thesis": "",
-    "why_market_wrong": "",
+    "thesis": "The Cooper Companies, Inc. (NYSE: COO) manufactures and sells contact lenses through CooperVision and women's health and fertility products through CooperSurgical. **[Fact]** FY2025 revenue was **$4,092.4 million** versus **$3,895.4 million** in FY2024 per the FY2025 Form 10-K (`COO/investor-documents/sec-edgar/10-K_20251205_rpt20251031_acc0001628280_25_055615.htm`, iXBRL revenue tag). **[Fact]** The same filing shows long-term debt and capital lease obligations of about **$2,457.5 million** and stockholders' equity of about **$8,238.9 million** at October 31, 2025. **[Fact]** The April 30, 2026 Form 10-Q reports **$139.0 million** of cash and **$1,859.5 million** of long-term debt (non-current tag) on **195.0 million** cover shares. **[Inference]** Owner economics hinge on whether CooperVision's recurring lens wear and CooperSurgical's procedure volumes can grow owner cash faster than capital spending and leverage service the acquisition stack.",
+    "why_market_wrong": "The market may still price COO as a steady global compounder while underestimating how much FY2025 owner cash is already absorbed by capital spending and integration debt. **[Fact]** FY2025 operating cash flow was about **$796.1 million** and property-plant-equipment payments about **$362.4 million**, yielding normalized owner earnings near **$433.7 million** in the fact ledger. **[Fact]** The automated owner-earnings reinvestment model values the operating business at only **$14.27 to $66.61 per share** at the July 2026 price of **$71.59**, with base intrinsic **$31.53 per share**. **[Inference]** The gap is not a hidden asset but a judgment that reinvestment returns and distributable cash must prove out after heavy capex and leverage. A prospective falsifier types whether trailing normalized owner earnings fall below the low-case bridge before Q3 FY2026 results (`COO/research/falsifier_drafts/36237711e516db592accf8da.json`).",
     "stance": "watch",
     "archetype": "compounder",
     "base_irr_pct": null,
     "base_irr_unit": "percent_per_year",
     "scenarios": {},
-    "key_assumptions": [],
-    "open_questions": []
+    "key_assumptions": [
+      {
+        "input": "Price today",
+        "source": "Yahoo COO close 2026-12-31",
+        "value": "**$58.12**"
+      },
+      {
+        "input": "Normalized owner earnings",
+        "source": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0001628280-25-055615; form 10-K",
+        "value": "**$434M**"
+      },
+      {
+        "input": "Cash",
+        "source": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0001628280-26-041305; form 10-Q",
+        "value": "**$139M**"
+      },
+      {
+        "input": "Debt",
+        "source": "us-gaap:LongTermDebtNoncurrent; accession 0001628280-26-041305; form 10-Q",
+        "value": "**$1,860M**"
+      },
+      {
+        "input": "Diluted shares",
+        "source": "dei:EntityCommonStockSharesOutstanding; accession 0001628280-26-041305; form 10-Q",
+        "value": "**195.0M**"
+      },
+      {
+        "input": "Reinvestment rate",
+        "source": "Versioned initial bounds; refresh from the issuer reinvestment ledger.",
+        "value": "**35.0%**"
+      },
+      {
+        "input": "Incremental after-tax ROIC",
+        "source": "Conservative bounded starting cases pending a longer primary-source capital bridge.",
+        "value": "**18.0%**"
+      },
+      {
+        "input": "Discount rate",
+        "source": "Approved risk bounds for the automated first pass.",
+        "value": "**10.0%**"
+      }
+    ],
+    "open_questions": [
+      "Replace screening-grade reinvestment and incremental return bounds with a filing-backed capital ledger.",
+      "Confirm moat grade after management session on myopia management and fertility cycle.",
+      "Independent review of falsifier draft `36237711e516db592accf8da.json` before promotion."
+    ]
   },
   "truncation": {
     "key_assumptions": {
-      "shown": 0,
-      "total": 0
+      "shown": 8,
+      "total": 8
     },
     "open_questions": {
-      "shown": 0,
-      "total": 0
+      "shown": 3,
+      "total": 3
     },
     "kpi_series": {
       "shown": 12,
-      "total": 16
+      "total": 15
     },
     "documents": {
       "shown": 0,
@@ -186,58 +232,58 @@
   "recent_news": [
     {
       "title": "The Cooper Companies, Inc. Investor News: If You Have Suffered Losses in The Cooper Companies, Inc., You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-      "published_utc": "2026-10-12T23:45:00+00:00",
+      "published_utc": "2026-12-27T23:27:00+00:00",
       "category": "guidance",
       "confidence": 0.93,
-      "url": "https://www.globenewswire.com/news-release/2026/10/12/3379283/673/en/the-cooper-companies-inc-investor-news-if-you-have-suffered-losses-in-the-cooper-companies-inc-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html",
+      "url": "https://www.globenewswire.com/news-release/2026/12/27/3427568/673/en/the-cooper-companies-inc-investor-news-if-you-have-suffered-losses-in-the-cooper-companies-inc-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html",
       "linked_filing": null
     },
     {
-      "title": "Recently Appointed Cooper Companies Director Paul Keel Buys $250,000 Stock. Does This Signal Shares are a Buy?",
-      "published_utc": "2026-10-07T14:38:01+00:00",
-      "category": "management",
-      "confidence": 0.83,
-      "url": "https://www.fool.com/coverage/filings/2026/10/07/recently-appointed-cooper-companies-director-paul-keel-buys-usd250-000-stock-does-this-signal-shares-are-a-buy/?source=iedfolrf0000001",
+      "title": "The Cooper Companies, Inc. Investor News: If You Have Suffered Losses in The Cooper Companies, Inc., You Are Encouraged to Contact the Rosen Law Firm About Your Rights",
+      "published_utc": "2026-12-13T23:24:00+00:00",
+      "category": "guidance",
+      "confidence": 0.93,
+      "url": "https://www.globenewswire.com/news-release/2026/12/13/3420389/673/en/the-cooper-companies-inc-investor-news-if-you-have-suffered-losses-in-the-cooper-companies-inc-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html",
       "linked_filing": null
     },
     {
       "title": "The Cooper Companies, Inc. Investor News: If You Have Suffered Losses in The Cooper Companies, Inc., You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-      "published_utc": "2026-10-06T17:59:00+00:00",
+      "published_utc": "2026-12-10T20:43:00+00:00",
       "category": "guidance",
-      "confidence": 0.93,
-      "url": "https://www.globenewswire.com/news-release/2026/10/06/3375917/673/en/the-cooper-companies-inc-investor-news-if-you-have-suffered-losses-in-the-cooper-companies-inc-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html",
-      "linked_filing": null
-    },
-    {
-      "title": "Securities Fraud Investigation Into The Cooper Companies, Inc. (COO) Continues – Shareholders Who Lost Money Urged To Contact Glancy Prongay Wolke & Rotter LLP, a Leading Securities Fraud Law Firm",
-      "published_utc": "2026-10-05T15:00:00+00:00",
-      "category": "guidance",
-      "confidence": 0.93,
-      "url": "https://www.globenewswire.com/news-release/2026/10/05/3374772/34548/en/securities-fraud-investigation-into-the-cooper-companies-inc-coo-continues-shareholders-who-lost-money-urged-to-contact-glancy-prongay-wolke-rotter-llp-a-leading-securities-fraud-l.html",
-      "linked_filing": null
-    },
-    {
-      "title": "Cooper Companies Director Kurzius Buys $549,300 in Shares. Is the Eye Care Stock About to Rally?",
-      "published_utc": "2026-10-02T17:11:01+00:00",
-      "category": "m_and_a",
-      "confidence": 0.83,
-      "url": "https://www.fool.com/coverage/filings/2026/10/02/cooper-companies-director-kurzius-buys-usd549-300-in-shares-is-the-eye-care-stock-about-to-rally/?source=iedfolrf0000001",
-      "linked_filing": null
-    },
-    {
-      "title": "The Cooper Companies, Inc. Investor News: If You Have Suffered Losses in The Cooper Companies, Inc., You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-      "published_utc": "2026-09-26T01:05:00+00:00",
-      "category": "guidance",
-      "confidence": 0.93,
-      "url": "https://www.globenewswire.com/news-release/2026/09/26/3369381/673/en/the-cooper-companies-inc-investor-news-if-you-have-suffered-losses-in-the-cooper-companies-inc-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html",
-      "linked_filing": null
-    },
-    {
-      "title": "Insider at Cooper Companies (NASDAQ: COO) buys more stock - Stock Titan",
-      "published_utc": "2026-09-17T07:00:00+00:00",
-      "category": "insider_block",
       "confidence": 0.88,
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRllrSEE5bl9rNEVwMHc2ZmlCdERCRnVsSVRPbEhhNmpwVEtlcWVIQk5kNFY0S0FoOV9IUnRmbUFCSFItNUdWRi1ITWZuTkZOVnlVVzZrX1BpSm11bXI2bVkzMWpBdjZzb0tDWkI5YmVMZXY0OEpCNHNyWTEteGstTlZYcGdURWx5MGlkcmlzeUpvWmRSdE5WSUdVaHJYQS1kV0JtbUlxZWFvbXZ2TlhhamNnNA?oc=5",
+      "url": "https://www.globenewswire.com/news-release/2026/12/10/3419606/673/en/the-cooper-companies-inc-investor-news-if-you-have-suffered-losses-in-the-cooper-companies-inc-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html",
+      "linked_filing": null
+    },
+    {
+      "title": "Medallion Capital Expands Leadership Team",
+      "published_utc": "2026-12-07T11:00:00+00:00",
+      "category": "m_and_a",
+      "confidence": 0.93,
+      "url": "https://www.globenewswire.com/news-release/2026/12/07/3416104/0/en/medallion-capital-expands-leadership-team.html",
+      "linked_filing": null
+    },
+    {
+      "title": "COO Q4 Earnings & Revenues Surpass Estimates, Stock Gains",
+      "published_utc": "2026-12-04T15:49:00+00:00",
+      "category": "ai_material",
+      "confidence": 0.88,
+      "url": "https://www.zacks.com/stock/news/3040444/coo-q4-earnings-revenues-surpass-estimates-stock-gains?cid=CS-ZC-FT-analyst_blog|earnings_article-3040444",
+      "linked_filing": null
+    },
+    {
+      "title": "Compared to Estimates, The Cooper Companies (COO) Q4 Earnings: A Look at Key Metrics",
+      "published_utc": "2026-12-03T22:00:02+00:00",
+      "category": "earnings_material",
+      "confidence": 0.88,
+      "url": "https://www.zacks.com/stock/news/3039779/compared-to-estimates-the-cooper-companies-coo-q4-earnings-a-look-at-key-metrics?cid=CS-ZC-FT-fundamental_analysis|nfm-3039779",
+      "linked_filing": null
+    },
+    {
+      "title": "The Cooper Companies (COO) Surpasses Q4 Earnings and Revenue Estimates",
+      "published_utc": "2026-12-03T21:40:02+00:00",
+      "category": "guidance",
+      "confidence": 0.88,
+      "url": "https://www.zacks.com/stock/news/3039773/the-cooper-companies-coo-surpasses-q4-earnings-and-revenue-estimates?cid=CS-ZC-FT-fundamental_analysis|yseop_template_4-3039773",
       "linked_filing": null
     }
   ],
@@ -253,40 +299,26 @@
     "latest_json": "COO/research/latest.json",
     "context_pack_md": "dashboard/data/context_packs/COO.md"
   },
-  "generated_at": "2026-10-16T20:26:21Z",
-  "_envelope": {
-    "schema_version": "magis.feed.v2",
-    "feed_id": "agent-shard-coo",
-    "generated_at": "2026-10-16T20:26:21Z",
-    "as_of": "2026-07-29",
-    "content_sha256": "sha256:1d93d4474d6b1490343c64120134383c2dc4ce23cded85019fe6865d47d57ab8",
-    "row_count": 19,
-    "upstream_inputs": [],
-    "health": {
-      "status": "healthy",
-      "structural_errors": 0
-    }
-  },
   "buyback": {
     "schema_version": "buyback.v2",
     "issuer_id": "cik:711404",
     "ticker": "COO",
-    "company": "The Cooper Companies, Inc.",
+    "company": "THE COOPER COMPANIES, INC.",
     "cik": "0000711404",
     "book": "holdings",
     "aliases": [
       "COO"
     ],
-    "as_of": "2026-11-13",
-    "shares_end": "2026-09-03",
+    "as_of": "2027-01-01",
+    "shares_end": "2026-11-30",
     "data_status": "verified",
     "data_reason": null,
     "confidence": "high",
     "rank_eligible": true,
-    "share_age_days": 71,
-    "price_as_of": "2026-11-11",
-    "price_age_business_days": 2,
-    "price_age_trading_sessions": 2,
+    "share_age_days": 32,
+    "price_as_of": "2027-01-01",
+    "price_age_business_days": 0,
+    "price_age_trading_sessions": 0,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -295,52 +327,52 @@
       "https://nasdaqtrader.com/Trader.aspx?id=Calendar"
     ],
     "price_warning": null,
-    "market_value_usd": 12088172040,
+    "market_value_usd": 10881749189,
     "market_value_status": "derived",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 63.57,
+    "price": 58.12,
     "instrument_policy": "operating",
     "non_operating": false,
-    "shares_now": 190155294.0,
+    "shares_now": 187228995.0,
     "metrics": {
       "net_reduction_1y": {
-        "value": 4.3527,
+        "value": 4.4643,
         "unit": "percent",
         "status": "verified",
         "reason": null,
-        "start": "2025-08-22",
-        "end": "2026-09-03",
+        "start": "2025-12-01",
+        "end": "2026-11-30",
         "sources": [
           {
             "tag": "dei:EntityCommonStockSharesOutstanding",
-            "accn": "0000711404-25-000051",
-            "filed": "2025-08-28",
-            "end": "2025-08-22",
+            "accn": "0001628280-25-055615",
+            "filed": "2025-12-05",
+            "end": "2025-12-01",
             "unit": "shares",
             "scope": "entity",
-            "url": "https://www.sec.gov/Archives/edgar/data/711404/000071140425000051/"
+            "url": "https://www.sec.gov/Archives/edgar/data/711404/000162828025055615/"
           },
           {
             "tag": "dei:EntityCommonStockSharesOutstanding",
-            "accn": "0001628280-26-061160",
-            "filed": "2026-09-09",
-            "end": "2026-09-03",
+            "accn": "0001628280-26-078440",
+            "filed": "2026-12-10",
+            "end": "2026-11-30",
             "unit": "shares",
             "scope": "entity",
-            "url": "https://www.sec.gov/Archives/edgar/data/711404/000162828026061160/coo-20260731.htm"
+            "url": "https://www.sec.gov/Archives/edgar/data/711404/000162828026078440/coo-20261031.htm"
           }
         ],
         "formula_version": "buyback.v2",
-        "elapsed_days": 377,
-        "annualized_pct": 4.21997782743615
+        "elapsed_days": 364,
+        "annualized_pct": 4.479273913815851
       },
       "net_reduction_3y": {
         "value": null,
         "unit": "percent",
         "status": "ambiguous",
         "reason": "unexplained_share_discontinuity",
-        "start": "2023-08-25",
-        "end": "2026-09-03",
+        "start": "2023-12-01",
+        "end": "2026-11-30",
         "sources": [],
         "formula_version": "buyback.v2"
       },
@@ -349,8 +381,8 @@
         "unit": "percent",
         "status": "ambiguous",
         "reason": "unexplained_share_discontinuity",
-        "start": "2021-08-27",
-        "end": "2026-09-03",
+        "start": "2021-12-01",
+        "end": "2026-11-30",
         "sources": [],
         "formula_version": "buyback.v2"
       },
@@ -365,64 +397,44 @@
         "formula_version": "buyback.v2"
       },
       "gross_cash_ratio": {
-        "value": 5.3275,
+        "value": 5.6342,
         "unit": "percent",
         "status": "derived",
         "reason": null,
-        "start": "2025-08-01",
-        "end": "2026-07-31",
+        "start": "2025-11-01",
+        "end": "2026-10-31",
         "sources": [
           {
             "tag": "us-gaap:PaymentsForRepurchaseOfCommonStock",
-            "accn": "0001628280-25-055615",
-            "filed": "2025-12-05",
-            "start": "2024-11-01",
-            "end": "2025-10-31",
-            "unit": "USD",
-            "scope": "entity",
-            "url": "https://www.sec.gov/Archives/edgar/data/711404/000162828025055615/"
-          },
-          {
-            "tag": "us-gaap:PaymentsForRepurchaseOfCommonStock",
-            "accn": "0001628280-26-061160",
-            "filed": "2026-09-09",
+            "accn": "0001628280-26-078440",
+            "filed": "2026-12-10",
             "start": "2025-11-01",
-            "end": "2026-07-31",
+            "end": "2026-10-31",
             "unit": "USD",
             "scope": "entity",
-            "url": "https://www.sec.gov/Archives/edgar/data/711404/000162828026061160/"
-          },
-          {
-            "tag": "us-gaap:PaymentsForRepurchaseOfCommonStock",
-            "accn": "0001628280-26-061160",
-            "filed": "2026-09-09",
-            "start": "2024-11-01",
-            "end": "2025-07-31",
-            "unit": "USD",
-            "scope": "entity",
-            "url": "https://www.sec.gov/Archives/edgar/data/711404/000162828026061160/"
+            "url": "https://www.sec.gov/Archives/edgar/data/711404/000162828026078440/"
           },
           {
             "tag": "dei:EntityCommonStockSharesOutstanding",
-            "accn": "0001628280-26-061160",
-            "filed": "2026-09-09",
-            "end": "2026-09-03",
+            "accn": "0001628280-26-078440",
+            "filed": "2026-12-10",
+            "end": "2026-11-30",
             "unit": "shares",
             "scope": "entity",
-            "url": "https://www.sec.gov/Archives/edgar/data/711404/000162828026061160/coo-20260731.htm"
+            "url": "https://www.sec.gov/Archives/edgar/data/711404/000162828026078440/coo-20261031.htm"
           },
           {
             "tag": "market:Close",
             "url": "https://finance.yahoo.com/quote/COO",
             "path": "_system/reference/market-data/fundamentals/index_float_adv.json",
             "ticker": "COO",
-            "end": "2026-11-11",
-            "value": 63.57,
+            "end": "2027-01-01",
+            "value": 58.12,
             "unit": "USD_per_share"
           }
         ],
         "formula_version": "buyback.v2",
-        "period_label": "TTM"
+        "period_label": "FY"
       },
       "net_cash_ratio": {
         "value": null,
@@ -446,12 +458,12 @@
       }
     },
     "retired_since_peak_pct": null,
-    "change_1y_pct": -4.3527,
+    "change_1y_pct": -4.4643,
     "change_5y_pct": null,
-    "buyback_yield_pct": 5.3275,
-    "yield_period": "TTM",
-    "repurchase_fy_usd": 644000000,
-    "repurchase_end": "2026-07-31",
+    "buyback_yield_pct": 5.6342,
+    "yield_period": "FY",
+    "repurchase_fy_usd": 613100000,
+    "repurchase_end": "2026-10-31",
     "pace": null,
     "grade": null,
     "assessment": {
@@ -462,9 +474,9 @@
           "reason": "matching_gross_share_period_unavailable"
         },
         "funding": {
-          "score": 2,
-          "coverage": 1.0528,
-          "net_debt_issued": 33100000,
+          "score": 1,
+          "coverage": 0.7235,
+          "net_debt_issued": 251000000,
           "reason": null
         },
         "valuation": {
@@ -475,72 +487,66 @@
       "confidence": "partial"
     },
     "assessment_period": {
-      "start": "2025-08-01",
-      "end": "2026-07-31"
+      "start": "2025-11-01",
+      "end": "2026-10-31"
     },
     "sources": [
       {
         "tag": "dei:EntityCommonStockSharesOutstanding",
-        "accn": "0001628280-26-061160",
-        "filed": "2026-09-09",
-        "end": "2026-09-03",
+        "accn": "0001628280-26-078440",
+        "filed": "2026-12-10",
+        "end": "2026-11-30",
         "unit": "shares",
         "scope": "entity",
-        "url": "https://www.sec.gov/Archives/edgar/data/711404/000162828026061160/coo-20260731.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/711404/000162828026078440/coo-20261031.htm"
       },
       {
         "tag": "us-gaap:PaymentsForRepurchaseOfCommonStock",
-        "accn": "0001628280-25-055615",
-        "filed": "2025-12-05",
-        "start": "2024-11-01",
-        "end": "2025-10-31",
-        "unit": "USD",
-        "scope": "entity",
-        "url": "https://www.sec.gov/Archives/edgar/data/711404/000162828025055615/"
-      },
-      {
-        "tag": "us-gaap:PaymentsForRepurchaseOfCommonStock",
-        "accn": "0001628280-26-061160",
-        "filed": "2026-09-09",
+        "accn": "0001628280-26-078440",
+        "filed": "2026-12-10",
         "start": "2025-11-01",
-        "end": "2026-07-31",
+        "end": "2026-10-31",
         "unit": "USD",
         "scope": "entity",
-        "url": "https://www.sec.gov/Archives/edgar/data/711404/000162828026061160/"
-      },
-      {
-        "tag": "us-gaap:PaymentsForRepurchaseOfCommonStock",
-        "accn": "0001628280-26-061160",
-        "filed": "2026-09-09",
-        "start": "2024-11-01",
-        "end": "2025-07-31",
-        "unit": "USD",
-        "scope": "entity",
-        "url": "https://www.sec.gov/Archives/edgar/data/711404/000162828026061160/"
+        "url": "https://www.sec.gov/Archives/edgar/data/711404/000162828026078440/"
       }
     ],
     "share_basis": "actual",
     "split_review": true,
     "share_review": false,
     "history_start": "2010-08-31",
-    "point_count": 89,
+    "point_count": 91,
     "research_only": true,
     "in_base_irr": false,
     "authority": "none",
-    "prior_shrink_observation_count": 44,
-    "prior_decline_periods": 16,
+    "prior_shrink_observation_count": 45,
+    "prior_decline_periods": 17,
     "issuance_persistence": "first_observation",
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
     "refresh_status": "unchanged",
-    "source_cutoff": "2026-09-09",
+    "source_cutoff": "2026-12-10",
     "last_change": {
       "kind": "data_correction",
       "reason": "Inputs or eligibility changed for the existing observation.",
-      "as_of": "2026-11-11"
+      "as_of": "2027-01-01"
     },
-    "detail_ref": "buyback_snapshots/5dbc894b2a9600ced72d/details/cik_711404.json",
-    "snapshot_id": "5dbc894b2a9600ced72d"
+    "detail_ref": "buyback_snapshots/f1062dec73333a78bc1d/details/cik_711404.json",
+    "snapshot_id": "f1062dec73333a78bc1d"
+  },
+  "generated_at": "2027-01-01T00:02:10Z",
+  "_envelope": {
+    "schema_version": "magis.feed.v2",
+    "feed_id": "agent-shard-coo",
+    "generated_at": "2027-01-01T00:02:10Z",
+    "as_of": "2026-07-29",
+    "content_sha256": "sha256:17d603cf5c3b5df6fcb2820b0484d7ffb81b61040800ed20ffaedc62049d5797",
+    "row_count": 19,
+    "upstream_inputs": [],
+    "health": {
+      "status": "healthy",
+      "structural_errors": 0
+    }
   }
 }

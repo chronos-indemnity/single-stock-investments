@@ -8,7 +8,7 @@
 #   RESEARCH_VAULT_CLONE_TOKEN - fine-grained PAT with Contents: Read and write on research-vault
 #
 # Optional:
-#   RESEARCH_VAULT_REPO_URL - defaults to magis-capital-partners/research-vault
+#   RESEARCH_VAULT_REPO_URL - defaults to chronos-indemnity/research-vault
 #   RESEARCH_VAULT_ROOT - default _external/research-vault
 #   RESEARCH_VAULT_REF - branch/ref (default main)
 set -euo pipefail
@@ -20,21 +20,21 @@ source "$SCRIPT_DIR/ci_checkout_vault_lib.sh"
 ROOT="${GITHUB_WORKSPACE:-$(cd "$SCRIPT_DIR/../.." && pwd)}"
 VAULT_ROOT="${RESEARCH_VAULT_ROOT:-$ROOT/_external/research-vault}"
 VAULT_REF="${RESEARCH_VAULT_REF:-main}"
-REPO_URL="${RESEARCH_VAULT_REPO_URL:-https://github.com/magis-capital-partners/research-vault.git}"
+REPO_URL="${RESEARCH_VAULT_REPO_URL:-https://github.com/chronos-indemnity/research-vault.git}"
 CLONE_TOKEN="$(trim_clone_token "${RESEARCH_VAULT_CLONE_TOKEN:-}")"
 CLEAN_URL="$(normalize_repo_url "$REPO_URL")"
 AUTH_URL="$(vault_authenticated_url "$REPO_URL")"
 
 if [ -z "$CLONE_TOKEN" ]; then
   echo "::error::RESEARCH_VAULT_CLONE_TOKEN is not set."
-  echo "::error::Create a fine-grained PAT with Contents: Read and write on magis-capital-partners/research-vault."
+  echo "::error::Create a fine-grained PAT with Contents: Read and write on chronos-indemnity/research-vault."
   exit 1
 fi
 
 vault_clone_failed() {
   local exit_code="$1"
   echo "::error::Failed to clone research vault (exit ${exit_code})."
-  echo "::error::Verify RESEARCH_VAULT_CLONE_TOKEN has Contents: Read and write on magis-capital-partners/research-vault."
+  echo "::error::Verify RESEARCH_VAULT_CLONE_TOKEN has Contents: Read and write on chronos-indemnity/research-vault."
   echo "::error::RESEARCH_VAULT_REPO_URL should be the plain HTTPS URL without embedded credentials."
   exit "$exit_code"
 }

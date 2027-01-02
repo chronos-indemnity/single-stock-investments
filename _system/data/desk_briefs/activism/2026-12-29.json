@@ -1,0 +1,68 @@
+{
+  "schema_version": "desk_briefs.v2",
+  "desk": "activism",
+  "as_of": "2026-12-29",
+  "author": "grok-drew-activism",
+  "owner": "drew",
+  "inputs_read": [
+    {
+      "path": "dashboard/data/activist_feed.json",
+      "generated_at": "2026-12-28T17:32:49Z"
+    },
+    {
+      "path": "_system/portfolio/registry.json",
+      "generated_at": "HEAD 57d4a40 copy, 2026-12-29"
+    },
+    {
+      "path": "dashboard/data/agent_shards/AMRZ.json",
+      "generated_at": "as_of 2026-09-08 (holdings, watch)"
+    },
+    {
+      "path": "AMRZ/research/latest.json",
+      "generated_at": "2026-10-16T20:26:12Z (as_of 2026-09-08)"
+    },
+    {
+      "path": "_system/data/activist_records/elliott.md",
+      "generated_at": "built 2026-10-29"
+    }
+  ],
+  "items": [
+    {
+      "ticker": "AMRZ",
+      "headline": "Elliott discloses a 3.26% stake in Amrize (holdings book) and says it will engage the board on 'enhanced business focus'; no specific ask",
+      "one_number": "3.26% voting stake (disclosed 2026-12-22)",
+      "lane": "activist_campaign",
+      "evidence": [
+        {
+          "kind": "web",
+          "ref": "Elliott statement Dec 22, 2026: 'significant investment', 'one of the Company's largest investors', 'enhanced business focus and substantial value creation'; will engage Board and management.",
+          "url": "https://www.elliottmgmt.com/perspectives/elliott-management-statement-on-amrize-ltd/",
+          "claim_type": "fact",
+          "as_of": "2026-12-22"
+        },
+        {
+          "kind": "web",
+          "ref": "Reuters (via Euronext), Dec 22, 2026: Elliott built a 3.26% stake; did not outline specific changes; Berenberg flagged sale/spinoff of Building Envelope (roofing) as a way to narrow the discount.",
+          "url": "https://live.euronext.com/en/financial-news/elliott-discloses-326-stake-amrize-says-shares-undervalued",
+          "claim_type": "fact",
+          "as_of": "2026-12-22"
+        },
+        {
+          "kind": "news",
+          "ref": "Lux Opes 2026-12-29 (unconfirmed): roofing likely disposal, probably not before mid-2027; Holcim tax deal limits disposals >20% of assets until 2027-06-23; roofing ~29% of assets end-2024.",
+          "url": null,
+          "claim_type": "opinion",
+          "as_of": "2026-12-29"
+        }
+      ],
+      "confidence": "web",
+      "next": "Sub-5%, no 13D expected; watch Amrize response, SIX/SEC threshold, Building Envelope talk. Elliott EDGAR since 2023: LUV 5 seats/79 days; ETWO sale/143 days. First seen 2026-12-29 (7 days late; no desk runs Dec 21-27; no 13D for feed).",
+      "handoff": null
+    }
+  ],
+  "screens_empty": [],
+  "notes": "Dropped: PCYO DEFA14A 0001104659-26-140908 (shareholder letter vs Maran 5-of-8 slate; contest posted; meeting 2027-02-10); GEMI 13D/A 0001104659-26-141054 (Winklevoss 63.7%, 1,183,462 sh at $1.25); ABX 13G 0001172661-26-005509 (Doma 5.6% passive); BEN 13D/A 0000038777-26-000321 (Franklin filer; Clarion REIF not in universe). MW: site HTTP 500/SSL; Dec 28 posts healthcare-policy. Feed not stale. Pending claim AMRZ Elliott 3.26% (non-EDGAR). ELL-AMRZ added. Replay not run (Tuesday). Also read leads.json, EDGAR 2026-12-28 idx, accessions.",
+  "research_only": true,
+  "in_base_irr": false,
+  "authority": "none"
+}

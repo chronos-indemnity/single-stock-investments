@@ -1,6 +1,6 @@
 {
   "ticker": "QDEL",
-  "as_of": "2026-10-06",
+  "as_of": "2027-01-01",
   "metric": "respiratory_revenue_usd_m",
   "basis": "Company-disclosed total respiratory revenue (all business units), USD millions",
   "scope_note": "This is company-wide respiratory revenue, not Point of Care only. Labs also carries respiratory volume. Respiratory bundles influenza, RSV and COVID-19; COVID is disclosed separately only for some periods and is NOT netted out here.",
@@ -23,6 +23,10 @@
     {
       "url": "https://www.sec.gov/Archives/edgar/data/1906324/000190632426000032/qdel6282026ex991earningsre.htm",
       "provides": "2026 Q2 total revenue $630.9 million (August 6, 2026 earnings release). Respiratory $47.9 million and non-respiratory $583.0 million are the same-day earnings-presentation split: they sum to $630.9 million, and $47.9 million is +2.6% versus Q2 FY25 respiratory revenue of $46.7 million."
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/1906324/000190632426000040/qdel9272026ex991earningsre.htm",
+      "provides": "2026 Q3 total revenue $618.9 million (November 3, 2026 8-K EX-99.1). Respiratory $68.8 million (-38.7% YoY vs $112.3 million) and non-respiratory $550.1 million sum to $618.9 million; matches Q3 10-Q disclosure of respiratory at 11% of 3M revenue."
     }
   ],
   "cross_checks": [
@@ -36,24 +40,105 @@
     "COVID-19 revenue inside respiratory is disclosed only for scattered periods (FY25 total $80.2M); quarterly COVID figures in the 10-Qs may be year-to-date rather than discrete and were not used."
   ],
   "observations": [
-    { "fiscal_quarter": "2023Q1", "period_end": "2023-04-02", "respiratory_usd_m": 265.6, "non_respiratory_usd_m": null },
-    { "fiscal_quarter": "2023Q2", "period_end": "2023-07-02", "respiratory_usd_m": 89.0, "non_respiratory_usd_m": null },
-    { "fiscal_quarter": "2023Q3", "period_end": "2023-10-01", "respiratory_usd_m": 185.4, "non_respiratory_usd_m": null },
-    { "fiscal_quarter": "2023Q4", "period_end": "2023-12-31", "respiratory_usd_m": 174.6, "non_respiratory_usd_m": null },
-    { "fiscal_quarter": "2024Q1", "period_end": "2024-03-31", "respiratory_usd_m": 137.3, "non_respiratory_usd_m": 573.7 },
-    { "fiscal_quarter": "2024Q2", "period_end": "2024-06-30", "respiratory_usd_m": 58.0, "non_respiratory_usd_m": 579.0 },
-    { "fiscal_quarter": "2024Q3", "period_end": "2024-09-29", "respiratory_usd_m": 165.4, "non_respiratory_usd_m": 561.7 },
-    { "fiscal_quarter": "2024Q4", "period_end": "2024-12-29", "respiratory_usd_m": 143.2, "non_respiratory_usd_m": 564.6 },
-    { "fiscal_quarter": "2025Q1", "period_end": "2025-03-30", "respiratory_usd_m": 119.8, "non_respiratory_usd_m": 573.0 },
-    { "fiscal_quarter": "2025Q2", "period_end": "2025-06-29", "respiratory_usd_m": 46.7, "non_respiratory_usd_m": 567.2 },
-    { "fiscal_quarter": "2025Q3", "period_end": "2025-09-28", "respiratory_usd_m": 112.3, "non_respiratory_usd_m": 587.6 },
-    { "fiscal_quarter": "2025Q4", "period_end": "2025-12-28", "respiratory_usd_m": 123.3, "non_respiratory_usd_m": 600.3 },
-    { "fiscal_quarter": "2026Q1", "period_end": "2026-03-29", "respiratory_usd_m": 67.9, "non_respiratory_usd_m": 551.9 },
-    { "fiscal_quarter": "2026Q2", "period_end": "2026-06-28", "respiratory_usd_m": 47.9, "non_respiratory_usd_m": 583.0 }
+    {
+      "fiscal_quarter": "2023Q1",
+      "period_end": "2023-04-02",
+      "respiratory_usd_m": 265.6,
+      "non_respiratory_usd_m": null
+    },
+    {
+      "fiscal_quarter": "2023Q2",
+      "period_end": "2023-07-02",
+      "respiratory_usd_m": 89,
+      "non_respiratory_usd_m": null
+    },
+    {
+      "fiscal_quarter": "2023Q3",
+      "period_end": "2023-10-01",
+      "respiratory_usd_m": 185.4,
+      "non_respiratory_usd_m": null
+    },
+    {
+      "fiscal_quarter": "2023Q4",
+      "period_end": "2023-12-31",
+      "respiratory_usd_m": 174.6,
+      "non_respiratory_usd_m": null
+    },
+    {
+      "fiscal_quarter": "2024Q1",
+      "period_end": "2024-03-31",
+      "respiratory_usd_m": 137.3,
+      "non_respiratory_usd_m": 573.7
+    },
+    {
+      "fiscal_quarter": "2024Q2",
+      "period_end": "2024-06-30",
+      "respiratory_usd_m": 58,
+      "non_respiratory_usd_m": 579
+    },
+    {
+      "fiscal_quarter": "2024Q3",
+      "period_end": "2024-09-29",
+      "respiratory_usd_m": 165.4,
+      "non_respiratory_usd_m": 561.7
+    },
+    {
+      "fiscal_quarter": "2024Q4",
+      "period_end": "2024-12-29",
+      "respiratory_usd_m": 143.2,
+      "non_respiratory_usd_m": 564.6
+    },
+    {
+      "fiscal_quarter": "2025Q1",
+      "period_end": "2025-03-30",
+      "respiratory_usd_m": 119.8,
+      "non_respiratory_usd_m": 573
+    },
+    {
+      "fiscal_quarter": "2025Q2",
+      "period_end": "2025-06-29",
+      "respiratory_usd_m": 46.7,
+      "non_respiratory_usd_m": 567.2
+    },
+    {
+      "fiscal_quarter": "2025Q3",
+      "period_end": "2025-09-28",
+      "respiratory_usd_m": 112.3,
+      "non_respiratory_usd_m": 587.6
+    },
+    {
+      "fiscal_quarter": "2025Q4",
+      "period_end": "2025-12-28",
+      "respiratory_usd_m": 123.3,
+      "non_respiratory_usd_m": 600.3
+    },
+    {
+      "fiscal_quarter": "2026Q1",
+      "period_end": "2026-03-29",
+      "respiratory_usd_m": 67.9,
+      "non_respiratory_usd_m": 551.9
+    },
+    {
+      "fiscal_quarter": "2026Q2",
+      "period_end": "2026-06-28",
+      "respiratory_usd_m": 47.9,
+      "non_respiratory_usd_m": 583
+    },
+    {
+      "fiscal_quarter": "2026Q3",
+      "period_end": "2026-09-27",
+      "respiratory_usd_m": 68.8,
+      "non_respiratory_usd_m": 550.1
+    }
   ],
   "future_quarter_ends": [
-    { "fiscal_quarter": "2026Q3", "period_end": "2026-09-27" },
-    { "fiscal_quarter": "2026Q4", "period_end": "2026-12-27" },
-    { "fiscal_quarter": "2027Q1", "period_end": "2027-03-28" }
+    {
+      "fiscal_quarter": "2026Q4",
+      "period_end": "2026-12-27"
+    },
+    {
+      "fiscal_quarter": "2027Q1",
+      "period_end": "2027-03-28"
+    }
   ]
 }

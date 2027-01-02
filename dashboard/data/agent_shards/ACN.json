@@ -277,7 +277,7 @@
     "feed_id": "agent-shard-acn",
     "generated_at": "2026-10-16T20:26:21Z",
     "as_of": "2026-07-21",
-    "content_sha256": "sha256:f43c30a497b403c1c4b08a7c68a5e6aa90ff3dfa041fa992ab711063e90d5203",
+    "content_sha256": "sha256:daa0e62c7685bce99944394284fb700067fa142e56fcd999b78d9f80bff3f083",
     "row_count": 16,
     "upstream_inputs": [],
     "health": {
@@ -295,16 +295,16 @@
     "aliases": [
       "ACN"
     ],
-    "as_of": "2026-11-13",
+    "as_of": "2027-01-01",
     "shares_end": "2010-03-19",
     "data_status": "stale",
     "data_reason": "share_observation_overdue",
     "confidence": "low",
     "rank_eligible": false,
-    "share_age_days": 6083,
-    "price_as_of": "2026-11-11",
-    "price_age_business_days": 2,
-    "price_age_trading_sessions": 2,
+    "share_age_days": 6132,
+    "price_as_of": "2027-01-01",
+    "price_age_business_days": 0,
+    "price_age_trading_sessions": 0,
     "price_calendar": "US_EQUITIES_2025_2028",
     "price_calendar_sources": [
       "https://www.nyse.com/trade/hours-calendars",
@@ -316,7 +316,7 @@
     "market_value_usd": null,
     "market_value_status": "unavailable",
     "market_value_basis": "current listing price multiplied by comparable common-equivalent shares",
-    "price": 258.51,
+    "price": 234.04,
     "instrument_policy": "operating",
     "non_operating": false,
     "shares_now": null,
@@ -396,9 +396,9 @@
     "change_1y_pct": null,
     "change_5y_pct": null,
     "buyback_yield_pct": null,
-    "yield_period": "FY",
-    "repurchase_fy_usd": 7520965000,
-    "repurchase_end": "2026-08-31",
+    "yield_period": "TTM",
+    "repurchase_fy_usd": 6993942000,
+    "repurchase_end": "2026-11-30",
     "pace": null,
     "grade": null,
     "assessment": {
@@ -420,8 +420,8 @@
       "confidence": "low"
     },
     "assessment_period": {
-      "start": "2025-09-01",
-      "end": "2026-08-31"
+      "start": "2025-12-01",
+      "end": "2026-11-30"
     },
     "sources": [
       {
@@ -442,6 +442,26 @@
         "unit": "USD",
         "scope": "entity",
         "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/"
+      },
+      {
+        "tag": "us-gaap:PaymentsForRepurchaseOfCommonStock",
+        "accn": "0001467373-26-000057",
+        "filed": "2026-12-17",
+        "start": "2026-09-01",
+        "end": "2026-11-30",
+        "unit": "USD",
+        "scope": "entity",
+        "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/"
+      },
+      {
+        "tag": "us-gaap:PaymentsForRepurchaseOfCommonStock",
+        "accn": "0001467373-26-000057",
+        "filed": "2026-12-17",
+        "start": "2025-09-01",
+        "end": "2025-11-30",
+        "unit": "USD",
+        "scope": "entity",
+        "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/"
       }
     ],
     "share_basis": "actual",
@@ -458,14 +478,14 @@
     "issuance_cause": "unresolved",
     "explanation": null,
     "explanation_source": null,
-    "refresh_status": "unchanged",
-    "source_cutoff": "2026-10-16",
+    "refresh_status": "fetched",
+    "source_cutoff": "2026-12-17",
     "last_change": {
       "kind": "new_disclosure",
       "reason": "A newer share observation was reported.",
       "as_of": "2026-10-21"
     },
-    "detail_ref": "buyback_snapshots/5dbc894b2a9600ced72d/details/cik_1467373.json",
-    "snapshot_id": "5dbc894b2a9600ced72d"
+    "detail_ref": "buyback_snapshots/f1062dec73333a78bc1d/details/cik_1467373.json",
+    "snapshot_id": "f1062dec73333a78bc1d"
   }
 }

@@ -10,9 +10,11 @@ import subprocess
 from pathlib import Path
 
 from private_storage import (ROOT, ConcurrentUpdate, PrivateStorage, StorageError, enabled, encoded_json,
-                             relative_path, restore_file, run_git, sha, store_bytes, store_file)
+                             relative_path, run_git, sha, store_bytes, store_file, store_packed)
 
 MARKER = '.private-storage-view.json'
+TICKER_PACK_BYTES = 16 * 1024 * 1024
+SOURCE_PACK_BYTES = 48 * 1024 * 1024
 # The shared receipt index every dashboard producer updates; the legacy vault
 # rebase merged exactly these two paths and nothing else.
 RECEIPT_PATHS = frozenset({'dashboard-private/manifest.json', 'dashboard-private/migration-journal.jsonl'})
@@ -283,6 +285,29 @@ def view(vault, storage):
     return records
 
 
+def verified_immutable(vault, relative, entry, path, *, record=False):
+    """Reuse only bytes read back successfully from this job's pinned catalog."""
+    if os.environ.get("GITHUB_ACTIONS") != "true" or not os.environ.get("RUNNER_TEMP") or not entry:
+        return False
+    # The source checkout restores each current ZIP before extraction. Only
+    # that exact content-addressed part can use its read-back receipt.
+    part = re.fullmatch(r"dashboard-private/company-source-backfill-v2/([0-9a-f]{64})\.zip", relative)
+    if not re.fullmatch(r"dashboard-private/objects/[0-9a-f]{64}", relative):
+        if not part or part.group(1) != entry.get("sha256"):
+            return False
+    identity = sha(encoded_json([str(vault), os.environ.get("GITHUB_RUN_ID"),
+                                os.environ.get("GITHUB_RUN_ATTEMPT"), relative, entry]))
+    proof = Path(os.environ["RUNNER_TEMP"]) / "verified-snapshot-inputs" / identity
+    if record:
+        proof.parent.mkdir(parents=True, exist_ok=True)
+        proof.touch()
+        return True
+    if not proof.is_file() or path.stat().st_size != entry["bytes"]:
+        return False
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest() == entry["sha256"]
+
+
 def materialize(vault, relative, *, storage=None):
     vault = Path(vault).resolve()
     destination = path_in(vault, relative)
@@ -303,10 +328,8 @@ def materialize(vault, relative, *, storage=None):
     if cache_key not in _VIEW_CACHE:
         _VIEW_CACHE[cache_key] = view(vault, storage)
     records = _VIEW_CACHE[cache_key]
-    entry = storage.lookup_entry(relative, records)
-    if entry:
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        restore_file(storage.objects, entry, destination)
+    if storage.restore_to(relative, destination, records=records):
+        verified_immutable(vault, relative, records.get(relative), destination, record=True)
     return destination
 
 
@@ -333,6 +356,80 @@ def selected_files(vault, pathspec):
     return paths
 
 
+def _pack_new_immutable(vault, paths, expected, objects):
+    """Batch new immutable snapshots in the order the dashboard restores them."""
+    workspace = os.environ.get('GITHUB_WORKSPACE')
+    if os.environ.get('GITHUB_ACTIONS') != 'true' or not workspace:
+        return {}
+    if vault != (Path(workspace) / '_external/research-vault').resolve():
+        return {}
+
+    # The source publisher supplies ZIPs in manifest order. Keep them together
+    # for sequential restore, including jobs without a dashboard manifest.
+    parts = []
+    for relative in paths:
+        match = re.fullmatch(r'dashboard-private/company-source-backfill-v2/([0-9a-f]{64})\.zip', relative)
+        if match:
+            parts.append((relative, match.group(1)))
+    updates = _pack_new_files(vault, paths, expected, objects, parts, SOURCE_PACK_BYTES)
+
+    manifest = Path(workspace) / 'dashboard/private-assets.json'
+    if manifest.is_file():
+        tickers = []
+        for name, receipt in json.loads(manifest.read_bytes()).get('assets', {}).items():
+            if not name.startswith('data/tickers/') or not name.endswith('.json'):
+                continue
+            identity = receipt.get('private_sha256', '')
+            if not re.fullmatch(r'[0-9a-f]{64}', identity):
+                raise StorageError('Invalid ticker snapshot identity')
+            tickers.append(('dashboard-private/objects/' + identity, identity))
+        updates.update(_pack_new_files(vault, paths, expected, objects, tickers, TICKER_PACK_BYTES))
+    return updates
+
+
+def _pack_new_files(vault, paths, expected, objects, candidates, limit):
+    updates, pending, sources = {}, {}, {}
+
+    def flush():
+        if not pending:
+            return
+        # store_packed verifies every slice against the original bytes before
+        # returning. The caller still publishes one catalog transaction.
+        entries = store_packed(objects, pending)
+        for path, before in sources.values():
+            after = path.stat()
+            if path.is_symlink() or (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
+                raise StorageError('Private source changed during archival')
+        updates.update(entries)
+        pending.clear()
+        sources.clear()
+
+    size = 0
+    for relative, identity in candidates:
+        if relative not in paths or relative in expected or relative in pending or relative in updates:
+            continue
+        path = path_in(vault, relative)
+        if not path.is_file():
+            raise StorageError('Only regular private files can be archived')
+        before = path.stat()
+        if before.st_size > limit:
+            continue  # Preserve streaming for larger files.
+        if size + before.st_size > limit:
+            flush()
+            size = 0
+        with path.open('rb') as source:
+            raw = source.read(before.st_size + 1)
+        if len(raw) != before.st_size:
+            raise StorageError('Private source changed during archival')
+        if sha(raw) != identity:
+            raise StorageError('Immutable file identity does not match its content')
+        pending[relative] = raw
+        sources[relative] = (path, before)
+        size += len(raw)
+    flush()
+    return updates
+
+
 def publish_paths(vault, paths, *, storage=None):
     vault = owned(vault)
     if _local_author_view(vault) and any(_shared_build_control(p) or p == 'valuation-underwriting/runtime/ledger.jsonl' for p in paths):
@@ -346,9 +443,11 @@ def publish_paths(vault, paths, *, storage=None):
         raise StorageError("A packet-validation view cannot publish private files")
     expected = view(vault, storage)
     # Complete upload/read-back precedes the one atomic catalog update.
-    updates = {}
+    updates = _pack_new_immutable(vault, paths, expected, storage.objects)
     control = {}
     for relative, path in paths.items():
+        if relative in updates:
+            continue
         path = path_in(vault, relative)
         prior = expected.get(relative)
         if relative == 'valuation-underwriting/local-runtime/ledger.jsonl' and prior:
@@ -358,6 +457,10 @@ def publish_paths(vault, paths, *, storage=None):
                 # An unchanged event stream is not a ledger publication, even
                 # when another author has since appended genuine remote events.
                 continue
+        if verified_immutable(vault, relative, prior, path):
+            continue
+        if not relative.endswith('/ledger.jsonl') and storage.reuse_file(relative, path, prior, expected):
+            continue
         entry = store_file(storage.objects, path)
         if relative == 'valuation-underwriting/local-runtime/ledger.jsonl':
             from private_storage import merge_ledger

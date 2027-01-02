@@ -27,7 +27,11 @@ class ContractError(ValueError):
 
 
 def digest(value):
-    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
+    identity = hashlib.sha256()
+    encoder = json.JSONEncoder(sort_keys=True, separators=(',', ':'), allow_nan=False)
+    for chunk in encoder.iterencode(value):
+        identity.update(chunk.encode())
+    return identity.hexdigest()
 
 
 def require(ok, message):
@@ -146,6 +150,8 @@ def compile_contract(packet, contract):
                  'source': {'ref': obs['source_url'], 'locator': obs['locator'], 'as_of': obs['period']}}
         if obs['unit'] == 'shares':
             point.update(share_basis=packet['share_basis'], observation_type='annual_weighted_average' if obs.get('field') == 'shares' else 'current_outstanding')
+            if obs.get('measurement_type') in ('quarterly_weighted_average', 'interim_weighted_average', 'annual_weighted_average'):
+                point['observation_type'] = obs['measurement_type']
         facts.append(point)
     require(facts and any(p['unit'] == 'shares' for p in facts), 'Verified share denominator required')
     assumptions = []

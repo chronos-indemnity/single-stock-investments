@@ -124,8 +124,9 @@ def _segments(text):
     return re.split(r'(?<=[.!?;,:])(?=\s)', text) if len(text) > 256 else [text]
 
 
-def _content_segments(text):
+def _content_segments(text, *, wide=False):
     if len(text) <= 256: return [text]
+    minimum, maximum, mask = (128, 768, 31) if wide else (64, 384, 15)
     parts, buffer = [], ''
     for match in re.finditer(r'\S+\s*|\s+',text):
         word = match.group()
@@ -133,7 +134,7 @@ def _content_segments(text):
         # Boundaries depend on source words, not their absolute position, so
         # overlapping windows still share passages after an insertion. CRC is
         # only a boundary selector; exact strings and SHA hashes prove identity.
-        if len(buffer) >= 64 and (len(buffer) >= 384 or zlib.crc32(word.encode('utf-8')) & 15 == 0):
+        if len(buffer) >= minimum and (len(buffer) >= maximum or zlib.crc32(word.encode('utf-8')) & mask == 0):
             parts.append(buffer); buffer = ''
     if buffer: parts.append(buffer)
     return parts
@@ -384,6 +385,7 @@ GROUPED_ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwx
 GROUPED_MARKERS = '~^|%'
 # This is an optional encoding-search threshold, never a model admission limit.
 GROUPED_MIN_CHARACTERS = 800_000
+WIDE_GROUPED_MIN_CHARACTERS = 1_000_000
 GROUPED_INSTRUCTIONS = ('The payload uses underwriting-transport/4 LOSSLESS storage, not a summary. '
     'First restore inline objects in payload and string_dictionary: an object containing only $inline '
     'stores full text. A doubled phrase_markers character is one literal marker. Otherwise a marker '
@@ -511,18 +513,21 @@ def _prune_inline(envelope):
 
 
 def _pack_grouped(dense):
-    pool, candidates = _phrase_candidates(dense, 16384), []
+    pool, best, best_size = _phrase_candidates(dense, 16384), None, None
     for _ in range(8):
         candidate = _pack_inline(dense, phrases=pool, shortest=True)
         if not candidate:
             break
         pruned, remove = _prune_inline(candidate)
         if pruned['phrase_dictionary']:
-            candidates.append(_group_inline(pruned))
+            grouped = _group_inline(pruned)
+            size = len(encoded(grouped))
+            if best_size is None or size < best_size:
+                best, best_size = grouped, size
         if not remove:
             break
         pool = [phrase for phrase in pool if phrase not in remove]
-    return min(candidates, key=lambda e: len(encoded(e))) if candidates else None
+    return best
 
 
 def _complete_layouts(payload):
@@ -544,13 +549,48 @@ def _complete_layouts(payload):
         # every existing complete encoding and choose only by final length.
         grouped = _pack_grouped(last_dense)
         if grouped:
+            smallest = min(smallest, len(encoded(grouped)))
             yield GROUPED_INSTRUCTIONS, grouped
+        # Long, closely related exhibits share more unbroken clauses with
+        # wider boundaries. Try one extra lossless layout only near the
+        # reader limit. The native gate still checks the full rendered turn.
+        if smallest >= WIDE_GROUPED_MIN_CHARACTERS:
+            del grouped
+            dense = _pack_dense(payload, lambda text: _content_segments(text, wide=True), 8)
+            wider = _pack_grouped(dense)
+            if wider:
+                yield GROUPED_INSTRUCTIONS, wider
 
     from underwriting_token_transport import eligible, pack as pack_tokens, INSTRUCTIONS as TOKEN_INSTRUCTIONS
     if eligible(payload):
         tokens = pack_tokens(payload)
         if tokens:
             yield TOKEN_INSTRUCTIONS, tokens
+            from underwriting_compact_transport import compact, INSTRUCTIONS as COMPACT_INSTRUCTIONS
+            short = compact(tokens)
+            yield COMPACT_INSTRUCTIONS, short
+            from underwriting_marker_transport import compact as compact_markers, INSTRUCTIONS as MARKER_INSTRUCTIONS
+            marked = compact_markers(short)
+            yield MARKER_INSTRUCTIONS, marked
+            from underwriting_marker_transport import compact_strings, STRING_INSTRUCTIONS
+            strings = compact_strings(marked)
+            yield STRING_INSTRUCTIONS, strings
+            from underwriting_dictionary_transport import compact as compact_rows, INSTRUCTIONS as ROW_INSTRUCTIONS
+            rows = compact_rows(strings)
+            yield ROW_INSTRUCTIONS, rows
+            from underwriting_array_transport import compact as compact_arrays, INSTRUCTIONS as ARRAY_INSTRUCTIONS
+            yield ARRAY_INSTRUCTIONS, compact_arrays(rows)
+            from underwriting_front_array_transport import compact as compact_front_arrays, INSTRUCTIONS as FRONT_INSTRUCTIONS
+            front=compact_front_arrays(rows)
+            yield FRONT_INSTRUCTIONS, front
+            from underwriting_literal_key_transport import compact as compact_literal_keys, INSTRUCTIONS as LITERAL_KEY_INSTRUCTIONS
+            literal_keys=compact_literal_keys(front)
+            if literal_keys:
+                yield LITERAL_KEY_INSTRUCTIONS, literal_keys
+                from underwriting_derived_key_transport import compact as compact_derived_keys, INSTRUCTIONS as DERIVED_KEY_INSTRUCTIONS
+                derived_keys=compact_derived_keys(literal_keys)
+                if derived_keys:
+                    yield DERIVED_KEY_INSTRUCTIONS, derived_keys
 
 
 def pack(payload):
@@ -559,6 +599,30 @@ def pack(payload):
 
 
 def unpack(envelope):
+    if envelope.get('schema_version') == 'underwriting-transport/13':
+        from underwriting_derived_key_transport import unpack as unpack_derived_keys
+        return unpack_derived_keys(envelope)
+    if envelope.get('schema_version') == 'underwriting-transport/12':
+        from underwriting_literal_key_transport import unpack as unpack_literal_keys
+        return unpack_literal_keys(envelope)
+    if envelope.get('schema_version') == 'underwriting-transport/11':
+        from underwriting_front_array_transport import unpack as unpack_front_arrays
+        return unpack_front_arrays(envelope)
+    if envelope.get('schema_version') == 'underwriting-transport/10':
+        from underwriting_array_transport import unpack as unpack_arrays
+        return unpack_arrays(envelope)
+    if envelope.get('schema_version') == 'underwriting-transport/9':
+        from underwriting_dictionary_transport import unpack as unpack_rows
+        return unpack_rows(envelope)
+    if envelope.get('schema_version') == 'underwriting-transport/8':
+        from underwriting_marker_transport import unpack_strings
+        return unpack_strings(envelope)
+    if envelope.get('schema_version') == 'underwriting-transport/7':
+        from underwriting_marker_transport import unpack as unpack_markers
+        return unpack_markers(envelope)
+    if envelope.get('schema_version') == 'underwriting-transport/6':
+        from underwriting_compact_transport import unpack as unpack_compact
+        return unpack_compact(envelope)
     if envelope.get('schema_version') == 'underwriting-transport/5':
         from underwriting_token_transport import unpack as unpack_tokens
         return unpack_tokens(envelope)
@@ -647,6 +711,7 @@ def _literal_source_quote_prefix(payload):
     from underwriting_evidence import supplemental_observations
     supplemental_observations(packet, [{**facts[0], 'quote': hint['quote']}])
     return ('FROZEN SOURCE QUOTATION — EVIDENCE ONLY; NOT AN APPROVAL\n'
+            'Revision base contract SHA-256: ' + payload['revision_base_hash'] + '\n'
             'Observation ID: ' + encoded(hint['observation_id']) + '\n'
             'Document ID: ' + encoded(hint['document_id']) + '\n'
             'Document SHA-256: ' + hint['document_hash'] + '\n'
@@ -654,13 +719,167 @@ def _literal_source_quote_prefix(payload):
             'END FROZEN SOURCE QUOTATION\n')
 
 
+def _literal_review_source_quote_prefix(payload):
+    """Expose existing verified CPRT contract quotations without changing reviewer evidence."""
+    if not isinstance(payload, dict):
+        return ''
+    packet, contract = payload.get('packet'), payload.get('contract')
+    if not isinstance(packet, dict) or not isinstance(contract, dict) or packet.get('ticker') != 'CPRT' or contract.get('ticker') != 'CPRT':
+        return ''
+    facts = contract.get('supplemental_facts') or []
+    if not facts:
+        return ''
+    require(isinstance(facts, list) and all(isinstance(fact, dict) for fact in facts),
+            'Invalid review source quotation facts')
+    require('revision_feedback' not in payload and
+            isinstance(payload.get('contract_hash'), str) and
+            re.fullmatch(r'[0-9a-f]{64}', payload['contract_hash']) is not None and
+            payload['contract_hash'] == digest(contract), 'Review quotation contract identity changed')
+    require(isinstance(packet.get('packet_hash'), str) and
+            re.fullmatch(r'[0-9a-f]{64}', packet['packet_hash']) is not None and
+            packet['packet_hash'] == contract.get('packet_hash'), 'Review quotation packet identity changed')
+    require(isinstance(payload.get('deterministic_value_driver_tests'), dict) and
+            payload.get('diagnostics_hash') == digest(payload['deterministic_value_driver_tests']),
+            'Review quotation diagnostics identity changed')
+    require(all(isinstance(fact.get('id'), str) and fact['id'] and
+                isinstance(fact.get('document_id'), str) and fact['document_id'] for fact in facts) and
+            len({fact['id'] for fact in facts}) == len(facts), 'Ambiguous review source quotation facts')
+    documents = []
+    for fact in facts:
+        matches = [row for row in packet.get('documents') or []
+                   if isinstance(row, dict) and row.get('id') == fact['document_id']]
+        require(len(matches) == 1 and isinstance(matches[0].get('content_hash'), str) and
+                re.fullmatch(r'[0-9a-f]{64}', matches[0]['content_hash']) is not None,
+                'Review quotation document identity changed')
+        documents.append(matches[0])
+    # Use the same untouched financial-table/number/scale/period/currency guard.
+    # These are the authentic contract's own quotations, never a replacement fact.
+    from underwriting_evidence import supplemental_observations
+    supplemental_observations(packet, facts)
+    return ''.join('FROZEN CONTRACT SOURCE QUOTATION — EVIDENCE ONLY; NOT AN APPROVAL\n'
+                   'Contract SHA-256: ' + payload['contract_hash'] + '\n'
+                   'Observation ID: ' + encoded(fact['id']) + '\n'
+                   'Document ID: ' + encoded(fact['document_id']) + '\n'
+                   'Document SHA-256: ' + document['content_hash'] + '\n'
+                   'Quotation as a literal JSON string: ' + encoded(fact['quote']) + '\n'
+                   'END FROZEN CONTRACT SOURCE QUOTATION\n'
+                   for fact, document in zip(facts, documents))
+
+
+def requested_table_display(payload):
+    """Repeat an unambiguous frozen payment row split by dictionary encoding.
+
+    A request is only a search key. Never copy its figures into the evidence,
+    join partial windows, or infer missing values from the rest of a filing.
+    """
+    feedback = payload.get('revision_feedback') or {}
+    if not isinstance(feedback, dict):
+        return ''
+    requests = feedback.get('evidence_requests')
+    if not isinstance(requests, list):
+        return ''
+    documents = (payload.get('packet') or {}).get('documents') or []
+    amount = r'\$[ \t]*\d[\d,]*(?:\.\d+)?'
+    row = re.compile(amount + r'(?:[ \t]+' + amount + r'){2,}')
+    for gap in requests[:12]:
+        if not isinstance(gap, dict):
+            continue
+        text = str(gap.get('detail') or '')[:8000]
+        ids = set(re.findall(r'\bdoc_[a-f0-9]{16}\b', text.lower()))
+        if len(ids) != 1:
+            continue
+        matches = [d for d in documents if d.get('id') in ids]
+        if len(matches) != 1:
+            continue
+        d = matches[0]
+        if (d.get('form') not in {'10-Q', '10-K', '20-F', '40-F'} or
+                not re.fullmatch(r'[a-f0-9]{64}', str(d.get('content_hash') or ''))):
+            continue
+        for partial in row.finditer(text):
+            key = partial.group()
+            continuations = {}
+            for context in d.get('contexts') or []:
+                if not isinstance(context, str) or key not in context:
+                    continue
+                for found in row.finditer(context):
+                    line = found.group()
+                    if (not line.startswith(key) or len(line) <= len(key)
+                            or line[len(key)] not in ' \t' or len(line) > 1600):
+                        continue
+                    excerpt = context[max(0, found.start()-1200):found.end()]
+                    prior = continuations.get(line)
+                    if prior is None or (len(context) <= 3200 and len(excerpt) > len(prior)):
+                        continuations[line] = excerpt
+            if len(continuations) == 1:
+                return ('FROZEN TABLE EXCERPT. Evidence only. Verify column dates, scale and '
+                        'completeness against the original packet before using it.\n' +
+                        encoded({'document_id': d['id'], 'document_hash': d['content_hash'],
+                                 'quotation': next(iter(continuations.values()))}) +
+                        '\nEND FROZEN TABLE EXCERPT\n')
+    return ''
+
+
 def render(payload):
-    literal_prefix = _literal_source_quote_prefix(payload)
-    candidates = [encoded(payload)]
-    candidates.extend(instructions + encoded(envelope)
-                      for instructions, envelope in _complete_layouts(payload))
+    literal_prefix = _literal_source_quote_prefix(payload)+_literal_review_source_quote_prefix(payload)
+    best = encoded(payload)
+    has_reference = REFERENCE in best
+    for instructions, envelope in _complete_layouts(payload):
+        candidate = instructions + encoded(envelope)
+        if len(candidate) < len(best):
+            best = candidate
     # Retain the old, readable layout when it is smaller, and continue decoding
     # saved paid prompts without changing their evidence or session identities.
-    if REFERENCE not in encoded(payload):
-        candidates.append(INSTRUCTIONS+encoded(_pack_legacy(payload)))
-    return literal_prefix + min(candidates,key=len)
+    if not has_reference:
+        candidate = INSTRUCTIONS+encoded(_pack_legacy(payload))
+        if len(candidate) < len(best):
+            best = candidate
+    return literal_prefix + best
+
+
+def render_for_budget(payload, maximum_characters, *, native_prefix=None):
+    """Use a complete verified eligible encoding as soon as it fits; retain normal fallback."""
+    require(type(maximum_characters) is int and maximum_characters>0,'Invalid complete input budget')
+    require(native_prefix is None or isinstance(native_prefix,str),'Invalid native input prefix')
+    def fits(candidate):
+        if native_prefix is None:
+            return len(candidate)<=maximum_characters
+        from underwriting_codex import input_characters
+        return input_characters(native_prefix+candidate)<=maximum_characters
+    from underwriting_token_transport import eligible, pack as pack_tokens
+    if eligible(payload):
+        tokens=pack_tokens(payload)
+        if tokens:
+            from underwriting_compact_transport import compact as compact_tokens
+            from underwriting_marker_transport import compact as compact_markers, compact_strings, STRING_INSTRUCTIONS
+            literal_prefix=_literal_source_quote_prefix(payload)+_literal_review_source_quote_prefix(payload)
+            strings=compact_strings(compact_markers(compact_tokens(tokens)))
+            candidate=literal_prefix+STRING_INSTRUCTIONS+encoded(strings)
+            if fits(candidate):
+                return candidate
+            from underwriting_dictionary_transport import compact as compact_rows, INSTRUCTIONS as ROW_INSTRUCTIONS
+            rows=compact_rows(strings)
+            candidate=literal_prefix+ROW_INSTRUCTIONS+encoded(rows)
+            if fits(candidate):
+                return candidate
+            from underwriting_array_transport import compact as compact_arrays, INSTRUCTIONS as ARRAY_INSTRUCTIONS
+            candidate=literal_prefix+ARRAY_INSTRUCTIONS+encoded(compact_arrays(rows))
+            if fits(candidate):
+                return candidate
+            from underwriting_front_array_transport import compact as compact_front_arrays, INSTRUCTIONS as FRONT_INSTRUCTIONS
+            front=compact_front_arrays(rows)
+            candidate=literal_prefix+FRONT_INSTRUCTIONS+encoded(front)
+            if fits(candidate):
+                return candidate
+            from underwriting_literal_key_transport import compact as compact_literal_keys, INSTRUCTIONS as LITERAL_KEY_INSTRUCTIONS
+            literal_keys=compact_literal_keys(front)
+            if literal_keys:
+                candidate=literal_prefix+LITERAL_KEY_INSTRUCTIONS+encoded(literal_keys)
+                if fits(candidate):
+                    return candidate
+                from underwriting_derived_key_transport import compact as compact_derived_keys, INSTRUCTIONS as DERIVED_KEY_INSTRUCTIONS
+                derived_keys=compact_derived_keys(literal_keys)
+                if derived_keys:
+                    candidate=literal_prefix+DERIVED_KEY_INSTRUCTIONS+encoded(derived_keys)
+                    if fits(candidate):
+                        return candidate
+    return render(payload)

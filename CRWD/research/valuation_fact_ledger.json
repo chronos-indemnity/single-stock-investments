@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "ticker": "CRWD",
-  "as_of": "2026-07-29",
+  "as_of": "2026-12-30",
   "facts": [
     {
       "field_id": "operating_cash_flow_m",
@@ -13,7 +13,7 @@
         "ref": "CRWD/research/evidence/sec_companyfacts.json",
         "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0001535527-26-000010; form 10-K",
         "as_of": "2026-01-31",
-        "content_sha256": "3deef70cc849e70954e6b21dd46f38cb5c6ca887a9a49443d831ea6a568bbdec"
+        "content_sha256": "548a35b1b41837c602b93c13d7d3b7ede62aef1ed15a943f543aa00aafd82ed8"
       }
     },
     {
@@ -26,46 +26,46 @@
         "ref": "CRWD/research/evidence/sec_companyfacts.json",
         "locator": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; accession 0001535527-26-000010; form 10-K",
         "as_of": "2026-01-31",
-        "content_sha256": "3deef70cc849e70954e6b21dd46f38cb5c6ca887a9a49443d831ea6a568bbdec"
+        "content_sha256": "548a35b1b41837c602b93c13d7d3b7ede62aef1ed15a943f543aa00aafd82ed8"
+      }
+    },
+    {
+      "field_id": "cash_m",
+      "value": 5366.651,
+      "unit": "USD millions",
+      "locked": true,
+      "confidence": "high",
+      "source": {
+        "ref": "CRWD/research/evidence/sec_companyfacts.json",
+        "locator": "us-gaap:CashAndCashEquivalentsAtCarryingValue; accession 0001535527-26-000038; form 10-Q",
+        "as_of": "2026-10-31",
+        "content_sha256": "548a35b1b41837c602b93c13d7d3b7ede62aef1ed15a943f543aa00aafd82ed8"
+      }
+    },
+    {
+      "field_id": "debt_m",
+      "value": 746.588,
+      "unit": "USD millions",
+      "locked": true,
+      "confidence": "high",
+      "source": {
+        "ref": "CRWD/research/evidence/sec_companyfacts.json",
+        "locator": "us-gaap:LongTermDebtNoncurrent; accession 0001535527-26-000038; form 10-Q",
+        "as_of": "2026-10-31",
+        "content_sha256": "548a35b1b41837c602b93c13d7d3b7ede62aef1ed15a943f543aa00aafd82ed8"
       }
     },
     {
       "field_id": "shares_outstanding",
-      "value": 254564820.0,
+      "value": 1030596521.0,
       "unit": "shares",
       "locked": true,
       "confidence": "high",
       "source": {
         "ref": "CRWD/research/evidence/sec_companyfacts.json",
-        "locator": "dei:EntityCommonStockSharesOutstanding; accession 0001535527-26-000025; form 10-Q",
-        "as_of": "2026-05-28",
-        "content_sha256": "3deef70cc849e70954e6b21dd46f38cb5c6ca887a9a49443d831ea6a568bbdec"
-      }
-    },
-    {
-      "field_id": "cash_m",
-      "value": 4715.726,
-      "unit": "USD millions",
-      "locked": true,
-      "confidence": "high",
-      "source": {
-        "ref": "CRWD/research/evidence/sec_companyfacts.json",
-        "locator": "us-gaap:CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents; accession 0001535527-26-000025; form 10-Q",
-        "as_of": "2026-04-30",
-        "content_sha256": "3deef70cc849e70954e6b21dd46f38cb5c6ca887a9a49443d831ea6a568bbdec"
-      }
-    },
-    {
-      "field_id": "debt_m",
-      "value": 745.843,
-      "unit": "USD millions",
-      "locked": true,
-      "confidence": "high",
-      "source": {
-        "ref": "CRWD/research/evidence/sec_companyfacts.json",
-        "locator": "us-gaap:LongTermDebtNoncurrent; accession 0001535527-26-000025; form 10-Q",
-        "as_of": "2026-04-30",
-        "content_sha256": "3deef70cc849e70954e6b21dd46f38cb5c6ca887a9a49443d831ea6a568bbdec"
+        "locator": "dei:EntityCommonStockSharesOutstanding; accession 0001535527-26-000038; form 10-Q",
+        "as_of": "2026-11-19",
+        "content_sha256": "548a35b1b41837c602b93c13d7d3b7ede62aef1ed15a943f543aa00aafd82ed8"
       }
     },
     {
@@ -76,7 +76,7 @@
         "ref": "CRWD/research/evidence/sec_companyfacts.json",
         "locator": "us-gaap:NetCashProvidedByUsedInOperatingActivities; accession 0001535527-26-000010; form 10-K",
         "as_of": "2026-01-31",
-        "content_sha256": "3deef70cc849e70954e6b21dd46f38cb5c6ca887a9a49443d831ea6a568bbdec"
+        "content_sha256": "548a35b1b41837c602b93c13d7d3b7ede62aef1ed15a943f543aa00aafd82ed8"
       },
       "derived_from": [
         "operating_cash_flow_m",
@@ -88,5 +88,5 @@
     }
   ],
   "source_count": 1,
-  "generated_at": "2026-07-29T21:06:26.512946Z"
+  "generated_at": "2026-12-30T17:18:03.964794Z"
 }

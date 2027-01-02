@@ -22,7 +22,11 @@ on:
       - "dashboard/functions/**"
       - "dashboard/oauth-proxy/**"
       - "dashboard/data/criticality_summary.json"
+      - "dashboard/data/reverse_split_strategy/manifest.json"
+      - "dashboard/data/reverse_split_strategy/summary.json"
       - "dashboard/data/compounders.json"
+      - "dashboard/data/compounder_measures.json"
+      - "dashboard/data/serial_acquirers.json"
       - "dashboard/data/commodity_models.json"
       - "dashboard/data/portfolio_summary.json"
       - "dashboard/data/research_manifest.json"
@@ -57,11 +61,15 @@ on:
       - "dashboard/reverse-split-strategy.js"
       - "dashboard/reverse-split-live.js"
       - "dashboard/reverse-split-shadow.js"
+      - "dashboard/reverse-split-execution.js"
+      - "dashboard/reverse-split-execution.css"
       - "dashboard/reverse-split-research.js"
+      - "dashboard/reverse-split-results.js"
       - "dashboard/workspace-tools.js"
       - "dashboard/display-system.js"
       - "dashboard/display-system.css"
       - "dashboard/display-registry.json"
+      - "dashboard/atlas/**"
       - "dashboard/ui-format.js"
       - "dashboard/index.html"
       - "dashboard/investor-history.js"
@@ -69,12 +77,45 @@ on:
       - "dashboard/company-research.js"
       - "dashboard/company-research.css"
       - "dashboard/compounders.js"
+      - "dashboard/compounder-desk.js"
+      - "dashboard/compounder-desk-view.js"
       - "dashboard/company-models.js"
       - "dashboard/commodity-model-viz.js"
       - "dashboard/research-desk.css"
       - "dashboard/research-workspace.js"
+      - "dashboard/research-data.js"
+      - "dashboard/research-list.js"
+      - "dashboard/research-list.css"
+      - "dashboard/research-reader.js"
+      - "dashboard/research-tables.js"
+      - "dashboard/stock-one-pager.js"
+      - "dashboard/stock-valuation.js"
+      - "dashboard/stock-valuation-view.js"
+      - "dashboard/stock-research-metrics.js"
+      - "dashboard/stock-research-preferences.js"
+      - "dashboard/stock-summary.js"
+      - "dashboard/stock-summary.css"
+      - "dashboard/financial-changes.js"
+      - "dashboard/financial-changes.css"
+      - "dashboard/stock-research-explorer.js"
+      - "dashboard/stock-research-explorer.css"
+      - "dashboard/stock-performance.js"
+      - "dashboard/stock-performance.css"
+      - "dashboard/stock-one-pager.css"
+      - "dashboard/source-links.js"
+      - "CPRT/research/valuation_contract.json"
+      - "CPRT/research/thesis_card.json"
+      - "CPRT/research/falsifier_specs.json"
+      - "TBBK/research/valuation_contract.json"
+      - "TBBK/research/thesis_card.json"
+      - "TBBK/research/falsifier_specs.json"
+      - "FRMO/research/valuation_contract.json"
+      - "FRMO/research/thesis_card.json"
+      - "CPRT/research/evidence/sec_companyfacts.json"
+      - "TBBK/research/evidence/sec_companyfacts.json"
       - "dashboard/research-workspace.css"
       - "dashboard/valuation-viz.js"
+      - "dashboard/warrant-viz.js"
       - "dashboard/insights-viz.js"
       - "dashboard/strategy-workbench.js"
       - "dashboard/strategy-workbench.css"
@@ -98,6 +139,8 @@ on:
       - "dashboard/reverse-splits-portfolio-viz.js"
       - "dashboard/reverse-splits-portfolio.css"
       - "dashboard/ideas.css"
+      - "dashboard/spac-tracker.js"
+      - "dashboard/spac-tracker.css"
       - "dashboard/short-alpha.css"
       - "dashboard/data/separations.json"
       - "dashboard/data/special_situations.json"
@@ -115,6 +158,8 @@ on:
       - "dashboard/data/nol_382_facts.json"
       - "dashboard/data/nol_screener.json"
       - "dashboard/data/document_catalog.json"
+      - "dashboard/data/completed_valuations.json"
+      - "dashboard/sleeve-viz.js"
   push:
     branches: [main]
     paths:
@@ -124,7 +169,11 @@ on:
       - "dashboard/functions/**"
       - "dashboard/oauth-proxy/**"
       - "dashboard/data/criticality_summary.json"
+      - "dashboard/data/reverse_split_strategy/manifest.json"
+      - "dashboard/data/reverse_split_strategy/summary.json"
       - "dashboard/data/compounders.json"
+      - "dashboard/data/compounder_measures.json"
+      - "dashboard/data/serial_acquirers.json"
       - "dashboard/data/commodity_models.json"
       - "dashboard/data/portfolio_summary.json"
       - "dashboard/data/research_manifest.json"
@@ -159,11 +208,15 @@ on:
       - "dashboard/reverse-split-strategy.js"
       - "dashboard/reverse-split-live.js"
       - "dashboard/reverse-split-shadow.js"
+      - "dashboard/reverse-split-execution.js"
+      - "dashboard/reverse-split-execution.css"
       - "dashboard/reverse-split-research.js"
+      - "dashboard/reverse-split-results.js"
       - "dashboard/workspace-tools.js"
       - "dashboard/display-system.js"
       - "dashboard/display-system.css"
       - "dashboard/display-registry.json"
+      - "dashboard/atlas/**"
       - "dashboard/ui-format.js"
       - "dashboard/index.html"
       - "dashboard/investor-history.js"
@@ -171,12 +224,45 @@ on:
       - "dashboard/company-research.js"
       - "dashboard/company-research.css"
       - "dashboard/compounders.js"
+      - "dashboard/compounder-desk.js"
+      - "dashboard/compounder-desk-view.js"
       - "dashboard/company-models.js"
       - "dashboard/commodity-model-viz.js"
       - "dashboard/research-desk.css"
       - "dashboard/research-workspace.js"
+      - "dashboard/research-data.js"
+      - "dashboard/research-list.js"
+      - "dashboard/research-list.css"
+      - "dashboard/research-reader.js"
+      - "dashboard/research-tables.js"
+      - "dashboard/stock-one-pager.js"
+      - "dashboard/stock-valuation.js"
+      - "dashboard/stock-valuation-view.js"
+      - "dashboard/stock-research-metrics.js"
+      - "dashboard/stock-research-preferences.js"
+      - "dashboard/stock-summary.js"
+      - "dashboard/stock-summary.css"
+      - "dashboard/financial-changes.js"
+      - "dashboard/financial-changes.css"
+      - "dashboard/stock-research-explorer.js"
+      - "dashboard/stock-research-explorer.css"
+      - "dashboard/stock-performance.js"
+      - "dashboard/stock-performance.css"
+      - "dashboard/stock-one-pager.css"
+      - "dashboard/source-links.js"
+      - "CPRT/research/valuation_contract.json"
+      - "CPRT/research/thesis_card.json"
+      - "CPRT/research/falsifier_specs.json"
+      - "TBBK/research/valuation_contract.json"
+      - "TBBK/research/thesis_card.json"
+      - "TBBK/research/falsifier_specs.json"
+      - "FRMO/research/valuation_contract.json"
+      - "FRMO/research/thesis_card.json"
+      - "CPRT/research/evidence/sec_companyfacts.json"
+      - "TBBK/research/evidence/sec_companyfacts.json"
       - "dashboard/research-workspace.css"
       - "dashboard/valuation-viz.js"
+      - "dashboard/warrant-viz.js"
       - "dashboard/insights-viz.js"
       - "dashboard/strategy-workbench.js"
       - "dashboard/strategy-workbench.css"
@@ -200,6 +286,8 @@ on:
       - "dashboard/reverse-splits-portfolio-viz.js"
       - "dashboard/reverse-splits-portfolio.css"
       - "dashboard/ideas.css"
+      - "dashboard/spac-tracker.js"
+      - "dashboard/spac-tracker.css"
       - "dashboard/short-alpha.css"
       - "dashboard/data/separations.json"
       - "dashboard/data/special_situations.json"
@@ -217,6 +305,8 @@ on:
       - "dashboard/data/nol_382_facts.json"
       - "dashboard/data/nol_screener.json"
       - "dashboard/data/document_catalog.json"
+      - "dashboard/data/completed_valuations.json"
+      - "dashboard/sleeve-viz.js"
   # Bot pushes (GITHUB_TOKEN) start no workflow, so main is also tested daily.
   schedule:
     - cron: "23 5 * * *"
@@ -370,13 +460,18 @@ jobs:
             /_system/reference/market-data/energy/
             /_system/reference/market-data/commodities/
             /_system/reference/investors/
+            /_system/reference/stock-research/
             /_system/reference/market-data/ownership/managers.json
             /.github/
             /dashboard/cloudflare/
             /dashboard/functions/
             /dashboard/oauth-proxy/
             /dashboard/data/criticality_summary.json
+            /dashboard/data/reverse_split_strategy/manifest.json
+            /dashboard/data/reverse_split_strategy/summary.json
             /dashboard/data/compounders.json
+            /dashboard/data/compounder_measures.json
+            /dashboard/data/serial_acquirers.json
             /dashboard/data/commodity_models.json
             /dashboard/data/portfolio_summary.json
             /dashboard/data/research_manifest.json
@@ -411,11 +506,15 @@ jobs:
             /dashboard/reverse-split-strategy.js
             /dashboard/reverse-split-live.js
             /dashboard/reverse-split-shadow.js
+            /dashboard/reverse-split-execution.js
+            /dashboard/reverse-split-execution.css
             /dashboard/reverse-split-research.js
+            /dashboard/reverse-split-results.js
             /dashboard/workspace-tools.js
             /dashboard/display-system.js
             /dashboard/display-system.css
             /dashboard/display-registry.json
+            /dashboard/atlas/
             /dashboard/ui-format.js
             /dashboard/index.html
             /dashboard/investor-history.js
@@ -423,12 +522,45 @@ jobs:
             /dashboard/company-research.js
             /dashboard/company-research.css
             /dashboard/compounders.js
+            /dashboard/compounder-desk.js
+            /dashboard/compounder-desk-view.js
             /dashboard/company-models.js
             /dashboard/commodity-model-viz.js
             /dashboard/research-desk.css
             /dashboard/research-workspace.js
+            /dashboard/research-data.js
+            /dashboard/research-list.js
+            /dashboard/research-list.css
+            /dashboard/research-reader.js
+            /dashboard/research-tables.js
+            /dashboard/stock-one-pager.js
+            /dashboard/stock-valuation.js
+            /dashboard/stock-valuation-view.js
+            /dashboard/stock-research-metrics.js
+            /dashboard/stock-research-preferences.js
+            /dashboard/stock-summary.js
+            /dashboard/stock-summary.css
+            /dashboard/financial-changes.js
+            /dashboard/financial-changes.css
+            /dashboard/stock-research-explorer.js
+            /dashboard/stock-research-explorer.css
+            /dashboard/stock-performance.js
+            /dashboard/stock-performance.css
+            /dashboard/stock-one-pager.css
+            /dashboard/source-links.js
+            /CPRT/research/valuation_contract.json
+            /CPRT/research/thesis_card.json
+            /CPRT/research/falsifier_specs.json
+            /TBBK/research/valuation_contract.json
+            /TBBK/research/thesis_card.json
+            /TBBK/research/falsifier_specs.json
+            /FRMO/research/valuation_contract.json
+            /FRMO/research/thesis_card.json
+            /CPRT/research/evidence/sec_companyfacts.json
+            /TBBK/research/evidence/sec_companyfacts.json
             /dashboard/research-workspace.css
             /dashboard/valuation-viz.js
+            /dashboard/warrant-viz.js
             /dashboard/insights-viz.js
             /dashboard/strategy-workbench.js
             /dashboard/strategy-workbench.css
@@ -450,6 +582,8 @@ jobs:
             /dashboard/shorts-fundamental-viz.js
             /dashboard/shorts-edge-v3.css
             /dashboard/ideas.css
+            /dashboard/spac-tracker.js
+            /dashboard/spac-tracker.css
             /dashboard/short-alpha.css
             /dashboard/data/separations.json
             /dashboard/data/special_situations.json
@@ -467,6 +601,8 @@ jobs:
             /dashboard/data/nol_382_facts.json
             /dashboard/data/nol_screener.json
             /dashboard/data/document_catalog.json
+            /dashboard/data/completed_valuations.json
+            /dashboard/sleeve-viz.js
           sparse-checkout-cone-mode: false
       - name: Materialize every path the desk briefs cite
         # check_desk_briefs.py requires each inputs_read path to exist, and a

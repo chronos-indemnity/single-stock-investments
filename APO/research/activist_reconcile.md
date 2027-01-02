@@ -1,6 +1,6 @@
 # APO — Activist reconciliation (Milly mechanical)
 
-**Date:** 2026-10-10
+**Date:** 2027-01-01
 **Reports processed:** 3
 **Human review:** 3
 

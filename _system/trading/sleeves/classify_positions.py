@@ -1,11 +1,14 @@
-"""Classify IB positions into Michael / Drew / systematic LETF / SPX 0DTE / ETF 0DTE."""
+"""Classify IB positions into Michael / Drew / systematic LETF / SPX 0DTE / ETF 0DTE / reverse-split."""
 
 from __future__ import annotations
 
 import re
 from dataclasses import asdict, dataclass
 from decimal import Decimal, InvalidOperation
-from typing import Any, Iterable, Mapping
+from typing import TYPE_CHECKING, Any, Iterable, Mapping
+
+if TYPE_CHECKING:  # pragma: no cover - typing only; symbol_claims imports this module
+    from .symbol_claims import SymbolClaims
 
 CASH_SEC_TYPES = {"CASH", "BILL"}
 CASH_SYMBOLS = {"USD", "EUR", "GBP", "CAD", "JPY", "BIL", "SGOV", "SHV", "TBIL", "TFLO", "VMFXX"}
@@ -20,11 +23,12 @@ MICHAEL_REF = "MICHAEL_SLEEVE"
 OPTION_SEC_TYPES = {"OPT", "FOP"}
 
 # etf-0dte: spx-0dte's SPY, QQQ, TSLA, NVDA and AMZN 0DTE executors (IB clients
-# 50-54, their dead-executor watchdogs 130-134). They trade physically settled
+# 50-54, their dead-executor watchdogs 130-134, their morning share unwinds
+# 150-154). They trade physically settled
 # options in this shared account and stamp every order with their product's
 # prefix. An assigned short delivers 100 shares per contract overnight; spx-0dte
 # forecasts the delivery (etf_0dte_delivery.py) and its morning unwind sells it
-# at 09:30.
+# from 07:15, ending by 09:45.
 #
 #   etf_0dte                        their SPY / QQQ / TSLA / NVDA / AMZN options
 #   etf_0dte_delivery               shares of those roots the forecast predicted
@@ -60,9 +64,33 @@ ETF_0DTE = "etf_0dte"
 ETF_0DTE_DELIVERY = "etf_0dte_delivery"
 ETF_0DTE_DELIVERY_UNATTRIBUTED = "etf_0dte_delivery_unattributed"
 ETF_0DTE_BUCKETS = frozenset({ETF_0DTE, ETF_0DTE_DELIVERY, ETF_0DTE_DELIVERY_UNATTRIBUTED})
+
+# reverse-split ("RS"): small-cap stock shorts in this same account (IB clients
+# 60 and 140). Every order and execution is stamped RSLIVE|.
+# Positions carry no ref, so RS names its positions in a symbol-claims file
+# (symbol_claims.py, schema ib_account_symbol_claims.v1):
+#
+#   reverse_split             an RSLIVE| order/execution, or a ref-less row
+#                             that an active claim names (conid first, symbol
+#                             second, the claim's sec type only)
+#   reverse_split_unverified  a ref-less short STK row that would otherwise be
+#                             Michael's residual while the claims file is
+#                             configured but unreadable: nothing proves it is
+#                             not RS's, so no book holds it until it reads again
+#
+# Like etf-0dte, no SSI book owns either, and nothing here may size, rebalance,
+# sleeve-tag or ticket against them. A claim beats every symbol rule and every
+# owner's evidence on the same conid, because the account nets them: the hub
+# cannot see RS's share of a position, so it does not pretend to split it.
+RS_SYSTEM = "reverse-split"
+RS_REF_PREFIXES = ("RSLIVE|",)
+REVERSE_SPLIT = "reverse_split"
+REVERSE_SPLIT_UNVERIFIED = "reverse_split_unverified"
+RS_BUCKETS = frozenset({REVERSE_SPLIT, REVERSE_SPLIT_UNVERIFIED})
+
 # Buckets that belong to another system. A sleeve tag never pulls a row out of
 # one, and neither owner's gates, books or sizing ever count one.
-OTHER_SYSTEM_BUCKETS = frozenset({"etf_ls", "spx_0dte", "index_put_hedge"}) | ETF_0DTE_BUCKETS
+OTHER_SYSTEM_BUCKETS = frozenset({"etf_ls", "spx_0dte", "index_put_hedge"}) | ETF_0DTE_BUCKETS | RS_BUCKETS
 
 # Flex stores an option's OCC string in `symbol` and keeps no underlying, and
 # norm_sym turns its spaces into dashes, so accept either separator.
@@ -106,7 +134,8 @@ def expand_blacklist_symbols(
 class Classification:
     ticker: str
     # michael | drew | etf_ls | spx_0dte | index_put_hedge | etf_0dte |
-    # etf_0dte_delivery | etf_0dte_delivery_unattributed | ignored
+    # etf_0dte_delivery | etf_0dte_delivery_unattributed | reverse_split |
+    # reverse_split_unverified | ignored
     bucket: str
     reason: str
     owner: str | None
@@ -135,6 +164,29 @@ def _occ_root(text: Any) -> str:
 def has_etf_0dte_ref(ref: Any) -> bool:
     """True for an orderRef stamped by an etf-0dte executor or its watchdog."""
     return str(ref or "").strip().upper().startswith(ETF_0DTE_REF_PREFIXES)
+
+
+def etf_0dte_owns_lot(classification: Classification, evidence: Mapping[str, Any] | None) -> bool:
+    """Only a matched manual overlay can override the ref-less option root rule."""
+    if classification.reason == "etf_0dte_root" and evidence:
+        return not (
+            evidence.get("owner") == "drew"
+            and evidence.get("strategy") == "letf_option_overlay"
+            and evidence.get("reason") == "broker_matched_opening_order_reference"
+        )
+    return classification.bucket in ETF_0DTE_BUCKETS
+
+
+def has_rs_ref(ref: Any) -> bool:
+    """True for an orderRef stamped by the reverse-split executor (RSLIVE|)."""
+    return str(ref or "").strip().upper().startswith(RS_REF_PREFIXES)
+
+
+def _rs_claim(pos: Mapping[str, Any], rs_claims: "SymbolClaims | None") -> str | None:
+    """The claim reason for a ref-less row RS's claims name, else None."""
+    if rs_claims is None or _order_ref(pos):
+        return None
+    return rs_claims.position_match(pos)
 
 
 def etf_0dte_root(pos: Mapping[str, Any]) -> str:
@@ -274,6 +326,36 @@ def _etf_0dte_share_classification(
     return Classification(root, bucket, reason, None)
 
 
+
+def _configured_operator_symbols() -> set[str]:
+    """operators.drew.symbols from the sleeve config. Only this list may beat the LS universe."""
+    from .config_loader import load_config
+
+    raw = ((load_config().get("operators") or {}).get("drew") or {}).get("symbols") or []
+    return {norm_sym(s) for s in raw}
+
+
+def _operator_hold_ticker(pos: Mapping[str, Any], drew_symbols: Iterable[str] | None) -> str | None:
+    """Name pinned by operators.drew.symbols, or None.
+
+    Stock and options both pin. A wrapper on another root (TPLX) does not.
+    A Drew sleeve tag is not an operator hold: the LS universe and an etf-0dte
+    delivery still beat a tag. The pin is the overlap of the names the caller
+    passed and the configured operator list (TPL).
+    """
+    drew = {norm_sym(s) for s in (drew_symbols or [])} & _configured_operator_symbols()
+    if not drew:
+        return None
+    under = norm_sym(pos.get("underlyingSymbol") or pos.get("underlying") or "")
+    ticker = norm_sym(pos.get("symbol") or pos.get("ticker") or pos.get("localSymbol") or "")
+    sec = _sec_type(pos)
+    strategy_name = under or ticker if sec in OPTION_SEC_TYPES else ticker
+    pinned = strategy_name or ticker
+    if pinned in drew or (ticker in drew and sec not in OPTION_SEC_TYPES):
+        return pinned
+    return None
+
+
 def classify_position(
     pos: Mapping[str, Any],
     *,
@@ -282,13 +364,15 @@ def classify_position(
     drew_symbols: Iterable[str] | None = None,
     etf_0dte_delivery: Mapping[str, Any] | None = None,
     etf_0dte_known_holdings: Mapping[str, Any] | None = None,
+    rs_claims: "SymbolClaims | None" = None,
 ) -> Classification:
     """One row's bucket.
 
     `etf_0dte_delivery` is spx-0dte's delivery forecast (symbol -> net shares),
     None when none is available. `etf_0dte_known_holdings` is the signed
     etf-0dte-root shares other books are known to hold; those keep their
-    current bucket.
+    current bucket. `rs_claims` is reverse-split's symbol claims
+    (`symbol_claims.load_symbol_claims`), None when the caller has none.
     """
     classification = _classify(
         pos,
@@ -297,13 +381,25 @@ def classify_position(
         drew_symbols=drew_symbols,
         etf_0dte_delivery=etf_0dte_delivery,
         etf_0dte_known_holdings=etf_0dte_known_holdings,
+        rs_claims=rs_claims,
         share_rule=True,
     )
     evidence = pos.get("_ownership")
-    if evidence and classification.bucket not in {"spx_0dte", "index_put_hedge", *ETF_0DTE_BUCKETS}:
+    # A broker-matched opening ref proves an owner, but never over RS's own
+    # stamp or claim: the account nets the two and only RS knows its share.
+    if (
+        evidence
+        and classification.bucket not in {"spx_0dte", "index_put_hedge", REVERSE_SPLIT}
+        and not etf_0dte_owns_lot(classification, evidence)
+    ):
+        if evidence.get("strategy") == REVERSE_SPLIT:
+            return Classification(classification.ticker, REVERSE_SPLIT, evidence["reason"], None)
         owner = evidence["owner"]
         bucket = "etf_ls" if owner == "excluded" else (owner if owner in {"drew", "michael"} else "ownership_review")
-        return Classification(classification.ticker, bucket, evidence["reason"], owner if owner in {"drew", "michael"} else None)
+        classification = Classification(classification.ticker, bucket, evidence["reason"], owner if owner in {"drew", "michael"} else None)
+    held = _operator_hold_ticker(pos, drew_symbols)
+    if held and classification.bucket not in {"spx_0dte", "index_put_hedge", *ETF_0DTE_BUCKETS}:
+        return Classification(held, "drew", "operator_hold", "drew")
     return classification
 
 
@@ -316,6 +412,7 @@ def _classify(
     etf_0dte_delivery: Mapping[str, Any] | None,
     etf_0dte_known_holdings: Mapping[str, Any] | None,
     share_rule: bool,
+    rs_claims: "SymbolClaims | None" = None,
 ) -> Classification:
     under = norm_sym(pos.get("underlyingSymbol") or pos.get("underlying") or "")
     ticker = norm_sym(pos.get("symbol") or pos.get("ticker") or pos.get("localSymbol") or "")
@@ -327,6 +424,17 @@ def _classify(
     drew = {norm_sym(s) for s in (drew_symbols or [])}
     index_name = under or ticker or tclass
     etf_root = etf_0dte_root(pos)
+
+    # reverse-split's stamp is positive ownership and beats every rule below,
+    # etf-0dte's included. Only orders and executions carry it.
+    if has_rs_ref(ref):
+        return Classification((under or ticker) if sec in OPTION_SEC_TYPES else ticker, REVERSE_SPLIT, "order_ref", None)
+    # A ref-less row RS's claims name is RS's, before every symbol and owner
+    # rule: neither the LS universe, a Drew symbol nor the blacklist family can
+    # pull a claimed short into a book.
+    claimed = _rs_claim(pos, rs_claims)
+    if claimed:
+        return Classification(ticker, REVERSE_SPLIT, claimed, None)
 
     # etf-0dte's own stamp is positive ownership and beats every symbol rule
     # below. Only orders carry a ref; this is how an open SPY/QQQ/TSLA/NVDA/AMZN
@@ -345,17 +453,9 @@ def _classify(
             return Classification("XSP", "index_put_hedge", "index_put_hedge", None)
         if index_name in SPX_NAMES or "SPXW" in local:
             return Classification(index_name or "SPX", "spx_0dte", "spxw_option", None)
-        # A ref-less SPY / QQQ / TSLA / NVDA / AMZN option is etf-0dte's.
-        # Positions synced from Flex or the IB API carry no orderRef, so the
-        # root is the only evidence. No other book holds options on these roots
-        # (SPY and QQQ checked 2026-10-27: both sleeve books, ls-algo's XSP-only
-        # bucket 5 and its SPY/QQQ blacklist; TSLA on the 2026-11-05 Flex: none
-        # held; NVDA and AMZN on the 2026-08-28 Flex, the newest this repo has
-        # seen: none held), so the root is not narrowed by expiry. This must run
-        # before the overlay rule: all five are in the LS universe snapshot,
-        # which would otherwise make every etf-0dte contract a Drew overlay. A
-        # row stamped by another system keeps that system's classification, so
-        # an ``ETF_LS|MANUAL|SELLCALL|NVDA`` overlay order stays Drew's.
+        # Positions carry no orderRef. Default these roots to etf-0dte at every
+        # expiry, ahead of the LS universe rule. A Flex lot can still identify
+        # its executed manual overlay through its opening fill.
         if etf_root and not ref:
             return Classification(etf_root, ETF_0DTE, "etf_0dte_root", None)
 
@@ -437,6 +537,14 @@ def _classify(
     if not ticker:
         return Classification("", "ignored", "missing_symbol", None)
 
+    # Michael's residual is the fallthrough, so it is where an RS short lands
+    # when the claims cannot be read. A short STK row with no other evidence is
+    # quarantined until they can; a long one is not RS's (RS only shorts).
+    if rs_claims is not None and rs_claims.unreadable and sec == "STK" and not ref:
+        quantity = _quantity(pos)
+        if quantity is None or quantity < 0:
+            return Classification(ticker, REVERSE_SPLIT_UNVERIFIED, "symbol_claims_unreadable", None)
+
     return Classification(ticker, "michael", "residual", "michael")
 
 
@@ -473,6 +581,7 @@ def classify_positions(
     drew_symbols: Iterable[str] | None = None,
     etf_0dte_delivery: Mapping[str, Any] | None = None,
     etf_0dte_known_holdings: Mapping[str, Any] | None = None,
+    rs_claims: "SymbolClaims | None" = None,
 ) -> list[dict[str, Any]]:
     """Classify every row; split an etf-0dte-root share row that mixes holders.
 
@@ -480,12 +589,14 @@ def classify_positions(
     symbol (Flex reports one row per tax lot), spent in row order: known
     holdings first, then the forecast, then unattributed. A row that ends up
     in more than one bucket is emitted once per bucket, with its quantity and
-    values scaled and an `etf_0dte_split` marker.
+    values scaled and an `etf_0dte_split` marker. A row reverse-split claims
+    is never split: it is RS's whole.
     """
     kwargs = {
         "blacklist_family": list(blacklist_family),
         "etf_ls_symbols": list(etf_ls_symbols),
         "drew_symbols": list(drew_symbols or []),
+        "rs_claims": rs_claims,
     }
     known_left = _share_map(etf_0dte_known_holdings)
     forecast_left = None if etf_0dte_delivery is None else _share_map(etf_0dte_delivery)
@@ -494,7 +605,7 @@ def classify_positions(
         root = etf_0dte_root(pos)
         quantity = _quantity(pos) if root else None
         parts: list[tuple[Decimal, str | None, str]] = []
-        if root and quantity and _sec_type(pos) == "STK" and not _order_ref(pos):
+        if root and quantity and _sec_type(pos) == "STK" and not _order_ref(pos) and not _rs_claim(pos, rs_claims):
             parts = _share_parts(root, quantity, known_left=known_left, forecast_left=forecast_left)
         if not parts:
             row = dict(pos)

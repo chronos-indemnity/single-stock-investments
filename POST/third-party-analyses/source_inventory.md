@@ -1,7 +1,7 @@
 # POST — Third-party source inventory
 
-**Date:** 2026-10-25
-**Sources:** 109 total (0 approved, 0 pending, 109 context)
+**Date:** 2026-12-19
+**Sources:** 112 total (0 approved, 0 pending, 112 context)
 
 | ID | Title | Path | Status | Use |
 |----|-------|------|--------|-----|
@@ -114,5 +114,8 @@
 | activist_long | acc0001530950 26 000056 | `POST/third-party-analyses/activist_reports/long/8-K_20260507_acc0001530950_26_000056.htm` | context | activist/long — local |
 | activist_long | acc0001530950 26 000076 | `POST/third-party-analyses/activist_reports/long/8-K_20260806_acc0001530950_26_000076.htm` | context | activist/long — local |
 | activist_long | acc0001530950 26 000089 | `POST/third-party-analyses/activist_reports/long/8-K_20261016_acc0001530950_26_000089.htm` | context | activist/long — local |
+| activist_long | acc0001530950 26 000100 | `POST/third-party-analyses/activist_reports/long/8-K_20261119_acc0001530950_26_000100.htm` | context | activist/long — local |
+| activist_long | acc0001530950 26 000104 | `POST/third-party-analyses/activist_reports/long/8-K_20261120_acc0001530950_26_000104.htm` | context | activist/long — local |
+| activist_long | acc0001530950 26 000123 | `POST/third-party-analyses/activist_reports/long/8-K_20261218_acc0001530950_26_000123.htm` | context | activist/long — local |
 
-Cross-check required: `POST/research/cross_check_third_party_2026-10-25.md`
+Cross-check required: `POST/research/cross_check_third_party_2026-12-19.md`

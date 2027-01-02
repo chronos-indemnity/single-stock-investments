@@ -35,6 +35,7 @@ VAULT_EXTRAS = [
     "/superinvestor-letters/insights.json",
     "/podcasts/insights.json",
     "/videos/insights.json",
+    "/valuation-underwriting/packets/",
 ]
 
 ACTIVIST_VAULT_EXTRAS = [
@@ -110,6 +111,16 @@ def test_buyback_frees_disk_before_checkout_and_lists_every_committed_path():
         "_system/reference/market-data/fundamentals/index_float_adv.json",
     ):
         assert any(required == entry or required.startswith(entry + "/") or entry.startswith(required) for entry in paths), required
+
+
+def test_downloads_restore_the_same_frozen_evidence_as_forecast_publication():
+    # Rebuilding without the packet turns a current reviewed model into
+    # underwriting_contract_unverified even when its inputs are unchanged.
+    forecasts = yaml.safe_load((WORKFLOWS / "autonomous-compounders.yml").read_text(encoding="utf-8"))
+    inputs = _vault_steps(forecasts["jobs"]["refresh"])[0]["with"]
+    packets = "/valuation-underwriting/packets/"
+    assert packets in inputs["extra-paths"].split()
+    assert _vault_steps(_job("downloads"))[0]["with"]["extra-paths"].split() == [packets]
 
 
 def test_downloads_keeps_research_trees_and_not_the_filing_archive():
@@ -380,6 +391,55 @@ def test_activist_vault_checkout_fits_a_private_storage_restore():
     assert vault[0]["timeout-minutes"] >= 20
 
 
+def test_technicals_vault_checkout_is_publication_only():
+    """A whole-vault checkout restored every private catalog record serially:
+    41 minutes then failure on 2026-11-12/13, and the 75-minute job limit on
+    2026-11-16 (run 43841064008), so no technical feed refreshed."""
+    job = _job("technicals")
+    vault = _vault_steps(job)
+    assert len(vault) == 1
+    assert vault[0]["with"]["publication-only"] == "true"
+    assert "extra-paths" not in vault[0]["with"]
+    # A stalled restore fails this step red instead of the job being cancelled.
+    assert 20 <= vault[0]["timeout-minutes"] < job["timeout-minutes"]
+    assert "ci_checkout_workspace.sh dashboard" in _run(job)
+
+
+def test_technicals_model_install_cannot_be_skipped_by_a_vault_failure():
+    """The always() capitulation build ran without numpy after a failed vault
+    checkout skipped the install (runs 43194409803, 43401588127)."""
+    steps = _steps(_job("technicals"))
+    install = next(i for i, s in enumerate(steps) if "requirements-criticality.txt" in str(s.get("run") or ""))
+    vault = next(i for i, s in enumerate(steps) if str(s.get("uses") or "").endswith("checkout-vault"))
+    setup = next(i for i, s in enumerate(steps) if str(s.get("uses") or "").startswith("actions/setup-python"))
+    assert setup < install < vault
+
+
+def test_discovery_vault_checkouts_fit_their_30_minute_jobs():
+    """A whole-vault checkout restores every private catalog record serially,
+    41-73 minutes since 2026-11-12, longer than these jobs' limit."""
+    for name in ("cvr-discover", "warrant-discover", "separation-discover"):
+        job = _job(name)
+        assert "ci_checkout_workspace.sh minimal" in _run(job), name
+        vault = _vault_steps(job)
+        assert len(vault) == 1, name
+        assert vault[0]["with"]["publication-only"] == "true", name
+        assert vault[0]["timeout-minutes"] < job["timeout-minutes"], name
+
+
+def test_thirteen_f_and_reverse_split_vaults_are_publication_only():
+    """thirteen-f hit its job limit every day from 2026-11-12 after a 41-73
+    minute whole-vault restore; reverse-splits runs the same checkout."""
+    for name, profile in (("thirteen-f", "thirteen-f"), ("reverse-splits", "minimal")):
+        job = _job(name)
+        assert f"ci_checkout_workspace.sh {profile}" in _run(job), name
+        vault = _vault_steps(job)
+        assert len(vault) == 1, name
+        assert vault[0]["with"]["publication-only"] == "true", name
+        assert "extra-paths" not in vault[0]["with"], name
+        assert vault[0]["timeout-minutes"] < job["timeout-minutes"], name
+
+
 def test_activist_paths_hold_what_the_scan_reads_and_writes_and_no_filings():
     paths = paths_for_profile("activist")
     holdings = json.loads((ROOT / "_system/portfolio/registry.json").read_text(encoding="utf-8"))["holdings"]
@@ -466,6 +526,19 @@ def test_sparse_add_leaves_files_outside_the_checkout_in_the_index(tmp_path: Pat
     assert listed.startswith("S ")
 
 
+def test_activist_commits_leave_the_extraction_archive_to_its_own_lane():
+    commits = [s for s in _steps(_job("activist")) if s.get("uses") == "./.github/actions/commit-main"]
+    assert [s["name"] for s in commits] == [
+        "Commit SEC phase progress", "Commit fetch-phase progress", "Commit artifacts",
+    ]
+    assert all(s["with"]["preserve-company-cache"] == "false" for s in commits)
+    archive_steps = BACKFILL["jobs"]
+    assert any(
+        "company_source_cache.py pack" in str(step.get("run") or "")
+        for job in archive_steps.values() for step in job.get("steps", [])
+    )
+
+
 def test_activist_rebuild_keeps_the_document_registry_when_asked():
     registry = ["_system/scripts/build_document_registry.py"]
     assert registry in ci_rebuild_profile.PROFILES["activist"]
@@ -503,7 +576,7 @@ def test_world_model_frees_disk_and_checks_out_its_own_profile():
     assert "actions/checkout" in steps[1]["uses"]
     assert "ci_checkout_workspace.sh full" not in text
     assert "ci_checkout_workspace.sh world-model" in text
-    assert job["timeout-minutes"] == 45
+    assert 75 <= job["timeout-minutes"] <= 120
     assert job["env"]["DASHBOARD_PRESERVE_DOCUMENT_REGISTRY"] == "1"
     assert job["env"]["DASHBOARD_PRESERVE_INFRA_ALWAYS"] == "1"
 
@@ -511,6 +584,7 @@ def test_world_model_frees_disk_and_checks_out_its_own_profile():
     assert len(vault) == 1
     rebuild = next(step for step in steps if str(step.get("uses") or "").endswith("rebuild-data"))
     assert rebuild["with"]["profile"] == "world-model-weekly"
+    assert rebuild["with"]["reuse-checked-vault"] == "true"
     for chosen, extras in (
         (vault[0]["with"]["publication-only"], vault[0]["with"]["extra-paths"]),
         (rebuild["with"]["vault-publication-only"], rebuild["with"]["vault-extra-paths"]),

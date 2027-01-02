@@ -1,0 +1,41 @@
+{
+  "schema_version": "2.0",
+  "ticker": "CFG",
+  "evidence": [
+    {
+      "path": "CFG/investor-documents/DOWNLOAD_MANIFEST.json",
+      "sha256": "2828ff4735483fbec4ea599a767de714fc62bee162bb3b386eacfd2ae6728946",
+      "bytes": 20054
+    }
+  ],
+  "reason": "epistemic_review_forecast:7e3b10e7125014bdea3c5687:operating_business_and_net_assets",
+  "evidence_hash": "475194b54eb5840425bf6859fbed2ce8347c56d67370bd6b5c8eb311c54ee0bd",
+  "primary_evidence_hash": "62556d44e32c8747c7bcfc66d25a747a44ce084395ddc0afab8de9ed2c1505f8",
+  "artifact_count": 1,
+  "ready": true,
+  "primary_evidence_ready": true,
+  "epistemic_work_item": {
+    "work_id": "7e3b10e7125014bdea3c5687",
+    "task_type": "review_forecast",
+    "ticker": "CFG",
+    "component_id": "operating_business_and_net_assets",
+    "component_fingerprint": "79868cd18ad7b355d9a483048e745fae6ecf626cef3ef81e2f2643f5d33d1072",
+    "draft_ref": "CFG/research/falsifier_drafts/3c1b37e86a147fd95fd65a70.json",
+    "priority": 85,
+    "reason": "forecast_draft_awaiting_review",
+    "acceptance_tests": [
+      "reviewer differs from author and authoring run",
+      "threshold materiality and source replay are challenged",
+      "approve or reject with a typed reason"
+    ],
+    "state": "queued",
+    "attempts": 0,
+    "lease_owner": null,
+    "lease_expires_at": null,
+    "input_sha": "ca446827962e1e5bf8a34c65b075f4b7725c9a35"
+  },
+  "epistemic_input_sha": "ca446827962e1e5bf8a34c65b075f4b7725c9a35",
+  "calibration_release_hash": null,
+  "routed_memory_observations": [],
+  "routed_memory_warning": null
+}

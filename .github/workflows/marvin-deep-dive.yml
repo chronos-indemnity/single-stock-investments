@@ -54,6 +54,8 @@ jobs:
           echo "max_parallel=1" >> "$GITHUB_OUTPUT"
 
   batch:
+    # The research-queue lane finds these jobs by this name.
+    name: batch (${{ matrix.ticker }})
     needs: batch-prepare
     if: needs.batch-prepare.outputs.jobs != '[]'
     strategy:

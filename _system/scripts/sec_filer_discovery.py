@@ -37,6 +37,7 @@ from activist_common import (
     ticker_meta,
     write_json,
 )
+from sec_client import sec_user_agent
 from sec_filer_parse import (
     FUND_PERIODIC_FORMS,
     SECTION_16_FORMS,
@@ -47,7 +48,7 @@ from sec_filer_parse import (
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY_PATH = ROOT / "_system" / "frameworks" / "activist_firm_registry.json"
 OUTPUT_PATH = ROOT / "_system" / "data" / "activist_filer_discovery.json"
-SEC_UA = "MagisCapitalResearch activist-discovery contact@magiscapital.example"
+SEC_UA = sec_user_agent()
 # browse-edgar (cgi-bin) rate-limits harder than the Archives endpoints and
 # answers 503 rather than 429, so pace it and back off generously.
 SLEEP_SEC = 0.6
@@ -374,6 +375,45 @@ def discover(
     return _assemble(
         rows, firms, resolved_ciks, unresolved, lookup_errors, min_date, holdings, complete=True
     )
+
+
+def discovery_slice(progress: dict, min_date: str, exhausted) -> dict | None:
+    """Keep the last complete file visible until every firm has a usable response."""
+    selected = [f for f in active_firms() if f.get("id") and firm_has_ingest(f, "sec_13d")]
+    if not selected:
+        raise ValueError("No eligible firms for discovery")
+    floor = progress.setdefault("min_date", min_date)
+    by_firm = progress.setdefault("firms", {})
+    failures = progress.setdefault("errors", {})
+    # Deadline cuts and provider failures must not starve the rest of the registry.
+    for firm in sorted(selected, key=lambda f: (failures.get(f["id"], 0), f["id"])):
+        fid = firm["id"]
+        if fid in by_firm:
+            continue
+        if exhausted():
+            break
+        failures[fid] = failures.get(fid, 0) + 1
+        result = discover(firm_ids=[fid], min_date=floor, flush_rows=False)
+        if result["lookup_error_count"] or not result["complete"] or result["firm_count"] != 1:
+            continue
+        failures.pop(fid, None)
+        by_firm[fid] = {"rows": result["rows"], "resolved": bool(result["resolved_firm_count"])}
+    pending = [firm["id"] for firm in selected if firm["id"] not in by_firm]
+    progress["remaining"] = len(pending)
+    if pending:
+        print(f"Filer discovery saved progress, {len(pending)} firms remain, {len(failures)} with errors.")
+        return None
+    resolved, unresolved, rows = {}, [], []
+    for firm in selected:
+        fid = firm["id"]
+        saved = by_firm[fid]
+        if saved["resolved"]:
+            resolved[fid] = True
+        else:
+            unresolved.append(fid)
+        rows.extend(saved["rows"])
+    return _assemble(rows, selected, resolved, unresolved, [], floor,
+                     {t.upper() for t in portfolio_tickers()}, complete=True)
 
 
 def _assemble(rows, firms, resolved_ciks, unresolved, lookup_errors, min_date, holdings, *, complete):

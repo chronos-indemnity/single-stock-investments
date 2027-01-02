@@ -83,6 +83,7 @@ class FakeCloud:
         ops_result: subprocess.CompletedProcess | None = None,
         migrations: subprocess.CompletedProcess | None = None,
         seed_report: dict | None = None,
+        seed_readback: dict | None = None,
         executes: dict[str, subprocess.CompletedProcess] | None = None,
         prune: subprocess.CompletedProcess | None = None,
     ):
@@ -90,6 +91,7 @@ class FakeCloud:
         self.ops_result = ops_result
         self.migrations = migrations or done(0, "No migrations to apply!")
         self.seed_report = seed_report or {"skip": True, "content_sha256": "c" * 64}
+        self.seed_readback = seed_readback or {}
         self.executes = executes or {}
         self.prune = prune or done(0, 'D1_METRICS {"status": "ran", "deleted": 12, "statements": 4, '
                                       '"rows_read": 30, "rows_written": 24}\n')
@@ -116,7 +118,9 @@ class FakeCloud:
         if kind == "query":
             if self.ops_result is not None:
                 return self.ops_result
-            rows = [{"key": k, "value": v} for k, v in self.ops_state.items()]
+            sql = command[command.index("--command") + 1]
+            state = self.seed_readback if "seed:state:" in sql else self.ops_state
+            rows = [{"key": k, "value": v} for k, v in state.items()]
             return done(0, json.dumps([{"results": rows, "success": True,
                                         "meta": {"rows_read": len(rows), "rows_written": 0}}]))
         if kind.startswith("file:"):
@@ -237,7 +241,7 @@ def test_guard_is_unavailable_not_fatal(post):
     assert "unavailable" in result.describe()
 
 
-def test_a_crashing_guard_never_blocks_the_deploy(tmp_path, monkeypatch, capsys):
+def test_a_crashing_guard_preserves_deploy_but_defers_optional_writes(tmp_path, monkeypatch, capsys):
     def crash(*_args, **_kwargs):
         raise AttributeError("'list' object has no attribute 'get'")
 
@@ -250,7 +254,9 @@ def test_a_crashing_guard_never_blocks_the_deploy(tmp_path, monkeypatch, capsys)
     sync.run()
     assert statuses(sync)["budget guard"] == "skipped"
     assert "guard crashed (AttributeError)" in sync.stages[0].detail
-    assert "prune_cloudflare_d1.py" in cloud.kinds()  # the stages still ran
+    assert "prune_cloudflare_d1.py" not in cloud.kinds()
+    assert statuses(sync)["retention"] == "deferred"
+    assert "migrations" in cloud.kinds()
     assert not sync.failed()
     assert capsys.readouterr().out.count("::warning::budget guard unavailable") == 1
 
@@ -277,11 +283,23 @@ def test_nothing_new_writes_nothing(tmp_path):
     )
 
 
+def seed_result():
+    tickers = {"ABC": "a" * 56, "XYZ": "b" * 56}
+    globals_hash = "c" * 16
+    content = hashlib.sha256(f"format:3\nglobals:{globals_hash}\nABC:{tickers['ABC']}\nXYZ:{tickers['XYZ']}\n".encode()).hexdigest()
+    state = {"format": 3, "run_id": "dashboard:test", "content_sha256": content,
+             "globals": globals_hash, "tickers": tickers}
+    report = {**PENDING_SEED, "run_id": state["run_id"], "content_sha256": content,
+              "ticker_count": len(tickers), "changed_ticker_count": len(tickers)}
+    return report, state
+
+
 def test_changes_are_applied_and_measured(tmp_path):
+    report, state = seed_result()
     cloud = FakeCloud(
         ops_state={"sleeve:sql_sha256": "stale"},
-        seed_report={"skip": False, "mode": "incremental", "changed_ticker_count": 115,
-                     "removed_ticker_count": 0, "statement_count": 1270},
+        seed_report={**report, "statement_count": 1270},
+        seed_readback={"seed:state:000": json.dumps(state)},
         executes={"dashboard_seed.sql": done(
             0, "\U0001F6A3 Executed 1270 queries in 812.40ms (1269 rows read, 577 rows written)\n")},
     )
@@ -289,15 +307,28 @@ def test_changes_are_applied_and_measured(tmp_path):
     sync.run()
     stages = {stage.name: stage for stage in sync.stages}
     assert stages["dashboard seed"].status == "ok"
-    assert (stages["dashboard seed"].rows_read, stages["dashboard seed"].rows_written) == (1269, 577)
+    assert (stages["dashboard seed"].rows_read, stages["dashboard seed"].rows_written) == (1270, 577)
     assert (stages["retention"].rows_read, stages["retention"].rows_written) == (30, 24)
     assert stages["sleeve book"].status == "ok"
     sleeve_sql = (tmp_path / "sleeve_book.sql").read_text(encoding="utf-8")
     assert f"VALUES ('sleeve:sql_sha256', '{SLEEVE_HASH}'" in sleeve_sql  # recorded atomically
     assert sync.outputs()["d1_rows_written"] == str(577 + 24 + 4)
     summary = sync.summary_markdown()
-    assert "| dashboard seed | ok | 1,269 | 577 |" in summary
-    assert "115 tickers changed" in summary
+    assert "| dashboard seed | ok | 1,270 | 577 |" in summary
+    assert "2 tickers changed" in summary
+    assert "Verified 2 ticker receipts" in summary
+
+
+def test_a_successful_seed_import_requires_matching_ticker_receipts(tmp_path):
+    report, state = seed_result()
+    state["tickers"]["XYZ"] = "d" * 16
+    cloud = FakeCloud(seed_report=report, seed_readback={"seed:state:000": json.dumps(state)})
+    sync = sync_with(cloud, tmp_path)
+
+    sync.run()
+
+    assert statuses(sync)["dashboard seed"] == "failed"
+    assert sync.outputs()["d1_failed"] == "true"
 
 
 def test_over_budget_defers_pending_writes_but_still_migrates(tmp_path):
@@ -374,9 +405,30 @@ def test_retention_quota_exit_code_defers_the_pending_seed(tmp_path):
     assert sync.outputs()["d1_pruned_today"] == "false"
 
 
+def test_retention_database_size_limit_defers_pending_data_and_allows_pages(tmp_path):
+    capacity_error = WRANGLER_SQL_ERROR.replace(
+        "no such table: portfolio_strategy_snapshots: SQLITE_ERROR",
+        "Exceeded maximum DB size",
+    )
+    cloud = FakeCloud(
+        ops_state={d1_sync.SLEEVE_KEY: SLEEVE_HASH}, seed_report=PENDING_SEED,
+        prune=done(1, 'D1_METRICS {"status": "failed", "rows_read": 1096, "rows_written": 0}\n', capacity_error),
+    )
+    sync = sync_with(cloud, tmp_path)
+    sync.run()
+    outputs = sync.outputs()
+    assert outputs["d1_failed"] == "false"
+    assert outputs["d1_deferred_stages"] == "retention,dashboard seed"
+    assert "storage limit" in outputs["d1_deferred_reason"]
+    assert outputs["d1_pruned_today"] == "false"
+    assert "file:dashboard_seed.sql" not in cloud.kinds()
+
+
 def test_a_sql_error_labelled_7500_fails_instead_of_deferring(tmp_path):
     # D1 labels every SQL error code 7500; only the quota's own words defer.
-    cloud = FakeCloud(seed_report=PENDING_SEED, executes={"sleeve_book.sql": SQL_ERROR})
+    report, state = seed_result()
+    cloud = FakeCloud(seed_report=report, seed_readback={"seed:state:000": json.dumps(state)},
+                      executes={"sleeve_book.sql": SQL_ERROR})
     sync = sync_with(cloud, tmp_path)
     sync.run()
     assert statuses(sync)["sleeve book"] == "failed"
@@ -388,7 +440,9 @@ def test_a_sql_error_labelled_7500_fails_instead_of_deferring(tmp_path):
 
 def test_a_retention_sql_error_fails_instead_of_deferring(tmp_path):
     # prune_cloudflare_d1.py exits 1 for it (see test_prune_cloudflare_d1.py).
-    cloud = FakeCloud(seed_report=PENDING_SEED, prune=done(1, 'D1_METRICS {"status": "failed"}\n', WRANGLER_SQL_ERROR))
+    report, state = seed_result()
+    cloud = FakeCloud(seed_report=report, seed_readback={"seed:state:000": json.dumps(state)},
+                      prune=done(1, 'D1_METRICS {"status": "failed"}\n', WRANGLER_SQL_ERROR))
     sync = sync_with(cloud, tmp_path)
     sync.run()
     assert statuses(sync)["retention"] == "failed"
@@ -408,14 +462,25 @@ def test_a_real_failure_is_not_a_deferral(tmp_path):
     assert sync.outputs()["d1_failed"] == "true"
 
 
-def test_unavailable_guard_warns_once_and_proceeds(tmp_path, capsys):
+def test_unavailable_guard_warns_once_and_defers_pending_writes(tmp_path, capsys):
     cloud = FakeCloud()
     sync = sync_with(cloud, tmp_path, budget=d1_budget.Budget(False, reason="HTTP 403"))
     sync.run()
     assert statuses(sync)["dashboard seed"] == "skipped"
-    assert "prune_cloudflare_d1.py" in cloud.kinds()
+    assert "prune_cloudflare_d1.py" not in cloud.kinds()
+    assert statuses(sync)["retention"] == "deferred"
     out = capsys.readouterr().out
     assert out.count("::warning::budget guard unavailable") == 1
+
+
+def test_estimated_work_and_previous_costs_consume_headroom(tmp_path):
+    cloud = FakeCloud(seed_report=PENDING_SEED)
+    sync = sync_with(cloud, tmp_path, budget=d1_budget.Budget(True, rows_read=3_499_999))
+    sync.run()
+    assert "file:dashboard_seed.sql" not in cloud.kinds()
+    assert statuses(sync)["dashboard seed"] == "deferred"
+    assert not d1_budget.Budget(True, rows_written=69900).permits(reads=0, writes=100)
+    assert not d1_budget.Budget(False).permits(reads=1, writes=1)
 
 
 def test_first_deploy_without_ops_state_runs_everything(tmp_path):
@@ -505,3 +570,173 @@ def test_alert_failures_are_warnings_never_errors(monkeypatch, capsys):
     monkeypatch.delenv("SLACK_WEBHOOK_URL")
     assert d1_alert.main(["--stages", "retention"]) == 0
     assert "SLACK_WEBHOOK_URL is not set" in capsys.readouterr().out
+
+def test_maintenance_at_storage_cap_never_starts_retention(monkeypatch, tmp_path, capsys):
+    maintenance = load_module("d1_maintenance", ACTION / "d1_maintenance.py")
+    monkeypatch.setattr(maintenance, "database_size", lambda *_: maintenance.FREE_LIMIT_BYTES)
+    monkeypatch.setattr(maintenance, "WranglerD1", lambda *_a, **_kw: pytest.fail("retention must not start"))
+    output = tmp_path / "output.txt"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
+
+    assert maintenance.main(["--wrangler", "wrangler.js", "--database", "ssi"]) == 1
+    assert "Retention blocked at the Free database cap" in capsys.readouterr().out
+    assert "pruned=false" in output.read_text()
+
+
+def test_maintenance_alerts_at_threshold_and_records_completed_retention(monkeypatch, tmp_path, capsys):
+    maintenance = load_module("d1_maintenance", ACTION / "d1_maintenance.py")
+    monkeypatch.setattr(maintenance, "database_size", lambda *_: maintenance.ALERT_BYTES)
+    monkeypatch.setattr(maintenance.d1_budget, "check", lambda *_: budget())
+    monkeypatch.setattr(maintenance, "WranglerD1", lambda *_a, **_kw: object())
+    monkeypatch.setattr(maintenance, "maintain", lambda *_: ("Retention completed.", True))
+    output = tmp_path / "output.txt"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
+
+    assert maintenance.main(["--wrangler", "wrangler.js", "--database", "ssi"]) == 1
+    assert "400,000,000-byte alert" in capsys.readouterr().out
+    assert "pruned=true" in output.read_text()
+
+
+def test_maintenance_checks_the_schema_and_budget_before_writing(monkeypatch):
+    maintenance = load_module("d1_maintenance", ACTION / "d1_maintenance.py")
+
+    class Database:
+        def tables(self):
+            return tables
+
+    monkeypatch.setattr(maintenance, "run_retention", lambda *_a, **_kw: pytest.fail("unexpected prune"))
+    tables = {"portfolio_ingest_nonces"}
+    moment = maintenance.datetime.now(maintenance.timezone.utc)
+    note, completed = maintenance.maintain(Database(), budget(), moment)
+    assert "missing SSI" in note and not completed
+
+    tables = maintenance.SSI_TABLES
+    note, completed = maintenance.maintain(Database(), budget(written=75_000), moment)
+    assert "daily account budget" in note and not completed
+
+
+def test_contract_migrations_and_seed_target_distinct_bindings(tmp_path):
+    cloud = FakeCloud(ops_state={"sleeve:sql_sha256": SLEEVE_HASH, "prune:last_date": TODAY})
+    sync = sync_with(cloud, tmp_path, fund_letters=True)
+
+    sync.run()
+
+    migration_targets = [call[4] for call in cloud.calls if cloud.kind(call) == "migrations"]
+    assert migration_targets == ["DB", "FUND_LETTERS_DB"]
+    sync_reads = [call for call in cloud.calls if cloud.kind(call) == "query"]
+    assert sync_reads and all(call[3] == "DB" for call in sync_reads)
+
+
+def test_partial_valuation_refresh_only_after_projected_budget_deferral(tmp_path):
+    cloud = FakeCloud(seed_report={**PENDING_SEED, "statement_count": 12_750})
+    sync = sync_with(cloud, tmp_path, budget=budget(written=63_000))
+    sync.run()
+    assert sync.outputs()["valuation_refresh"] == "true"
+    assert "dashboard seed" in sync.outputs()["d1_deferred_stages"]
+    assert "reserve" in sync.outputs()["d1_deferred_reason"]
+    assert "file:dashboard_seed.sql" not in cloud.kinds()
+    for usage in [budget(71_000), d1_budget.Budget(False)]:
+        sync = sync_with(cloud, tmp_path, budget=usage)
+        sync.run()
+        assert sync.outputs()["valuation_refresh"] == "false"
+    sync = sync_with(cloud, tmp_path, budget=budget(63_000), full_resync=True)
+    sync.run()
+    assert sync.outputs()["valuation_refresh"] == "false"
+
+
+def test_seed_reservation_counts_index_writes(tmp_path):
+    report = {**PENDING_SEED, "statement_count": 1_000, "upsert_writes": 6_000}
+    for written, blocked in ((64_500, True), (63_500, False)):
+        cloud = FakeCloud(seed_report=report)
+        sync = sync_with(cloud, tmp_path, budget=budget(written=written))
+        sync.stage_seed()
+        assert (sync.stages[-1].status == "deferred") is blocked
+
+
+def test_refresh_only_changes_deltas_and_invalidates_full_receipt():
+    import sqlite3
+
+    refresh = load_module("d1_valuation_refresh", ACTION / "d1_valuation_refresh.py")
+    db = sqlite3.connect(":memory:")
+    db.row_factory = sqlite3.Row
+    db.executescript("""
+        CREATE TABLE valuation_current(ticker TEXT PRIMARY KEY, model_level TEXT, price_per_share REAL,
+                                       latest_run_id TEXT, updated_at TEXT);
+        CREATE TABLE pipeline_runs(run_id TEXT PRIMARY KEY, generated_at TEXT, source_sha256 TEXT,
+                                   status TEXT CHECK(status IN ('partial','complete','failed')),
+                                   ticker_count INTEGER, summary_json TEXT, imported_at TEXT);
+        CREATE TABLE ops_state(key TEXT PRIMARY KEY, value TEXT);
+        INSERT INTO ops_state VALUES ('seed:state:000','old'), ('sleeve:sql_sha256','keep');
+        INSERT INTO valuation_current VALUES ('A', 'L1', 1, 'old', '2026-12-17'),
+                                             ('B', 'L1', 1, 'old', '2026-12-17');
+    """)
+
+    def read():
+        return {r["ticker"]: dict(r) for r in db.execute("SELECT * FROM valuation_current")}
+
+    def plan():
+        return refresh.plan(model, read(), "digest", "commit", "now")
+
+    model = {"generated_at": "2026-12-23", "tickers": {
+        t: {"valuation": [{"ticker": t, "model_level": "L1", "price_per_share": price}]}
+        for t, price in (("A", 2), ("B", 1))
+    }}
+    sql, writes = plan()
+    assert writes == 3 * len(sql) == 12
+    assert "model_level=" not in "".join(sql)
+    model["tickers"]["A"]["valuation"][0]["model_level"] = "L2"
+    assert plan()[1] == writes + 4
+    model["tickers"]["A"]["valuation"][0]["model_level"] = "L1"
+
+    db.execute("UPDATE valuation_current SET latest_run_id='other' WHERE ticker='A'")
+    db.commit()
+    with pytest.raises(sqlite3.IntegrityError), db:
+        for statement in sql:
+            db.execute(statement)
+    assert not db.execute("SELECT * FROM pipeline_runs").fetchall()
+    assert read()["A"]["price_per_share"] == 1
+    with db:
+        for statement in plan()[0]:
+            db.execute(statement)
+    assert read()["A"]["price_per_share"] == 2
+    assert read()["B"]["latest_run_id"] == "old"
+    assert db.execute("SELECT status FROM pipeline_runs").fetchone()[0] == "partial"
+    assert dict(db.execute("SELECT * FROM ops_state")) == {"sleeve:sql_sha256": "keep"}
+    assert plan() == ([], 0)
+    model["generated_at"] = "2026-12-20"
+    with pytest.raises(ValueError, match="newer"):
+        plan()
+    del model["tickers"]["A"]
+    with pytest.raises(ValueError, match="roster"):
+        plan()
+
+
+def test_refresh_rejects_mismatched_production_database(tmp_path, monkeypatch):
+    refresh = load_module("d1_valuation_refresh", ACTION / "d1_valuation_refresh.py")
+    config = tmp_path / "config.json"
+    config.write_text(json.dumps({"d1_databases": [{"binding": "DB", "database_id": "other"}]}))
+    monkeypatch.setattr(refresh.production, "cloudflare", lambda path: {})
+    monkeypatch.setattr(refresh.production, "binding", lambda *args: "live")
+    with pytest.raises(ValueError, match="published binding"):
+        refresh.confirm_binding("site", "sha", config)
+
+
+@pytest.mark.parametrize("usage,prior,expected_calls", [
+    (d1_budget.Budget(False), 0, []),
+    (budget(69_990), 6, ["read"]),
+    (budget(65_000), 0, ["read", "write", "verified"]),
+])
+def test_valuation_patch_rechecks_budget_and_verifies_release(monkeypatch, usage, prior, expected_calls):
+    refresh = load_module("d1_valuation_refresh", ACTION / "d1_valuation_refresh.py")
+    calls = []
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "test")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "test")
+    monkeypatch.setattr(refresh.d1_budget, "check", lambda *args: usage)
+    monkeypatch.setattr(refresh.production, "preflight", lambda *args: None)
+    monkeypatch.setattr(refresh.production, "check", lambda *args: calls.append("verified"))
+    monkeypatch.setattr(refresh, "confirm_binding", lambda *args: "db")
+    monkeypatch.setattr(refresh, "read_rows", lambda db: calls.append("read"))
+    monkeypatch.setattr(refresh, "plan", lambda *args: (["UPDATE test;"], 5))
+    monkeypatch.setattr(refresh.subprocess, "run", lambda *args, **kwargs: calls.append("write"))
+    refresh.refresh("site", "commit", "cfg", b'{"tickers":[{"ticker":"A"}]}', ["wrangler"], 0, prior)
+    assert calls == expected_calls

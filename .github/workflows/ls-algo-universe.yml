@@ -13,10 +13,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: data-commit-main
-  cancel-in-progress: false
-
 jobs:
   gate:
     # Only chain off Data Pipeline runs whose deterministic downloads job
@@ -42,6 +38,12 @@ jobs:
 
   intake:
     needs: gate
+    # Only admitted writers queue. A skipped workflow_run must not evict a requested refresh.
+    concurrency:
+      # Serialize the valuation universe with the forecast and intake snapshots.
+      group: data-commit-main-dashboard-snapshots
+      cancel-in-progress: false
+      queue: max
     if: always() && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && needs.gate.outputs.downloads_ready == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -57,6 +59,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # The triggering revision can predate a queued forecast publication.
+          ref: main
           sparse-checkout: |
             _system/scripts/ci_checkout_workspace.sh
             _system/scripts/ci_resolve_checkout_ref.sh
@@ -69,6 +73,12 @@ jobs:
         uses: ./.github/actions/checkout-vault
         with:
           hydrate: "false"
+          publication-only: "true"
+          publication-scope: workspace
+          extra-paths: |
+            /valuation-underwriting/packets/
+            /dashboard-private/commodity-inputs/
+            /investment-wisdom/hk_ticker_index.json
       - name: Restore private repository inputs
         run: python _system/scripts/private_dashboard_assets.py --repository-only
       # core.json and the other dashboard inputs are private placeholders too.
