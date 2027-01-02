@@ -18,7 +18,10 @@ DEFAULT_OUTPUT = ROOT / "_cf_project" / "site"
 MAX_FILE_BYTES = 24 * 1024 * 1024
 LETTERS_COMPACT_TARGET_BYTES = 8 * 1024 * 1024
 SKIP_DIRS = {"oauth-proxy", "functions", "cloudflare"}
-BUILD_INTERMEDIATES = {"data/dashboard_data.json", "data/insights.json"}
+REPLAY_INPUT = "short-replay/snapshot.json"
+REPLAY_FILES = ("index.html", "research.html", "comparisons.csv", "years.csv",
+                "daily.csv", "trades.csv", "decisions.csv", "covers.csv", "loans.csv")
+BUILD_INTERMEDIATES = {"data/dashboard_data.json", "data/insights.json", REPLAY_INPUT}
 SKIP_SUFFIXES = {".parquet", ".arrow"}
 ALLOWED_SUFFIXES = {".html", ".js", ".css", ".json", ".jsonl", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".csv", ".xml"}
 PRIVATE_STATIC_PATHS = {
@@ -354,6 +357,24 @@ def _compact_data_asset(rel_posix: str, copy_source: Path, size: int, max_file_b
     return None, size
 
 
+def replay_assets(source: Path, restored: dict[str, Path], limit: int) -> dict[str, bytes]:
+    """Expand only the fixed owner report files from one verified private snapshot."""
+    if REPLAY_INPUT not in restored:
+        if (source / REPLAY_INPUT).exists():
+            raise RuntimeError("Missing private receipt for the short portfolio replay")
+        return {}
+    payload = json.loads(restored[REPLAY_INPUT].read_bytes())
+    if not isinstance(payload, dict) or set(payload) != set(REPLAY_FILES):
+        raise ValueError("Incomplete or unexpected short portfolio replay files")
+    result = {}
+    for name in REPLAY_FILES:
+        content = payload[name]
+        if not isinstance(content, str) or not content.strip() or len(content.encode()) > limit:
+            raise ValueError(f"Invalid or oversized replay file: {name}")
+        result["short-replay/" + name] = content.encode()
+    return result
+
+
 def build(source: Path, output: Path, max_file_bytes: int = MAX_FILE_BYTES) -> dict:
     source = source.resolve()
     output = output.resolve()
@@ -363,6 +384,7 @@ def build(source: Path, output: Path, max_file_bytes: int = MAX_FILE_BYTES) -> d
     private_manifest = overlay_manifest(source)
     # Validate private snapshots before removing any previous deploy artifact.
     restored = {name: private_source(source, name, private_manifest) for name in private_manifest.get("assets", {})}
+    replay = replay_assets(source, restored, max_file_bytes)
     _clean_output(output)
 
     included: list[str] = []
@@ -409,6 +431,13 @@ def build(source: Path, output: Path, max_file_bytes: int = MAX_FILE_BYTES) -> d
         else:
             target.write_bytes(compact)
         included.append(rel_posix)
+
+    for name, content in replay.items():
+        target = output / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("xb") as stream:
+            stream.write(content)
+        included.append(name)
 
     # Build status from the actual restored/shipped files, after every source
     # has been copied. A podcast-only publication must not ship an old clock.

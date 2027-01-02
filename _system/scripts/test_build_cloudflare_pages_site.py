@@ -306,3 +306,28 @@ def test_pack_failure_preserves_unpacked_packets(tmp_path):
     with pytest.raises(ValueError, match="exceeds"):
         builder.pack_coverage_packets(tmp_path, max_bytes=60)
     assert all(path.exists() for path in paths)
+
+def test_replay_requires_one_complete_private_snapshot(tmp_path, monkeypatch):
+    source, output = tmp_path / "dashboard", tmp_path / "site"
+    _write_json(source / "data/core.json", {"tickers": []})
+    _write_json(source / "data/insights/manifest.json", {})
+    (source / "index.html").write_text("<!doctype html>")
+    rel = builder.REPLAY_INPUT
+    _write_json(source / rel, {"private_snapshot": True})
+    monkeypatch.setattr(builder, "ROOT", tmp_path)
+    with pytest.raises(RuntimeError, match="Missing private receipt"):
+        builder.build(source, output)
+    snapshot = tmp_path / "snapshot"
+    _write_json(source / "private-assets.json", {"assets": {rel: {}}})
+    monkeypatch.setattr(builder, "private_source", lambda *args: snapshot)
+    files = {name: "test\r\n" + name for name in builder.REPLAY_FILES}
+    _write_json(snapshot, files)
+    builder.build(source, output)
+    assert not (output / rel).exists()
+    for name, value in files.items():
+        assert (output / "short-replay" / name).read_bytes() == value.encode()
+    for invalid in ({}, {**files, "../extra": "bad"}, {**files, "daily.csv": ""}):
+        _write_json(snapshot, invalid)
+        with pytest.raises(ValueError, match="replay"):
+            builder.build(source, output)
+        assert (output / "short-replay/index.html").is_file()
