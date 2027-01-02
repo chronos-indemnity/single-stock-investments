@@ -6,32 +6,26 @@
     "coverage_start": "2000-01-01",
     "coverage_end": "2026-12-31",
     "first_trade_date": "1987-06-04",
-    "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/UBSI?period1=946684800&period2=1798848000&interval=1mo&events=splits",
-    "checked_at": "2027-01-01T02:17:03.840516+00:00",
+    "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/UBSI?period1=946684800&period2=1798934400&interval=1mo&events=splits",
+    "checked_at": "2027-01-02T02:22:39.144036+00:00",
     "events": []
   },
   "quote": {
-    "value": 40.79,
+    "value": 40.790000915527344,
     "currency": "USD",
     "as_of": "2026-12-31",
     "symbol": "UBSI",
     "company_name": "United Bankshares, Inc.",
     "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/UBSI?range=1mo&interval=1d",
-    "retrieved_at": "2027-01-01T02:17:03.840516+00:00",
-    "checked_at": "2027-01-01T02:17:03.840516+00:00",
+    "retrieved_at": "2027-01-02T02:22:39.144036+00:00",
+    "checked_at": "2027-01-02T02:22:39.144036+00:00",
     "price_type": "completed_session_close",
     "calendar": "XNYS",
     "exchange": "NMS",
     "exchange_timezone": "America/New_York",
     "expected_close": "2026-12-31",
     "claim_type": "provider_observation",
-    "close_basis": "provider_regular_closing_tick",
-    "closing_tick_evidence": {
-      "regular_market_time": 1798750800,
-      "session_close": 1798750800.0,
-      "price_field": "meta.regularMarketPrice",
-      "time_field": "meta.regularMarketTime"
-    }
+    "close_basis": "daily_bar"
   },
   "error": null,
   "identity": {

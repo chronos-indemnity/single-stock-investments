@@ -1,26 +1,20 @@
 {
   "quote": {
-    "value": 337.33,
+    "value": 337.3299865722656,
     "currency": "USD",
     "as_of": "2026-12-31",
     "symbol": "AAPL",
     "company_name": "Apple Inc.",
     "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?range=1mo&interval=1d",
-    "retrieved_at": "2027-01-01T02:15:23.463901+00:00",
-    "checked_at": "2027-01-01T02:15:23.463901+00:00",
+    "retrieved_at": "2027-01-02T02:21:10.314521+00:00",
+    "checked_at": "2027-01-02T02:21:10.314521+00:00",
     "price_type": "completed_session_close",
     "calendar": "XNYS",
     "exchange": "NMS",
     "exchange_timezone": "America/New_York",
     "expected_close": "2026-12-31",
     "claim_type": "provider_observation",
-    "close_basis": "provider_regular_closing_tick",
-    "closing_tick_evidence": {
-      "regular_market_time": 1798750801,
-      "session_close": 1798750800.0,
-      "price_field": "meta.regularMarketPrice",
-      "time_field": "meta.regularMarketTime"
-    }
+    "close_basis": "daily_bar"
   },
   "error": null,
   "identity": {
@@ -35,34 +29,34 @@
     "coverage_start": "2000-01-01",
     "coverage_end": "2026-12-31",
     "first_trade_date": "1980-12-12",
-    "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=946684800&period2=1798848000&interval=1mo&events=splits",
-    "checked_at": "2027-01-01T02:15:23.463901+00:00",
+    "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=946684800&period2=1798934400&interval=1mo&events=splits",
+    "checked_at": "2027-01-02T02:21:10.314521+00:00",
     "events": [
       {
         "date": "2000-06-21",
         "ratio": 2.0,
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=946684800&period2=1798848000&interval=1mo&events=splits",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=946684800&period2=1798934400&interval=1mo&events=splits",
         "numerator": 2.0,
         "denominator": 1.0
       },
       {
         "date": "2005-02-28",
         "ratio": 2.0,
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=946684800&period2=1798848000&interval=1mo&events=splits",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=946684800&period2=1798934400&interval=1mo&events=splits",
         "numerator": 2.0,
         "denominator": 1.0
       },
       {
         "date": "2014-06-09",
         "ratio": 7.0,
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=946684800&period2=1798848000&interval=1mo&events=splits",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=946684800&period2=1798934400&interval=1mo&events=splits",
         "numerator": 7.0,
         "denominator": 1.0
       },
       {
         "date": "2020-08-31",
         "ratio": 4.0,
-        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=946684800&period2=1798848000&interval=1mo&events=splits",
+        "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=946684800&period2=1798934400&interval=1mo&events=splits",
         "numerator": 4.0,
         "denominator": 1.0
       }
